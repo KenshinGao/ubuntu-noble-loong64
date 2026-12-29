@@ -2,7 +2,7 @@
 
 **A community port of Ubuntu 24.04 LTS (Noble) for LoongArch64.**
 
-**Author and maintainer:** [KenshinGao](https://github.com/KenshinGao)
+**Author and maintainer:** [KenshinGao](https://github.com/KenshinGao)   && DSH DeepSeek v4.1 Flash 1214
 
 [简体中文](README.zh-CN.md)
 
