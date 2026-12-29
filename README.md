@@ -10,6 +10,8 @@
 >
 > The current image boots under QEMU, installs to a disk, and reboots into the installed system. It still has the release-blocking gaps documented below.
 
+**Download the current ISO:** [GitHub Releases — iso-attempt5](https://github.com/KenshinGao/ubuntu-noble-loong64/releases/tag/iso-attempt5)
+
 ## Overview
 
 Noble Loong64 is a community effort to bring up Ubuntu 24.04 LTS (Noble) on LoongArch using Ubuntu's source packages, patches, package metadata, and build/validation tooling. This repository holds the patches, scripts, manifests, tests, and engineering reports used to produce a minimal 140-package system, build an installable ISO, and validate the result under QEMU.
@@ -52,7 +54,7 @@ The current ISO is a **minimal** 140-package image. The absence of networking, O
 - Boot flow: UEFI firmware → GRUB → Linux 6.8.0-163-generic + initrd
 - Menu entries: `Try Ubuntu Server` and `Install Ubuntu Server (automated)`
 
-`release-assets/` is a local staging directory for GitHub Releases and is excluded from Git (see `.gitignore`). Attach its files to a GitHub Release rather than committing them.
+The ISO is published as a prerelease at tag `iso-attempt5`. `release-assets/` remains a local staging directory for the companion release files and is excluded from Git (see `.gitignore`). The release workflow reassembles the ISO from `release-src/attempt5/` and attaches it to the prerelease. The ESP, initrd, target ESP, and source bundle are currently only in the local staging set.
 
 ## Known limitations and open release work
 
@@ -77,7 +79,9 @@ These items must be addressed, followed by a rebuild, re-signing, and a fresh QE
 | `manifests/` | Package/source mapping and build manifests |
 | `tests/` | Validation helpers and test cases |
 | `reports/` | Historical engineering reports, logs, and evidence |
+| `release-src/attempt5/` | ISO chunks and release notes used by the GitHub Actions publishing workflow |
 | `release-assets/` | Local GitHub Releases staging (gitignored; not part of the repository history) |
+| `AUTHORS` / `MAINTAINERS` | Project author and maintainer |
 | `README.zh-CN.md` | Simplified Chinese README |
 | `NOTICE.md` | Licensing and third-party notices |
 | `PUBLIC_EXPORT.md` | Scope and sanitization notes for this public snapshot |
@@ -100,7 +104,7 @@ Some test harnesses were used against a private lab validation host. Hard-coded 
 
 ## Release assets and validation
 
-The local `release-assets/` staging area contains the current attempt-5 release set:
+The current ISO is attached to the GitHub prerelease `iso-attempt5`, together with its `.sha256` file. The local `release-assets/` staging area also contains the full attempt-5 release set:
 
 - `ubuntu-24.04-live-server-loong64.iso`
 - `ubuntu-24.04-live-server-loong64.esp.img`

@@ -10,6 +10,8 @@
 >
 > 当前镜像可以在 QEMU 中启动、安装到虚拟磁盘并重启进入已安装系统；但仍有下方列出的正式发布阻塞缺口。
 
+**下载当前 ISO：** [GitHub Releases — iso-attempt5](https://github.com/KenshinGao/ubuntu-noble-loong64/releases/tag/iso-attempt5)
+
 ## 项目概述
 
 Noble Loong64 是一个社区项目，目标是用 Ubuntu 24.04 LTS（Noble）的源码包、补丁、包元数据和构建/验证工具，建立可在 LoongArch 上运行的原生系统。本仓库包含用于生成 140 包最小系统、制作可安装 ISO 并在 QEMU 中验证的补丁、脚本、清单、测试与工程报告。
@@ -52,7 +54,7 @@ Noble Loong64 是一个社区项目，目标是用 Ubuntu 24.04 LTS（Noble）�
 - 启动链路：UEFI 固件 → GRUB → Linux 6.8.0-163-generic + initrd
 - 启动菜单：`Try Ubuntu Server`、`Install Ubuntu Server (automated)`
 
-`release-assets/` 是 GitHub Releases 的本地暂存目录，已被 `.gitignore` 排除，不应直接提交到 Git。发布时请把这些文件附加到 GitHub Release。
+ISO 已作为 prerelease（tag `iso-attempt5`）发布。`release-assets/` 仍是配套发布文件的本地暂存目录，已被 `.gitignore` 排除；发布工作流会从 `release-src/attempt5/` 重组 ISO 并附加到 prerelease。ESP、initrd、target ESP 和源码 tarball 目前仍只在本地暂存集合中。
 
 ## 已知限制与正式发布待办
 
@@ -77,7 +79,9 @@ Noble Loong64 是一个社区项目，目标是用 Ubuntu 24.04 LTS（Noble）�
 | `manifests/` | 包/源码映射与构建清单 |
 | `tests/` | 验证辅助脚本与测试用例 |
 | `reports/` | 历史工程报告、日志与证据 |
+| `release-src/attempt5/` | GitHub Actions 发布工作流使用的 ISO 分片与 release notes |
 | `release-assets/` | 本地 GitHub Releases 暂存目录（gitignore；不进入仓库历史） |
+| `AUTHORS` / `MAINTAINERS` | 项目作者与维护者 |
 | `README.zh-CN.md` | 简体中文 README |
 | `NOTICE.md` | 许可与第三方声明 |
 | `PUBLIC_EXPORT.md` | 本公开快照的范围与脱敏说明 |
@@ -100,7 +104,7 @@ Noble Loong64 是一个社区项目，目标是用 Ubuntu 24.04 LTS（Noble）�
 
 ## Release 资产与验证
 
-本地 `release-assets/` 暂存区包含当前 attempt 5 的 release 集合：
+当前 ISO 已附加到 GitHub prerelease `iso-attempt5`，同时上传了 `.sha256` 校验文件。本地 `release-assets/` 暂存区仍包含完整的 attempt 5 release 集合：
 
 - `ubuntu-24.04-live-server-loong64.iso`
 - `ubuntu-24.04-live-server-loong64.esp.img`

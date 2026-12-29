@@ -35,4 +35,4 @@ If you find an unintended sensitive string, please report it privately to Kenshi
 
 ## Release assets
 
-`release-assets/` is intentionally ignored by Git. It contains the current ISO and companion release files for GitHub Releases. Web/Git upload limits make a 133 MB ISO unsuitable for a normal repository commit; attach these files to a GitHub Release instead.
+`release-assets/` is intentionally ignored by Git. The current ISO is published through a GitHub Actions workflow as the prerelease `iso-attempt5`; three ISO chunks and the release notes are tracked under `release-src/attempt5/` so the workflow can reassemble and attach the asset. The remaining companion release files stay in the local `release-assets/` staging directory until separately attached.
