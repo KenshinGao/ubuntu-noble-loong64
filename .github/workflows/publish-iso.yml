@@ -1,0 +1,46 @@
+name: Publish ISO preview
+
+on:
+  push:
+    tags:
+      - iso-attempt5
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release source
+        uses: actions/checkout@v4
+
+      - name: Reassemble and verify ISO
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat release-src/attempt5/ubuntu-24.04-live-server-loong64.iso.part-* > ubuntu-24.04-live-server-loong64.iso
+          printf '%s  %s\n' '3ac551ee124ef8f342e6338848fd45969fc0a42e293fd5b15396e2b35cb6f470' 'ubuntu-24.04-live-server-loong64.iso' | sha256sum -c -
+          sha256sum ubuntu-24.04-live-server-loong64.iso > ubuntu-24.04-live-server-loong64.iso.sha256
+          ls -lh ubuntu-24.04-live-server-loong64.iso
+
+      - name: Create GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create "$GITHUB_REF_NAME" \
+            ubuntu-24.04-live-server-loong64.iso \
+            ubuntu-24.04-live-server-loong64.iso.sha256 \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Noble Loong64 — attempt 5 preview ISO" \
+            --notes-file release-src/attempt5/RELEASE_NOTES.md \
+            --prerelease
+
+      - name: Mark release as published
+        shell: bash
+        run: |
+          set -euo pipefail
+          git tag iso-attempt5-published
+          git push origin iso-attempt5-published
