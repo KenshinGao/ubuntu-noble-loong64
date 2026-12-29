@@ -2,7 +2,7 @@
 
 **Ubuntu 24.04 LTS（Noble）龙架构（LoongArch64）社区移植项目。**
 
-**作者与维护者：** [KenshinGao](https://github.com/KenshinGao)
+**作者与维护者：** [KenshinGao](https://github.com/KenshinGao)  && DSH DeepSeek v4.1 Flash 1214
 
 [English](README.md) | 简体中文
 
