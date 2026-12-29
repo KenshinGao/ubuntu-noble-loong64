@@ -1,0 +1,367 @@
+# T92 dependency clean build
+date: 2026-12-28T06:47:01+08:00
+source: python-docutils
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/python-docutils/0.20.1+dfsg-3/python-docutils_0.20.1+dfsg-3.dsc
+dsc_sha256: 46832afd2f43105257b0ca9fc6ad45a28ee645c2ced9f08b6ac960ccb8f96d92
+outdir: data/processed/m3-t92-builddeps/python-docutils
+build_flag: -A
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+T91+prior-T92-debs> -a loong64 -A -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91_T92deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting python-docutils in data/processed/m3-t92-builddeps/python-docutils/src
+dpkg-source: info: unpacking python-docutils_0.20.1+dfsg.orig.tar.xz
+dpkg-source: info: unpacking python-docutils_0.20.1+dfsg-3.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying doc-debian-paths.diff
+dpkg-source: info: applying testall-no-stdout-stderr-redirect.diff
+dpkg-source: info: applying move-data-to-usr-share.diff
+dpkg-source: info: applying no-local-roman.diff
+dpkg-source: info: applying static-help-message.diff
+dpkg-source: info: applying manpage-literal-blocks.diff
+dpkg-source: info: applying source-date-epoch.diff
+dpkg-source: info: applying tbl-preprocessor.diff
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-A; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package python-docutils
+dpkg-buildpackage: info: source version 0.20.1+dfsg-3
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Dmitry Shachnev <mitya57@debian.org>
+ dpkg-source --before-build .
+ debian/rules clean
+dh clean --with python3,xml_core --buildsystem=pybuild
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src'
+dh_auto_clean
+I: pybuild base:311: python3.12 setup.py clean
+running clean
+removing '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build' (and everything under it)
+'build/bdist.linux-loongarch64' does not exist -- can't clean it
+'build/scripts-3.12' does not exist -- can't clean it
+find docs -name '*.html' -not -name 'quickref.html' -delete
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src'
+   dh_autoreconf_clean -O--buildsystem=pybuild
+   dh_clean -O--buildsystem=pybuild
+ debian/rules binary-indep
+dh binary-indep --with python3,xml_core --buildsystem=pybuild
+   dh_update_autotools_config -i -O--buildsystem=pybuild
+   dh_autoreconf -i -O--buildsystem=pybuild
+   dh_auto_configure -i -O--buildsystem=pybuild
+I: pybuild base:311: python3.12 setup.py config
+running config
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src'
+# Remove convenience copy of the roman module
+rm -f docutils/utils/roman.py
+# Check if move-data-to-usr-share.diff is up-to-date
+if grep -r __file__ --include='*.py' docutils/ | grep -vw '_datadir'; then \
+	echo "Error: Some uses of __file__ are not guarded by _datadir()." \
+		"Is move-data-to-usr-share.diff up-to-date?"; \
+	exit 1; \
+fi
+dh_auto_build
+I: pybuild base:311: /usr/bin/python3 setup.py build
+running build
+running build_py
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/io.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/frontend.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/examples.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/core.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/nodes.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/__main__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+copying docutils/statemachine.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/de.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/zh_cn.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/fi.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/lv.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/gl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/uk.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/cs.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/ko.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/da.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/eo.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/lt.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/fr.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/en.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/ar.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/pl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/pt_br.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/he.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/fa.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/nl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/ca.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/es.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/af.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/zh_tw.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/sk.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/it.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/sv.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/ja.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+copying docutils/languages/ru.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/languages
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers
+copying docutils/parsers/null.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers
+copying docutils/parsers/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers
+copying docutils/parsers/commonmark_wrapper.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers
+copying docutils/parsers/recommonmark_wrapper.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst
+copying docutils/parsers/rst/tableparser.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst
+copying docutils/parsers/rst/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst
+copying docutils/parsers/rst/states.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst
+copying docutils/parsers/rst/roles.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/images.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/parts.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/html.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/references.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/misc.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/tables.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/admonitions.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+copying docutils/parsers/rst/directives/body.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/directives
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/de.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/zh_cn.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/fi.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/lv.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/gl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/uk.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/cs.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/ko.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/da.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/eo.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/lt.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/fr.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/en.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/ar.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/pl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/pt_br.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/he.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/fa.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/nl.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/ca.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/es.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/af.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/zh_tw.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/sk.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/it.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/sv.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/ja.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+copying docutils/parsers/rst/languages/ru.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/languages
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/readers
+copying docutils/readers/pep.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/readers
+copying docutils/readers/doctree.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/readers
+copying docutils/readers/standalone.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/readers
+copying docutils/readers/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/readers
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/components.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/parts.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/frontmatter.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/references.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/peps.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/writer_aux.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/misc.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+copying docutils/transforms/universal.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/transforms
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/punctuation_chars.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/error_reporting.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/smartquotes.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/urischemes.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+copying docutils/utils/code_analyzer.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/tex2unichar.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/math2html.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/latex2mathml.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/tex2mathml_extern.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+copying docutils/utils/math/unichar2tex.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/utils/math
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/pseudoxml.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/null.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/docutils_xml.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/_html_base.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+copying docutils/writers/manpage.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html4css1
+copying docutils/writers/html4css1/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html4css1
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/pep_html
+copying docutils/writers/pep_html/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/pep_html
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html
+copying docutils/writers/s5_html/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/latex2e/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/xetex
+copying docutils/writers/xetex/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/xetex
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/odf_odt
+copying docutils/writers/odf_odt/pygmentsformatter.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/odf_odt
+copying docutils/writers/odf_odt/prepstyles.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/odf_odt
+copying docutils/writers/odf_odt/__init__.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/odf_odt
+running egg_info
+creating docutils.egg-info
+writing docutils.egg-info/PKG-INFO
+writing dependency_links to docutils.egg-info/dependency_links.txt
+writing entry points to docutils.egg-info/entry_points.txt
+writing top-level names to docutils.egg-info/top_level.txt
+writing manifest file 'docutils.egg-info/SOURCES.txt'
+reading manifest file 'docutils.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files found matching 'test/alltests.out'
+warning: no previously-included files found matching 'test/record.txt'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+warning: no previously-included files matching '*~' found anywhere in distribution
+warning: no previously-included files matching '__pycache__' found anywhere in distribution
+warning: no previously-included files matching '.DS_Store' found anywhere in distribution
+adding license file 'COPYING.txt'
+writing manifest file 'docutils.egg-info/SOURCES.txt'
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/README.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamsa.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamsb.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamsc.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamsn.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamso.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isoamsr.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isobox.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isocyr1.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isocyr2.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isodia.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isogrk1.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isogrk2.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isogrk3.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isogrk4-wide.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isogrk4.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isolat1.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isolat2.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomfrk-wide.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomfrk.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomopf-wide.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomopf.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomscr-wide.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isomscr.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isonum.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isopub.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/isotech.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/mmlalias.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/mmlextra-wide.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/mmlextra.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/s5defs.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/xhtml1-lat1.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/xhtml1-special.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/parsers/rst/include/xhtml1-symbol.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/parsers/rst/include
+copying docutils/writers/html4css1/html4css1.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html4css1
+copying docutils/writers/html4css1/template.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html4css1
+copying docutils/writers/html5_polyglot/math.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/minimal.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/plain.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/responsive.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/template.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/html5_polyglot/tuftig.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/html5_polyglot
+copying docutils/writers/pep_html/pep.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/pep_html
+copying docutils/writers/pep_html/template.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/pep_html
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes
+copying docutils/writers/s5_html/themes/README.txt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-black
+copying docutils/writers/s5_html/themes/big-black/__base__ -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-black
+copying docutils/writers/s5_html/themes/big-black/framing.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-black
+copying docutils/writers/s5_html/themes/big-black/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-black
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-white
+copying docutils/writers/s5_html/themes/big-white/framing.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-white
+copying docutils/writers/s5_html/themes/big-white/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/big-white
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-black
+copying docutils/writers/s5_html/themes/medium-black/__base__ -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-black
+copying docutils/writers/s5_html/themes/medium-black/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-black
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-white
+copying docutils/writers/s5_html/themes/medium-white/framing.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-white
+copying docutils/writers/s5_html/themes/medium-white/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/medium-white
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-black
+copying docutils/writers/s5_html/themes/small-black/__base__ -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-black
+copying docutils/writers/s5_html/themes/small-black/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-black
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-white
+copying docutils/writers/s5_html/themes/small-white/framing.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-white
+copying docutils/writers/s5_html/themes/small-white/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/small-white
+creating /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/framing.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/opera.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/outline.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/pretty.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/print.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/s5-core.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/slides.css -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/s5_html/themes/default/slides.js -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/s5_html/themes/default
+copying docutils/writers/latex2e/default.tex -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/latex2e/docutils.sty -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/latex2e/titlepage.tex -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/latex2e/titlingpage.tex -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/latex2e/xelatex.tex -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/latex2e
+copying docutils/writers/odf_odt/styles.odt -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/.pybuild/cpython3_3.12/build/docutils/writers/odf_odt
+running build_scripts
+creating build
+creating build/scripts-3.12
+copying and adjusting tools/rst2html.py -> build/scripts-3.12
+copying and adjusting tools/rst2html4.py -> build/scripts-3.12
+copying and adjusting tools/rst2html5.py -> build/scripts-3.12
+copying and adjusting tools/rst2s5.py -> build/scripts-3.12
+copying and adjusting tools/rst2latex.py -> build/scripts-3.12
+copying and adjusting tools/rst2xetex.py -> build/scripts-3.12
+copying and adjusting tools/rst2man.py -> build/scripts-3.12
+copying and adjusting tools/rst2xml.py -> build/scripts-3.12
+copying and adjusting tools/rst2pseudoxml.py -> build/scripts-3.12
+copying and adjusting tools/rstpep2html.py -> build/scripts-3.12
+copying and adjusting tools/rst2odt.py -> build/scripts-3.12
+copying and adjusting tools/rst2odt_prepstyles.py -> build/scripts-3.12
+changing mode of build/scripts-3.12/rst2html.py from 644 to 755
+changing mode of build/scripts-3.12/rst2html4.py from 644 to 755
+changing mode of build/scripts-3.12/rst2html5.py from 644 to 755
+changing mode of build/scripts-3.12/rst2s5.py from 644 to 755
+changing mode of build/scripts-3.12/rst2latex.py from 644 to 755
+changing mode of build/scripts-3.12/rst2xetex.py from 644 to 755
+changing mode of build/scripts-3.12/rst2man.py from 644 to 755
+changing mode of build/scripts-3.12/rst2xml.py from 644 to 755
+changing mode of build/scripts-3.12/rst2pseudoxml.py from 644 to 755
+changing mode of build/scripts-3.12/rstpep2html.py from 644 to 755
+changing mode of build/scripts-3.12/rst2odt.py from 644 to 755
+changing mode of build/scripts-3.12/rst2odt_prepstyles.py from 644 to 755
+# Build documentation:
+PYTHONPATH=. LC_ALL=C.UTF-8 python3 tools/buildhtml.py \
+	--local --link-stylesheet --traceback \
+	.
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/tools/buildhtml.py", line 33, in <module>
+    from docutils.parsers import rst
+  File "/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/docutils/parsers/rst/__init__.py", line 75, in <module>
+    from docutils.parsers.rst import roles, states
+  File "/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src/docutils/parsers/rst/states.py", line 119, in <module>
+    import roman
+ModuleNotFoundError: No module named 'roman'
+make[1]: *** [debian/rules:40: override_dh_auto_build] Error 1
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-docutils/src'
+make: *** [debian/rules:31: binary-indep] Error 2
+dpkg-buildpackage: error: debian/rules binary-indep subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T92_BUILD_DEP source=python-docutils build_flag=-A check_rc=0 mode_check_rc=0 build_rc=2 include_style=isystem

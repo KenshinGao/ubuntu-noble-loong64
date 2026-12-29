@@ -1,0 +1,38 @@
+# M2 apt/gpgv dpkg install closure audit
+date: 2026-12-27T18:35:57.627312+08:00
+base_manifest: manifests/w3-dpkg-install-manifest.csv
+deb_roots: data/processed/w2-build, data/processed/w3-build, data/processed/libseccomp-build
+metadata_source: dpkg-deb -f on selected .deb; dpkg --compare-versions for constraints
+targets: apt, libapt-pkg6.0t64, apt-utils, libapt-pkg-dev, gpgv, ubuntu-keyring, gcc-14-base, libgcc-s1, libstdc++6
+
+packages_total: 66
+base_packages: 38
+new_packages: 28
+layers: L1=1, L2=18, L3=5, L4=3, L5=11, L6=14, L7=6, L8=4, L9=1, L10=2, L11=1
+architectures: all=2, loong64=64
+
+## layer contents
+L1 (1): libc6
+L2 (18): debianutils libacl1 libattr1 libbz2-1.0 libc-bin libcap2 libcrypt1 liblzma5 libmd0 libncurses6 libncursesw6 libpcre2-8-0 libselinux1 libsepol2 libtinfo6 libzstd1 mawk tar
+L3 (5): base-files base-passwd dpkg ncurses-base ncurses-bin
+L4 (3): bash coreutils dash
+L5 (11): acl attr bzip2 diffutils findutils grep gzip hostname libcap2-bin sed xz-utils
+L6 (14): gcc-14-base libdb5.3t64 libffi8 libgmp10 libgpg-error0 liblz4-1 libnettle8t64 libnpth0t64 libtasn1-6 libudev1 libunistring5 libxxhash0 ubuntu-keyring zlib1g
+L7 (6): libassuan0 libgcc-s1 libgcrypt20 libhogweed6t64 libidn2-0 libp11-kit0
+L8 (4): gpgv libgnutls30t64 libstdc++6 libsystemd0
+L9 (1): libapt-pkg6.0t64
+L10 (2): apt libapt-pkg-dev
+L11 (1): apt-utils
+
+## dependency closure
+missing_dependency_alternatives: 0
+version_constraint_failures: 0
+conflicts_or_breaks_hits: 0
+
+## notes
+- Base layers 1..5 are the M1 W3 dpkg-test base set and were already installed/validated in M1.
+- New packages use layers 6..11 with strict earlier-layer provider ordering (Pre-Depends and Depends).
+- apt's base-passwd|adduser alternative is satisfied by base-passwd; adduser is not required.
+- apt's Recommends: ca-certificates is not installed (not a hard dependency).
+- chrony/helper packages are intentionally outside this apt/gpgv closure; see the report for the perl-base blocker.
+result: PASS

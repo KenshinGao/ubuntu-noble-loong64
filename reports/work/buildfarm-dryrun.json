@@ -1,0 +1,883 @@
+{
+  "schema": "buildfarm-dryrun-report/v1",
+  "generated_at": "2026-12-26T15:02:08Z",
+  "mode": "dry-run suite (no network, no build, no host package changes)",
+  "ok": true,
+  "host": {
+    "fingerprint_before": {
+      "dpkg_count": 1520,
+      "dpkg_sha256": "24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a",
+      "os_release_sha256": "ac241b17e2f80be402608a845fb16f4b2b1bd31adf263d2b5f53c409969aac26",
+      "apt_sources_sha256": "5e471752cb359c828bbe0b04193657d7400dd13fae386bef80771f1bcf8778b6"
+    },
+    "fingerprint_after": {
+      "dpkg_count": 1520,
+      "dpkg_sha256": "24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a",
+      "os_release_sha256": "ac241b17e2f80be402608a845fb16f4b2b1bd31adf263d2b5f53c409969aac26",
+      "apt_sources_sha256": "5e471752cb359c828bbe0b04193657d7400dd13fae386bef80771f1bcf8778b6"
+    },
+    "unchanged": true
+  },
+  "git": {
+    "tracked_unchanged": true,
+    "tracked_unchanged_in_scope": true,
+    "new_entries": [],
+    "concurrent_changes_ignored": [],
+    "expected_report_updates": []
+  },
+  "checks": [
+    {
+      "name": "fetch-dry-run-summary",
+      "ok": true,
+      "detail": "{\"packages\": 1, \"files\": 3, \"present\": 0, \"to_download\": 3, \"downloaded\": 0, \"mismatch\": 0, \"error\": 0, \"errors\": 0}"
+    },
+    {
+      "name": "fetch-dry-run-no-write",
+      "ok": true,
+      "detail": "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work must not exist after dry-run"
+    },
+    {
+      "name": "fetch-execute-summary",
+      "ok": true,
+      "detail": "{\"packages\": 1, \"files\": 3, \"present\": 0, \"to_download\": 0, \"downloaded\": 3, \"mismatch\": 0, \"error\": 0, \"errors\": 0}"
+    },
+    {
+      "name": "fetch-files-present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fetch-source-json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "fetch-idempotent-summary",
+      "ok": true,
+      "detail": "{\"packages\": 1, \"files\": 3, \"present\": 3, \"to_download\": 0, \"downloaded\": 0, \"mismatch\": 0, \"error\": 0, \"errors\": 0}"
+    },
+    {
+      "name": "fetch-bad-sha-message",
+      "ok": true,
+      "detail": "0000000000000000000000000000000000000000000000000000000, got 0f27a857030641024105a5aae9dc14e86ccf5c366c965e35014cdc4b450d9787\"\n  ],\n  \"summary\": {\n    \"packages\": 1,\n    \"files\": 3,\n    \"present\": 0,\n    \"to_download\": 0,\n    \"downloaded\": 2,\n    \"mismatch\": 0,\n    \"error\": 1,\n    \"errors\": 1\n  }\n}\n"
+    },
+    {
+      "name": "fetch-bad-sha-no-part",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance-schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance-env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance-source-files",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance-verify-ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance-tamper-detected",
+      "ok": true,
+      "detail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"ok\": false,\n  \"issues\": [\n    \"artifact: size mismatch for data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb\",\n    \"artifact: sha256 mismatch for data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb\"\n  ],\n  \"commands\": 1,\n  \"logs\": 0,\n  \"artifacts\": 1\n}\n"
+    },
+    {
+      "name": "provenance-invalid-no-change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-next-entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-rejected-no-change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-attempts-incremented",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "queue-valid-after-set",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-no-pending",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "queue-summary-counts",
+      "ok": true,
+      "detail": "{\"blocked\": 1, \"succeeded\": 1}"
+    },
+    {
+      "name": "build-plan-cross-argv",
+      "ok": true,
+      "detail": "[\"dpkg-buildpackage\", \"-a\", \"loong64\", \"-us\", \"-uc\", \"-b\"]"
+    },
+    {
+      "name": "build-plan-cross-no-execute",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build-plan-no-log-created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "build-plan-sbuild-argv",
+      "ok": true,
+      "detail": "[\"sbuild\", \"--arch=loong64\", \"--dist=noble\", \"--chroot-mode=unshare\", \"--build-dir\", \"/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/build/hello-1.0-1\", \"/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1/hello_1.0-1.dsc\"]"
+    },
+    {
+      "name": "build-plan-blocked-message",
+      "ok": true,
+      "detail": "error: entry blocked-fixture is blocked: synthetic blocked entry\n"
+    },
+    {
+      "name": "repo-dry-run-plan",
+      "ok": true,
+      "detail": "[{\"package\": \"hello\", \"version\": \"1.0-1\", \"architecture\": \"loong64\", \"source\": \"hello\", \"filename\": \"pool/main/h/hello/hello_1.0-1_loong64.deb\", \"sha256\": \"8aa44807f0bfa7b0bce3dd976a9361219260a0d78802ba4f1b2f1e47105fb8be\", \"size\": 642}]"
+    },
+    {
+      "name": "repo-generated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repo-packages-content",
+      "ok": true,
+      "detail": "Package: hello\nVersion: 1.0-1\nArchitecture: loong64\nMaintainer: Noble Loong64 Build Farm <buildfarm@localhost>\nInstalled-Size: 10\nDepends: libc6 (>= 2.39)\nSection: devel\nPriority: optional\nDescription: test fixture for the build-farm dry-run\n This package is a synthetic fixture; it is not a real bui"
+    },
+    {
+      "name": "repo-release-content",
+      "ok": true,
+      "detail": "Origin: Noble Loong64 (local test)\nLabel: Noble Loong64 Local\nSuite: noble-loong64-local\nCodename: noble-loong64-local\nDate: Sat, 26 Dec 2026 15:02:08 GMT\nArchitectures: loong64\nComponents: main\nDescription: Temporary local APT repository for M1 bootstrap testing\nMD5Sum:\n e5f22ca1ae124579708b486f23e"
+    },
+    {
+      "name": "repo-verify-ok",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repo-foreign-arch-count",
+      "ok": true,
+      "detail": "[{\"path\": \"/data/dsh/ubuntu-loongarch64/data/raw/debs/gcc13-cross.deb\", \"package\": \"gcc-13-loongarch64-linux-gnu\", \"version\": \"13.3.0-6ubuntu2~24.04cross1\", \"architecture\": \"amd64\"}, {\"path\": \"/data/dsh/ubuntu-loongarch64/data/raw/debs/qemu-system-misc.deb\", \"package\": \"qemu-system-misc\", \"version\": \"1:8.2.2+ds-0ubuntu1\", \"architecture\": \"amd64\"}, {\"path\": \"/data/dsh/ubuntu-loongarch64/data/raw/debs/qemu-user-static.deb\", \"package\": \"qemu-user-static\", \"version\": \"1:8.2.2+ds-0ubuntu1\", \"architecture\": \"amd64\"}]"
+    },
+    {
+      "name": "repo-foreign-arch-all-amd64",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "repo-foreign-no-write",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "host-unchanged",
+      "ok": true,
+      "detail": "{\"before\": {\"dpkg_count\": 1520, \"dpkg_sha256\": \"24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a\", \"os_release_sha256\": \"ac241b17e2f80be402608a845fb16f4b2b1bd31adf263d2b5f53c409969aac26\", \"apt_sources_sha256\": \"5e471752cb359c828bbe0b04193657d7400dd13fae386bef80771f1bcf8778b6\"}, \"after\": {\"dpkg_count\": 1520, \"dpkg_sha256\": \"24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a\", \"os_release_sha256\": \"ac241b17e2f80be402608a845fb16f4b2b1bd31adf263d2b5f53c409969aac26\", \"apt_sources_sha256\": \"5e471752cb359c828bbe0b04193657d7400dd13fae386bef80771f1bcf8778b6\"}}"
+    },
+    {
+      "name": "no-tracked-file-modified-in-scope",
+      "ok": true,
+      "detail": "{\"owned_tracked_new\": []}"
+    },
+    {
+      "name": "new-files-only-in-allowed-paths",
+      "ok": true,
+      "detail": "{\"unexpected\": [], \"concurrent_ignored\": []}"
+    },
+    {
+      "name": "work-dir-ignored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dryrun-large-file-would-be-ignored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reports-not-ignored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "static-scan-clean",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "report-size:buildfarm-buildplan-hello.json",
+      "ok": true,
+      "detail": "1590"
+    },
+    {
+      "name": "report-size:buildfarm-queue-summary.json",
+      "ok": true,
+      "detail": "1145"
+    },
+    {
+      "name": "report-size:buildfarm-t10-artifacts-verify.json",
+      "ok": true,
+      "detail": "25546"
+    },
+    {
+      "name": "report-size:buildfarm-t10-provenance-verify.json",
+      "ok": true,
+      "detail": "919"
+    },
+    {
+      "name": "report-size:buildfarm-t10-queue-summary.json",
+      "ok": true,
+      "detail": "1145"
+    },
+    {
+      "name": "report-size:buildfarm-t10-repo-verify.json",
+      "ok": true,
+      "detail": "8576"
+    },
+    {
+      "name": "report-size:buildfarm-t10-summary.md",
+      "ok": true,
+      "detail": "4380"
+    },
+    {
+      "name": "plan-report-small",
+      "ok": true,
+      "detail": "1590"
+    }
+  ],
+  "tests": [
+    {
+      "name": "fetch-dry-run",
+      "script": "fetch_sources.py",
+      "args": [
+        "--manifest",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--package",
+        "hello",
+        "--dry-run"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "    \"status\": \"to_download\"\n        },\n        {\n          \"name\": \"hello_1.0-1.dsc\",\n          \"url\": \"file:///data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/fixture-mirror/pool/main/h/hello/hello_1.0-1.dsc\",\n          \"sha256\": \"cd5cccd58f7ccf7d575d8b53f8c1b6113b3b1a6da080177a50bdb5b844db51b7\",\n          \"size\": 697,\n          \"status\": \"to_download\"\n        }\n      ],\n      \"errors\": []\n    }\n  ],\n  \"errors\": [],\n  \"summary\": {\n    \"packages\": 1,\n    \"files\": 3,\n    \"present\": 0,\n    \"to_download\": 3,\n    \"downloaded\": 0,\n    \"mismatch\": 0,\n    \"error\": 0,\n    \"errors\": 0\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fetch-execute",
+      "script": "fetch_sources.py",
+      "args": [
+        "--manifest",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--package",
+        "hello",
+        "--execute"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "      \"status\": \"downloaded\"\n        },\n        {\n          \"name\": \"hello_1.0-1.dsc\",\n          \"url\": \"file:///data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/fixture-mirror/pool/main/h/hello/hello_1.0-1.dsc\",\n          \"sha256\": \"cd5cccd58f7ccf7d575d8b53f8c1b6113b3b1a6da080177a50bdb5b844db51b7\",\n          \"size\": 697,\n          \"status\": \"downloaded\"\n        }\n      ],\n      \"errors\": []\n    }\n  ],\n  \"errors\": [],\n  \"summary\": {\n    \"packages\": 1,\n    \"files\": 3,\n    \"present\": 0,\n    \"to_download\": 0,\n    \"downloaded\": 3,\n    \"mismatch\": 0,\n    \"error\": 0,\n    \"errors\": 0\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fetch-idempotent",
+      "script": "fetch_sources.py",
+      "args": [
+        "--manifest",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--package",
+        "hello",
+        "--execute"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": ",\n          \"status\": \"present\"\n        },\n        {\n          \"name\": \"hello_1.0-1.dsc\",\n          \"url\": \"file:///data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/fixture-mirror/pool/main/h/hello/hello_1.0-1.dsc\",\n          \"sha256\": \"cd5cccd58f7ccf7d575d8b53f8c1b6113b3b1a6da080177a50bdb5b844db51b7\",\n          \"size\": 697,\n          \"status\": \"present\"\n        }\n      ],\n      \"errors\": []\n    }\n  ],\n  \"errors\": [],\n  \"summary\": {\n    \"packages\": 1,\n    \"files\": 3,\n    \"present\": 3,\n    \"to_download\": 0,\n    \"downloaded\": 0,\n    \"mismatch\": 0,\n    \"error\": 0,\n    \"errors\": 0\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "fetch-bad-sha-rejected",
+      "script": "fetch_sources.py",
+      "args": [
+        "--manifest",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins-bad.yaml",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work-bad",
+        "--package",
+        "hello",
+        "--execute"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "ok": true,
+      "stdout_tail": "05a5aae9dc14e86ccf5c366c965e35014cdc4b450d9787\"\n      ]\n    }\n  ],\n  \"errors\": [\n    \"hello 1.0-1: download failed: file:///data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/fixture-mirror/pool/main/h/hello/hello_1.0.orig.tar.gz: sha256 mismatch for hello_1.0.orig.tar.gz: expected 0000000000000000000000000000000000000000000000000000000000000000, got 0f27a857030641024105a5aae9dc14e86ccf5c366c965e35014cdc4b450d9787\"\n  ],\n  \"summary\": {\n    \"packages\": 1,\n    \"files\": 3,\n    \"present\": 0,\n    \"to_download\": 0,\n    \"downloaded\": 2,\n    \"mismatch\": 0,\n    \"error\": 1,\n    \"errors\": 1\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-init",
+      "script": "provenance.py",
+      "args": [
+        "init",
+        "--build-id",
+        "hello-test",
+        "--pins",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--source",
+        "hello",
+        "--version",
+        "1.0-1",
+        "--source-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--host-role",
+        "amd64-cross",
+        "--output",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"output\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"build_id\": \"hello-test\",\n  \"source\": \"hello\",\n  \"version\": \"1.0-1\",\n  \"source_dir\": \"data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1\",\n  \"files\": 3,\n  \"dpkg_selection\": {\n    \"count\": 1520,\n    \"sha256\": \"24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-add-command",
+      "script": "provenance.py",
+      "args": [
+        "add-command",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+        "--log",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/logs/hello-build.log",
+        "--exit-code",
+        "0",
+        "--started-at",
+        "2026-12-26T00:00:00Z",
+        "--finished-at",
+        "2026-12-26T00:00:01Z",
+        "--",
+        "dpkg-buildpackage",
+        "-a",
+        "loong64",
+        "-us",
+        "-uc",
+        "-b"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"commands\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-add-artifact",
+      "script": "provenance.py",
+      "args": [
+        "add-artifact",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+        "--path",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb",
+        "--type",
+        "deb",
+        "--package",
+        "hello"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"artifacts\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-set-result",
+      "script": "provenance.py",
+      "args": [
+        "set-result",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+        "--build-state",
+        "succeeded",
+        "--level",
+        "L1"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"result\": {\n    \"build_state\": \"succeeded\",\n    \"compatibility_level\": \"L1\",\n    \"blocked_reason\": \"\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-verify",
+      "script": "provenance.py",
+      "args": [
+        "verify",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"ok\": true,\n  \"issues\": [],\n  \"commands\": 1,\n  \"logs\": 0,\n  \"artifacts\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-verify-tampered",
+      "script": "provenance.py",
+      "args": [
+        "verify",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "ok": true,
+      "stdout_tail": "{\n  \"record\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json\",\n  \"ok\": false,\n  \"issues\": [\n    \"artifact: size mismatch for data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb\",\n    \"artifact: sha256 mismatch for data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb\"\n  ],\n  \"commands\": 1,\n  \"logs\": 0,\n  \"artifacts\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "provenance-blocked-requires-reason",
+      "script": "provenance.py",
+      "args": [
+        "set-result",
+        "--record",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+        "--build-state",
+        "blocked",
+        "--level",
+        "L0"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "ok": true,
+      "stdout_tail": "",
+      "stderr_tail": "error: build_state=blocked requires --blocked-reason\n"
+    },
+    {
+      "name": "queue-init",
+      "script": "build_queue.py",
+      "args": [
+        "init",
+        "--seed",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue-seed.yaml",
+        "--output",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json",
+        "--force"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"output\": \"data/raw/work/buildfarm/dryrun/queue/queue.json\",\n  \"entries\": 2,\n  \"pending\": 1,\n  \"blocked\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-validate",
+      "script": "build_queue.py",
+      "args": [
+        "validate",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"queue\": \"data/raw/work/buildfarm/dryrun/queue/queue.json\",\n  \"ok\": true,\n  \"entries\": 2,\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-next",
+      "script": "build_queue.py",
+      "args": [
+        "next",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"entry\": {\n    \"build_state\": \"pending\",\n    \"compatibility_level\": \"L0\",\n    \"blocked_reason\": \"\",\n    \"attempts\": 0,\n    \"provenance\": \"\",\n    \"logs\": [],\n    \"artifacts\": [],\n    \"verification_evidence\": [],\n    \"updated_at\": \"\",\n    \"notes\": \"fixture\",\n    \"id\": \"hello-1.0-1\",\n    \"source\": \"hello\",\n    \"version\": \"1.0-1\",\n    \"suite\": \"noble-updates\",\n    \"component\": \"main\",\n    \"stage\": 1,\n    \"priority\": 100,\n    \"work_package\": \"W2\"\n  },\n  \"marked_queued\": false\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-reject-level-without-evidence",
+      "script": "build_queue.py",
+      "args": [
+        "set",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json",
+        "--id",
+        "hello-1.0-1",
+        "--build-state",
+        "succeeded",
+        "--level",
+        "L1"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "ok": true,
+      "stdout_tail": "",
+      "stderr_tail": "error: queue validation failed: hello-1.0-1: level L1 requires a provenance record; hello-1.0-1: level L1 requires at least one artifact; hello-1.0-1: level L1 requires at least one log\n"
+    },
+    {
+      "name": "queue-mark-queued",
+      "script": "build_queue.py",
+      "args": [
+        "next",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json",
+        "--mark-queued"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"entry\": {\n    \"build_state\": \"queued\",\n    \"compatibility_level\": \"L0\",\n    \"blocked_reason\": \"\",\n    \"attempts\": 0,\n    \"provenance\": \"\",\n    \"logs\": [],\n    \"artifacts\": [],\n    \"verification_evidence\": [],\n    \"updated_at\": \"2026-12-26T15:02:06Z\",\n    \"notes\": \"fixture\",\n    \"id\": \"hello-1.0-1\",\n    \"source\": \"hello\",\n    \"version\": \"1.0-1\",\n    \"suite\": \"noble-updates\",\n    \"component\": \"main\",\n    \"stage\": 1,\n    \"priority\": 100,\n    \"work_package\": \"W2\"\n  },\n  \"marked_queued\": true\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-set-running",
+      "script": "build_queue.py",
+      "args": [
+        "set",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json",
+        "--id",
+        "hello-1.0-1",
+        "--build-state",
+        "running"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"entry\": {\n    \"build_state\": \"running\",\n    \"compatibility_level\": \"L0\",\n    \"blocked_reason\": \"\",\n    \"attempts\": 1,\n    \"provenance\": \"\",\n    \"logs\": [],\n    \"artifacts\": [],\n    \"verification_evidence\": [],\n    \"updated_at\": \"2026-12-26T15:02:06Z\",\n    \"notes\": \"fixture\",\n    \"id\": \"hello-1.0-1\",\n    \"source\": \"hello\",\n    \"version\": \"1.0-1\",\n    \"suite\": \"noble-updates\",\n    \"component\": \"main\",\n    \"stage\": 1,\n    \"priority\": 100,\n    \"work_package\": \"W2\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-set-succeeded",
+      "script": "build_queue.py",
+      "args": [
+        "set",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json",
+        "--id",
+        "hello-1.0-1",
+        "--build-state",
+        "succeeded",
+        "--level",
+        "L1",
+        "--provenance",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+        "--log",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/logs/hello-build.log",
+        "--artifact",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb",
+        "--evidence",
+        "dry-run fixture install evidence"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "ze\": 43\n      }\n    ],\n    \"artifacts\": [\n      {\n        \"path\": \"data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb\",\n        \"sha256\": \"8aa44807f0bfa7b0bce3dd976a9361219260a0d78802ba4f1b2f1e47105fb8be\",\n        \"size\": 642\n      }\n    ],\n    \"verification_evidence\": [\n      \"dry-run fixture install evidence\"\n    ],\n    \"updated_at\": \"2026-12-26T15:02:06Z\",\n    \"notes\": \"fixture\",\n    \"id\": \"hello-1.0-1\",\n    \"source\": \"hello\",\n    \"version\": \"1.0-1\",\n    \"suite\": \"noble-updates\",\n    \"component\": \"main\",\n    \"stage\": 1,\n    \"priority\": 100,\n    \"work_package\": \"W2\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-validate-after-set",
+      "script": "build_queue.py",
+      "args": [
+        "validate",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"queue\": \"data/raw/work/buildfarm/dryrun/queue/queue.json\",\n  \"ok\": true,\n  \"entries\": 2,\n  \"errors\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-next-none",
+      "script": "build_queue.py",
+      "args": [
+        "next",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"entry\": null,\n  \"message\": \"no pending entries\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "queue-summary",
+      "script": "build_queue.py",
+      "args": [
+        "summary",
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/queue.json"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"entries\": 2,\n  \"by_state\": {\n    \"blocked\": 1,\n    \"succeeded\": 1\n  },\n  \"by_level\": {\n    \"L0\": 1,\n    \"L1\": 1\n  },\n  \"blocked\": [\n    {\n      \"id\": \"blocked-fixture\",\n      \"reason\": \"synthetic blocked entry\"\n    }\n  ],\n  \"next\": null\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "plan-queue-init",
+      "script": "build_queue.py",
+      "args": [
+        "init",
+        "--seed",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue-seed.yaml",
+        "--output",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/plan-queue.json",
+        "--force"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"output\": \"data/raw/work/buildfarm/dryrun/queue/plan-queue.json\",\n  \"entries\": 2,\n  \"pending\": 1,\n  \"blocked\": 1\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "build-plan-cross",
+      "script": "build_one.py",
+      "args": [
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/plan-queue.json",
+        "--id",
+        "hello-1.0-1",
+        "--mode",
+        "cross",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--source-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+        "--pins",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--plan-output",
+        "/data/dsh/ubuntu-loongarch64/reports/work/buildfarm-buildplan-hello.json",
+        "--dry-run"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "\n  },\n  \"artifact_dir\": \"data/raw/work/buildfarm/dryrun/work/sources\",\n  \"log_path\": \"data/raw/work/buildfarm/dryrun/work/logs/hello-1.0-1/20261226T150207Z.log\",\n  \"provenance_path\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-1.0-1-20261226T150207Z.json\",\n  \"pins_manifest\": \"data/raw/work/buildfarm/dryrun/pins.yaml\",\n  \"sbuild_config_template\": \"scripts/build/templates/sbuild-loong64-native.conf\",\n  \"note\": \"dry-run only: no command was executed, no host or queue state changed; execute path is untested in M0/M1-prep\",\n  \"plan_output\": \"reports/work/buildfarm-buildplan-hello.json\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "build-plan-sbuild",
+      "script": "build_one.py",
+      "args": [
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/plan-queue.json",
+        "--id",
+        "hello-1.0-1",
+        "--mode",
+        "sbuild",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--source-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+        "--pins",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--dry-run"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "\"/usr/bin/qemu-loongarch64-static\",\n    \"sbuild\": null\n  },\n  \"artifact_dir\": \"data/raw/work/buildfarm/dryrun/work/build/hello-1.0-1\",\n  \"log_path\": \"data/raw/work/buildfarm/dryrun/work/logs/hello-1.0-1/20261226T150207Z.log\",\n  \"provenance_path\": \"data/raw/work/buildfarm/dryrun/work/provenance/hello-1.0-1-20261226T150207Z.json\",\n  \"pins_manifest\": \"data/raw/work/buildfarm/dryrun/pins.yaml\",\n  \"sbuild_config_template\": \"scripts/build/templates/sbuild-loong64-native.conf\",\n  \"note\": \"dry-run only: no command was executed, no host or queue state changed; execute path is untested in M0/M1-prep\"\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "build-plan-blocked-refused",
+      "script": "build_one.py",
+      "args": [
+        "--queue",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/queue/plan-queue.json",
+        "--id",
+        "blocked-fixture",
+        "--mode",
+        "cross",
+        "--work-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work",
+        "--pins",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/pins.yaml",
+        "--dry-run"
+      ],
+      "expected_exit": 2,
+      "exit_code": 2,
+      "ok": true,
+      "stdout_tail": "",
+      "stderr_tail": "error: entry blocked-fixture is blocked: synthetic blocked entry\n"
+    },
+    {
+      "name": "repo-generate-dry-run",
+      "script": "local_repo.py",
+      "args": [
+        "generate",
+        "--config",
+        "/data/dsh/ubuntu-loongarch64/manifests/buildfarm-local-repo.yaml",
+        "--debs-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/debs",
+        "--out",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/repo",
+        "--dry-run"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "      \"size\": 642\n    }\n  ],\n  \"skipped_foreign_arch\": [],\n  \"planned_files\": [\n    \"data/raw/work/buildfarm/dryrun/repo/dists/noble-loong64-local/main/binary-loong64/Packages\",\n    \"data/raw/work/buildfarm/dryrun/repo/dists/noble-loong64-local/main/binary-loong64/Packages.gz\",\n    \"data/raw/work/buildfarm/dryrun/repo/dists/noble-loong64-local/Release\"\n  ],\n  \"signing\": {\n    \"enabled\": false,\n    \"key_id\": \"\",\n    \"note\": \"signing path is a skeleton and has not been validated in M0/M1-prep\"\n  },\n  \"warnings\": [\n    \"repository is unsigned; use deb [trusted=yes] only for M1 local tests\"\n  ]\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "repo-generate-execute",
+      "script": "local_repo.py",
+      "args": [
+        "generate",
+        "--config",
+        "/data/dsh/ubuntu-loongarch64/manifests/buildfarm-local-repo.yaml",
+        "--debs-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/debs",
+        "--out",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/repo",
+        "--execute"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "al/main/binary-loong64/Packages.gz\",\n    \"data/raw/work/buildfarm/dryrun/repo/dists/noble-loong64-local/Release\"\n  ],\n  \"signing\": {\n    \"enabled\": false,\n    \"key_id\": \"\",\n    \"note\": \"signing path is a skeleton and has not been validated in M0/M1-prep\",\n    \"signed\": false\n  },\n  \"warnings\": [\n    \"repository is unsigned; use deb [trusted=yes] only for M1 local tests\"\n  ],\n  \"generated\": {\n    \"packages\": 1,\n    \"packages_sha256\": \"10cb38576ac4a697771b3be77029980b0977817c44761167db4721facd69490f\",\n    \"release_sha256\": \"caca59d0bd0cdb3fe8857548eeabde7f8327352a20f9e9c00814bf7b9b8c5cf8\"\n  }\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "repo-verify",
+      "script": "local_repo.py",
+      "args": [
+        "verify",
+        "--config",
+        "/data/dsh/ubuntu-loongarch64/manifests/buildfarm-local-repo.yaml",
+        "--repo",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/repo"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "{\n  \"repo\": \"data/raw/work/buildfarm/dryrun/repo\",\n  \"ok\": true,\n  \"issues\": []\n}\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "repo-foreign-arch-skipped",
+      "script": "local_repo.py",
+      "args": [
+        "generate",
+        "--config",
+        "/data/dsh/ubuntu-loongarch64/manifests/buildfarm-local-repo.yaml",
+        "--debs-dir",
+        "/data/dsh/ubuntu-loongarch64/data/raw/debs",
+        "--out",
+        "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/repo-amd64",
+        "--allow-empty",
+        "--dry-run"
+      ],
+      "expected_exit": 0,
+      "exit_code": 0,
+      "ok": true,
+      "stdout_tail": "buildfarm/dryrun/repo-amd64/dists/noble-loong64-local/main/binary-loong64/Packages\",\n    \"data/raw/work/buildfarm/dryrun/repo-amd64/dists/noble-loong64-local/main/binary-loong64/Packages.gz\",\n    \"data/raw/work/buildfarm/dryrun/repo-amd64/dists/noble-loong64-local/Release\"\n  ],\n  \"signing\": {\n    \"enabled\": false,\n    \"key_id\": \"\",\n    \"note\": \"signing path is a skeleton and has not been validated in M0/M1-prep\"\n  },\n  \"warnings\": [\n    \"skipped 3 foreign-architecture .deb file(s); only loong64/all are indexed\",\n    \"repository is unsigned; use deb [trusted=yes] only for M1 local tests\"\n  ]\n}\n",
+      "stderr_tail": ""
+    }
+  ],
+  "fixture": {
+    "dry_root": "data/raw/work/buildfarm/dryrun",
+    "mirror": "data/raw/work/buildfarm/dryrun/fixture-mirror",
+    "pins": "data/raw/work/buildfarm/dryrun/pins.yaml",
+    "source_dir": "data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+    "queue": "data/raw/work/buildfarm/dryrun/queue/queue.json",
+    "provenance": "data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+    "artifact": "data/raw/work/buildfarm/dryrun/work/artifacts/hello_1.0-1_loong64.deb",
+    "repo": "data/raw/work/buildfarm/dryrun/repo",
+    "plan": "reports/work/buildfarm-buildplan-hello.json"
+  },
+  "static_scan": {
+    "files": [
+      "build_one.py",
+      "build_queue.py",
+      "buildfarm_common.py",
+      "dryrun_suite.py",
+      "fetch_sources.py",
+      "gen_manifests.py",
+      "local_repo.py",
+      "provenance.py",
+      "t10_record.py"
+    ],
+    "issues": []
+  },
+  "real_queue_summary": {
+    "entries": 64,
+    "by_state": {
+      "blocked": 1,
+      "pending": 61,
+      "succeeded": 2
+    },
+    "by_level": {
+      "L0": 62,
+      "L1": 2
+    },
+    "blocked": [
+      {
+        "id": "linux-6.8.0-163.163",
+        "reason": "Ubuntu Noble linux Architecture field excludes loong64; kernel config/packaging required (M1 W5)."
+      }
+    ],
+    "next": "gcc-14-14.2.0-4ubuntu2~24.04.2",
+    "metadata": {
+      "created_at": "2026-12-26T15:02:04Z",
+      "updated_at": "2026-12-26T15:02:04Z",
+      "distribution": "noble",
+      "target_arch": "loong64",
+      "seed_manifest": "manifests/buildfarm-queue-seed.yaml",
+      "seed_sha256": "d6887aef7a7093f76945b0cb1c51bb727819892e3641bfb2fef47f9903ee667e",
+      "pins_manifest": "manifests/buildfarm-source-pins.yaml",
+      "pins_sha256": "eb1046194d80f794ef56221f595ae7894998c4fd20c209554fcb3e802b33f232",
+      "entry_count": 64,
+      "note": "M1 seed queue derived from build-priorities stages; entries default to pending/L0 unless a buildfarm-evidence overlay records real build evidence. Linux is blocked until W5 kernel work. Status is runtime state: initialize with build_queue.py init into data/raw/work/buildfarm/."
+    }
+  },
+  "outputs": [
+    "reports/work/buildfarm-queue-summary.json",
+    "reports/work/buildfarm-dryrun.json",
+    "reports/work/buildfarm-dryrun.txt",
+    "reports/work/buildfarm-buildplan-hello.json"
+  ]
+}

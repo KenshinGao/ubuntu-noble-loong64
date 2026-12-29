@@ -1,0 +1,127 @@
+source	version	mode	kind	entries
+acl	2.3.2-1build1.1	host_arch_only	unmet_build_depends	libattr1-dev (>= 1:2.4.46-8)
+apparmor	4.0.1really4.0.1-0ubuntu0.24.04.9	host_arch_only	unmet_build_depends	apache2-dev autoconf-archive dh-apache2 libpython3-all-dev pkgconf python3-all:any python3-all-dev:any
+apparmor	4.0.1really4.0.1-0ubuntu0.24.04.9	merged_arch_only	unmet_build_depends	apache2-dev autoconf-archive dh-apache2 libpython3-all-dev pkgconf python3-all:any python3-all-dev:any
+apparmor	4.0.1really4.0.1-0ubuntu0.24.04.9	merged_full	unmet_build_depends	apache2-dev autoconf-archive dh-apache2 libpython3-all-dev pkgconf python3-all:any python3-all-dev:any
+apt	2.8.4ubuntu0.1	host_arch_only	unmet_build_depends	libbz2-dev libdb-dev libgnutls28-dev (>= 3.4.6) libgcrypt20-dev liblz4-dev (>= 0.0~r126) liblzma-dev libsystemd-dev libudev-dev libxxhash-dev (>= 0.8) libzstd-dev (>= 1.0) triehash zlib1g-dev
+apt	2.8.4ubuntu0.1	merged_arch_only	unmet_build_depends	libdb-dev triehash
+apt	2.8.4ubuntu0.1	merged_full	unmet_build_depends	libdb-dev triehash
+audit	1:3.1.2-2.1ubuntu0.1	host_arch_only	unmet_build_depends	libcap-ng-dev libkrb5-dev libldap2-dev libwrap0-dev linux-libc-dev (>= 5.9~) python3-all-dev:any libpython3-all-dev
+audit	1:3.1.2-2.1ubuntu0.1	merged_arch_only	unmet_build_depends	libkrb5-dev libldap2-dev libwrap0-dev python3-all-dev:any libpython3-all-dev
+audit	1:3.1.2-2.1ubuntu0.1	merged_full	unmet_build_depends	libkrb5-dev libldap2-dev libwrap0-dev python3-all-dev:any libpython3-all-dev golang-any
+base-passwd	3.6.3build1	host_arch_only	unmet_build_depends	libdebconfclient0-dev libselinux1-dev
+base-passwd	3.6.3build1	merged_arch_only	unmet_build_depends	libdebconfclient0-dev
+base-passwd	3.6.3build1	merged_full	unmet_build_depends	libdebconfclient0-dev
+bash	5.2.21-2ubuntu4	host_arch_only	unmet_build_depends	texi2html
+bash	5.2.21-2ubuntu4	merged_arch_only	unmet_build_depends	texi2html
+bash	5.2.21-2ubuntu4	merged_full	unmet_build_depends	texi2html texlive-latex-base ghostscript texlive-fonts-recommended man2html-base
+bzip2	1.0.8-5.1ubuntu0.1	merged_full	unmet_build_depends	docbook-xml docbook2x xsltproc
+chrony	4.5-1ubuntu4.2	host_arch_only	unmet_build_depends	asciidoctor dh-apparmor libcap-dev libedit-dev libgnutls28-dev nettle-dev pps-tools
+chrony	4.5-1ubuntu4.2	merged_arch_only	unmet_build_depends	asciidoctor dh-apparmor pps-tools
+chrony	4.5-1ubuntu4.2	merged_full	unmet_build_depends	asciidoctor dh-apparmor pps-tools
+coreutils	9.4-3ubuntu6.3	host_arch_only	unmet_build_depends	groff libattr1-dev libacl1-dev libselinux1-dev (>= 1.32) libgmp3-dev libssl-dev
+coreutils	9.4-3ubuntu6.3	merged_arch_only	unmet_build_depends	groff
+coreutils	9.4-3ubuntu6.3	merged_full	unmet_build_depends	groff
+cryptsetup	2:2.7.0-1ubuntu4.2	host_arch_only	unmet_build_depends	libargon2-dev libblkid-dev libdevmapper-dev libjson-c-dev libpopt-dev libselinux1-dev libsepol-dev libssh-dev libssl-dev pkgconf uuid-dev
+cryptsetup	2:2.7.0-1ubuntu4.2	merged_arch_only	unmet_build_depends	pkgconf
+cryptsetup	2:2.7.0-1ubuntu4.2	merged_full	unmet_build_depends	pkgconf
+curl	8.5.0-2ubuntu10.17	host_arch_only	unmet_build_depends	libbrotli-dev libgnutls28-dev libidn2-dev libkrb5-dev libldap2-dev libnghttp2-dev libpsl-dev librtmp-dev libssh-dev libssh2-1-dev libssl-dev libzstd-dev zlib1g-dev
+curl	8.5.0-2ubuntu10.17	merged_arch_only	unmet_build_depends	libbrotli-dev libkrb5-dev libldap2-dev libnghttp2-dev libpsl-dev librtmp-dev libssh2-1-dev
+curl	8.5.0-2ubuntu10.17	merged_full	unmet_build_depends	libbrotli-dev libkrb5-dev libldap2-dev libnghttp2-dev libpsl-dev librtmp-dev libssh2-1-dev
+db5.3	5.3.28+dfsg2-7	host_arch_only	unmet_build_depends	tcl-dev
+db5.3	5.3.28+dfsg2-7	merged_arch_only	unmet_build_depends	tcl-dev
+db5.3	5.3.28+dfsg2-7	merged_full	unmet_build_depends	tcl-dev
+dbus	1.14.10-4ubuntu4.2	host_arch_only	unmet_build_depends	autoconf-archive libapparmor-dev libaudit-dev libcap-ng-dev libglib2.0-dev libselinux1-dev libsystemd-dev libx11-dev pkgconf valgrind-if-available
+dbus	1.14.10-4ubuntu4.2	merged_arch_only	unmet_build_depends	autoconf-archive libx11-dev pkgconf valgrind-if-available
+dbus	1.14.10-4ubuntu4.2	merged_full	unmet_build_depends	autoconf-archive libx11-dev pkgconf valgrind-if-available
+debconf	1.5.86ubuntu1	merged_full	unmet_build_depends	perl python3
+dpkg	1.22.6ubuntu6.7	host_arch_only	unmet_build_depends	pkgconf libmd-dev zlib1g-dev libbz2-dev liblzma-dev (>= 5.4.0) libzstd-dev (>= 1.4.0) libselinux1-dev libncurses-dev (>= 6.1+20180210)
+dpkg	1.22.6ubuntu6.7	merged_arch_only	unmet_build_depends	pkgconf
+dpkg	1.22.6ubuntu6.7	merged_full	unmet_build_depends	pkgconf
+expat	2.6.1-2ubuntu0.10	host_arch_only	unmet_build_depends	docbook-to-man docbook2x
+expat	2.6.1-2ubuntu0.10	merged_arch_only	unmet_build_depends	docbook-to-man docbook2x
+expat	2.6.1-2ubuntu0.10	merged_full	unmet_build_depends	docbook-to-man docbook2x
+findutils	4.9.0-5build1	host_arch_only	unmet_build_depends	libselinux1-dev
+gcc-14	14.2.0-4ubuntu2~24.04.2	host_arch_only	unmet_build_depends	libc6-dev (>= 2.13-0ubuntu6) libc6-dbg libzstd-dev zlib1g-dev systemtap-sdt-dev gnat-14:native g++-14:native gdc-14:native cargo libisl-dev (>= 0.20) libmpc-dev (>= 1.0) libmpfr-dev (>= 3.0.0-9~) libgmp-dev (>= 2:5.0.1~) pkgconf libgc-dev
+gcc-14	14.2.0-4ubuntu2~24.04.2	merged_arch_only	unmet_build_depends	libc6-dbg systemtap-sdt-dev gnat-14:native g++-14:native gdc-14:native cargo pkgconf libgc-dev
+gcc-14	14.2.0-4ubuntu2~24.04.2	merged_full	unmet_build_depends	libc6-dbg systemtap-sdt-dev gnat-14:native g++-14:native gdc-14:native cargo pkgconf libgc-dev
+glibc	2.39-0ubuntu8.14	host_arch_only	unmet_build_depends	linux-libc-dev (>= 3.9) systemtap-sdt-dev libaudit-dev libcap-dev libselinux1-dev binutils-for-host (>= 2.38) libgd-dev
+glibc	2.39-0ubuntu8.14	merged_arch_only	unmet_build_depends	systemtap-sdt-dev binutils-for-host (>= 2.38) libgd-dev
+glibc	2.39-0ubuntu8.14	merged_full	unmet_build_depends	systemtap-sdt-dev binutils-for-host (>= 2.38) libgd-dev perl
+gnupg2	2.4.4-2ubuntu17.7	host_arch_only	unmet_build_depends	gpgrt-tools libassuan-dev (>= 2.5.0) libbz2-dev libgcrypt20-dev (>= 1.9.1) libgnutls28-dev (>= 3.2) libgpg-error-dev (>= 1.46) libksba-dev (>= 1.6.3) libldap2-dev libnpth0-dev (>= 1.2) libreadline-dev libsqlite3-dev libusb-1.0-0-dev
+gnupg2	2.4.4-2ubuntu17.7	merged_arch_only	unmet_build_depends	gpgrt-tools libldap2-dev libsqlite3-dev libusb-1.0-0-dev
+gnupg2	2.4.4-2ubuntu17.7	merged_full	unmet_build_depends	gpgrt-tools libldap2-dev libsqlite3-dev libusb-1.0-0-dev binutils-multiarch libassuan-mingw-w64-dev (>= 2.5.0) libgcrypt-mingw-w64-dev (>= 1.9.1) libgpg-error-mingw-w64-dev (>= 1.46) libksba-mingw-w64-dev (>= 1.6.3) libnpth-mingw-w64-dev (>= 1.2) libz-mingw-w64-dev mingw-w64
+gnutls28	3.8.3-1.1ubuntu3.6	host_arch_only	unmet_build_depends	libidn2-dev libp11-kit-dev libtasn1-6-dev libunbound-dev libunistring-dev nettle-dev (>= 3.6)
+gnutls28	3.8.3-1.1ubuntu3.6	merged_full	unmet_build_depends	gtk-doc-tools texlive-latex-base texlive-plain-generic
+grep	3.11-4build1	host_arch_only	unmet_build_depends	libpcre2-dev
+gzip	1.12-1ubuntu3	merged_full	unmet_build_depends	mingw-w64
+iproute2	6.1.0-1ubuntu6.4	host_arch_only	unmet_build_depends	libxtables-dev libatm1-dev libbsd-dev libbpf-dev (>= 1:0.1.0~) libcap-dev libdb-dev libelf-dev libmnl-dev libselinux1-dev linux-libc-dev zlib1g-dev
+iproute2	6.1.0-1ubuntu6.4	merged_arch_only	unmet_build_depends	libatm1-dev libbpf-dev (>= 1:0.1.0~) libdb-dev
+iproute2	6.1.0-1ubuntu6.4	merged_full	unmet_build_depends	libatm1-dev libbpf-dev (>= 1:0.1.0~) libdb-dev
+json-c	0.17-1build1	host_arch_only	unmet_build_depends	doxygen
+json-c	0.17-1build1	merged_arch_only	unmet_build_depends	doxygen
+json-c	0.17-1build1	merged_full	unmet_build_depends	doxygen
+kmod	31+20240202-2ubuntu7.2	host_arch_only	unmet_build_depends	pkgconf liblzma-dev (>= 5.4.5-0.2) libssl-dev libzstd-dev gtk-doc-tools xsltproc
+kmod	31+20240202-2ubuntu7.2	merged_arch_only	unmet_build_depends	pkgconf gtk-doc-tools xsltproc
+kmod	31+20240202-2ubuntu7.2	merged_full	unmet_build_depends	pkgconf gtk-doc-tools xsltproc
+libassuan	2.5.6-1build1	host_arch_only	unmet_build_depends	libgpg-error-dev (>= 1.33)
+libassuan	2.5.6-1build1	merged_full	unmet_build_depends	libgpg-error-mingw-w64-dev mingw-w64
+libbsd	0.12.1-1build1.1	host_arch_only	unmet_build_depends	libmd-dev (>= 1.0.3-2)
+libcap-ng	0.8.4-2build2	host_arch_only	unmet_build_depends	libpython3-all-dev linux-libc-dev python3-all-dev:any
+libcap-ng	0.8.4-2build2	merged_arch_only	unmet_build_depends	libpython3-all-dev python3-all-dev:any
+libcap-ng	0.8.4-2build2	merged_full	unmet_build_depends	libpython3-all-dev python3-all-dev:any
+libcap2	1:2.66-5ubuntu2.4	host_arch_only	unmet_build_depends	indent libpam0g-dev
+libcap2	1:2.66-5ubuntu2.4	merged_arch_only	unmet_build_depends	indent
+libcap2	1:2.66-5ubuntu2.4	merged_full	unmet_build_depends	indent
+libedit	3.1-20230828-1build1	host_arch_only	unmet_build_depends	libbsd-dev (>= 0.1.3)
+libevent	2.1.12-stable-9ubuntu2.3	host_arch_only	unmet_build_depends	libssl-dev libc6-dev (>= 2.38)
+libffi	3.4.6-1build1	host_arch_only	unmet_build_depends	libltdl-dev dejagnu
+libffi	3.4.6-1build1	merged_arch_only	unmet_build_depends	libltdl-dev dejagnu
+libffi	3.4.6-1build1	merged_full	unmet_build_depends	libltdl-dev dejagnu
+libgcrypt20	1.10.3-2ubuntu0.2	host_arch_only	unmet_build_depends	libgpg-error-dev
+libgcrypt20	1.10.3-2ubuntu0.2	merged_full	unmet_build_depends	libgpg-error-mingw-w64-dev mingw-w64 texlive-latex-base texlive-plain-generic
+libgpg-error	1.47-3build2.1	merged_full	unmet_build_depends	mingw-w64
+libidn2	2.3.7-2build1.1	host_arch_only	unmet_build_depends	gengetopt libunistring-dev pkgconf
+libidn2	2.3.7-2build1.1	merged_arch_only	unmet_build_depends	gengetopt pkgconf
+libidn2	2.3.7-2build1.1	merged_full	unmet_build_depends	gengetopt pkgconf dblatex gtk-doc-tools texlive
+libmicrohttpd	1.0.0-2.1ubuntu2	host_arch_only	unmet_build_depends	libgnutls28-dev
+libseccomp	2.5.5-1ubuntu3.1	host_arch_only	unmet_build_depends	linux-libc-dev python3-all-dev:any libpython3-all-dev cython3:native
+libseccomp	2.5.5-1ubuntu3.1	merged_arch_only	unmet_build_depends	python3-all-dev:any libpython3-all-dev cython3:native
+libseccomp	2.5.5-1ubuntu3.1	merged_full	unmet_build_depends	python3-all-dev:any libpython3-all-dev cython3:native
+libselinux	3.5-2ubuntu2.1	host_arch_only	unmet_build_depends	libsepol-dev (>= 3.5) libpcre2-dev libpython3-all-dev python3-all-dev:any python3-pip
+libselinux	3.5-2ubuntu2.1	merged_arch_only	unmet_build_depends	libpython3-all-dev python3-all-dev:any python3-pip
+libselinux	3.5-2ubuntu2.1	merged_full	unmet_build_depends	libpython3-all-dev python3-all-dev:any python3-pip
+libtasn1-6	4.19.0-3ubuntu0.24.04.2	merged_full	unmet_build_depends	gtk-doc-tools texlive-latex-base
+libzstd	1.5.5+dfsg2-2ubuntu0.1	host_arch_only	unmet_build_depends	liblz4-dev liblzma-dev zlib1g-dev
+lvm2	2.03.16-3ubuntu3.2	host_arch_only	unmet_build_depends	autoconf-archive libaio-dev libblkid-dev thin-provisioning-tools libcmap-dev libcorosync-common-dev libcpg-dev libdlm-dev (>> 2) libdlmcontrol-dev libedit-dev libquorum-dev libsanlock-dev libselinux1-dev libsystemd-dev libudev-dev
+lvm2	2.03.16-3ubuntu3.2	merged_arch_only	unmet_build_depends	autoconf-archive thin-provisioning-tools libcmap-dev libcorosync-common-dev libcpg-dev libdlm-dev (>> 2) libdlmcontrol-dev libquorum-dev libsanlock-dev
+lvm2	2.03.16-3ubuntu3.2	merged_full	unmet_build_depends	autoconf-archive thin-provisioning-tools libcmap-dev libcorosync-common-dev libcpg-dev libdlm-dev (>> 2) libdlmcontrol-dev libquorum-dev libsanlock-dev python3-dev python3-dbus python3-pyudev
+ncurses	6.4+20240113-1ubuntu2.2	host_arch_only	unmet_build_depends	libgpm-dev pkgconf
+ncurses	6.4+20240113-1ubuntu2.2	merged_arch_only	unmet_build_depends	libgpm-dev pkgconf
+ncurses	6.4+20240113-1ubuntu2.2	merged_full	unmet_build_depends	libgpm-dev pkgconf
+nettle	3.9.1-2.2build1.1	host_arch_only	unmet_build_depends	libgmp-dev
+npth	1.6-3.1build1	merged_full	unmet_build_depends	mingw-w64
+p11-kit	0.25.3-4ubuntu2.2	host_arch_only	unmet_build_depends	libffi-dev libtasn1-6-dev
+pam	1.5.3-5ubuntu5.7	host_arch_only	unmet_build_depends	libcrypt-dev libdb-dev libselinux1-dev libsystemd-dev libaudit-dev libfl-dev docbook-xsl-ns docbook5-xml xsltproc libxml2-utils w3m
+pam	1.5.3-5ubuntu5.7	merged_arch_only	unmet_build_depends	libdb-dev libfl-dev docbook-xsl-ns docbook5-xml xsltproc libxml2-utils w3m
+pam	1.5.3-5ubuntu5.7	merged_full	unmet_build_depends	libdb-dev libfl-dev docbook-xsl-ns docbook5-xml xsltproc libxml2-utils w3m
+perl	5.38.2-3.2ubuntu0.9	host_arch_only	unmet_build_depends	libcrypt-dev libdb-dev libgdbm-dev (>= 1.18-3) libgdbm-compat-dev libbz2-dev dist (>= 3.5-236)
+perl	5.38.2-3.2ubuntu0.9	merged_arch_only	unmet_build_depends	libdb-dev libgdbm-dev (>= 1.18-3) libgdbm-compat-dev dist (>= 3.5-236)
+perl	5.38.2-3.2ubuntu0.9	merged_full	unmet_build_depends	libdb-dev libgdbm-dev (>= 1.18-3) libgdbm-compat-dev dist (>= 3.5-236)
+sed	4.9-2build1	host_arch_only	unmet_build_depends	libacl1-dev
+shadow	1:4.13+dfsg1-4ubuntu3.4	host_arch_only	unmet_build_depends	libcrypt-dev libpam0g-dev libselinux1-dev libsemanage-dev libaudit-dev
+shadow	1:4.13+dfsg1-4ubuntu3.4	merged_arch_only	unmet_build_depends	libsemanage-dev
+shadow	1:4.13+dfsg1-4ubuntu3.4	merged_full	unmet_build_depends	libsemanage-dev
+systemd	255.4-1ubuntu8.19	host_arch_only	unmet_build_depends	dh-sequence-installnss pkgconf libcap-dev libcrypt-dev libpam0g-dev libapparmor-dev (>= 2.13) libidn2-dev libiptc-dev libaudit-dev libdbus-1-dev (>= 1.3.2) libcryptsetup-dev (>= 2:2.4) libselinux1-dev (>= 2.1.9) libacl1-dev liblzma-dev liblz4-dev (>= 1.3.0) libbz2-dev libcurl4-openssl-dev libmicrohttpd-dev libpcre2-dev libgcrypt20-dev libkmod-dev (>= 15) libblkid-dev (>= 2.24) libmount-dev (>= 2.30) libfdisk-dev (>= 2.33) libseccomp-dev (>= 2.3.1) libdw-dev (>= 0.158) libpolkit-gobject-1-dev libzstd-dev (>= 1.4.0) libtss2-dev libfido2-dev libp11-kit-dev libssl-dev libqrencode-dev python3-lxml:native python3-pefile:native python3-pyelftools
+systemd	255.4-1ubuntu8.19	merged_arch_only	unmet_build_depends	dh-sequence-installnss pkgconf python3-lxml:native python3-pefile:native python3-pyelftools
+systemd	255.4-1ubuntu8.19	merged_full	unmet_build_depends	dh-sequence-installnss pkgconf python3-lxml:native python3-pefile:native python3-pyelftools
+sysvinit	3.08-6ubuntu3	host_arch_only	unmet_build_depends	libselinux1-dev
+tar	1.35+dfsg-3build1	host_arch_only	unmet_build_depends	libacl1-dev libselinux1-dev
+tzdata	2026f-0ubuntu0.24.04.1	merged_full	unmet_build_depends	python3 (>= 3.9) python3-natsort python3-polib
+unbound	1.19.2-1ubuntu3.12	host_arch_only	unmet_build_depends	dh-apparmor libevent-dev libexpat1-dev libhiredis-dev libnghttp2-dev libprotobuf-c-dev libssl-dev libsystemd-dev pkgconf protobuf-c-compiler python3-dev:any libpython3-dev
+unbound	1.19.2-1ubuntu3.12	merged_arch_only	unmet_build_depends	dh-apparmor libhiredis-dev libnghttp2-dev libprotobuf-c-dev pkgconf protobuf-c-compiler python3-dev:any libpython3-dev
+unbound	1.19.2-1ubuntu3.12	merged_full	unmet_build_depends	dh-apparmor libhiredis-dev libnghttp2-dev libprotobuf-c-dev pkgconf protobuf-c-compiler python3-dev:any libpython3-dev
+util-linux	2.39.3-9ubuntu6.7	host_arch_only	unmet_build_depends	libaudit-dev libcap-ng-dev libcrypt-dev libcryptsetup-dev libncurses-dev libpam0g-dev libreadline-dev libselinux1-dev libsystemd-dev libudev-dev zlib1g-dev
+util-linux	2.39.3-9ubuntu6.7	merged_arch_only	build_conflicts	libedit-dev
+util-linux	2.39.3-9ubuntu6.7	merged_full	build_conflicts	libedit-dev
+xz-utils	5.6.1+really5.4.5-1ubuntu0.4	merged_full	unmet_build_depends	doxygen

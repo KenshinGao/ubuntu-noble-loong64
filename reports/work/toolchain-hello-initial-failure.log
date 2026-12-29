@@ -1,0 +1,74 @@
++ date -u +%FT%TZ
+2026-12-26T13:39:35Z
++ loongarch64-linux-gnu-gcc --version
+bash: line 17: loongarch64-linux-gnu-gcc: command not found
++ head -1
++ gcc-13-loongarch64-linux-gnu --version
++ head -1
+bash: line 18: gcc-13-loongarch64-linux-gnu: command not found
++ gcc-14-loongarch64-linux-gnu --version
++ head -1
+bash: line 19: gcc-14-loongarch64-linux-gnu: command not found
++ g++-13-loongarch64-linux-gnu --version
++ head -1
+bash: line 20: g++-13-loongarch64-linux-gnu: command not found
++ loongarch64-linux-gnu-ld --version
++ head -1
+GNU ld (GNU Binutils for Ubuntu) 2.42
++ qemu-loongarch64-static --version
++ head -1
+qemu-loongarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
++ echo '### static (gcc-13)'
+### static (gcc-13)
++ loongarch64-linux-gnu-gcc -O2 -static -o reports/work/toolchain-hello-static reports/work/toolchain-hello.c
+bash: line 24: loongarch64-linux-gnu-gcc: command not found
++ echo 'compile rc=127'
+compile rc=127
++ file reports/work/toolchain-hello-static
+reports/work/toolchain-hello-static: cannot open `reports/work/toolchain-hello-static' (No such file or directory)
++ qemu-loongarch64-static reports/work/toolchain-hello-static
++ echo 'run rc=1'
+run rc=1
++ echo '### dynamic (gcc-13)'
+### dynamic (gcc-13)
++ loongarch64-linux-gnu-gcc -O2 -o reports/work/toolchain-hello-dynamic reports/work/toolchain-hello.c
+bash: line 30: loongarch64-linux-gnu-gcc: command not found
++ echo 'compile rc=127'
+compile rc=127
++ file reports/work/toolchain-hello-dynamic
+reports/work/toolchain-hello-dynamic: cannot open `reports/work/toolchain-hello-dynamic' (No such file or directory)
++ readelf -l reports/work/toolchain-hello-dynamic
++ grep -A1 interpreter
+readelf: Error: 'reports/work/toolchain-hello-dynamic': No such file
++ true
++ echo '--- direct execution on amd64 host (expected failure)'
+--- direct execution on amd64 host (expected failure)
++ ./reports/work/toolchain-hello-dynamic
+bash: line 35: ./reports/work/toolchain-hello-dynamic: No such file or directory
++ echo 'direct exec rc=127'
+direct exec rc=127
++ echo '--- qemu with host libc (expected failure unless -L provided)'
+--- qemu with host libc (expected failure unless -L provided)
++ qemu-loongarch64-static reports/work/toolchain-hello-dynamic
++ echo 'qemu default rc=1'
+qemu default rc=1
++ echo '--- qemu with cross sysroot'
+--- qemu with cross sysroot
++ qemu-loongarch64-static -L /usr/loongarch64-linux-gnu reports/work/toolchain-hello-dynamic
++ echo 'run rc=1'
+run rc=1
++ echo '### static (gcc-14)'
+### static (gcc-14)
++ gcc-14-loongarch64-linux-gnu -O2 -static -o reports/work/toolchain-hello-static-gcc14 reports/work/toolchain-hello.c
+bash: line 42: gcc-14-loongarch64-linux-gnu: command not found
++ echo 'compile rc=127'
+compile rc=127
++ qemu-loongarch64-static reports/work/toolchain-hello-static-gcc14
++ echo 'run rc=1'
+run rc=1
++ echo '### sha256'
+### sha256
++ sha256sum reports/work/toolchain-hello-static reports/work/toolchain-hello-dynamic reports/work/toolchain-hello-static-gcc14
+sha256sum: reports/work/toolchain-hello-static: No such file or directory
+sha256sum: reports/work/toolchain-hello-dynamic: No such file or directory
+sha256sum: reports/work/toolchain-hello-static-gcc14: No such file or directory

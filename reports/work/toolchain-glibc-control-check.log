@@ -1,0 +1,79 @@
+### glibc packaging prep check (not a build)
+### applied patch scripts/bootstrap/patches/glibc-loong64-arch.patch to a temp copy
+patching file debian/rules.d/control.mk
+### regenerating debian/control
+sed -e "s%@libc@%libc6%g" \
+    -e "s%@archs@%amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32%g" \
+    -e "s%@libc-dev-conflict@%libc6.1-dev, libc0.3-dev,%g" \
+    < debian/control.in/libc > debian/control.in/libc6
+sed -e "s%@libc@%libc6.1%g" \
+    -e "s%@archs@%alpha ia64%g" \
+    -e "s%@libc-dev-conflict@%libc6-dev, libc0.3-dev,%g" \
+    < debian/control.in/libc > debian/control.in/libc6.1
+sed -e "s%@libc@%libc0.3%g" \
+    -e "s%@archs@%hurd-i386 hurd-amd64%g" \
+    -e "s%@libc-dev-conflict@%libc6-dev, libc6.1-dev,%g" \
+    < debian/control.in/libc > debian/control.in/libc0.3
+dpkg-architecture: warning: specified GNU system type arc-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type aarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type arm-linux-gnueabi does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type arm-linux-gnueabihf does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type hppa-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type i686-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type m68k-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mips-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsel-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mips64-linux-gnuabin32 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mips64el-linux-gnuabin32 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mips64-linux-gnuabi64 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mips64el-linux-gnuabi64 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa32r6-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa32r6el-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa64r6-linux-gnuabin32 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa64r6el-linux-gnuabin32 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa64r6-linux-gnuabi64 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type mipsisa64r6el-linux-gnuabi64 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type nios2-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type powerpc-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type powerpc64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type powerpc64le-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type riscv64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type sparc-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type sparc64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type s390x-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type sh3-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type sh4-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnux32 does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type alpha-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type ia64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+# Check that all files end with a new line
+set -e ; for i in debian/control.in/* ; do \
+	tail -n1 $i | grep -q "^$" ; \
+done
+cat debian/control.in/main		>  /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/libc6		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/libc6.1		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/libc0.3		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/i386		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/sparc		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/sparc64		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/s390 		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/amd64		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/powerpc		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/ppc64		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/mips32		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/mipsn32		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/mips64		>> /tmp/glibc-patch-test/stamp-dir/controlT
+cat debian/control.in/x32		>> /tmp/glibc-patch-test/stamp-dir/controlT
+sed -e 's%@libc@%libc6%g' -e 's%@DEB_VERSION_UPSTREAM@%2.39%g' -e 's%@GPP_CROSS_DEP@%g++-13-x86-64-linux-gnu [amd64] <cross>, g++-13-arc-linux-gnu [arc] <cross>, g++-13-aarch64-linux-gnu [arm64] <cross>, g++-13-arm-linux-gnueabi [armel] <cross>, g++-13-arm-linux-gnueabihf [armhf] <cross>, g++-13-hppa-linux-gnu [hppa] <cross>, g++-13-i686-linux-gnu [i386] <cross>, g++-13-loongarch64-linux-gnu [loong64] <cross>, g++-13-m68k-linux-gnu [m68k] <cross>, g++-13-mips-linux-gnu [mips] <cross>, g++-13-mipsel-linux-gnu [mipsel] <cross>, g++-13-mips64-linux-gnuabin32 [mipsn32] <cross>, g++-13-mips64el-linux-gnuabin32 [mipsn32el] <cross>, g++-13-mips64-linux-gnuabi64 [mips64] <cross>, g++-13-mips64el-linux-gnuabi64 [mips64el] <cross>, g++-13-mipsisa32r6-linux-gnu [mipsr6] <cross>, g++-13-mipsisa32r6el-linux-gnu [mipsr6el] <cross>, g++-13-mipsisa64r6-linux-gnuabin32 [mipsn32r6] <cross>, g++-13-mipsisa64r6el-linux-gnuabin32 [mipsn32r6el] <cross>, g++-13-mipsisa64r6-linux-gnuabi64 [mips64r6] <cross>, g++-13-mipsisa64r6el-linux-gnuabi64 [mips64r6el] <cross>, g++-13-nios2-linux-gnu [nios2] <cross>, g++-13-powerpc-linux-gnu [powerpc] <cross>, g++-13-powerpc64-linux-gnu [ppc64] <cross>, g++-13-powerpc64le-linux-gnu [ppc64el] <cross>, g++-13-riscv64-linux-gnu [riscv64] <cross>, g++-13-sparc-linux-gnu [sparc] <cross>, g++-13-sparc64-linux-gnu [sparc64] <cross>, g++-13-s390x-linux-gnu [s390x] <cross>, g++-13-sh3-linux-gnu [sh3] <cross>, g++-13-sh4-linux-gnu [sh4] <cross>, g++-13-x86-64-linux-gnux32 [x32] <cross>, g++-13-alpha-linux-gnu [alpha] <cross>, g++-13-ia64-linux-gnu [ia64] <cross>,%g' < /tmp/glibc-patch-test/stamp-dir/controlT > debian/control
+rm /tmp/glibc-patch-test/stamp-dir/controlT
+# And generate the tests control file with the current GCC
+sed -e 's%@triggers@%binutils, linux-libc-dev [linux-any], gcc-13%g' debian/tests/control.in > debian/tests/control
+touch /tmp/glibc-patch-test/stamp-dir/control
+### resulting libc6 Architecture:
+Package: libc6
+Architecture: amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64r6 mips64r6el nios2 powerpc ppc64 ppc64el riscv64 sparc sparc64 s390x sh3 sh4 x32
+Section: libs
+### count of Architecture lines containing loong64:
+4

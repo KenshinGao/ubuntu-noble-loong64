@@ -1,0 +1,5 @@
+# Candidate additions for reports/work/toolchain-cross-bin/target-shlibs.local
+# (tested against apt_2.8.4ubuntu0.1 libapt-pkg; NOT written to the shared file).
+# Override host cross-runtime symbols/shlibs so generated Depends use native packages.
+libgcc_s 1 libgcc-s1 (>= 3.3.1)
+libstdc++ 6 libstdc++6 (>= 13.1)

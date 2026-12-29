@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -51,6 +51,8 @@
+ 	--disable-fsck --disable-libblkid --disable-libuuid --disable-uuidd \
+ 	--infodir=/usr/share/info  --enable-symlink-install \
+ 	--with-multiarch=$(DEB_HOST_MULTIARCH) \
++	--with-systemd-unit-dir=/lib/systemd/system \
++	--with-udev-rules-dir=/lib/udev/rules.d \
+ 	$(BACKTRACE_CONF_FLAGS) ${EXTRA_CONF_FLAGS}
+ 
+ ifneq ($(SKIP_FUSE2FS),)

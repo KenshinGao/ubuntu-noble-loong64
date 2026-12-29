@@ -1,0 +1,66 @@
+T83 build-dependency acquisition commands
+=========================================
+Build host only. No host package installs; no SSH/BMC/kexec; no host QEMU;
+no git/docs edits. T53/T58 target sysroot was read-only. T69-T82 outputs and
+canonical target-sysroot/shlibs were not modified.
+
+Selected available missing build dependencies (source-to-package):
+  libdb-dev          frequency 4; source db-defaults (data/raw/w3/db-defaults)
+  triehash           frequency 1; source triehash (data/raw/w3/triehash)
+  gpgrt-tools        frequency 1; source libgpg-error (already clean-built T81)
+  python3-pyelftools frequency 1; source python-pyelftools (T69 source preflight blocked)
+
+Exact fresh builds:
+  bash scripts/test/m3-builddeps-t83.sh \
+    db-defaults data/raw/w3/db-defaults/db-defaults_5.3.21ubuntu2.dsc \
+    data/processed/m3-t83-builddeps -B
+  bash scripts/test/m3-builddeps-t83.sh \
+    triehash data/raw/w3/triehash/triehash_0.3-3.dsc \
+    data/processed/m3-t83-builddeps -A
+
+Both commands:
+  - use fresh dpkg-source --no-check -x
+  - use temporary dpkg admin = host status with target names shadowed plus
+    reports/work/t69-target-dpkg-status.txt
+  - check full Build-Depends and the requested -B/-A mode with
+    dpkg-checkbuilddeps --admindir=<temp> -a loong64 -P nocheck,nodoc
+  - set explicit CC=loongarch64-linux-gnu-gcc,
+    CXX=loongarch64-linux-gnu-g++
+  - set DEB_BUILD_PROFILES="nocheck nodoc",
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - use target -isystem/-L/-Wl,-rpath-link incantations
+  - build with dpkg-buildpackage ... -uc -us -j2 and NO -d
+
+Acquired existing workspace artifacts:
+  cp data/processed/m3-t81-clean/libgpg-error/gpgrt-tools_1.47-3build2.1_loong64.deb \
+     data/processed/m3-t83-builddeps/acquired/
+  cp data/processed/w3-build/python-pyelftools/python3-pyelftools_0.30-1_all.deb \
+     data/processed/m3-t83-builddeps/acquired/
+
+Verification:
+  python3 scripts/test/m3-verify-t83-builddeps.py
+  -> reports/work/t83-builddeps-manifest.tsv
+     reports/work/t83-builddeps-availability.tsv
+     reports/work/t83-apt-check.log
+     reports/work/t83-blocked-after.tsv
+
+apt Build-Depends check with temp admin:
+  - reports/work/t83-apt-newly-built-only.log:
+    T83-built libdb-dev + libdb++-dev + triehash; apt full rc=0, arch rc=0
+  - reports/work/t83-apt-check.log:
+    all five available deps; apt full rc=0, arch rc=0
+  apt is T72 rules_diff=yes/local-patch source; this is a Build-Depends check,
+  not a clean or adopted build.
+
+Recursive-gap preflight:
+  reports/work/t83-python-pyelftools-preflight.log
+  full/arch/indep checks all rc=1, unmet: python3
+  python3 target package and python3-defaults source are absent; existing T62
+  python3-pyelftools deb was acquired but is not a clean T83 rebuild.
+
+Result:
+  T69 arch-only Build-Depends-blocked sources: 33 -> 32
+  apt moved from blocked to Build-Depends check-passing (not clean-built)
+  missing-dependency instances removed: 7
+    libdb-dev 4, triehash 1, gpgrt-tools 1, python3-pyelftools 1
+  clean-built source count unchanged: 46/81; no full M3 claim.

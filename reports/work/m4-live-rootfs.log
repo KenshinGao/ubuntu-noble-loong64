@@ -1,0 +1,105 @@
+# M4 B2 minimal live rootfs / squashfs build
+date: 2026-12-27T18:11:06+08:00
+out: /data/dsh/ubuntu-loongarch64/data/processed/m4-live
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+manifest: /data/dsh/ubuntu-loongarch64/manifests/w3-dpkg-install-manifest.csv
+cross_cc: loongarch64-linux-gnu-gcc-13 jobs: 2 with_modules: 1
+
+
+## compile static LoongArch binaries
+m4-live-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=bf2720fadcefc598ecd5d13615c37ede3f577dcc, for GNU/Linux 5.19.0, not stripped
+m4-live-init sha256: 356d0126bd54b1c14ae55efde3118ac50663681fdf102957cbca1b77c0c44c7f
+m4-target-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=bd79fc89ef14e68b60da6b57693cd8dab7995e39, for GNU/Linux 5.19.0, not stripped
+m4-target-init sha256: 085a502eb44223955069e981daea08ef493e6f95e4a5f64e820e2b10f0659b53
+m4-powerctl: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=65bf6a22d6d97ab77080f02b48628157e1e145a5, for GNU/Linux 5.19.0, not stripped
+m4-powerctl sha256: b2fb5243ebe04f9863264d3d1694e745e3732dc746b71ec7a1a9be912e6474ff
+
+## minimal live initramfs
+/data/dsh/ubuntu-loongarch64/data/processed/m4-live/initrd-root/modules/virtio_scsi.ko: ELF 64-bit LSB relocatable, LoongArch, version 1 (SYSV), BuildID[sha1]=148cca83829685fea54333d2eeb210e80d167fd6, not stripped
+initrd_module: virtio_scsi.ko bytes=30216
+initramfs_bytes: 295745
+initramfs_sha256: 3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff
+initramfs_listing:
+.
+dev
+dev/console
+dev/null
+dev/random
+dev/tty
+dev/urandom
+dev/zero
+init
+modules
+modules/virtio_scsi.ko
+proc
+run
+sys
+tmp
+
+## assemble live rootfs
+live rootfs files after base copy: 2007
+extra deb: util-linux_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: mount_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libblkid1_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libmount1_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libsmartcols1_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libuuid1_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libfdisk1_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: fdisk_2.39.3-9ubuntu6.7_loong64.deb
+extra deb: libreadline8t64_8.2-4build1_loong64.deb
+extra deb: libcap-ng0_0.8.4-2build2_loong64.deb
+extra deb: e2fsprogs_1.47.0-2.4~exp1ubuntu4.1_loong64.deb
+extra deb: logsave_1.47.0-2.4~exp1ubuntu4.1_loong64.deb
+extra deb: libext2fs2t64_1.47.0-2.4~exp1ubuntu4.1_loong64.deb
+extra deb: libcom-err2_1.47.0-2.4~exp1ubuntu4.1_loong64.deb
+extra deb: libss2_1.47.0-2.4~exp1ubuntu4.1_loong64.deb
+
+## stage embedded 38-package target set and layers.tsv (manifest-driven)
+embedded_debs: 38
+layers: 5
+
+## kernel + optional modules from already-built kernel debs
+kernel_name: vmlinuz-6.8.0-163-generic
+kernel_sha256: f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb
+vmlinux_copy: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 sha256 60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee
+modules: linux-modules-6.8.0-163-generic_6.8.0-163.163.1_loong64.deb -> /data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs/usr/lib/modules (20M)
+
+## build squashfs
+squashfs_bytes: 69287936
+squashfs_sha256: f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41
+Found a valid SQUASHFS 4:0 superblock on /data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs.
+Creation or last append time Tue Jan  1 08:00:00 1980
+Filesystem size 69285203 bytes (67661.33 Kbytes / 66.08 Mbytes)
+Compression xz
+Block size 262144
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are compressed
+Duplicates are removed
+Number of fragments 300
+Number of inodes 3602
+Number of ids 1
+Number of xattr ids 0
+
+# M4 B2 live-build artifacts (data/processed/m4-live; gitignored)
+format=m4-live-b2-prototype
+kernel_name=vmlinuz-6.8.0-163-generic
+kernel_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb
+initrd=m4-live-initramfs.cpio.gz
+initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff
+squashfs=rootfs.squashfs
+squashfs_bytes=69287936
+squashfs_sha256=f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41
+grub_efi=BOOTLOONGARCH64.EFI
+grub_efi_sha256=e25f1cafc23fb31e4ecdce9addc85c4bfa093b8a5f74454a1092c68206452895
+target_esp_image=target-esp.img
+target_esp_sha256=d5079e8451fb68859456eb9bb185c7727d17c86602231f06f6c1037ead33a4ea
+initrd_init=m4-live-init.c (custom; casper not used)
+target_debs=38 embedded W2/W3 debs, unsigned, layers in /m4/debs/layers.tsv
+
+M4_LIVE_ROOTFS_BUILT=yes
+DONE

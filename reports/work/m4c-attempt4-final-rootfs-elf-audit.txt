@@ -1,0 +1,5 @@
+root=data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs
+regular_files=6228
+elf_files=913
+machine_counts=258:913
+foreign_elf_count=0

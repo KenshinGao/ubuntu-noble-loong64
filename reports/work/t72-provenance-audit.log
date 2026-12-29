@@ -1,0 +1,199 @@
+[1/81] acl
+[2/81] adduser
+[3/81] apparmor
+[4/81] apt
+[5/81] argon2
+[6/81] attr
+[7/81] audit
+[8/81] base-files
+[9/81] base-passwd
+[10/81] bash
+[11/81] bzip2
+[12/81] chrony
+[13/81] coreutils
+[14/81] cryptsetup
+[15/81] curl
+[16/81] dash
+[17/81] db5.3
+[18/81] dbus
+[19/81] debconf
+[20/81] debianutils
+[21/81] diffutils
+[22/81] dpkg
+[23/81] expat
+[24/81] findutils
+[25/81] gcc-14
+[26/81] glibc
+[27/81] gmp
+[28/81] gnupg2
+[29/81] gnutls28
+[30/81] grep
+[31/81] gzip
+[32/81] hostname
+[33/81] init-system-helpers
+[34/81] iproute2
+[35/81] json-c
+[36/81] kmod
+[37/81] libassuan
+[38/81] libbsd
+[39/81] libcap-ng
+[40/81] libcap2
+[41/81] libedit
+[42/81] libevent
+[43/81] libffi
+[44/81] libgcrypt20
+[45/81] libgpg-error
+[46/81] libidn2
+[47/81] libmd
+[48/81] libmicrohttpd
+[49/81] libmnl
+[50/81] libseccomp
+[51/81] libselinux
+[52/81] libsepol
+[53/81] libtasn1-6
+[54/81] libunistring
+[55/81] libxcrypt
+[56/81] libzstd
+[57/81] lvm2
+[58/81] lz4
+[59/81] mawk
+[60/81] ncurses
+[61/81] nettle
+[62/81] npth
+[63/81] openssl
+[64/81] p11-kit
+[65/81] pam
+[66/81] pcre2
+[67/81] perl
+[68/81] sed
+[69/81] sensible-utils
+[70/81] shadow
+[71/81] systemd
+[72/81] sysvinit
+[73/81] tar
+[74/81] tzdata
+[75/81] ubuntu-keyring
+[76/81] ucf
+[77/81] unbound
+[78/81] util-linux
+[79/81] xxhash
+[80/81] xz-utils
+[81/81] zlib
+{
+  "added_debian_files": 170,
+  "extract_failures": [],
+  "missing_files": 39,
+  "modified_file_classes": {
+    "autotools-generated (missing)": 2,
+    "autotools-generated (modified)": 661,
+    "debian-other (modified)": 18,
+    "debian-patches (modified)": 1,
+    "debian-rules (modified)": 19,
+    "doc-po-generated (missing)": 15,
+    "doc-po-generated (modified)": 116,
+    "source-other (missing)": 22,
+    "source-other (modified)": 39
+  },
+  "modified_files": 854,
+  "rules_diff_files": 19,
+  "sources": 81,
+  "sources_with_added_debian_files": [
+    "audit",
+    "base-files",
+    "bash",
+    "cryptsetup",
+    "dbus",
+    "debconf",
+    "gcc-14",
+    "glibc",
+    "libseccomp",
+    "libxcrypt",
+    "sysvinit",
+    "tar",
+    "util-linux"
+  ],
+  "sources_with_modified_dsc_files": [
+    "acl",
+    "adduser",
+    "apparmor",
+    "apt",
+    "attr",
+    "audit",
+    "base-passwd",
+    "bash",
+    "coreutils",
+    "cryptsetup",
+    "curl",
+    "dash",
+    "db5.3",
+    "dbus",
+    "debconf",
+    "diffutils",
+    "dpkg",
+    "findutils",
+    "gcc-14",
+    "glibc",
+    "gmp",
+    "gnupg2",
+    "gnutls28",
+    "grep",
+    "gzip",
+    "iproute2",
+    "json-c",
+    "kmod",
+    "libassuan",
+    "libbsd",
+    "libcap-ng",
+    "libcap2",
+    "libedit",
+    "libevent",
+    "libffi",
+    "libgcrypt20",
+    "libgpg-error",
+    "libidn2",
+    "libmd",
+    "libmicrohttpd",
+    "libmnl",
+    "libseccomp",
+    "libtasn1-6",
+    "libunistring",
+    "lvm2",
+    "mawk",
+    "ncurses",
+    "nettle",
+    "npth",
+    "p11-kit",
+    "pam",
+    "pcre2",
+    "perl",
+    "sed",
+    "shadow",
+    "systemd",
+    "tar",
+    "unbound",
+    "util-linux",
+    "xz-utils",
+    "zlib"
+  ],
+  "sources_with_rules_diff": [
+    "apparmor",
+    "apt",
+    "audit",
+    "base-passwd",
+    "bash",
+    "curl",
+    "dbus",
+    "gnupg2",
+    "iproute2",
+    "json-c",
+    "kmod",
+    "libcap-ng",
+    "libcap2",
+    "lvm2",
+    "pam",
+    "sed",
+    "systemd",
+    "util-linux",
+    "zlib"
+  ]
+}

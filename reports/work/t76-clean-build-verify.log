@@ -1,0 +1,73 @@
+{
+  "byte_identical": 1,
+  "clean_debs": 12,
+  "elf_files": 9,
+  "extras": 8,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 4,
+  "sources": [
+    {
+      "build_rc": 2,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [],
+      "include_style": "isystem",
+      "result": "FAILED_BUILD",
+      "source": "p11-kit"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t76-clean/pcre2/libpcre2-16-0_10.42-4ubuntu2_loong64.deb",
+        "data/processed/m3-t76-clean/pcre2/libpcre2-32-0_10.42-4ubuntu2_loong64.deb",
+        "data/processed/m3-t76-clean/pcre2/libpcre2-8-0_10.42-4ubuntu2_loong64.deb",
+        "data/processed/m3-t76-clean/pcre2/libpcre2-dev_10.42-4ubuntu2_loong64.deb",
+        "data/processed/m3-t76-clean/pcre2/libpcre2-posix3_10.42-4ubuntu2_loong64.deb",
+        "data/processed/m3-t76-clean/pcre2/pcre2-utils_10.42-4ubuntu2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "pcre2"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t76-clean/libedit/libedit-dev_3.1-20230828-1build1_loong64.deb",
+        "data/processed/m3-t76-clean/libedit/libedit2_3.1-20230828-1build1_loong64.deb",
+        "data/processed/m3-t76-clean/libedit/libeditreadline-dev_3.1-20230828-1build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libedit"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t76-clean/libmd/libmd-dev_1.1.0-2build1.1_loong64.deb",
+        "data/processed/m3-t76-clean/libmd/libmd0_1.1.0-2build1.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libmd"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t76-clean/mawk/mawk_1.3.4.20240123-1build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "mawk"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

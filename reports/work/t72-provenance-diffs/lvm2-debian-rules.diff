@@ -1,0 +1,45 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -44,8 +44,6 @@
+ 	--enable-cmdlib
+ 	--enable-dmeventd
+ 	--enable-editline
+-	--enable-lvmlockd-dlm
+-	--enable-lvmlockd-sanlock
+ 	--enable-lvmpolld
+ 	--enable-notify-dbus
+ 	--enable-pkgconfig
+@@ -114,25 +112,15 @@
+ override_dh_gencontrol:
+ 	dh_gencontrol \
+ 		-pdmsetup \
+-		-pdmsetup-udeb \
+ 		-pdmeventd \
+ 		-plibdevmapper-dev \
+ 		-plibdevmapper$(DEVMAPPER_ABINAME) \
+-		-plibdevmapper$(DEVMAPPER_ABINAME)-udeb \
+ 		-plibdevmapper-event$(DEVMAPPER_ABINAME) \
+ 		-- -v$(DEVMAPPER_VERSION_DEBIAN) $(GENCONTROL_ARGS)
+ 	dh_gencontrol --remaining-packages \
+ 		-- $(GENCONTROL_ARGS)
+ 
+ override_dh_install:
+-ifneq ($(filter lvm2-udeb,$(shell dh_listpackages)),)
+-	dh_install --sourcedir=debian/build/install_udeb \
+-		-pdmsetup-udeb \
+-		-plibdevmapper$(DEVMAPPER_ABINAME)-udeb \
+-		-plvm2-udeb
+-endif
+-	dh_install --sourcedir=debian/build/install_deb_all \
+-		-plvm2-dbusd
+ 	dh_install --sourcedir=debian/build/install_deb \
+ 		--remaining-packages
+ 
+@@ -147,7 +135,6 @@
+ 
+ override_dh_makeshlibs:
+ 	dh_makeshlibs -plibdevmapper$(DEVMAPPER_ABINAME) \
+-		--add-udeb 'libdevmapper$(DEVMAPPER_ABINAME)-udeb' \
+ 	       	"-Vlibdevmapper$(DEVMAPPER_ABINAME) (>= $(DEVMAPPER_VERSION))" \
+ 		-- "-v$(DEVMAPPER_VERSION_DEBIAN)" -c2
+ 	dh_makeshlibs -plibdevmapper-event$(DEVMAPPER_ABINAME) \

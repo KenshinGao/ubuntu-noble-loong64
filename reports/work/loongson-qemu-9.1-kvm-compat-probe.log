@@ -1,0 +1,9 @@
+# KVM compatibility probe: skip QEMU 9.1 CPUCFG2 device-attribute check
+# date: 2026-12-27T15:15:14+08:00
+patched kvm.c
+[1/5] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[2/3] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_kvm_kvm.c.o
+[3/3] Linking target qemu-system-loongarch64
+PROBE_BUILD_RC=0
+qemu-system-loongarch64: Failed to put registers after init: Invalid argument
+PROBE_KVM_RC=1

@@ -1,0 +1,263 @@
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libc6:loong64.
+(Reading database ... 0 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc6:loong64 (2.39-0ubuntu8.14) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libcrypt1:loong64.
+Preparing to unpack .../libcrypt1_4.4.36-4build1_loong64.deb ...
+Unpacking libcrypt1:loong64 (1:4.4.36-4build1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libbz2-1.0:loong64.
+Preparing to unpack .../libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb ...
+Unpacking libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package liblzma5:loong64.
+Preparing to unpack .../liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libmd0:loong64.
+Preparing to unpack .../libmd0_1.1.0-2build1.1_loong64.deb ...
+Unpacking libmd0:loong64 (1.1.0-2build1.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libzstd1:loong64.
+Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb ...
+Unpacking libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libpcre2-8-0:loong64.
+Preparing to unpack .../libpcre2-8-0_10.42-4ubuntu2_loong64.deb ...
+Unpacking libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libselinux1:loong64.
+Preparing to unpack .../libselinux1_3.5-2ubuntu2.1_loong64.deb ...
+Unpacking libselinux1:loong64 (3.5-2ubuntu2.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libsepol2:loong64.
+Preparing to unpack .../libsepol2_3.5-2build1_loong64.deb ...
+Unpacking libsepol2:loong64 (3.5-2build1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libcap2:loong64.
+Preparing to unpack .../libcap2_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libacl1:loong64.
+Preparing to unpack .../libacl1_2.3.2-1build1.1_loong64.deb ...
+Unpacking libacl1:loong64 (2.3.2-1build1.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libattr1:loong64.
+Preparing to unpack .../libattr1_2.5.2-1ubuntu0.1_loong64.deb ...
+Unpacking libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libtinfo6:loong64.
+Preparing to unpack .../libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libncursesw6:loong64.
+Preparing to unpack .../libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libncurses6:loong64.
+Preparing to unpack .../libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package ncurses-base.
+Preparing to unpack .../ncurses-base_6.4+20240113-1ubuntu2.2_all.deb ...
+Unpacking ncurses-base (6.4+20240113-1ubuntu2.2) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package mawk:loong64.
+Preparing to unpack .../mawk_1.3.4.20240123-1build1_loong64.deb ...
+Unpacking mawk:loong64 (1.3.4.20240123-1build1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package tar:loong64.
+dpkg: regarding .../tar_1.35+dfsg-3build1_loong64.deb containing tar:loong64, pre-dependency problem:
+ tar:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/tar/tar_1.35+dfsg-3build1_loong64.deb (--install):
+ pre-dependency problem - not installing tar:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package grep:loong64.
+dpkg: regarding .../grep_3.11-4build1_loong64.deb containing grep:loong64, pre-dependency problem:
+ grep:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/grep/grep_3.11-4build1_loong64.deb (--install):
+ pre-dependency problem - not installing grep:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package gzip:loong64.
+dpkg: regarding .../gzip_1.12-1ubuntu3_loong64.deb containing gzip:loong64, pre-dependency problem:
+ gzip:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/gzip/gzip_1.12-1ubuntu3_loong64.deb (--install):
+ pre-dependency problem - not installing gzip:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package sed:loong64.
+dpkg: regarding .../sed_4.9-2build1_loong64.deb containing sed:loong64, pre-dependency problem:
+ sed:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/sed/sed_4.9-2build1_loong64.deb (--install):
+ pre-dependency problem - not installing sed:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package base-files:loong64.
+dpkg: regarding .../base-files_13ubuntu10_loong64.deb containing base-files:loong64, pre-dependency problem:
+ base-files:loong64 pre-depends on awk
+  mawk:loong64 provides awk but is unpacked but not configured.
+
+dpkg: error processing archive data/processed/w3-build/base-files/base-files_13ubuntu10_loong64.deb (--install):
+ pre-dependency problem - not installing base-files:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package base-passwd:loong64.
+Preparing to unpack .../base-passwd_3.6.3build1_loong64.deb ...
+Unpacking base-passwd:loong64 (3.6.3build1) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package debianutils:loong64.
+dpkg: regarding .../debianutils_5.17build1_loong64.deb containing debianutils:loong64, pre-dependency problem:
+ debianutils:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/debianutils/debianutils_5.17build1_loong64.deb (--install):
+ pre-dependency problem - not installing debianutils:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package dpkg:loong64.
+dpkg: regarding .../dpkg_1.22.6ubuntu6.7_loong64.deb containing dpkg:loong64, pre-dependency problem:
+ dpkg:loong64 pre-depends on libbz2-1.0 (>= 1.0.8)
+  libbz2-1.0:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/dpkg/dpkg_1.22.6ubuntu6.7_loong64.deb (--install):
+ pre-dependency problem - not installing dpkg:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package dash:loong64.
+dpkg: regarding .../dash_0.5.12-6ubuntu5_loong64.deb containing dash:loong64, pre-dependency problem:
+ dash:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/dash/dash_0.5.12-6ubuntu5_loong64.deb (--install):
+ pre-dependency problem - not installing dash:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package bash:loong64.
+dpkg: regarding .../bash_5.2.21-2ubuntu4_loong64.deb containing bash:loong64, pre-dependency problem:
+ bash:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/bash/bash_5.2.21-2ubuntu4_loong64.deb (--install):
+ pre-dependency problem - not installing bash:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package coreutils:loong64.
+dpkg: regarding .../coreutils_9.4-3ubuntu6.3_loong64.deb containing coreutils:loong64, pre-dependency problem:
+ coreutils:loong64 pre-depends on libacl1 (>= 2.2.23)
+  libacl1:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/coreutils/coreutils_9.4-3ubuntu6.3_loong64.deb (--install):
+ pre-dependency problem - not installing coreutils:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package diffutils:loong64.
+dpkg: regarding .../diffutils_3.10-1ubuntu0.1_loong64.deb containing diffutils:loong64, pre-dependency problem:
+ diffutils:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/diffutils/diffutils_3.10-1ubuntu0.1_loong64.deb (--install):
+ pre-dependency problem - not installing diffutils:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package findutils:loong64.
+dpkg: regarding .../findutils_4.9.0-5build1_loong64.deb containing findutils:loong64, pre-dependency problem:
+ findutils:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/findutils/findutils_4.9.0-5build1_loong64.deb (--install):
+ pre-dependency problem - not installing findutils:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package hostname:loong64.
+dpkg: regarding .../hostname_3.23+nmu2ubuntu2_loong64.deb containing hostname:loong64, pre-dependency problem:
+ hostname:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/hostname/hostname_3.23+nmu2ubuntu2_loong64.deb (--install):
+ pre-dependency problem - not installing hostname:loong64
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package xz-utils:loong64.
+Preparing to unpack .../xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking xz-utils:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package libcap2-bin:loong64.
+Preparing to unpack .../libcap2-bin_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2-bin:loong64 (1:2.66-5ubuntu2.4) ...
+dpkg: warning: overriding problem because --force enabled:
+dpkg: warning: package architecture (loong64) does not match system (amd64)
+Selecting previously unselected package ncurses-bin:loong64.
+dpkg: regarding .../ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb containing ncurses-bin:loong64, pre-dependency problem:
+ ncurses-bin:loong64 pre-depends on libc6:loong64 (>= 2.39)
+  libc6:loong64 is unpacked, but has never been configured.
+
+dpkg: error processing archive data/processed/w3-build/ncurses/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb (--install):
+ pre-dependency problem - not installing ncurses-bin:loong64
+Setting up libc6:loong64 (2.39-0ubuntu8.14) ...
+/var/lib/dpkg/info/libc6:loong64.postinst: 1: which: not found
+Setting up libcrypt1:loong64 (1:4.4.36-4build1) ...
+Setting up libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+Setting up liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+Setting up libmd0:loong64 (1.1.0-2build1.1) ...
+Setting up libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+Setting up libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+Setting up libselinux1:loong64 (3.5-2ubuntu2.1) ...
+Setting up libsepol2:loong64 (3.5-2build1) ...
+Setting up libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+Setting up libacl1:loong64 (2.3.2-1build1.1) ...
+Setting up libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+Setting up libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up ncurses-base (6.4+20240113-1ubuntu2.2) ...
+Setting up mawk:loong64 (1.3.4.20240123-1build1) ...
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+Setting up base-passwd:loong64 (3.6.3build1) ...
+Setting up xz-utils:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+Setting up libcap2-bin:loong64 (1:2.66-5ubuntu2.4) ...
+Errors were encountered while processing:
+ data/processed/w3-build/tar/tar_1.35+dfsg-3build1_loong64.deb
+ data/processed/w3-build/grep/grep_3.11-4build1_loong64.deb
+ data/processed/w3-build/gzip/gzip_1.12-1ubuntu3_loong64.deb
+ data/processed/w3-build/sed/sed_4.9-2build1_loong64.deb
+ data/processed/w3-build/base-files/base-files_13ubuntu10_loong64.deb
+ data/processed/w3-build/debianutils/debianutils_5.17build1_loong64.deb
+ data/processed/w3-build/dpkg/dpkg_1.22.6ubuntu6.7_loong64.deb
+ data/processed/w3-build/dash/dash_0.5.12-6ubuntu5_loong64.deb
+ data/processed/w3-build/bash/bash_5.2.21-2ubuntu4_loong64.deb
+ data/processed/w3-build/coreutils/coreutils_9.4-3ubuntu6.3_loong64.deb
+ data/processed/w3-build/diffutils/diffutils_3.10-1ubuntu0.1_loong64.deb
+ data/processed/w3-build/findutils/findutils_4.9.0-5build1_loong64.deb
+ data/processed/w3-build/hostname/hostname_3.23+nmu2ubuntu2_loong64.deb
+ data/processed/w3-build/ncurses/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb

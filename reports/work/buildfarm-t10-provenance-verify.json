@@ -1,0 +1,37 @@
+{
+  "schema": "buildfarm-t10-provenance-verify/v1",
+  "generated_at": "2026-12-26T15:02:03Z",
+  "records": [
+    {
+      "source": "binutils",
+      "version": "2.42-4ubuntu2.12",
+      "record": "data/raw/work/buildfarm/provenance/t10-binutils-2.42-4ubuntu2.12.json",
+      "ok": true,
+      "issues": [],
+      "commands": 1,
+      "logs": 2,
+      "artifacts": 22,
+      "result": {
+        "build_state": "succeeded",
+        "compatibility_level": "L1",
+        "blocked_reason": ""
+      }
+    },
+    {
+      "source": "libseccomp",
+      "version": "2.5.5-1ubuntu3.1",
+      "record": "data/raw/work/buildfarm/provenance/t10-libseccomp-2.5.5-1ubuntu3.1.json",
+      "ok": true,
+      "issues": [],
+      "commands": 1,
+      "logs": 3,
+      "artifacts": 7,
+      "result": {
+        "build_state": "succeeded",
+        "compatibility_level": "L1",
+        "blocked_reason": ""
+      }
+    }
+  ],
+  "ok": true
+}

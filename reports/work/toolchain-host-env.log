@@ -1,0 +1,149 @@
+### date
+2026-12-26T13:40:09Z
+### os-release
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+### uname
+Linux homeserver 6.8.0-124-generic #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+### dpkg arch
+amd64
+uclibc-linux-armel uclibc-linux-alpha uclibc-linux-amd64 uclibc-linux-arc uclibc-linux-armeb uclibc-linux-arm uclibc-linux-arm64 uclibc-linux-hppa uclibc-linux-loong64 uclibc-linux-i386 uclibc-linux-ia64 uclibc-linux-m68k uclibc-linux-mips uclibc-linux-mipsel uclibc-linux-mipsr6 uclibc-linux-mipsr6el uclibc-linux-mips64 uclibc-linux-mips64el uclibc-linux-mips64r6 uclibc-linux-mips64r6el uclibc-linux-nios2 uclibc-linux-or1k uclibc-linux-powerpc uclibc-linux-powerpcel uclibc-linux-ppc64 uclibc-linux-ppc64el uclibc-linux-riscv64 uclibc-linux-s390 uclibc-linux-s390x uclibc-linux-sh3 uclibc-linux-sh3eb uclibc-linux-sh4 uclibc-linux-sh4eb uclibc-linux-sparc uclibc-linux-sparc64 musl-linux-armhf musl-linux-alpha musl-linux-amd64 musl-linux-arc musl-linux-armeb musl-linux-arm musl-linux-arm64 musl-linux-hppa musl-linux-loong64 musl-linux-i386 musl-linux-ia64 musl-linux-m68k musl-linux-mips musl-linux-mipsel musl-linux-mipsr6 musl-linux-mipsr6el musl-linux-mips64 musl-linux-mips64el musl-linux-mips64r6 musl-linux-mips64r6el musl-linux-nios2 musl-linux-or1k musl-linux-powerpc musl-linux-powerpcel musl-linux-ppc64 musl-linux-ppc64el musl-linux-riscv64 musl-linux-s390 musl-linux-s390x musl-linux-sh3 musl-linux-sh3eb musl-linux-sh4 musl-linux-sh4eb musl-linux-sparc musl-linux-sparc64 armhf armel mipsn32 mipsn32el mipsn32r6 mipsn32r6el mips64 mips64el mips64r6 mips64r6el powerpcspe x32 alpha amd64 arc armeb arm arm64 hppa loong64 i386 ia64 m68k mips mipsel mipsr6 mipsr6el nios2 or1k powerpc powerpcel ppc64 ppc64el riscv64 s390 s390x sh3 sh3eb sh4 sh4eb sparc sparc64 kfreebsd-amd64 kfreebsd-i386 kopensolaris-amd64 kopensolaris-i386 hurd-amd64 hurd-i386 darwin-amd64 darwin-arm darwin-arm64 darwin-i386 darwin-powerpc darwin-ppc64 dragonflybsd-amd64 freebsd-amd64 freebsd-arm freebsd-arm64 freebsd-i386 freebsd-powerpc freebsd-ppc64 netbsd-alpha netbsd-amd64 netbsd-arc netbsd-armeb netbsd-arm netbsd-arm64 netbsd-hppa netbsd-loong64 netbsd-i386 netbsd-ia64 netbsd-m68k netbsd-mips netbsd-mipsel netbsd-mipsr6 netbsd-mipsr6el netbsd-mips64 netbsd-mips64el netbsd-mips64r6 netbsd-mips64r6el netbsd-nios2 netbsd-or1k netbsd-powerpc netbsd-powerpcel netbsd-ppc64 netbsd-ppc64el netbsd-riscv64 netbsd-s390 netbsd-s390x netbsd-sh3 netbsd-sh3eb netbsd-sh4 netbsd-sh4eb netbsd-sparc netbsd-sparc64 openbsd-alpha openbsd-amd64 openbsd-arc openbsd-armeb openbsd-arm openbsd-arm64 openbsd-hppa openbsd-loong64 openbsd-i386 openbsd-ia64 openbsd-m68k openbsd-mips openbsd-mipsel openbsd-mipsr6 openbsd-mipsr6el openbsd-mips64 openbsd-mips64el openbsd-mips64r6 openbsd-mips64r6el openbsd-nios2 openbsd-or1k openbsd-powerpc openbsd-powerpcel openbsd-ppc64 openbsd-ppc64el openbsd-riscv64 openbsd-s390 openbsd-s390x openbsd-sh3 openbsd-sh3eb openbsd-sh4 openbsd-sh4eb openbsd-sparc openbsd-sparc64 aix-powerpc aix-ppc64 solaris-amd64 solaris-i386 solaris-sparc solaris-sparc64 mint-m68k 
+### apt sources
+Types: deb
+URIs: https://mirrors.aliyun.com/ubuntu
+Suites: noble noble-updates noble-backports
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+Types: deb
+URIs: https://mirrors.aliyun.com/ubuntu
+Suites: noble-security
+Components: main universe restricted multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+### apt policy
+Package files:
+ 100 /var/lib/dpkg/status
+     release a=now
+ 500 https://mirrors.aliyun.com/ubuntu noble-security/multiverse amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=multiverse,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-security/restricted amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=restricted,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-security/universe amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=universe,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-security/main amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-security,n=noble,l=Ubuntu,c=main,b=amd64
+     origin mirrors.aliyun.com
+ 100 https://mirrors.aliyun.com/ubuntu noble-backports/multiverse amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-backports,n=noble,l=Ubuntu,c=multiverse,b=amd64
+     origin mirrors.aliyun.com
+ 100 https://mirrors.aliyun.com/ubuntu noble-backports/universe amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-backports,n=noble,l=Ubuntu,c=universe,b=amd64
+     origin mirrors.aliyun.com
+ 100 https://mirrors.aliyun.com/ubuntu noble-backports/main amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-backports,n=noble,l=Ubuntu,c=main,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-updates/multiverse amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=multiverse,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-updates/restricted amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=restricted,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-updates/universe amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=universe,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble-updates/main amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble-updates,n=noble,l=Ubuntu,c=main,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble/multiverse amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=multiverse,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble/restricted amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=restricted,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble/universe amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=universe,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/ubuntu noble/main amd64 Packages
+     release v=24.04,o=Ubuntu,a=noble,n=noble,l=Ubuntu,c=main,b=amd64
+     origin mirrors.aliyun.com
+ 500 https://mirrors.aliyun.com/docker-ce/linux/ubuntu noble/stable amd64 Packages
+     release o=Docker,a=noble,l=Docker CE,c=stable,b=amd64
+     origin mirrors.aliyun.com
+Pinned packages:
+### host build tools
+build-essential      install ok installed 12.10ubuntu1
+dpkg-dev             install ok installed 1.22.6ubuntu6.7
+debhelper            unknown ok not-installed 
+devscripts           not installed
+sbuild               not installed
+pbuilder             not installed
+fakeroot             install ok installed 1.33-1
+make                 install ok installed 4.3-4.1build2
+gcc-13               install ok installed 13.3.0-6ubuntu2~24.04.2
+gcc-14               not installed
+g++-13               install ok installed 13.3.0-6ubuntu2~24.04.2
+g++-14               not installed
+gcc-14-base          install ok installed 14.2.0-4ubuntu2~24.04.2
+libc6-dev            install ok installed 2.39-0ubuntu8.14
+linux-libc-dev       install ok installed 6.8.0-155.155
+python3              install ok installed 3.12.3-0ubuntu2.1
+python3-yaml         install ok installed 6.0.1-2build2
+quilt                not installed
+patch                install ok installed 2.7.6-7ubuntu0.24.04.2
+xz-utils             install ok installed 5.6.1+really5.4.5-1ubuntu0.4
+bzip2                install ok installed 1.0.8-5.1ubuntu0.1
+zstd                 install ok installed 1.5.5+dfsg2-2ubuntu0.1
+file                 install ok installed 1:5.45-3build1
+binutils             install ok installed 2.42-4ubuntu2.12
+### gcc native
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+bash: line 1: gcc-14: command not found
+### apt-mark hold
+### relevant dpkg selections
+binutils-loongarch64-linux-gnu			install
+cpp-13-loongarch64-linux-gnu			install
+cpp-14-loongarch64-linux-gnu			install
+g++-13-loongarch64-linux-gnu			install
+gcc-13-base:amd64				install
+gcc-13-cross-base-ports				install
+gcc-13						install
+gcc-13-loongarch64-linux-gnu-base:amd64		install
+gcc-13-loongarch64-linux-gnu			install
+gcc-13-x86-64-linux-gnu				install
+gcc-14-base:amd64				install
+gcc-14-cross-base-ports				install
+gcc-14-loongarch64-linux-gnu-base:amd64		install
+gcc-14-loongarch64-linux-gnu			install
+libasan8-loong64-cross				install
+libatomic1-loong64-cross			install
+libc6-dev-loong64-cross				install
+libc6-loong64-cross				install
+libgcc-13-dev:amd64				install
+libgcc-13-dev-loong64-cross			install
+libgcc-14-dev-loong64-cross			install
+libgcc-s1-loong64-cross				install
+libgomp1-loong64-cross				install
+libitm1-loong64-cross				install
+liblsan0-loong64-cross				install
+libstdc++-13-dev-loong64-cross			install
+libstdc++6-loong64-cross			install
+libtsan2-loong64-cross				install
+libubsan1-loong64-cross				install
+linux-libc-dev-loong64-cross			install
+qemu-user-static				install

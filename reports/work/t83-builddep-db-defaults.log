@@ -1,0 +1,83 @@
+# T83 build-dependency clean build
+date: 2026-12-28T04:54:31+08:00
+source: db-defaults
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/w3/db-defaults/db-defaults_5.3.21ubuntu2.dsc
+dsc_sha256: a244ee4bf7ba58dee4afe95f2b5dfcdbebd51ce41ea25779193913bb3ec216c6
+outdir: data/processed/m3-t83-builddeps/db-defaults
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp> -a loong64 -B -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting db-defaults in data/processed/m3-t83-builddeps/db-defaults/src
+dpkg-source: info: unpacking db-defaults_5.3.21ubuntu2.tar.xz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+== dpkg-buildpackage -B (no -d) ==
+dpkg-buildpackage: info: source package db-defaults
+dpkg-buildpackage: info: source version 1:5.3.21ubuntu2
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean --buildsystem=none
+   dh_auto_clean -O--buildsystem=none
+   dh_autoreconf_clean -O--buildsystem=none
+   dh_clean -O--buildsystem=none
+ debian/rules build-arch
+dh build-arch --buildsystem=none
+   dh_update_autotools_config -a -O--buildsystem=none
+   dh_autoreconf -a -O--buildsystem=none
+   dh_auto_configure -a -O--buildsystem=none
+   dh_auto_build -a -O--buildsystem=none
+   dh_auto_test -a -O--buildsystem=none
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary-arch
+dh binary-arch --buildsystem=none
+   dh_testroot -a -O--buildsystem=none
+   dh_prep -a -O--buildsystem=none
+   dh_auto_install -a -O--buildsystem=none
+   dh_installdocs -a -O--buildsystem=none
+   dh_installchangelogs -a -O--buildsystem=none
+   dh_installinit -a -O--buildsystem=none
+   dh_installsystemduser -a -O--buildsystem=none
+   dh_perl -a -O--buildsystem=none
+   dh_link -a -O--buildsystem=none
+   dh_strip_nondeterminism -a -O--buildsystem=none
+   dh_compress -a -O--buildsystem=none
+   dh_fixperms -a -O--buildsystem=none
+   dh_missing -a -O--buildsystem=none
+   dh_dwz -a -O--buildsystem=none
+   dh_strip -a -O--buildsystem=none
+   dh_makeshlibs -a -O--buildsystem=none
+   dh_shlibdeps -a -O--buildsystem=none
+   dh_installdeb -a -O--buildsystem=none
+   dh_gencontrol -a -O--buildsystem=none
+   dh_md5sums -a -O--buildsystem=none
+   dh_builddeb -a -O--buildsystem=none
+dpkg-deb: building package 'libdb++-dev' in '../libdb++-dev_5.3.21ubuntu2_loong64.deb'.
+dpkg-deb: building package 'libdb-dev' in '../libdb-dev_5.3.21ubuntu2_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t83-builddep-admin.wuvKBs -O../db-defaults_5.3.21ubuntu2_loong64.buildinfo
+ dpkg-genchanges --build=any -O../db-defaults_5.3.21ubuntu2_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 6672 Dec 28 04:54 data/processed/m3-t83-builddeps/db-defaults/db-defaults_5.3.21ubuntu2_loong64.buildinfo
+-rw-r--r-- 1 root root 1578 Dec 28 04:54 data/processed/m3-t83-builddeps/db-defaults/db-defaults_5.3.21ubuntu2_loong64.changes
+-rw-r--r-- 1 root root 1970 Dec 28 04:54 data/processed/m3-t83-builddeps/db-defaults/libdb++-dev_5.3.21ubuntu2_loong64.deb
+-rw-r--r-- 1 root root 1912 Dec 28 04:54 data/processed/m3-t83-builddeps/db-defaults/libdb-dev_5.3.21ubuntu2_loong64.deb
+
+T83_BUILD_DEP source=db-defaults dsc_version=1:5.3.21ubuntu2 build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0

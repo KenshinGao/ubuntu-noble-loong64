@@ -1,0 +1,68 @@
+T75 commands (third no-`-d` clean batch; standardized -isystem)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74 outputs were not modified.
+
+Selected sources (all T69 merged -B and full satisfied; no local
+debian/rules patch and no patches/<source>/ directory in the T72 audit):
+  libsepol  3.5-2build1
+  libxcrypt 1:4.4.36-4build1
+  libzstd   1.5.5+dfsg2-2ubuntu0.1
+  lz4       1.9.4-1build1.1
+  nettle    3.9.1-2.2build1.1
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  for s in libsepol libxcrypt libzstd lz4 nettle; do
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc debian/control)
+  done
+  # all five rc=0
+
+For each source:
+  bash scripts/test/m3-clean-build-t75-isystem.sh "$s"
+
+What the script does:
+  - fresh dpkg-source --no-check -x <T67b/T62 dsc> \
+      data/processed/m3-t75-clean/<source>/src
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 T69 target packages)
+    passed with --admindir; no canonical sysroot/shlibs writes
+  - full dpkg-checkbuilddeps and arch-only -B checks with
+      -a loong64 -P nocheck,nodoc; both rc=0 for all five
+  - explicit CC=loongarch64-linux-gnu-gcc
+             CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - standardized target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc; -b full binary build)
+  - no host package installs; no canonical target sysroot/shlibs writes
+
+Result logs (all check_rc=0, check_arch_only_rc=0, build_rc=0,
+include_style=isystem, no -I fallback):
+  reports/work/t75-clean-libsepol.log
+  reports/work/t75-clean-libxcrypt.log
+  reports/work/t75-clean-libzstd.log
+  reports/work/t75-clean-lz4.log
+  reports/work/t75-clean-nettle.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t75-clean-builds.py
+  -> reports/work/t75-clean-build-verify.log
+     reports/work/t75-clean-build-results.tsv
+     reports/work/t75-clean-builds-manifest.tsv
+     reports/work/t75-clean-build-summary.json
+
+Outputs under data/processed/m3-t75-clean/<source>/:
+  libsepol:  libsepol2, libsepol-dev, sepol-utils (3)
+  libxcrypt: libcrypt1, libcrypt-dev, libxcrypt-source (3)
+  libzstd:   libzstd1, libzstd-dev, zstd (3)
+  lz4:       liblz4-1, liblz4-dev, liblz4-tool, lz4 (4)
+  nettle:    libhogweed6t64, libnettle8t64, nettle-bin, nettle-dev (4)
+  = 17 clean debs; 6 T62 matches; 11 extras; no adoption.

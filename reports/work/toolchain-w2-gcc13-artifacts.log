@@ -1,0 +1,108 @@
+=== gcc-13 W2 artifacts
+2026-12-26T15:52:56Z
+log: reports/work/toolchain-w2-gcc13-retry3.log (exit 0)
+patches applied: patches/gcc-13/0001-bootstrap-target-libs.patch
+
+data/processed/w2-build/gcc-13/cpp-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/cpp-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/cpp-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/cpp-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/cpp-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/g++-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/g++-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/g++-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/g++-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13-base_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/gcc-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/gcc-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13-locales_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/gcc-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13-plugin-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/gcc-13-source_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/libgccjit-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/libgccjit-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+data/processed/w2-build/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/libstdc++-13-pic_13.3.0-6ubuntu2~24.04.2_loong64.deb
+data/processed/w2-build/gcc-13/libstdc++6-13-dbg_13.3.0-6ubuntu2~24.04.2_loong64.deb
+
+--- sha256
+9a2909388089ac4a5e6d60fc87c1f520496d55e6dbe7080f7af0dc491cd85c89  data/processed/w2-build/gcc-13/cpp-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+74723236c03ce17943c6361759c3b4be6c90fc1d48cec205e1999523df7bd5c4  data/processed/w2-build/gcc-13/cpp-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+1315afef9d0014281f02b101722e2e53b7f53169cea2ce0fc0dad8e2f74d84ba  data/processed/w2-build/gcc-13/cpp-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+dff2144b0909310410d906d9901dc3fb8c9bf67c6c90de5f9bdf9f0decef2bad  data/processed/w2-build/gcc-13/cpp-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+aff02d3d8c7bd3ba64a617b07d900d72d0a7cd0fbef9ba924d918de96bee472b  data/processed/w2-build/gcc-13/cpp-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+9070c743734d391ac122f39d0df167f3a0f7e37205e446d2e3b2d76131edaa68  data/processed/w2-build/gcc-13/g++-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+fb6220e6162578ed5d7c2ff4db49908425eea7b8c93e449065d5180be0d23610  data/processed/w2-build/gcc-13/g++-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+9f96d4d1c4ce307263fabecc49a9935b73c756e6d4a7d9ef2ff9c370450e066d  data/processed/w2-build/gcc-13/g++-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+456229e559a99f52f69666d709948573789322bbb652dfd16b6d41c86f88e849  data/processed/w2-build/gcc-13/g++-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+aa1b59ec6a70b5457bee886adddee039561b7216685c30e8c423dfe613e393fa  data/processed/w2-build/gcc-13/gcc-13_13.3.0-6ubuntu2~24.04.2_loong64.deb
+e3f910e0386b9c17d8d58c8c1fe7f649f444e7d0df409fd72b09d6ddb509fe5b  data/processed/w2-build/gcc-13/gcc-13-base_13.3.0-6ubuntu2~24.04.2_loong64.deb
+3f31f8fb45ff7f217316262afbf33016cafd838dc908bba857215de581d5a5a8  data/processed/w2-build/gcc-13/gcc-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+53a6401cde843a73d3fbb856d1aafd1f48302f2fb555dd00e8603193a1721b20  data/processed/w2-build/gcc-13/gcc-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb
+1ede4f5a80117dad1a1d321192ee17a9c0f1a7d62b848aab6fe589e5a65a2eb2  data/processed/w2-build/gcc-13/gcc-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb
+95bbf62a1bd1cb6235a73e453fa2a238a70f8a453ebf5d63203ea663a4027d84  data/processed/w2-build/gcc-13/gcc-13-locales_13.3.0-6ubuntu2~24.04.2_all.deb
+e5b1ca35e893a1b2f62b6d644618a4fd8f8e0e573969697782ea8c83bfabe9ee  data/processed/w2-build/gcc-13/gcc-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb
+1f17c69b6c60713528e13e9c3889a07ef81646393620ff9554ed0370b610317f  data/processed/w2-build/gcc-13/gcc-13-plugin-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+5aa93c2b5f6bde018da52a95233b3bb9ac34352da91d4e4ef67e986f04badc68  data/processed/w2-build/gcc-13/gcc-13-source_13.3.0-6ubuntu2~24.04.2_all.deb
+cb9fda64f18aeefd86e1305dd58b0664e215719114c59cb04acbef65d52665b0  data/processed/w2-build/gcc-13/libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+d58612e1a90ffe8ef688f05eaf46f7e296bbc14dc65c50d5a11b909e85dddbc5  data/processed/w2-build/gcc-13/libgccjit-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+4033d99ecec7cf5ad069c054c48f93f905308a75f21ae24a9f3acc94cdd9f28b  data/processed/w2-build/gcc-13/libgccjit-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb
+31ee8cddaf82a0483173e60cee1ed7bc23cf2cbce520a48b5eb569df8a5ef855  data/processed/w2-build/gcc-13/libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb
+4a97b97685a3f5d535326eff75714307a310b94a4ec4b6d5d7711be17e2c9b86  data/processed/w2-build/gcc-13/libstdc++-13-pic_13.3.0-6ubuntu2~24.04.2_loong64.deb
+70404998d2625b36cbc9a9e673d049a7251316b13ecebc96920456fa06f0d9c2  data/processed/w2-build/gcc-13/libstdc++6-13-dbg_13.3.0-6ubuntu2~24.04.2_loong64.deb
+
+--- package metadata
+cpp-13_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: cpp-13 Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+cpp-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb: Package: cpp-13-doc Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+cpp-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb: Package: cpp-13-for-build Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+cpp-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: cpp-13-for-host Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+cpp-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: cpp-13-loongarch64-linux-gnu Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+g++-13_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: g++-13 Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+g++-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb: Package: g++-13-for-build Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+g++-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: g++-13-for-host Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+g++-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: g++-13-loongarch64-linux-gnu Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: gcc-13 Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13-base_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: gcc-13-base Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb: Package: gcc-13-doc Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+gcc-13-for-build_13.3.0-6ubuntu2~24.04.2_all.deb: Package: gcc-13-for-build Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+gcc-13-for-host_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: gcc-13-for-host Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13-locales_13.3.0-6ubuntu2~24.04.2_all.deb: Package: gcc-13-locales Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+gcc-13-loongarch64-linux-gnu_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: gcc-13-loongarch64-linux-gnu Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13-plugin-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: gcc-13-plugin-dev Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+gcc-13-source_13.3.0-6ubuntu2~24.04.2_all.deb: Package: gcc-13-source Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+libgcc-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: libgcc-13-dev Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+libgccjit-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: libgccjit-13-dev Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+libgccjit-13-doc_13.3.0-6ubuntu2~24.04.2_all.deb: Package: libgccjit-13-doc Version: 13.3.0-6ubuntu2~24.04.2 Architecture: all 
+libstdc++-13-dev_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: libstdc++-13-dev Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+libstdc++-13-pic_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: libstdc++-13-pic Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+libstdc++6-13-dbg_13.3.0-6ubuntu2~24.04.2_loong64.deb: Package: libstdc++6-13-dbg Version: 13.3.0-6ubuntu2~24.04.2 Architecture: loong64 
+
+--- changes
+Format: 1.8
+Date: Wed, 09 Dec 2026 08:00:43 -0500
+Source: gcc-13
+Binary: cpp-13 cpp-13-doc cpp-13-for-build cpp-13-for-host cpp-13-loongarch64-linux-gnu g++-13 g++-13-for-build g++-13-for-host g++-13-loongarch64-linux-gnu gcc-13 gcc-13-base gcc-13-doc gcc-13-for-build gcc-13-for-host gcc-13-locales gcc-13-loongarch64-linux-gnu gcc-13-plugin-dev gcc-13-source libgcc-13-dev libgccjit-13-dev libgccjit-13-doc libstdc++-13-dev libstdc++-13-pic libstdc++6-13-dbg
+Built-For-Profiles: noudeb nocheck nodoc
+Architecture: all loong64
+Version: 13.3.0-6ubuntu2~24.04.2
+Distribution: noble-security
+Urgency: medium
+Maintainer: Ubuntu Core developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Changed-By: Marc Deslauriers <marc.deslauriers@ubuntu.com>
+Description:
+ cpp-13     - GNU C preprocessor
+ cpp-13-doc - Documentation for the GNU C preprocessor (cpp)
+ cpp-13-for-build - GNU C preprocessor for the build architecture
+ cpp-13-for-host - GNU C preprocessor for the host architecture
+ cpp-13-loongarch64-linux-gnu - GNU C preprocessor for loongarch64-linux-gnu
+ g++-13     - GNU C++ compiler
+ g++-13-for-build - GNU C++ compiler for the build architecture
+ g++-13-for-host - GNU C++ compiler for the host architecture
+ g++-13-loongarch64-linux-gnu - GNU C++ compiler for loongarch64-linux-gnu architecture
+ gcc-13     - GNU C compiler
+ gcc-13-base - GCC, the GNU Compiler Collection (base package)
+ gcc-13-doc - Documentation for the GNU compilers (gcc, gobjc, g++)
+ gcc-13-for-build - GNU C compiler for the build architecture

@@ -1,0 +1,573 @@
+# M4a GRUB loongarch64-efi QEMU/UEFI smoke test
+date: 2026-12-27T17:25:07+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+firmware: /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/tools/edk2-fw/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd
+esp: /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/artifacts/esp-monolithic.img
+timeout: 120s
+
+572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd  /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/tools/edk2-fw/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd
+4c14b05ad84f0ebf7407630d66277b0978de5fc8b8ebb2ae251f610c87f29770  /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/artifacts/esp-monolithic.img
+InitializeExceptions,IrqEnabled = 0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03041001 I0
+PROGRESS CODE: V03051005 I0
+PROGRESS CODE: V02010000 I0
+PROGRESS CODE: V02011000 I0
+PROGRESS CODE: V02011001 I0
+PROGRESS CODE: V02010004 I0
+PROGRESS CODE: V02010004 I0
+[2J[01;01H[=3h[2J[01;01HPROGRESS CODE: V01040001 I0
+PROGRESS CODE: V02010000 I0
+PROGRESS CODE: V03051007 I0
+PROGRESS CODE: V03051001 I0
+PROGRESS CODE: V03058000 I0
+BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x1,0x0)
+PROGRESS CODE: V03058001 I0
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;30HGNU GRUB  version 2.12
+
+[04;02H/----------------------------------------------------------------------------\[05;02H|[05;79H|[06;02H|[06;79H|[07;02H|[07;79H|[08;02H|[08;79H|[09;02H|[09;79H|[10;02H|[10;79H|[11;02H|[11;79H|[12;02H|[12;79H|[13;02H|[13;79H|[14;02H|[14;79H|[15;02H|[15;79H|[16;02H|[16;79H|[17;02H|[17;79H|[18;02H\----------------------------------------------------------------------------/[19;02H[20;02H     Use the ^ and v keys to select which entry is highlighted.
+      Press enter to boot the selected OS, `e' to edit the commands
+      before booting or `c' for a command-line.                           [05;80H [0m[30m[47m[05;03H*Noble Loong64 M4 GRUB test (6.8 vmlinuz.efi + W3 initramfs)                [0m[37m[40m[05;78H[06;03H                                                                            [06;78H[07;03H                                                                            [07;78H[08;03H                                                                            [08;78H[09;03H                                                                            [09;78H[10;03H                                                                            [10;78H[11;03H                                                                            [11;78H[12;03H                                                                            [12;78H[13;03H                                                                            [13;78H[14;03H                                                                            [14;78H[15;03H                                                                            [15;78H[16;03H                                                                            [16;78H[17;03H                                                                            [17;78H[17;80H [05;78H[23;01H   The highlighted entry will be executed automatically in 3s.                 [05;78H[23;01H   The highlighted entry will be executed automatically in 2s.                 [05;78H[23;01H   The highlighted entry will be executed automatically in 1s.                 [05;78H[23;01H   The highlighted entry will be executed automatically in 0s.                 [05;78H[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Noble Loong64 M4 GRUB test (6.8 vmlinuz.efi + W3 initramfs)'
+
+M4_GRUB_MENU_START
+M4_GRUB_ROOT_SET
+M4_GRUB_LINUX_OK
+M4_GRUB_INITRD_OK
+M4_GRUB_BOOTING
+EFI stub: Decompressing Linux Kernel...
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: Exiting boot services
+PROGRESS CODE: V03101019 I0
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v2.7 by Debian distribution of EDK II
+[    0.000000] efi: SMBIOS=0xf1c0000 SMBIOS 3.0=0xdb50000 MEMATTR=0xe39f018 ACPI=0xdf2f000 ACPI 2.0=0xdf2f014 INITRD=0xdf21e98 MEMRESERVE=0xdf21d18 MEMMAP=0xdf24018 
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x000000000DF2F014 000024 (v02 BOCHS )
+[    0.000000] ACPI: XSDT 0x000000000DF2E0E8 00004C (v01 BOCHS  BXPC     00000001      01000013)
+[    0.000000] ACPI: FACP 0x000000000DF2C000 00010C (v05 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x000000000DF2D000 000C30 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: APIC 0x000000000DF2B000 00006C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: PPTT 0x000000000DF2A000 00004C (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SRAT 0x000000000DF29000 000090 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: MCFG 0x000000000DF28000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] OF: fdt: No valid device tree found, continuing without
+[    0.000000] SRAT: PXM 0 -> CPU 0x00 -> Node 0
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0x0fffffff]
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x80000000-0xefffffff]
+[    0.000000] Node0: mem_type:4, mem_start:0x0, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x0, end_pfn:0x0, num_physpages:0x0
+[    0.000000] Node0: mem_type:7, mem_start:0x1000, mem_size:0xf000 Bytes
+[    0.000000]        start_pfn:0x0, end_pfn:0x4, num_physpages:0x3
+[    0.000000] Node0: mem_type:4, mem_start:0x10000, mem_size:0xa0000 Bytes
+[    0.000000]        start_pfn:0x4, end_pfn:0x2c, num_physpages:0x2b
+[    0.000000] Node0: mem_type:7, mem_start:0xb0000, mem_size:0x150000 Bytes
+[    0.000000]        start_pfn:0x2c, end_pfn:0x80, num_physpages:0x7f
+[    0.000000] Node0: mem_type:2, mem_start:0x200000, mem_size:0x1c30000 Bytes
+[    0.000000]        start_pfn:0x80, end_pfn:0x78c, num_physpages:0x78b
+[    0.000000] Node0: mem_type:7, mem_start:0x1e30000, mem_size:0x78b0000 Bytes
+[    0.000000]        start_pfn:0x78c, end_pfn:0x25b8, num_physpages:0x25b7
+[    0.000000] Node0: mem_type:2, mem_start:0x96e0000, mem_size:0x1a90000 Bytes
+[    0.000000]        start_pfn:0x25b8, end_pfn:0x2c5c, num_physpages:0x2c5b
+[    0.000000] Node0: mem_type:7, mem_start:0xb170000, mem_size:0x4000 Bytes
+[    0.000000]        start_pfn:0x2c5c, end_pfn:0x2c5d, num_physpages:0x2c5c
+[    0.000000] Node0: mem_type:1, mem_start:0xb174000, mem_size:0xc02000 Bytes
+[    0.000000]        start_pfn:0x2c5d, end_pfn:0x2f5d, num_physpages:0x2f5c
+[    0.000000] Node0: mem_type:2, mem_start:0xbd76000, mem_size:0xbc2000 Bytes
+[    0.000000]        start_pfn:0x2f5d, end_pfn:0x324e, num_physpages:0x324c
+[    0.000000] Node0: mem_type:1, mem_start:0xc938000, mem_size:0x34b000 Bytes
+[    0.000000]        start_pfn:0x324e, end_pfn:0x3320, num_physpages:0x331e
+[    0.000000] Node0: mem_type:7, mem_start:0xcc83000, mem_size:0x34c000 Bytes
+[    0.000000]        start_pfn:0x3320, end_pfn:0x33f3, num_physpages:0x33f1
+[    0.000000] Node0: mem_type:4, mem_start:0xcfcf000, mem_size:0x481000 Bytes
+[    0.000000]        start_pfn:0x33f3, end_pfn:0x3514, num_physpages:0x3511
+[    0.000000] Node0: mem_type:7, mem_start:0xd460000, mem_size:0x20000 Bytes
+[    0.000000]        start_pfn:0x3518, end_pfn:0x3520, num_physpages:0x3519
+[    0.000000] Node0: mem_type:3, mem_start:0xd480000, mem_size:0x4e0000 Bytes
+[    0.000000]        start_pfn:0x3520, end_pfn:0x3658, num_physpages:0x3651
+[    0.000000] Resvd: mem_type:6, mem_start:0xd960000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xd9b0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xda00000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xda50000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdaa0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdaf0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdb40000, mem_size:0x30000 Bytes
+[    0.000000] Node0: mem_type:3, mem_start:0xdb70000, mem_size:0x60000 Bytes
+[    0.000000]        start_pfn:0x36dc, end_pfn:0x36f4, num_physpages:0x3669
+[    0.000000] Resvd: mem_type:6, mem_start:0xdbd0000, mem_size:0xc0000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdc90000, mem_size:0x60000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xdcf0000, mem_size:0x8000 Bytes
+[    0.000000]        start_pfn:0x373c, end_pfn:0x373e, num_physpages:0x366b
+[    0.000000] Node0: mem_type:3, mem_start:0xdcf8000, mem_size:0x98000 Bytes
+[    0.000000]        start_pfn:0x373e, end_pfn:0x3764, num_physpages:0x3691
+[    0.000000] Resvd: mem_type:6, mem_start:0xdd90000, mem_size:0xa0000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xde30000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xde80000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xded0000, mem_size:0x50000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xdf20000, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c8, num_physpages:0x3691
+[    0.000000] Node0: mem_type:2, mem_start:0xdf21000, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c8, num_physpages:0x3691
+[    0.000000] Node0: mem_type:7, mem_start:0xdf22000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c9, num_physpages:0x3691
+[    0.000000] Node0: mem_type:9, mem_start:0xdf24000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c9, end_pfn:0x37c9, num_physpages:0x3691
+[    0.000000] Resvd: mem_type:9, mem_start:0xdf24000, mem_size:0x2000 Bytes
+[    0.000000] Node0: mem_type:2, mem_start:0xdf26000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c9, end_pfn:0x37ca, num_physpages:0x3691
+[    0.000000] Node0: mem_type:9, mem_start:0xdf28000, mem_size:0x8000 Bytes
+[    0.000000]        start_pfn:0x37ca, end_pfn:0x37cc, num_physpages:0x3693
+[    0.000000] Resvd: mem_type:9, mem_start:0xdf28000, mem_size:0x8000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdf30000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdf80000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdfd0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xe020000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xe070000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xe0c0000, mem_size:0x50000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xe110000, mem_size:0x14c000 Bytes
+[    0.000000]        start_pfn:0x3844, end_pfn:0x3897, num_physpages:0x36e6
+[    0.000000] Node0: mem_type:4, mem_start:0xe25c000, mem_size:0x144000 Bytes
+[    0.000000]        start_pfn:0x3897, end_pfn:0x38e8, num_physpages:0x3737
+[    0.000000] Node0: mem_type:7, mem_start:0xe3a0000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x38e8, end_pfn:0x38e8, num_physpages:0x3737
+[    0.000000] Node0: mem_type:4, mem_start:0xe3a2000, mem_size:0xc6e000 Bytes
+[    0.000000]        start_pfn:0x38e8, end_pfn:0x3c04, num_physpages:0x3a52
+[    0.000000] Node0: mem_type:3, mem_start:0xf010000, mem_size:0x180000 Bytes
+[    0.000000]        start_pfn:0x3c04, end_pfn:0x3c64, num_physpages:0x3ab2
+[    0.000000] Resvd: mem_type:5, mem_start:0xf190000, mem_size:0x30000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xf1c0000, mem_size:0x20000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xf1e0000, mem_size:0x24000 Bytes
+[    0.000000]        start_pfn:0x3c78, end_pfn:0x3c81, num_physpages:0x3abb
+[    0.000000] Node0: mem_type:4, mem_start:0xf204000, mem_size:0x21000 Bytes
+[    0.000000]        start_pfn:0x3c81, end_pfn:0x3c89, num_physpages:0x3ac3
+[    0.000000] Node0: mem_type:3, mem_start:0xf225000, mem_size:0x3c000 Bytes
+[    0.000000]        start_pfn:0x3c89, end_pfn:0x3c98, num_physpages:0x3ad2
+[    0.000000] Node0: mem_type:4, mem_start:0xf261000, mem_size:0xc5d000 Bytes
+[    0.000000]        start_pfn:0x3c98, end_pfn:0x3faf, num_physpages:0x3de9
+[    0.000000] Node0: mem_type:7, mem_start:0xfebe000, mem_size:0x10000 Bytes
+[    0.000000]        start_pfn:0x3faf, end_pfn:0x3fb3, num_physpages:0x3ded
+[    0.000000] Node0: mem_type:3, mem_start:0xfece000, mem_size:0x29000 Bytes
+[    0.000000]        start_pfn:0x3fb3, end_pfn:0x3fbd, num_physpages:0x3df7
+[    0.000000] Node0: mem_type:4, mem_start:0xfef7000, mem_size:0x109000 Bytes
+[    0.000000]        start_pfn:0x3fbd, end_pfn:0x4000, num_physpages:0x3e39
+[    0.000000] Node0: mem_type:7, mem_start:0x80000000, mem_size:0x6dc00000 Bytes
+[    0.000000]        start_pfn:0x20000, end_pfn:0x3b700, num_physpages:0x1f539
+[    0.000000] Node0: mem_type:1, mem_start:0xedc00000, mem_size:0x2400000 Bytes
+[    0.000000]        start_pfn:0x3b700, end_pfn:0x3c000, num_physpages:0x1fe39
+[    0.000000] Resvd: mem_type:11, mem_start:0x100d0000, mem_size:0x1000 Bytes
+[    0.000000] Resvd: mem_type:11, mem_start:0x100e0000, mem_size:0x1000 Bytes
+[    0.000000] Resvd: mem_type:11, mem_start:0x1d000000, mem_size:0x1000000 Bytes
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x3c000
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU QEMU Virtual Machine, BIOS 2025.02-8+deb13u1 11/08/2025
+[    0.000000] CpuClock = 2000000000
+[    0.000000] The BIOS Version: 2025.02-8+deb13u1
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000004790000-0x0000000008790000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x041f8000-0x041fbfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000d44ffff]
+[    0.000000]   node   0: [mem 0x000000000d460000-0x000000000d95ffff]
+[    0.000000]   node   0: [mem 0x000000000db70000-0x000000000dbcffff]
+[    0.000000]   node   0: [mem 0x000000000dcf0000-0x000000000dd8ffff]
+[    0.000000]   node   0: [mem 0x000000000df20000-0x000000000df2ffff]
+[    0.000000]   node   0: [mem 0x000000000e110000-0x000000000f18ffff]
+[    0.000000]   node   0: [mem 0x000000000f1e0000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000efffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] On node 0, zone DMA32: 4 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 132 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 72 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 100 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 120 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 20 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: BOOT_IMAGE=/vmlinuz.efi console=ttyS0,115200 earlycon rdinit=/init panic=-1
+[    0.000000] Dentry cache hash table entries: 262144 (order: 7, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130113
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1929376K/2089984K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 160608K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000076] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000121] Constant clock source device register
+[    0.003395] Console: colour dummy device 80x25
+[    0.008582] ACPI: Core revision 20230628
+[    0.011946] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.012299] pid_max: default: 32768 minimum: 301
+[    0.013222] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.013464] Yama: becoming mindful.
+[    0.015166] VFS: Disk quotas dquot_6.6.0
+[    0.015325] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.015730] Mount-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.015775] Mountpoint-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.052753] rcu: Hierarchical SRCU implementation.
+[    0.052816] rcu: 	Max phase no-delay instances is 1000.
+[    0.054861] smp: Bringing up secondary CPUs ...
+[    0.055503] smp: Brought up 1 node, 1 CPU
+[    0.070951] devtmpfs: initialized
+[    0.080102] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.080289] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.082580] pinctrl core: initialized pinctrl subsystem
+[    0.088963] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.092223] audit: initializing netlink subsys (disabled)
+[    0.096119] audit: type=2000 audit(0.092:1): state=initialized audit_enabled=0 res=1
+[    0.098132] thermal_sys: Registered thermal governor 'step_wise'
+[    0.099576] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.105839] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.105876] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.293016] raid6: lasx     gen()  4224 MB/s
+[    0.361006] raid6: lsx      gen()  3186 MB/s
+[    0.429287] raid6: int64x8  gen()   947 MB/s
+[    0.497466] raid6: int64x4  gen()  2329 MB/s
+[    0.565693] raid6: int64x2  gen()  2462 MB/s
+[    0.633933] raid6: int64x1  gen()  1979 MB/s
+[    0.634006] raid6: using algorithm lasx gen() 4224 MB/s
+[    0.702377] raid6: .... xor() 2430 MB/s, rmw enabled
+[    0.702467] raid6: using lasx recovery algorithm
+[    0.704484] ACPI: Added _OSI(Module Device)
+[    0.704512] ACPI: Added _OSI(Processor Device)
+[    0.704518] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.714054] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.719698] ACPI: Interpreter enabled
+[    0.721800] ACPI: PM: (supports S0 S5)
+[    0.721875] ACPI: Using LPIC for interrupt routing
+[    0.722284] ACPI: MCFG table detected, 1 entries
+[    0.737662] ACPI: PCI: Interrupt link L000 configured for IRQ 80
+[    0.737757] ACPI: PCI: Interrupt link L001 configured for IRQ 81
+[    0.737800] ACPI: PCI: Interrupt link L002 configured for IRQ 82
+[    0.737839] ACPI: PCI: Interrupt link L003 configured for IRQ 83
+[    0.738156] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-7f])
+[    0.739441] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig Segments MSI HPX-Type3]
+[    0.739574] acpi PNP0A08:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.743743] acpi PNP0A08:00: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    0.745012] ACPI: Remapped I/O 0x0000000018004000 to [io  0x0000-0xbfff window]
+[    0.747303] PCI host bridge to bus 0000:00
+[    0.747434] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff window]
+[    0.747461] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff window]
+[    0.747546] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    0.749038] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.752270] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.752830] pci 0000:00:01.0: BAR 0 [io  0x4000-0x407f]
+[    0.752884] pci 0000:00:01.0: BAR 1 [mem 0x40004000-0x40004fff]
+[    0.752930] pci 0000:00:01.0: BAR 4 [mem 0x40000000-0x40003fff 64bit pref]
+[    0.757137] pci 0000:00:01.0: BAR 4 [mem 0x40000000-0x40003fff 64bit pref]: assigned
+[    0.757426] pci 0000:00:01.0: BAR 1 [mem 0x40004000-0x40004fff]: assigned
+[    0.757452] pci 0000:00:01.0: BAR 0 [io  0x4000-0x407f]: assigned
+[    0.760596] iommu: Default domain type: Translated
+[    0.760659] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.761862] SCSI subsystem initialized
+[    0.763748] ACPI: bus type USB registered
+[    0.764155] usbcore: registered new interface driver usbfs
+[    0.764431] usbcore: registered new interface driver hub
+[    0.764709] usbcore: registered new device driver usb
+[    0.765222] pps_core: LinuxPPS API ver. 1 registered
+[    0.765235] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.765283] PTP clock support registered
+[    0.767101] efivars: Registered efivars operations
+[    0.769055] Advanced Linux Sound Architecture Driver Initialized.
+[    0.781808] vgaarb: loaded
+[    0.783114] clocksource: Switched to clocksource Constant
+[    0.785875] netfs: FS-Cache loaded
+[    0.787861] pnp: PnP ACPI init
+[    0.807284] system 00:01: [mem 0x20000000-0x27ffffff window] could not be reserved
+[    0.808534] pnp: PnP ACPI: found 2 devices
+[    0.824869] NET: Registered PF_INET protocol family
+[    0.827653] IP idents hash table entries: 32768 (order: 4, 262144 bytes, linear)
+[    0.833471] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.833570] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.833622] TCP established hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.833855] TCP bind hash table entries: 16384 (order: 5, 524288 bytes, linear)
+[    0.834450] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.836990] MPTCP token hash table entries: 2048 (order: 2, 49152 bytes, linear)
+[    0.837296] UDP hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.837526] UDP-Lite hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.839071] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.841565] RPC: Registered named UNIX socket transport module.
+[    0.841629] RPC: Registered udp transport module.
+[    0.841646] RPC: Registered tcp transport module.
+[    0.841653] RPC: Registered tcp-with-tls transport module.
+[    0.841660] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.841721] NET: Registered PF_XDP protocol family
+[    0.841937] PCI: CLS 0 bytes, default 64
+[    0.845555] Trying to unpack rootfs image as initramfs...
+[    0.847158] ACPI: bus type thunderbolt registered
+[    0.849857] Initialise system trusted keyrings
+[    0.856674] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    0.856887] zbud: loaded
+[    0.860100] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.863629] NFS: Registering the id_resolver key type
+[    0.864033] Key type id_resolver registered
+[    0.864067] Key type id_legacy registered
+[    0.864369] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.864597] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.871595] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.875996] 9p: Installing v9fs 9p2000 file system support
+[    0.877472] xor: measuring software checksum speed
+[    0.878721]    8regs           :  2852 MB/sec
+[    0.887034]    8regs_prefetch  :  2239 MB/sec
+[    0.888165]    32regs          :  3083 MB/sec
+[    0.889368]    32regs_prefetch :  2780 MB/sec
+[    0.890340]    lsx             :  3444 MB/sec
+[    0.894981]    lasx            :  2440 MB/sec
+[    0.895055] xor: using function: lsx (3444 MB/sec)
+[    0.895101] Key type asymmetric registered
+[    0.895137] Asymmetric key parser 'x509' registered
+[    1.901234] Freeing initrd memory: 27136K
+[    1.921315] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    1.922068] io scheduler mq-deadline registered
+[    1.922117] io scheduler kyber registered
+[    1.922259] io scheduler bfq registered
+[    1.930331] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    1.936236] input: Power Button as /devices/LNXSYSTM:00/PNP0C0C:00/input/input0
+[    1.936996] ACPI: button: Power Button [PWRB]
+[    1.941106] ACPI: \L001: Enabled at IRQ 81
+[    1.942012] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
+[    1.949965] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    1.974505] 00:00: ttyS0 at MMIO 0x1fe001e0 (irq = 20, base_baud = 115200) is a 16550A
+[    1.975949] printk: legacy console [ttyS0] enabled
+[    2.064908] brd: module loaded
+[    2.079968] loop: module loaded
+[    2.081127] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    2.088227] virtio_blk virtio0: [vda] 131072 512-byte logical blocks (67.1 MB/64.0 MiB)
+[    2.101226]  vda: vda1
+[    2.101458] vda: p1 size 132048 extends beyond EOD, truncated
+[    2.104505] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    2.105137] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    2.105498] megasas: 07.727.03.00-rc1
+[    2.106057] mpt3sas version 43.100.00.00 loaded
+[    2.111332] ACPI: bus type drm_connector registered
+[    2.116841] e1000: Intel(R) PRO/1000 Network Driver
+[    2.117073] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.117350] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.117501] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.117761] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.117923] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.118161] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    2.118342] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    2.123709] i8042: PNP: No PS/2 controller found.
+[    2.125265] mousedev: PS/2 mouse device common for all mice
+[    2.130995] rtc-efi rtc-efi.0: registered as rtc0
+[    2.131840] rtc-efi rtc-efi.0: setting system clock to 2026-12-27T09:25:20 UTC (1798363520)
+[    2.132615] i2c_dev: i2c /dev entries driver
+[    2.134038] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    2.134973] hid: raw HID events driver (C) Jiri Kosina
+[    2.135733] usbcore: registered new interface driver usbhid
+[    2.135953] usbhid: USB HID core driver
+[    2.139645] Initializing XFRM netlink socket
+[    2.140378] NET: Registered PF_INET6 protocol family
+[    2.149070] Segment Routing with IPv6
+[    2.149532] In-situ OAM (IOAM) with IPv6
+[    2.150676] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.153599] NET: Registered PF_PACKET protocol family
+[    2.153992] NET: Registered PF_KEY protocol family
+[    2.156351] NET: Registered PF_RDS protocol family
+[    2.157111] 9pnet: Installing 9P2000 support
+[    2.157572] Key type dns_resolver registered
+[    2.175396] registered taskstats version 1
+[    2.176887] Loading compiled-in X.509 certificates
+[    2.336284] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    2.354443] Btrfs loaded, zoned=yes, fsverity=no
+[    2.578065] clk: Disabling unused clocks
+[    2.578482] ALSA device list:
+[    2.578601]   No soundcards found.
+[    2.610705] Freeing unused kernel image (initmem) memory: 576K
+[    2.611098] This architecture does not have kernel memory protection.
+[    2.611403] Run /init as init process
+W3_INIT_START
+W3_INIT_UID=0
+w3-init: $ /bin/uname -a
+Linux (none) 6.8.12 #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 loongarch64 loongarch64 loongarch64 GNU/Linux
+w3-init: rc=0 for: /bin/uname -a
+w3-init: $ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+w3-init: rc=0 for: cat /etc/os-release
+w3-init: $ /bin/sh -c 'echo W3_SHELL_OK; echo hello from W3 rootfs > /tmp/hello; cat /tmp/hello'
+W3_SHELL_OK
+hello from W3 rootfs
+w3-init: rc=0 for: /bin/sh -c 'echo W3_SHELL_OK; echo hello from W3 rootfs > /tmp/hello; cat /tmp/hello'
+w3-init: $ ls -l / /usr/bin/dash
+-rwxr-xr-x  1 root root 134888 Mar 31  2024 /usr/bin/dash
+
+/:
+total 592
+lrwxrwxrwx  1 root root      7 Apr 22  2024 bin -> usr/bin
+drwxr-xr-x  2 root root     40 Apr 22  2024 boot
+drwxr-xr-x  7 root root   3520 Dec 27 09:25 dev
+drwxr-xr-x 12 root root    720 Dec 26 17:55 etc
+drwxr-xr-x  2 root root     40 Apr 22  2024 home
+-rwxr-xr-x  1 root root 606112 Dec 26 17:55 init
+lrwxrwxrwx  1 root root      7 Apr 22  2024 lib -> usr/lib
+lrwxrwxrwx  1 root root      9 Apr 22  2024 lib64 -> usr/lib64
+drwxr-xr-x  2 root root     40 Dec 26 17:55 media
+drwxr-xr-x  2 root root     40 Dec 26 17:55 mnt
+dr-xr-xr-x 68 root root      0 Dec 27 09:25 proc
+drwx------  2 root root     40 Apr 22  2024 root
+drwxr-xr-x  2 root root     40 Apr 22  2024 run
+lrwxrwxrwx  1 root root      8 Apr 22  2024 sbin -> usr/sbin
+drwxr-xr-x  2 root root     40 Dec 26 17:55 srv
+dr-xr-xr-x 12 root root      0 Dec 27 09:25 sys
+drwxrwxrwt  2 root root     60 Dec 27 09:25 tmp
+drwxr-xr-x 11 root root    220 Oct 21 20:56 usr
+drwxr-xr-x 11 root root    220 Dec 21 15:51 var
+w3-init: rc=0 for: ls -l / /usr/bin/dash
+w3-init: gcc-13 not present in this rootfs
+W3_INIT_DONE
+[    3.009311] ACPI: PM: Preparing to enter system sleep state S5
+[    3.010188] reboot: Power down
+M4_GRUB_MENU_START_FOUND=yes
+M4_GRUB_ROOT_SET_FOUND=yes
+M4_GRUB_LINUX_OK_FOUND=yes
+M4_GRUB_INITRD_OK_FOUND=yes
+M4_GRUB_BOOTING_FOUND=yes
+W3_INIT_START_FOUND=yes
+W3_SHELL_OK_FOUND=yes
+W3_INIT_DONE_FOUND=yes
+GRUB_2_12_BANNER_FOUND=yes
+EFI_STUB_LOADFILE2_INITRD_FOUND=yes
+qemu_rc=0
+M4_GRUB_QEMU_OK

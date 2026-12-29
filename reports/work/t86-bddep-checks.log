@@ -1,0 +1,7 @@
+T86 Build-Depends checks with host+T69+T83+T86 temp admin
+cryptsetup full rc=0
+cryptsetup arch rc=0
+dpkg full rc=0
+dpkg arch rc=0
+libcap-ng full rc=0
+libcap-ng arch rc=0

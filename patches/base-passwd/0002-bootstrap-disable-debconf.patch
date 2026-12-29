@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -8,6 +8,7 @@ export DEB_CFLAGS_MAINT_APPEND := -Wall
+ 
+ confflags =
+ 
++confflags += --disable-debconf
+ confflags += --disable-selinux
+ 
+ ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)

@@ -1,0 +1,16 @@
+# M4 QEMU run tag=target timeout=240s
+# date: 2026-12-27T17:42:38+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=240s
+# date: 2026-12-27T17:49:34+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=240s
+# date: 2026-12-27T17:57:27+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=300s
+# date: 2026-12-27T18:17:34+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio

@@ -1,0 +1,7 @@
+3ac551ee124ef8f342e6338848fd45969fc0a42e293fd5b15396e2b35cb6f470  ubuntu-24.04-live-server-loong64.iso
+defa5591c2f79d499c564b9461ae42bf8e50b3babf97416fc86db821c45b779b  ubuntu-24.04-live-server-loong64.esp.img
+00b2aa320bc00545c09244acfb47149133b0711f547b4d1e91e597f9bab0cacf  ubuntu-24.04-live-server-loong64.initrd
+923a42f680d9d80e7b4872f031f5747a1dc9400034d3a71c1319b3d801bbfef7  ubuntu-24.04-live-server-loong64-target-esp.img
+2bfdddf1889c406f11e6fe6b0bec2380964b1e69179ceed27678e5bfa0ad8360  test/ubuntu-autoinstall-flag.img
+78c8a927f75362ad02571dbb57434b81597fdc4c3be31956163882e6ea087582  scripts/test/m4c-release-qemu.sh
+9984779e662c2009f2740ed2e85f586e4c6ac6de7dea63986a09e74c76af2443  QEMU_EFI.fd

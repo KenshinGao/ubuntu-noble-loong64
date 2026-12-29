@@ -1,0 +1,159 @@
+# T90 native arch-independent clean build (-A, no -d)
+date: 2026-12-28T06:16:29+08:00
+source: tzdata
+source_version: 2026f-0ubuntu0.24.04.1
+dsc: data/raw/w3/tzdata/tzdata_2026f-0ubuntu0.24.04.1.dsc
+dsc_sha256: c35cb877198b7f9af1e225ff158dfda2af1e3b52b188c468126ebc73008d40da
+outdir: data/processed/m3-t90-clean/tzdata
+build_mode: -A native host (no -a loong64)
+profiles: nocheck nodoc
+T90_pythonpath: data/processed/m3-t90-pythonpath/usr/lib/python3/dist-packages
+T90_helper_debs: data/raw/t90-bins/noble/universe/binary-amd64
+command: dpkg-buildpackage --admindir=<host+T69+T83+T86+T88+T90helpers> -A -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T90helpers=yes
+
+== host/indep tool checks ==
+python3=Python 3.12.3
+perl=Thisisperl5,version38,subversion2(v5.38.2)builtforx86_64-linux-gnu-thread-multi
+python3_path=/usr/bin/python3
+perl_path=/usr/bin/perl
+pythonpath_helper_import=8.0.2 1.1.1
+
+== fresh source extraction ==
+dpkg-source: info: extracting tzdata in data/processed/m3-t90-clean/tzdata/src
+dpkg-source: info: unpacking tzdata_2026f.orig.tar.gz
+dpkg-source: info: unpacking tzdata_2026f-0ubuntu0.24.04.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying Correct-timezone-symlinks-when-using-BACKWARD-backward-PA.patch
+dpkg-source: info: applying Revert-Fix-POSIX-conformance-of-old-SysV-names.patch
+dpkg-source: info: applying Move-UNIX-System-V-zones-back-from-backzone-to-backwards.patch
+
+== dpkg-checkbuilddeps (native full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (native -A; profiles nocheck,nodoc) ==
+check_indep_only_rc=0
+
+CC=gcc CXX=g++
+PYTHONPATH=/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-pythonpath/usr/lib/python3/dist-packages
+
+== dpkg-buildpackage (-A; no -d, no -nc) ==
+dpkg-buildpackage: info: source package tzdata
+dpkg-buildpackage: info: source version 2026f-0ubuntu0.24.04.1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Finn Rayk Gartner <finn.gartner@canonical.com>
+ dpkg-source --before-build .
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+rm -rf /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen *.res le/ be/
+dh_auto_clean
+	make -j2 clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+rm -fr *.ckd *.dir
+rm -f *.ck *.core *.o *.out *.t core core.* \
+	  date tzdir.h tzselect version.h zdump zic libtz.a
+rm -fr tzdb-*/
+rm -f *.zi to2050new.tzs
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+   dh_clean
+ debian/rules binary-indep
+dh binary-indep
+   dh_update_autotools_config -i
+   dh_autoreconf -i
+   dh_auto_configure -i
+   debian/rules override_dh_auto_build-indep
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+# Generate a tzdata.zi and leapseconds file
+/usr/bin/make AWK=gawk BACKWARD="backward" DATAFORM=rearguard PACKRATDATA=backzone PACKRATLIST=zone.tab VERSION_DEPS= tzdata.zi leapseconds
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+gawk \
+	  -v DATAFORM=rearguard \
+	  -v PACKRATDATA='backzone' \
+	  -v PACKRATLIST='zone.tab' \
+	  -f ziguard.awk \
+	  africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone >rearguard.zi.out
+mv rearguard.zi.out rearguard.zi
+read -r version <version && \
+	  LC_ALL=C gawk \
+	    -v dataform='rearguard' \
+	    -v deps='ziguard.awk africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone zone.tab zishrink.awk' \
+	    -v redo='posix_only' \
+	    -v version="$version" \
+	    -f zishrink.awk \
+	    rearguard.zi >tzdata.zi.out
+mv tzdata.zi.out tzdata.zi
+gawk -v EXPIRES_LINE=0 \
+	  -f leapseconds.awk leap-seconds.list >leapseconds.out
+mv leapseconds.out leapseconds
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+# Build the timezone data
+/usr/sbin/zic -b fat -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen -L /dev/null tzdata.zi
+/usr/sbin/zic -b fat -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/right -L leapseconds tzdata.zi
+warning: "leapseconds", line 85: "#expires" is obsolescent; use "Expires"
+# Replace hardlinks by symlinks
+grep '^L ' /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzdata.zi | while read L target name ; do \
+	absolute_name="/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/$name"; \
+	relative_target=$(realpath -m -s --relative-to="${absolute_name%/*}" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/$target"); \
+	ln -sf "$relative_target" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/$name" ; \
+	ln -sf "$relative_target" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/right/$name" ; \
+done
+# Generate a posixrules file
+ln -s America/New_York /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen/posixrules
+debian/generate_debconf_templates -d "/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src/tzgen" > debian/tzdata.templates
+debconf-updatepo
+mkdir -p le be
+for icu in metaZones timezoneTypes windowsZones zoneinfo64; do \
+    genrb --formatVersion 2 debian/icu/$icu.txt; \
+    icupkg -tl $icu.res le/$icu.res; \
+    icupkg -tb $icu.res be/$icu.res; \
+done
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -i
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+mkdir -p debian/tmp/usr/share/zoneinfo
+cp -r tzgen/* debian/tmp/usr/share/zoneinfo
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+   dh_install -i
+   dh_installdocs -i
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+cp NEWS debian/tzdata/usr/share/doc/tzdata
+dh_installchangelogs
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/tzdata/src'
+   dh_installdebconf -i
+   dh_lintian -i
+   dh_perl -i
+   dh_link -i
+   dh_strip_nondeterminism -i
+   dh_compress -i
+   dh_fixperms -i
+   dh_missing -i
+   dh_installdeb -i
+   dh_gencontrol -i
+   dh_md5sums -i
+   dh_builddeb -i
+dpkg-deb: building package 'tzdata-legacy' in '../tzdata-legacy_2026f-0ubuntu0.24.04.1_all.deb'.
+dpkg-deb: building package 'tzdata' in '../tzdata_2026f-0ubuntu0.24.04.1_all.deb'.
+dpkg-deb: building package 'tzdata-icu' in '../tzdata-icu_2026f-0ubuntu0.24.04.1_all.deb'.
+ dpkg-genbuildinfo --build=all --admindir=/tmp/t90-indep-admin.Yqcu4P -O../tzdata_2026f-0ubuntu0.24.04.1_all.buildinfo
+ dpkg-genchanges --build=all -O../tzdata_2026f-0ubuntu0.24.04.1_all.changes
+dpkg-genchanges: info: binary-only arch-indep upload (source code and arch-specific packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   7190 Dec 28 06:16 data/processed/m3-t90-clean/tzdata/tzdata_2026f-0ubuntu0.24.04.1_all.buildinfo
+-rw-r--r-- 1 root root   2489 Dec 28 06:16 data/processed/m3-t90-clean/tzdata/tzdata_2026f-0ubuntu0.24.04.1_all.changes
+-rw-r--r-- 1 root root 283204 Dec 28 06:16 data/processed/m3-t90-clean/tzdata/tzdata_2026f-0ubuntu0.24.04.1_all.deb
+-rw-r--r-- 1 root root 136412 Dec 28 06:16 data/processed/m3-t90-clean/tzdata/tzdata-icu_2026f-0ubuntu0.24.04.1_all.deb
+-rw-r--r-- 1 root root 105316 Dec 28 06:16 data/processed/m3-t90-clean/tzdata/tzdata-legacy_2026f-0ubuntu0.24.04.1_all.deb
+
+T90_CLEAN_BUILD source=tzdata dsc_version=2026f-0ubuntu0.24.04.1 build_mode=A_native check_rc=0 check_indep_only_rc=0 build_rc=0 include_style=native

@@ -1,0 +1,20 @@
+=== M2 T46 final binary link evidence (clean rebuilt debs) 2026-12-27T19:27:54+08:00 ===
+== libsystemd-shared-255.so NEEDED (kmod/seccomp) ==
+ 0x0000000000000001 (NEEDED)             Shared library: [libkmod.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libseccomp.so.2]
+== systemd-modules-load NEEDED ==
+ 0x0000000000000001 (NEEDED)             Shared library: [libsystemd-shared-255.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libkmod.so.2]
+== undefined seccomp symbols in libsystemd-shared ==
+    11: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND seccomp_load
+   102: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND seccomp_syscall_resolve_name
+   106: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND seccomp_init
+   420: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND seccomp_rule_add_exact
+== config.h ==
+302:#define HAVE_DBUS 1
+346:#define HAVE_KMOD 1
+422:#define HAVE_SECCOMP 1
+== build logs EXIT lines ==
+/data/dsh/ubuntu-loongarch64/reports/work/w3-extra-kmod.log:5556:===== EXIT kmod rc=0 =====
+/data/dsh/ubuntu-loongarch64/reports/work/w3-extra-dbus.log:13330:===== EXIT dbus rc=0 =====
+/data/dsh/ubuntu-loongarch64/reports/work/w3-extra-systemd-kmod-dbus.log:255064:===== EXIT systemd rc=0 =====

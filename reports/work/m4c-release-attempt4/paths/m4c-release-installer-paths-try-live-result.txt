@@ -1,0 +1,33 @@
+M4C_T70_PHASE=try-live
+iso=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+iso_sha256=cfad5212fe3c8ae8caa98d01e391b806162097ce77a833c58ded953b6a8844d0
+target=/data/dsh/ubuntu-loongarch64/data/processed/release-t70-test/try-target.img
+flag_medium=none
+serial_input=none (default entry)
+seen_login=1 failed=0
+log=/data/dsh/ubuntu-loongarch64/reports/work/m4c-release-attempt4/paths/m4c-release-installer-paths-try-live.log
+CHECK_OK live boot reached login prompt
+CHECK_OK present(re): Booting.*Try Ubuntu Server
+CHECK_OK line[Kernel command line:] contains: systemd.unit=multi-user.target
+CHECK_OK line[Kernel command line:] absent: ubuntu.autoinstall
+CHECK_OK present: Run /sbin/init
+CHECK_OK present: Reached target multi-user.target
+CHECK_OK present: ubuntu-server login:
+CHECK_OK absent: UBUNTU_INSTALLER_
+CHECK_OK absent: UBUNTU_TARGET_
+CHECK_OK absent: Kernel panic
+CHECK_OK absent: Failed to start
+CHECK_OK absent: Failed with result
+TRY_TARGET_BYTES=2147483648
+TRY_TARGET_FIRST_MIB_NONZERO_BYTES=0
+TRY_TARGET_BLKID=none
+CHECK_OK target disk untouched (no GPT/filesystem/partition data)
+GRUB_CONFIG_TIMEOUT=set timeout=5
+GRUB_CONFIG_DEFAULT=set default=0
+GRUB_CONFIG_MENU_ENTRIES=2
+GRUB_CONFIG_FIRST_MENU_TITLE=Try Ubuntu Server
+GRUB_CONFIG_SECOND_MENU_TITLE=Install Ubuntu Server (automated)
+CHECK_OK first menu title is Try Ubuntu Server
+CHECK_OK second menu title is Install Ubuntu Server (automated)
+checks_failed=0
+M4C_T70_TRY_LIVE_OK

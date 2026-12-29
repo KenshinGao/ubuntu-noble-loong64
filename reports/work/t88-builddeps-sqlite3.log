@@ -1,0 +1,232 @@
+# T88 dependency clean build
+date: 2026-12-28T05:39:25+08:00
+source: sqlite3
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/sqlite3/3.45.1-1ubuntu2.12/sqlite3_3.45.1-1ubuntu2.12.dsc
+dsc_sha256: 2368527c8f807778206d7862400e8c45521c7a6ba912af910da08b45d39b1274
+outdir: data/processed/m3-t88-builddeps/sqlite3
+build_flag: -B
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting sqlite3 in data/processed/m3-t88-builddeps/sqlite3/src
+dpkg-source: info: unpacking sqlite3_3.45.1.orig.tar.xz
+dpkg-source: info: unpacking sqlite3_3.45.1.orig-www.tar.xz
+dpkg-source: info: unpacking sqlite3_3.45.1-1ubuntu2.12.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 10-520466-libsqlite3-depends-on-libdl.patch
+dpkg-source: info: applying 10-520478-squash-bad-deps.patch
+dpkg-source: info: applying 20-hurd-locking-style.patch
+dpkg-source: info: applying 30-cross.patch
+dpkg-source: info: applying 10-665363-disable-malloc-usable-size.patch
+dpkg-source: info: applying 31-increase_SQLITE_MAX_DEFAULT_PAGE_SIZE_to_32k.patch
+dpkg-source: info: applying 32-dynamic_link.patch
+dpkg-source: info: applying 02-use-packaged-lempar.c.patch
+dpkg-source: info: applying 40-amalgamation_configure.patch
+dpkg-source: info: applying CVE-2025-29087_3277.patch
+dpkg-source: info: applying CVE-2025-29088.patch
+dpkg-source: info: applying CVE-2025-6965.patch
+dpkg-source: info: applying CVE-2025-7709.patch
+dpkg-source: info: applying CVE-2026-11822_4.patch
+dpkg-source: info: applying CVE-2026-50812.patch
+dpkg-source: info: applying CVE-2026-50813.patch
+dpkg-source: info: applying CVE-2026-39113.patch
+dpkg-source: info: applying CVE-2026-119377-pre1.patch
+dpkg-source: info: applying CVE-2026-119371-pre1.patch
+dpkg-source: info: applying CVE-2026-119377-1.patch
+dpkg-source: info: applying CVE-2026-119377-2.patch
+dpkg-source: info: applying CVE-2026-119373.patch
+dpkg-source: info: applying CVE-2026-119374.patch
+dpkg-source: info: applying CVE-2026-119375.patch
+dpkg-source: info: applying CVE-2026-119379.patch
+dpkg-source: info: applying CVE-2026-119372.patch
+dpkg-source: info: applying CVE-2026-119378.patch
+dpkg-source: info: applying CVE-2026-119376.patch
+dpkg-source: info: applying CVE-2026-119371.patch
+dpkg-source: info: applying CVE-2026-119591.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package sqlite3
+dpkg-buildpackage: info: source version 3.45.1-1ubuntu2.12
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by John Breton <john.breton@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh_testdir
+dh_testroot
+rm -f configure-stamp build-stamp
+rm -f config.log config.h pkgIndex.tcl configure
+[ ! -f Makefile ] || /usr/bin/make distclean
+rm -f config.h sqlite3session.h mksourceid
+rm -f ext/misc/csv.so
+dh_autoreconf_clean
+dh_clean
+ debian/rules binary-arch
+dh_testdir
+dh_autoreconf --as-needed
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+configure.ac:239: warning: The macro `AC_HELP_STRING' is obsolete.
+configure.ac:239: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:239: the top level
+configure.ac:346: warning: AC_CYGWIN is obsolete: use AC_CANONICAL_HOST and check if $host_os
+configure.ac:346: matches *cygwin*
+patching file ./ltmain.sh
+Hunk #1 succeeded at 7488 (offset 268 lines).
+Hunk #2 succeeded at 7892 (offset 277 lines).
+dh_update_autotools_config
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+./configure --prefix=/usr --mandir="/usr/share/man" \
+  --build x86_64-linux-gnu --host loongarch64-linux-gnu --with-tcl=/usr/lib/loongarch64-linux-gnu/tcl8.6 --enable-threadsafe \
+  --enable-load-extension \
+  --enable-json \
+  --enable-fts4 \
+  --enable-fts5 \
+  --disable-amalgamation \
+  --libdir=\${prefix}/lib/loongarch64-linux-gnu \
+  --libexecdir=\${libdir}/sqlite3 \
+  TCLLIBDIR=/usr/lib/tcltk/sqlite3 \
+  SHELL=/bin/sh \
+  `if (echo nocheck nodoc parallel=2 | grep -q debug) then echo "--enable-debug"; else echo ""; fi`
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking how to print strings... printf
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking for gawk... gawk
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for int8_t... yes
+checking for int16_t... yes
+checking for int32_t... yes
+checking for int64_t... yes
+checking for intptr_t... yes
+checking for uint8_t... yes
+checking for uint16_t... yes
+checking for uint32_t... yes
+checking for uint64_t... yes
+checking for uintptr_t... yes
+checking for sys/types.h... (cached) yes
+checking for stdlib.h... (cached) yes
+checking for stdint.h... (cached) yes
+checking for inttypes.h... (cached) yes
+checking for malloc.h... yes
+checking for fdatasync... yes
+checking for gmtime_r... yes
+checking for isnan... yes
+checking for localtime_r... yes
+checking for localtime_s... no
+checking for strchrnul... yes
+checking for usleep... yes
+checking for utime... yes
+checking for pread... yes
+checking for pread64... yes
+checking for pwrite... yes
+checking for pwrite64... yes
+checking for tclsh8.7... no
+checking for tclsh8.6... tclsh8.6
+configure: Version set to 3.45
+configure: Release set to 3.45.1
+checking for WASI SDK directory... no
+checking for gcc... gcc
+checking for library containing dlopen... none required
+checking whether to support threadsafe operation... yes
+checking for library containing pthread_create... none required
+checking for library containing pthread_mutexattr_init... none required
+checking whether to support shared library linked as release mode or not... no
+checking whether to use an in-ram database for temporary tables... no
+checking if executables have the .exe suffix... unknown
+checking for Tcl configuration... configure: error: /usr/lib/loongarch64-linux-gnu/tcl8.6 directory doesn't contain tclConfig.sh
+make: *** [debian/rules:68: configure-stamp] Error 1
+dpkg-buildpackage: error: debian/rules binary-arch subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T88_BUILD_DEP source=sqlite3 build_flag=-B check_rc=0 mode_check_rc=0 build_rc=2 include_style=isystem

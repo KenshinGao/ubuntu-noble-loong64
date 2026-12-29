@@ -1,0 +1,4 @@
+# M1 local test repository only.  Unsigned and trusted=yes: never use this
+# for a production rootfs or public distribution.  M3 replaces it with the
+# signed project repository.
+deb [trusted=yes] file:///srv/local-repo noble-loong64-local main

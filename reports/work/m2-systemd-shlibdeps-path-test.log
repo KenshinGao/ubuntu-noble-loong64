@@ -1,0 +1,7 @@
+old_path_rc=2 (expected non-zero)
+new_path_rc=0 (expected 0)
+shared_wrapper_rc=0 (expected 0)
+--- shared wrapper output ---
+shlibs:Depends=libc6 (>= 2.39), libcryptsetup12 (>= 2:2.7.0)
+SHARED_WRAPPER_RESOLVED_LIBCRYPTSETUP=yes
+M2_SYSTEMD_SHLIBDEPS_PATH_TEST=OK

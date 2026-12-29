@@ -1,0 +1,20 @@
+=== target gmp artifacts
+2026-12-26T14:55:34Z
+log: reports/work/toolchain-w2-target-gmp.log (exit 0)
+data/processed/w2-build/target-libs/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb
+data/processed/w2-build/target-libs/gmp/libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+
+4dc2fa7d65bc9b5082e7f4f62239b02dd2da8433367a0be813e368bb7f39d1e6  data/processed/w2-build/target-libs/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+9dbdc732b95bb3fcfaeb8d0b6c8061b0113a1465663dad88cf4b681c8d880a8b  data/processed/w2-build/target-libs/gmp/libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb
+02bc31e633faa23ebc6f0e5914a59e6b63540650e6e80f88f94d3019b0a656bd  data/processed/w2-build/target-libs/gmp/libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+8f0902a0656b44bdd926254a3ddd8e86013b20fbff77b093ab7ca99f3ce5ce73  data/processed/w2-build/target-libs/gmp/libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+f4aeeadc681ca291e24ef57b83d5207ad608ef6755c98c10be6183ffae73af9e  data/processed/w2-build/target-libs/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+
+libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp10 Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb: Package: libgmp10-doc Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: all 
+libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp3-dev Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp-dev Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmpxx4ldbl Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 

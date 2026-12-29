@@ -1,0 +1,11 @@
+92e1a255aac395a210eae4c8cc0ff69f2de5ddc09e172d1f1d9dade71c0d3082  data/processed/m3-t97-clean/libcap-ng/libcap-ng0_0.8.4-2build2_loong64.deb
+99f42109e18434036d9b5a719a3f1791c36b51698db96f92fed9fce58342a5c9  data/processed/m3-t97-clean/libcap-ng/libcap-ng-dev_0.8.4-2build2_loong64.deb
+559caa14c249a449bd87477ddfad18f585fdb0471059fd74494a7e3df318858f  data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils_0.8.4-2build2_loong64.deb
+d640b97a8f9503995308edb4001d1569dfe7233091e795f314c618f1a61b63b9  data/processed/m3-t97-clean/libcap-ng/libcap-ng0-dbgsym_0.8.4-2build2_loong64.ddeb
+e1e6258db56aa02b90c757a8424116984165e97cefc7a399b21345073d567324  data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.ddeb
+a6eee767835868d4981a1160ac83204cef9428eb0f2af2d2830017edf3362453  data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.changes
+b5f56a578a5aa5adc2ca8c114534762f9fa5725336634431e1dde72e778568c9  data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.buildinfo
+f9654243765f18623b985b58c611dd9a2c94e5c2ade1a904ecc60db63b1e9125  data/processed/m3-t97-clean/libcap-ng/t97-build-status.txt
+92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb  data/processed/m3-t97-clean/libcap-ng/src/debian/rules
+a2b6eb825233076b0837f379d2a4e28e9050ba8675769096a1f7606881ae711f  data/processed/m3-t97-clean/libcap-ng/src/debian/control
+e81ec265126ac71ae2572d3fba5091e5358fc19fd5353ec57f5983cf9c5365a1  data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/config.log

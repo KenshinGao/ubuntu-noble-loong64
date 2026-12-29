@@ -1,0 +1,22 @@
+
+Authorized users only. All activities may be monitored and reported.
+# M2 chrony qemu-system test
+date: 2026-12-27T17:42:45+08:00
+qemu: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel: /home/m1-vm/artifacts/vmlinux
+initramfs: /home/m1-vm/m2-chrony/m2-chrony-initramfs.cpio.gz
+timeout: 240s
+
+qemu_terminated_after_marker=yes
+qemu_rc=0
+M2_CHRONY_INIT_START=yes
+M2_CHRONYD_VERSION_OK=yes
+M2_CHRONYC_VERSION_OK=yes
+M2_CHRONYD_START_OK=yes
+M2_CHRONYC_TRACKING_OK=yes
+M2_CHRONYC_TRACKING_NO_DNS_OK=yes
+M2_CHRONYC_SOURCES_OK=yes
+M2_IPROUTE2_VERSION_OK=yes
+M2_CHRONY_INIT_DONE=yes
+M2_CHRONY_QEMU_ALL_MARKERS_OK=1
+M2_CHRONY_QEMU_OK

@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -404,7 +404,8 @@ CONFARGS = $(BINUTILS_BASECONF) \
+ 	--prefix=/$(PF) \
+ 	--sysconfdir=/etc \
+ 	--enable-shared \
+-	--with-system-zlib \
++	--without-system-zlib \
++	--without-zstd \
+ 	--build=$(DEB_BUILD_GNU_TYPE) \
+ 	--host=$(DEB_HOST_GNU_TYPE) \
+ 	--with-pkgversion="GNU Binutils for $(distribution)"

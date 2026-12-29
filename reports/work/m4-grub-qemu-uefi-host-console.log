@@ -1,0 +1,23 @@
+
+Authorized users only. All activities may be monitored and reported.
+# M4a GRUB loongarch64-efi QEMU/UEFI smoke test
+date: 2026-12-27T17:31:43+08:00
+qemu: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+firmware: /home/m1-vm/m4-grub/QEMU_EFI.fd
+esp: /home/m1-vm/m4-grub/esp-monolithic.img
+timeout: 300s
+
+572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd  /home/m1-vm/m4-grub/QEMU_EFI.fd
+4c14b05ad84f0ebf7407630d66277b0978de5fc8b8ebb2ae251f610c87f29770  /home/m1-vm/m4-grub/esp-monolithic.img
+M4_GRUB_MENU_START_FOUND=yes
+M4_GRUB_ROOT_SET_FOUND=yes
+M4_GRUB_LINUX_OK_FOUND=yes
+M4_GRUB_INITRD_OK_FOUND=yes
+M4_GRUB_BOOTING_FOUND=yes
+W3_INIT_START_FOUND=yes
+W3_SHELL_OK_FOUND=yes
+W3_INIT_DONE_FOUND=yes
+GRUB_2_12_BANNER_FOUND=yes
+EFI_STUB_LOADFILE2_INITRD_FOUND=yes
+qemu_rc=0
+M4_GRUB_QEMU_OK

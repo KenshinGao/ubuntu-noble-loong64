@@ -1,0 +1,685 @@
+# M2 T62 signed local APT repository from-repo QEMU TCG smoke
+date: 2026-12-27T23:56:54+08:00
+qemu: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel: /home/m1-vm/artifacts/vmlinux
+initramfs: /home/m1-vm/m3-apt-repo/m3-apt-repo-initramfs.cpio.gz
+mem: 2G smp: 1 timeout: 480s
+QEMU emulator version 9.1.0
+
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=si/ntpnc- ytm.ntmliue.agtssedso_tts1ssedlglvlif
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x3c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000004270000-0x0000000008270000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03cd8000-0x03cdbfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000efffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/sbin/init panic=-1 systemd.unit=multi-user.target systemd.show_status=1 systemd.log_level=info 
+[    0.000000] Dentry cache hash table entries: 262144 (order: 7, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1849136K/2097152K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 248016K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000145] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000317] Constant clock source device register
+[    0.012288] Console: colour dummy device 80x25
+[    0.016519] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.017203] pid_max: default: 32768 minimum: 301
+[    0.019303] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.019813] Yama: becoming mindful.
+[    0.022784] VFS: Disk quotas dquot_6.6.0
+[    0.023258] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.023889] Mount-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.023999] Mountpoint-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.061357] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.061509] Invalid BIOS PPTT
+[    0.079499] rcu: Hierarchical SRCU implementation.
+[    0.079579] rcu: 	Max phase no-delay instances is 1000.
+[    0.083845] smp: Bringing up secondary CPUs ...
+[    0.085046] smp: Brought up 1 node, 1 CPU
+[    0.108005] devtmpfs: initialized
+[    0.128428] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.128657] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.132648] pinctrl core: initialized pinctrl subsystem
+[    0.143731] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.149775] audit: initializing netlink subsys (disabled)
+[    0.155870] audit: type=2000 audit(0.152:1): state=initialized audit_enabled=0 res=1
+[    0.159615] thermal_sys: Registered thermal governor 'step_wise'
+[    0.161914] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.181457] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.181521] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.296274] raid6: lasx     gen()  1346 MB/s
+[    0.364220] raid6: lsx      gen()  1483 MB/s
+[    0.432570] raid6: int64x8  gen()   448 MB/s
+[    0.500581] raid6: int64x4  gen()   893 MB/s
+[    0.568770] raid6: int64x2  gen()   940 MB/s
+[    0.637061] raid6: int64x1  gen()   612 MB/s
+[    0.637166] raid6: using algorithm lsx gen() 1483 MB/s
+[    0.705494] raid6: .... xor() 840 MB/s, rmw enabled
+[    0.705644] raid6: using lasx recovery algorithm
+[    0.708441] ACPI: Interpreter disabled.
+[    0.708920] iommu: Default domain type: Translated
+[    0.709005] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.712056] SCSI subsystem initialized
+[    0.719877] usbcore: registered new interface driver usbfs
+[    0.720478] usbcore: registered new interface driver hub
+[    0.720780] usbcore: registered new device driver usb
+[    0.722258] pps_core: LinuxPPS API ver. 1 registered
+[    0.722309] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.722453] PTP clock support registered
+[    0.725633] Advanced Linux Sound Architecture Driver Initialized.
+[    0.748334] vgaarb: loaded
+[    0.750872] clocksource: Switched to clocksource Constant
+[    0.757516] netfs: FS-Cache loaded
+[    0.758886] pnp: PnP ACPI: disabled
+[    0.807152] NET: Registered PF_INET protocol family
+[    0.809441] IP idents hash table entries: 32768 (order: 4, 262144 bytes, linear)
+[    0.820711] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.820855] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.820971] TCP established hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.821388] TCP bind hash table entries: 16384 (order: 5, 524288 bytes, linear)
+[    0.821962] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.825245] MPTCP token hash table entries: 2048 (order: 2, 49152 bytes, linear)
+[    0.825786] UDP hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.826192] UDP-Lite hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.828768] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.833107] RPC: Registered named UNIX socket transport module.
+[    0.833207] RPC: Registered udp transport module.
+[    0.833231] RPC: Registered tcp transport module.
+[    0.833252] RPC: Registered tcp-with-tls transport module.
+[    0.833272] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.833407] NET: Registered PF_XDP protocol family
+[    0.833760] PCI: CLS 0 bytes, default 64
+[    0.841568] Initialise system trusted keyrings
+[    0.848538] Trying to unpack rootfs image as initramfs...
+[    0.851533] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    0.851908] zbud: loaded
+[    0.860517] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.867420] NFS: Registering the id_resolver key type
+[    0.868107] Key type id_resolver registered
+[    0.868188] Key type id_legacy registered
+[    0.868730] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.869176] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.877757] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.884392] 9p: Installing v9fs 9p2000 file system support
+[    0.891424] xor: measuring software checksum speed
+[    0.894090]    8regs           :  1313 MB/sec
+[    0.902549]    8regs_prefetch  :  1168 MB/sec
+[    0.905063]    32regs          :  1344 MB/sec
+[    0.910532]    32regs_prefetch :  1194 MB/sec
+[    0.912877]    lsx             :  1450 MB/sec
+[    0.926511]    lasx            :   646 MB/sec
+[    0.926627] xor: using function: lsx (1450 MB/sec)
+[    0.926716] Key type asymmetric registered
+[    0.926790] Asymmetric key parser 'x509' registered
+[    8.172873] Freeing initrd memory: 113744K
+[    8.493493] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    8.495117] io scheduler mq-deadline registered
+[    8.495231] io scheduler kyber registered
+[    8.495568] io scheduler bfq registered
+[    8.519591] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    8.520612] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    8.521998] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    8.523038] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    8.524818] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    8.527718] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    8.528051] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    8.528205] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    8.528284] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    8.530805] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    8.537741] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    8.538185] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    8.538243] pci 0000:00:01.0: BAR 0 [io  size 0x0020]
+[    8.538513] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    8.538626] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    8.538761] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    8.541914] pci 0000:00:01.0: ROM [mem 0x40000000-0x4003ffff pref]: assigned
+[    8.542441] pci 0000:00:01.0: BAR 4 [mem 0x40040000-0x40043fff 64bit pref]: assigned
+[    8.542746] pci 0000:00:01.0: BAR 1 [mem 0x40044000-0x40044fff]: assigned
+[    8.542818] pci 0000:00:01.0: BAR 0 [io  0x4000-0x401f]: assigned
+[    8.551739] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    8.552772] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    8.575663] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    8.611423] printk: legacy console [ttyS0] disabled
+[    8.618256] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    8.621278] printk: legacy console [ttyS0] enabled
+[    8.718659] brd: module loaded
+[    8.746157] loop: module loaded
+[    8.749656] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    8.750879] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    8.751537] megasas: 07.727.03.00-rc1
+[    8.752375] mpt3sas version 43.100.00.00 loaded
+[    8.769392] e1000: Intel(R) PRO/1000 Network Driver
+[    8.769709] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    8.770230] e1000e: Intel(R) PRO/1000 Network Driver
+[    8.770626] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    8.771161] igb: Intel(R) Gigabit Ethernet Network Driver
+[    8.771468] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    8.771950] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    8.772284] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    8.779331] i8042: PNP: No PS/2 controller found.
+[    8.779646] i8042: Probing ports directly.
+[    8.780935] i8042: No controller found
+[    8.783129] mousedev: PS/2 mouse device common for all mice
+[    8.794093] loongson-rtc 100d0100.rtc: registered as rtc0
+[    8.794736] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    8.795475] i2c_dev: i2c /dev entries driver
+[    8.798194] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    8.799668] hid: raw HID events driver (C) Jiri Kosina
+[    8.804147] usbcore: registered new interface driver usbhid
+[    8.804697] usbhid: USB HID core driver
+[    8.811599] Initializing XFRM netlink socket
+[    8.812850] NET: Registered PF_INET6 protocol family
+[    8.827476] Segment Routing with IPv6
+[    8.828090] In-situ OAM (IOAM) with IPv6
+[    8.829880] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    8.835014] NET: Registered PF_PACKET protocol family
+[    8.835537] NET: Registered PF_KEY protocol family
+[    8.839126] NET: Registered PF_RDS protocol family
+[    8.840287] 9pnet: Installing 9P2000 support
+[    8.841011] Key type dns_resolver registered
+[    8.884198] registered taskstats version 1
+[    8.886175] Loading compiled-in X.509 certificates
+[    9.360349] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    9.392454] Btrfs loaded, zoned=yes, fsverity=no
+[    9.871983] clk: Disabling unused clocks
+[    9.872592] ALSA device list:
+[    9.872851]   No soundcards found.
+[    9.939154] Freeing unused kernel image (initmem) memory: 576K
+[    9.939652] This architecture does not have kernel memory protection.
+[    9.940195] Run /sbin/init as init process
+[   10.145008] systemd[1]: System time before build time, advancing clock.
+[   10.411761] systemd[1]: systemd 255.4-1ubuntu8.19 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[   10.413802] systemd[1]: Detected architecture loongarch64.
+
+Welcome to [1mUbuntu 24.04 LTS[0m!
+
+[   10.433264] systemd[1]: Hostname set to <loong64-m2-systemd-full-t60>.
+[   13.916108] systemd[1]: Queued start job for default target multi-user.target.
+[   14.088638] systemd[1]: Created slice system-getty.slice - Slice /system/getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-getty.slice[0m - Slice /system/getty.
+[   14.106849] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[   14.120140] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[   14.129181] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[   14.136114] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[   14.139796] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[   14.151834] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+[   14.157091] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[   14.160451] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[   14.162637] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[   14.164598] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[   14.166480] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mremote-fs.target[0m - Remote File Systems.
+[   14.168257] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[   14.170127] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[   14.171952] systemd[1]: Reached target time-set.target - System Time Set.
+[[0;32m  OK  [0m] Reached target [0;1;39mtime-set.target[0m - System Time Set.
+[   14.173899] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[   14.210104] systemd[1]: Listening on systemd-coredump.socket - Process Core Dump Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-coredump.socket[0m - Process Core Dump Socket.
+[   14.215404] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[   14.221703] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[   14.227987] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[   14.230782] systemd[1]: systemd-oomd.socket - Userspace Out-Of-Memory (OOM) Killer Socket was skipped because of an unmet condition check (ConditionPathExists=/proc/pressure/memory).
+[   14.232481] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   14.236739] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[   14.243332] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[   14.248148] systemd[1]: Listening on systemd-userdbd.socket - User Database Manager Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-userdbd.socket[0m - User Database Manager Socket.
+[   14.317374] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[   14.375634] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+[   14.464262] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[   14.476660] systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[   14.764805] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[   14.797739] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.8.12/modules.devname).
+[   14.949238] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[   15.117156] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+[   15.333520] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   15.577429] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting [0;1;39mmodprobe@efi_pstore.servi…[0m - Load Kernel Module efi_pstore...
+[   15.845642] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[   16.117411] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+[   16.549753] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[   16.639326] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   17.033503] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[   17.523055] systemd-journald[99]: Collecting audit messages is disabled.
+[   17.781587] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[   17.839429] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[   18.185784] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[   18.883009] systemd[1]: Started systemd-journald.service - Journal Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-journald.service[0m - Journal Service.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@efi_pstore.service[0m - Load Kernel Module efi_pstore.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[   22.885532] systemd-journald[99]: Received client request to flush runtime journal.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-flush.ser…[0mlush Journal to Persistent Storage.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[   24.291058] random: crng init done
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+         Starting [0;1;39msystemd-userdbd.service[0m - User Database Manager...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-userdbd.service[0m - User Database Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mmachines.target[0m - Containers.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m…tension Image Management (Varlink).
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0me Volatile Files and Directories...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mate Volatile Files and Directories.
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+         Starting [0;1;39msystemd-resolved.service[0m - Network Name Resolution...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[[0;32m  OK  [0m] Started [0;1;39msystemd-udevd.service[0m - Ru…anager for Device Events and Files.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[[0;32m  OK  [0m] Found device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-resolved.service[0m - Network Name Resolution.
+[[0;32m  OK  [0m] Reached target [0;1;39mnss-lookup.target[0m - Host and Network Name Lookups.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39mchrony.service[0m - chrony, an NTP client/server...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[[0m[0;31m*     [0m] (1 of 3) Job dbus.service/start running (25s / 1min 52s)
+M[K[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[K         Starting [0;1;39msystemd-homed.service[0m - Home Area Manager...
+[[0;1;31m*[0m[0;31m*    [0m] (1 of 3) Job systemd-homed.service/start running (27s / 1min 55s)
+M[K[[0;32m  OK  [0m] Started [0;1;39mchrony.service[0m - chrony, an NTP client/server.
+[K[[0;32m  OK  [0m] Reached target [0;1;39mtime-sync.target[0m - System Time Synchronized.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Started [0;1;39mm3-apt-smoke.service[0m - Local apt archive validation markers.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+M2_SYSTEMD_QEMU_SMOKE_START
+M2_SYSTEMD_DPKG_SMOKE_START
+M2_SYSTEMD_DASH_SMOKE_START
+M2_SYSTEMD_UEFI_T60_SMOKE_START
+M3_APT_SMOKE_START
+[[0;32m  OK  [0m] Started [0;1;39msystemd-homed.service[0m - Home Area Manager.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-homed-activate.service[0m - Home Area Activation.
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+M2_SYSTEMD_PID1_COMM=systemd
+M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+M2_SYSTEMD_DASH_SH_OK=yes
+[[0;32m  OK  [0m] Started [0;1;39mgetty@tty1.service[0m - Getty on tty1.
+[[0;32m  OK  [0m] Started [0;1;39mserial-getty@ttyS0.service[0m - Serial Getty on ttyS0.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+         Starting [0;1;39msystemd-update-utmp-runle…[0m- Record Runlevel Change in UTMP...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp-runle…e[0m - Record Runlevel Change in UTMP.
+M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+M2_SYSTEMD_DBUS_SOCKET=yes
+M2_SYSTEMD_DBUS_SERVICE_STATE=active
+M2_SYSTEMD_DBUS_SOCKET_STATE=active
+M2_SYSTEMD_UDEV_STATE=active
+
+Ubuntu 24.04 LTS loong64-m2-systemd-full-t60 ttyS0
+
+loong64-m2-systemd-full-t60 login: M2_SYSTEMD_MODULES_LOAD_STATE=active
+M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+M2_SYSTEMD_JOURNALD_STATE=active
+M2_SYSTEMD_SYSUSERS_STATE=active
+M2_SYSTEMD_TMPFILES_STATE=active
+M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+M2_SYSTEMD_KMOD_BINARY=yes
+M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+M2_SYSTEMD_KMOD_VERSION=kmod version 31
+M2_SYSTEMD_MESSAGEBUS_USER=yes
+M2_SYSTEMD_DBUS_PING_OK=yes
+M2_SYSTEMD_DBUS_ID=bbe56a0e2bccc3ecc933efd36ad0f82f
+M2_SYSTEMD_DPKG_PACKAGE_COUNT=140
+M2_SYSTEMD_DPKG_INSTALLED=140
+M2_SYSTEMD_DPKG_EXPECTED=140
+M2_SYSTEMD_DPKG_COUNTS_OK=yes
+M2_SYSTEMD_DPKG_PACKAGE_MISSING=0
+M2_SYSTEMD_DPKG_PACKAGE_MISMATCH=0
+M2_SYSTEMD_DPKG_PACKAGE_EXTRA=0
+M2_SYSTEMD_DPKG_PACKAGE_LIST=exact
+M2_SYSTEMD_DPKG_AUDIT=clean
+M2_SYSTEMD_DPKG_CRC=clean
+M2_SYSTEMD_DPKG_SYSTEMD_VERSION=255.4-1ubuntu8.19
+M2_SYSTEMD_DPKG_CHRONY_STATUS=install ok installed
+M2_SYSTEMD_DPKG_CHRONY_VERSION=4.5-1ubuntu4.2
+M2_SYSTEMD_DPKG_APT_VERSION=2.8.4ubuntu0.1
+M2_SYSTEMD_DPKG_LIBPAM_RUNTIME_VERSION=1.5.3-5ubuntu5.7
+M2_SYSTEMD_DPKG_CHRONY_ACCOUNT=yes
+M2_SYSTEMD_DPKG_CHRONY_GROUP=yes
+M2_SYSTEMD_DPKG_CHRONY_CONFIG=yes
+M2_SYSTEMD_DPKG_CHRONY_KEYS=yes
+M2_SYSTEMD_DPKG_CHRONY_STATE_DIR=yes
+M2_SYSTEMD_DASH_NO_T55_DROPIN=yes
+M2_SYSTEMD_DASH_NO_CHRONY_DROPINS=yes
+M2_SYSTEMD_DASH_CHRONY_STOCK_WRAPPER=yes
+M2_SYSTEMD_DASH_CHRONY_EXEC_START={ path=/usr/lib/systemd/scripts/chronyd-starter.sh ; argv[]=/usr/lib/systemd/scripts/chronyd-starter.sh $DAEMON_OPTS ; ignore_errors=no ; start_time=[Thu 2026-10-15 15:58:38 UTC] ; stop_time=[Thu 2026-10-15 15:58:43 UTC] ; pid=176 ; code=exited ; status=0 }
+M2_SYSTEMD_DPKG_CHRONY_MDWX=yes
+M2_SYSTEMD_DPKG_CHRONYD_PRINT_RC=0
+M2_SYSTEMD_DPKG_CHRONY_ENABLED=enabled
+M2_SYSTEMD_DPKG_CHRONY_BOOT_STATE=active
+M2_SYSTEMD_DPKG_CHRONY_START_RC=0
+M2_SYSTEMD_DPKG_CHRONY_SERVICE_STATE=active
+M2_SYSTEMD_DPKG_CHRONY_LOG_DIR=yes
+M2_SYSTEMD_DPKG_CHRONY_RUN_DIR=yes
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_RC=0
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Reference ID    : 00000000 ()
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Stratum         : 0
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Ref time (UTC)  : Thu Jan 01 00:00:00 1970
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=System time     : 0.000000000 seconds fast of NTP time
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Last offset     : +0.000000000 seconds
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=RMS offset      : 0.000000000 seconds
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Frequency       : 0.000 ppm slow
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Residual freq   : +0.000 ppm
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Skew            : 0.000 ppm
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Root delay      : 1.000000000 seconds
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Root dispersion : 1.000000000 seconds
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Update interval : 0.0 seconds
+M2_SYSTEMD_DPKG_CHRONY_TRACKING_OUT=Leap status     : Not synchronised
+M3_APT_REPO_TEST_BEGIN
+M3_APT_CLOCK_SET=yes
+M3_APT_GUEST_DATE=2026-12-28T12:00:00Z
+M3_APT_SOURCE_SIGNED_BY=yes
+M3_APT_NO_TRUSTED_YES=yes
+M3_APT_UPDATE_RC=0
+M3_APT_UPDATE=Get:1 file:/var/lib/apt/local-ubuntu-repo noble InRelease [2418 B]
+M3_APT_UPDATE=Get:1 file:/var/lib/apt/local-ubuntu-repo noble InRelease [2418 B]
+M3_APT_UPDATE=Get:2 file:/var/lib/apt/local-ubuntu-repo noble/main loong64 Packages [60.6 kB]
+M3_APT_UPDATE=Reading package lists...
+M3_APT_UPDATE_LOCAL_INRELEASE=yes
+M3_APT_POLICY_RC=0
+M3_APT_POLICY=chrony:
+M3_APT_POLICY=  Installed: 4.5-1ubuntu4.2
+M3_APT_POLICY=  Candidate: 4.5-1ubuntu4.2
+M3_APT_POLICY=  Version table:
+M3_APT_POLICY= *** 4.5-1ubuntu4.2 500
+M3_APT_POLICY=        500 file:/var/lib/apt/local-ubuntu-repo noble/main loong64 Packages
+M3_APT_POLICY=        100 /var/lib/dpkg/status
+M3_APT_POLICY_LOCAL=yes
+M3_APT_REINSTALL_RC=0
+M3_APT_REINSTALL=Reading package lists...
+M3_APT_REINSTALL=Building dependency tree...
+M3_APT_REINSTALL=0 upgraded, 0 newly installed, 1 reinstalled, 0 to remove and 0 not upgraded.
+M3_APT_REINSTALL=Need to get 0 B/279 kB of archives.
+M3_APT_REINSTALL=After this operation, 0 B of additional disk space will be used.
+M3_APT_REINSTALL=Get:1 file:/var/lib/apt/local-ubuntu-repo noble/main loong64 chrony loong64 4.5-1ubuntu4.2 [279 kB]
+M3_APT_REINSTALL=(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6881 files and directories currently installed.)
+M3_APT_REINSTALL=Preparing to unpack .../chrony_4.5-1ubuntu4.2_loong64.deb ...
+M3_APT_REINSTALL=Unpacking chrony (4.5-1ubuntu4.2) over (4.5-1ubuntu4.2) ...
+M3_APT_REINSTALL=Setting up chrony (4.5-1ubuntu4.2) ...
+M3_APT_REINSTALL_FETCH_LOCAL=yes
+M3_APT_REINSTALL_DPKG_SETUP=yes
+M3_APT_HISTORY_REINSTALL=yes
+M3_APT_PACKAGE_COUNT_AFTER=140
+M3_APT_INSTALLED_AFTER=140
+M3_APT_COUNTS_AFTER_OK=yes
+M3_APT_PACKAGE_LIST_AFTER=exact
+M3_APT_DPKG_AUDIT=clean
+M3_APT_DPKG_CRC=clean
+M3_APT_CHRONY_SERVICE_STATE=active
+M3_APT_CHRONY_ENABLED=enabled
+M3_APT_CHRONY_MDWX=yes
+M3_APT_CHRONY_STOCK_WRAPPER=yes
+M3_APT_NO_CHRONY_DROPIN=yes
+M3_APT_WRONG_KEY_RC=100
+M3_APT_WRONG_KEY_OUT=Get:1 file:/var/lib/apt/local-ubuntu-repo noble InRelease [2418 B]
+M3_APT_WRONG_KEY_OUT=Get:1 file:/var/lib/apt/local-ubuntu-repo noble InRelease [2418 B]
+M3_APT_WRONG_KEY_OUT=Err:1 file:/var/lib/apt/local-ubuntu-repo noble InRelease
+M3_APT_WRONG_KEY_OUT=  The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 6F7C350D82B3D60B
+M3_APT_WRONG_KEY_OUT=Reading package lists...
+M3_APT_WRONG_KEY_OUT=W: GPG error: file:/var/lib/apt/local-ubuntu-repo noble InRelease: The following signatures couldn't be verified because the public key is not available: NO_PUBKEY 6F7C350D82B3D60B
+M3_APT_WRONG_KEY_OUT=E: The repository 'file:/var/lib/apt/local-ubuntu-repo noble InRelease' is not signed.
+M3_APT_WRONG_KEY_REJECTED=yes
+M3_APT_WRONG_KEY_NO_PUBKEY=yes
+M3_APT_HISTORY_BEGIN
+M3_APT_HISTORY=
+M3_APT_HISTORY=Start-Date: 2026-12-28  12:00:11
+M3_APT_HISTORY=Commandline: apt-get install --reinstall -y chrony
+M3_APT_HISTORY=Reinstall: chrony:loong64 (4.5-1ubuntu4.2)
+M3_APT_HISTORY=End-Date: 2026-12-28  12:00:58
+M3_APT_HISTORY_END
+M3_APT_REPO_TEST_END
+M2_SYSTEMD_DPKG_APT_POLICY_RC=0
+M2_SYSTEMD_DPKG_APT_POLICY=apt:
+M2_SYSTEMD_DPKG_APT_POLICY=  Installed: 2.8.4ubuntu0.1
+M2_SYSTEMD_DPKG_APT_POLICY=  Candidate: 2.8.4ubuntu0.1
+M2_SYSTEMD_DPKG_APT_POLICY=  Version table:
+M2_SYSTEMD_DPKG_APT_POLICY= *** 2.8.4ubuntu0.1 500
+M2_SYSTEMD_DPKG_APT_POLICY=        500 file:/var/lib/apt/local-ubuntu-repo noble/main loong64 Packages
+M2_SYSTEMD_DPKG_APT_POLICY=        100 /var/lib/dpkg/status
+M2_SYSTEMD_DPKG_APT_SIMULATE_RC=0
+M2_SYSTEMD_DPKG_APT_SIMULATE=Reading package lists...
+M2_SYSTEMD_DPKG_APT_SIMULATE=Building dependency tree...
+M2_SYSTEMD_DPKG_APT_SIMULATE=Reading state information...
+M2_SYSTEMD_DPKG_APT_SIMULATE=chrony is already the newest version (4.5-1ubuntu4.2).
+M2_SYSTEMD_DPKG_APT_SIMULATE=0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+M2_SYSTEMD_DPKG_APT_SIMULATE_CHECK_RC=0
+M2_SYSTEMD_DPKG_APT_SIMULATE_CHECK=Reading package lists...
+M2_SYSTEMD_DPKG_APT_SIMULATE_CHECK=Building dependency tree...
+M2_SYSTEMD_DPKG_APT_SIMULATE_CHECK=Reading state information...
+M2_SYSTEMD_DPKG_NO_MDWX_OFF=yes
+M2_SYSTEMD_DPKG_NO_T49_CONSOLE_DROPINS=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_CONTAINER_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_COREDUMP_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_HOMED_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_JOURNAL_REMOTE_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_USERDBD_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_LIBNSS_MYMACHINES_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_FILE=yes
+M2_SYSTEMD_UEFI_T60_LINUX_EFI_STUB_FILE=yes
+M2_SYSTEMD_UEFI_T60_BOOT_EFI_FILES=yes
+M2_SYSTEMD_UEFI_T60_CONTAINER_BINS=yes
+M2_SYSTEMD_UEFI_T60_BOOTCTL_BIN=yes
+M2_SYSTEMD_UEFI_T60_UKIFY_PRESENT=no
+M2_SYSTEMD_UEFI_T60_UKIFY_BLOCKER=python3-python3-pefile-missing
+M2_SYSTEMD_DPKG_FAILED_UNIT_COUNT=0
+M2_SYSTEMD_FAILED_UNITS_BEGIN
+
+M2_SYSTEMD_FAILED_UNITS_END
+M2_SYSTEMD_IS_SYSTEM_RUNNING_FINAL=running
+M2_SYSTEMD_QEMU_DONE
+M2_SYSTEMD_DASH_QEMU_DONE
+M2_SYSTEMD_UEFI_T60_QEMU_DONE
+M3_APT_QEMU_DONE
+qemu-system-loongarch64: terminating on signal 15 from pid 16036 (bash)
+qemu_rc=0
+kernel_panic=no
+== core systemd checks ==
+M2_SYSTEMD_PID1_COMM=systemd
+M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+M2_SYSTEMD_DBUS_SOCKET=yes
+M2_SYSTEMD_DBUS_SERVICE_STATE=active
+M2_SYSTEMD_DBUS_SOCKET_STATE=active
+M2_SYSTEMD_DBUS_PING_OK=yes
+M2_SYSTEMD_UDEV_STATE=active
+M2_SYSTEMD_MODULES_LOAD_STATE=active
+M2_SYSTEMD_JOURNALD_STATE=active
+M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+M2_SYSTEMD_KMOD_BINARY=yes
+M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+M2_SYSTEMD_KMOD_VERSION=kmod version 31
+M2_SYSTEMD_MESSAGEBUS_USER=yes
+== real dpkg DB checks ==
+M2_SYSTEMD_DPKG_PACKAGE_COUNT=140
+M2_SYSTEMD_DPKG_INSTALLED=140
+M2_SYSTEMD_DPKG_EXPECTED=140
+M2_SYSTEMD_DPKG_COUNTS_OK=yes
+M2_SYSTEMD_DPKG_PACKAGE_LIST=exact
+M2_SYSTEMD_DPKG_AUDIT=clean
+M2_SYSTEMD_DPKG_CRC=clean
+M2_SYSTEMD_DPKG_SYSTEMD_VERSION=255.4-1ubuntu8.19
+M2_SYSTEMD_DPKG_APT_VERSION=2.8.4ubuntu0.1
+M2_SYSTEMD_DPKG_LIBPAM_RUNTIME_VERSION=1.5.3-5ubuntu5.7
+== chrony checks ==
+M2_SYSTEMD_DPKG_CHRONY_STATUS=install ok installed
+M2_SYSTEMD_DPKG_CHRONY_VERSION=4.5-1ubuntu4.2
+M2_SYSTEMD_DPKG_CHRONY_ACCOUNT=yes
+M2_SYSTEMD_DPKG_CHRONY_GROUP=yes
+M2_SYSTEMD_DPKG_CHRONY_CONFIG=yes
+M2_SYSTEMD_DPKG_CHRONY_KEYS=yes
+M2_SYSTEMD_DASH_NO_T55_DROPIN=yes
+M2_SYSTEMD_DASH_NO_CHRONY_DROPINS=yes
+M2_SYSTEMD_DASH_CHRONY_STOCK_WRAPPER=yes
+M2_SYSTEMD_DASH_SH_OK=yes
+M2_SYSTEMD_DPKG_CHRONY_MDWX=yes
+M2_SYSTEMD_DPKG_CHRONY_ENABLED=enabled
+M2_SYSTEMD_DPKG_CHRONY_BOOT_STATE=active
+M2_SYSTEMD_DPKG_CHRONY_SERVICE_STATE=active
+M2_SYSTEMD_DPKG_CHRONY_START_RC=0
+M2_SYSTEMD_DPKG_CHRONYD_PRINT_RC=0
+== apt checks ==
+M2_SYSTEMD_DPKG_APT_POLICY_RC=0
+M2_SYSTEMD_DPKG_APT_SIMULATE_RC=0
+M2_SYSTEMD_DPKG_APT_SIMULATE_CHECK_RC=0
+== T60 full/UEFI package and file checks ==
+M2_SYSTEMD_UEFI_T60_SYSTEMD_CONTAINER_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_COREDUMP_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_HOMED_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_JOURNAL_REMOTE_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_USERDBD_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_LIBNSS_MYMACHINES_PACKAGE=yes
+M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_FILE=yes
+M2_SYSTEMD_UEFI_T60_LINUX_EFI_STUB_FILE=yes
+M2_SYSTEMD_UEFI_T60_BOOT_EFI_FILES=yes
+M2_SYSTEMD_UEFI_T60_CONTAINER_BINS=yes
+M2_SYSTEMD_UEFI_T60_BOOTCTL_BIN=yes
+M2_SYSTEMD_UEFI_T60_UKIFY_PRESENT=no
+M2_SYSTEMD_UEFI_T60_UKIFY_BLOCKER=python3-python3-pefile-missing
+== policy / constraint checks ==
+M2_SYSTEMD_DPKG_NO_MDWX_OFF=yes
+M2_SYSTEMD_DPKG_NO_T49_CONSOLE_DROPINS=yes
+M2_SYSTEMD_DPKG_FAILED_UNIT_COUNT=0
+M2_SYSTEMD_IS_SYSTEM_RUNNING_FINAL=running
+== signed local APT repository / from-repo checks ==
+M3_APT_SOURCE_SIGNED_BY=yes
+M3_APT_NO_TRUSTED_YES=yes
+M3_APT_CLOCK_SET=yes
+M3_APT_UPDATE_RC=0
+M3_APT_UPDATE_LOCAL_INRELEASE=yes
+M3_APT_POLICY_RC=0
+M3_APT_POLICY_LOCAL=yes
+M3_APT_REINSTALL_RC=0
+M3_APT_REINSTALL_FETCH_LOCAL=yes
+M3_APT_REINSTALL_DPKG_SETUP=yes
+M3_APT_HISTORY_REINSTALL=yes
+M3_APT_PACKAGE_COUNT_AFTER=140
+M3_APT_INSTALLED_AFTER=140
+M3_APT_COUNTS_AFTER_OK=yes
+M3_APT_PACKAGE_LIST_AFTER=exact
+M3_APT_DPKG_AUDIT=clean
+M3_APT_DPKG_CRC=clean
+M3_APT_CHRONY_SERVICE_STATE=active
+M3_APT_CHRONY_ENABLED=enabled
+M3_APT_CHRONY_MDWX=yes
+M3_APT_CHRONY_STOCK_WRAPPER=yes
+M3_APT_NO_CHRONY_DROPIN=yes
+M3_APT_WRONG_KEY_REJECTED=yes
+M3_APT_WRONG_KEY_NO_PUBKEY=yes
+M3_APT_WRONG_KEY_RC=100
+failed_units_summary:
+
+
+
+checks_failed=0
+M3_APT_QEMU_OK

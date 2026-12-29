@@ -1,0 +1,224 @@
+QEMU 9.1.0 for LoongArch host - build & verification record
+==============================================================
+Updated : 2026-12-27 (Asia/Shanghai)
+Owner   : vm-eng (M1-vm task)
+Scope   : Build/verify QEMU only. No project kernel/initramfs uploaded, no M1 VM
+          started here, no host root-system changes. Lead runs M1-vm.
+
+SUMMARY
+-------
+Install  : /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+Version  : QEMU emulator version 9.1.0
+ELF      : ELF64 LoongArch PIE, dynamically linked, no RUNPATH in installed binary
+SHA256   : 6a6217f8a370aa62033d5b3fe914f2d79a83788658f1e6171d6118e5fd0da7dc (installed, no RPATH)
+           aeb346597c55e1c08f955c392afc3cb9b21f7e7e9561923b7df6bbce7ea72d9f (build-tree binary, RPATH=/home/m1-vm/qemu-deps/usr/lib64)
+Build ID : 3c64c24a9e2650d20b88228a8382afdf1b3d361f (both installed and build-tree; differs only in
+           the RPATH/dynamic section - Meson strips RPATH at install)
+Source   : qemu-9.1.0.tar.xz SHA256 816b7022a8ba7c2ac30e2e0cf973e826f6bcc8505339603212c5ede8e94d7834
+Accel    : kvm, tcg
+Machines : virt (default), none
+CPUs     : la132, la464, max   (NO "host" CPU model in QEMU 9.1 LoongArch; -cpu host fails)
+Result   : QEMU binary works. TCG boots the real M1 kernel+initramfs (lead run:
+           reports/work/m1-vm-tcg-w3.log, M1_VM_TCG_W3_OK). KVM vCPU register init FAILS on this
+           host kernel (details below). Per ADR 0005, M1-vm acceptance uses TCG; KVM is a
+           later optimization item.
+
+CONSTRAINTS OBSERVED
+--------------------
+- Nothing installed into host root: no rpm/dnf install, no writes to /etc /usr /boot, no
+  service starts, no network/disk config changes. All writes under /home/m1-vm and /tmp.
+- Host pcre-devel, zlib-devel, pcre2-devel, libselinux-devel were only read, not modified.
+- No credentials are written to logs or files.
+- This file and logs contain no passwords.
+
+HOST (read-only inventory)
+--------------------------
+openEuler 22.03 LTS, kernel 5.10.0-60.116.0.143.oe2203.loongarch64, Loongson-3C5000 16 cores,
+64GB RAM, /home 738GB free. /dev/kvm exists, kvm.ko.xz loaded. Host originally had no
+qemu-system-loongarch64/qemu-img/libvirt/edk2. dnf repos were moved to /etc/yum.repos.d/bak by
+the owner; left untouched. Network to repo.openeuler.org and GitHub works.
+
+DIRECTORY LAYOUT UNDER /home/m1-vm
+---------------------------------
+qemu-9.1.0.tar.xz          Source tarball (scp from repo data/raw/qemu/, SHA256 verified)
+qemu-9.1.0/                Extracted source (contains downloaded meson subprojects, e.g. dtc)
+qemu-9.1-build/            Build tree (build.ninja, meson logs, pyvenv, objects)
+qemu-9.1-install/          Install prefix (bin/qemu-system-loongarch64, share/, docs disabled)
+qemu-deps/                 Extracted RPM payloads (devel + matching runtime libs); pc prefixes rewritten
+rpms/                      Downloaded RPMs (glib2/pixman/libffi, devel + runtime)
+venv/                      Python 3.9 venv: meson 1.3.2, tomli 2.0.1
+ninja                      ninja 1.12.1 built from source
+ninja-1.12.1/              ninja source/build tree
+logs/                      Build/verification logs (see LOGS below)
+configure-qemu.sh          Early script: clean-extract source + configure (includes rm -rf source)
+reconfigure-qemu-clean.sh  Final clean-configure script (rm -rf build + configure; used for final build)
+kvm-compat/                Optional KVM probe artifacts (NOT installed, NOT for acceptance)
+tiny-kernel, tiny-kernel.S Throwaway 1-instruction ELF kernel (0x400000) used ONLY to get past
+                           LoongArch virt's "Need kernel filename" check for KVM/TCG -S tests;
+                           never executed (-S). NOT a project kernel and NOT M1-vm.
+README-qemu-build.txt      This file
+
+DEPENDENCIES (all under /home/m1-vm; no host install)
+-----------------------------------------------------
+A. RPMs, from https://repo.openeuler.org/openEuler-22.03-LTS/OS/loongarch64/Packages/ :
+   glib2-devel-2.68.1-19.oe2203.loongarch64.rpm      (matches host glib2-2.68.1-19.oe2203)
+   pixman-devel-0.40.0-3.oe2203.loongarch64.rpm      (matches host pixman-0.40.0-3.oe2203)
+   libffi-devel-3.4.2-7.oe2203.loongarch64.rpm       (matches host libffi-3.4.2-7.oe2203)
+   glib2-2.68.1-19.oe2203.loongarch64.rpm            (runtime, to complete .so symlinks)
+   pixman-0.40.0-3.oe2203.loongarch64.rpm            (runtime, to complete .so symlinks)
+   libffi-3.4.2-7.oe2203.loongarch64.rpm             (runtime, to complete .so symlinks)
+   Extraction:
+     cd /home/m1-vm/rpms
+     for f in *.rpm; do rpm2cpio "$f" | (cd /home/m1-vm/qemu-deps && cpio -idmu --quiet); done
+   Host already provides pcre-devel-8.45-5, zlib-devel-1.2.11-23, pcre2-devel-10.39-9,
+   libselinux-devel-3.3-3 (used read-only via pkg-config).
+   Local edits to the extracted .pc copies (qemu-deps/usr/lib64/pkgconfig):
+     - prefix rewritten /usr -> /home/m1-vm/qemu-deps/usr (and absolute /usr/... paths inside
+       libffi.pc), so no PKG_CONFIG_SYSROOT_DIR is needed and host .pc files stay usable.
+     - Requires.private removed: sysprof-capture-4 from glib-2.0.pc (and gio-2.0.pc) and
+       mount >= 2.23 from gio-2.0.pc.  These -devel packages are not installed on the host and
+       were not found in this repo; they are private static-link requirements not needed for
+       QEMU's shared-library build.  Original RPMs remain untouched in rpms/.
+   Check:
+     PKG_CONFIG_PATH=/home/m1-vm/qemu-deps/usr/lib64/pkgconfig pkg-config --modversion glib-2.0 pixman-1
+     -> 2.68.1 / 0.40.0
+
+B. meson: python3 -m venv /home/m1-vm/venv; pip install meson==1.3.2 tomli==2.0.1
+   (Tsinghua PyPI mirror; fallback to default PyPI). Python 3.9 has no tomllib, so QEMU's
+   mkvenv requires tomli in the venv. Logs: logs/venv-pip.log.
+   QEMU configure creates build/pyvenv (isolated) and copies meson/tomli from /home/m1-vm/venv.
+
+C. ninja: no ninja-build RPM in the openEuler 22.03-LTS OS or EPOL loongarch64 repos, and
+   PyPI ninja wheels have no loongarch64 build, so ninja 1.12.1 was bootstrapped natively:
+     curl -fLO https://codeload.github.com/ninja-build/ninja/tar.gz/refs/tags/v1.12.1
+     tar xf ninja-1.12.1.tar.gz && cd ninja-1.12.1
+     python3 configure.py --bootstrap
+     cp ninja /home/m1-vm/ninja
+   SHA256 of downloaded tarball: 821bdff48a3f683bc4bb3b6f0b5fe7b2d647cf65d52aeb63328c91a6c6df285a
+   Log: logs/ninja-build.log.  (gcc 10.3.1, no extra deps.)
+
+D. QEMU source: scp from repo data/raw/qemu/qemu-9.1.0.tar.xz to /home/m1-vm/, sha256 verified
+   816b7022a8ba7c2ac30e2e0cf973e826f6bcc8505339603212c5ede8e94d7834, then tar -xf.
+   During configure meson fetches subprojects (configure.log shows
+   "Initialized empty Git repository ... subprojects/dtc" and clone from
+   https://gitlab.com/qemu-project/dtc; wrap-based subprojects are downloaded as needed).
+   Re-running configure requires network or pre-populated subprojects.
+
+CONFIGURE / BUILD / INSTALL (final, successful)
+-----------------------------------------------
+Environment:
+  export PATH="/home/m1-vm/venv/bin:/home/m1-vm/qemu-deps/usr/bin:/home/m1-vm:$PATH"
+  export PKG_CONFIG_PATH="/home/m1-vm/qemu-deps/usr/lib64/pkgconfig"
+
+Clean build dir and configure (also in /home/m1-vm/reconfigure-qemu-clean.sh):
+  cd /home/m1-vm && rm -rf qemu-9.1-build && mkdir qemu-9.1-build && cd qemu-9.1-build
+  ../qemu-9.1.0/configure \
+    --prefix=/home/m1-vm/qemu-9.1-install \
+    --target-list=loongarch64-softmmu \
+    --disable-docs --disable-werror --disable-gtk --disable-sdl --disable-vnc \
+    --disable-spice --disable-opengl --disable-dbus-display --disable-tools \
+    --disable-guest-agent --disable-glusterfs --disable-libssh --disable-libiscsi \
+    --disable-libnfs --disable-rbd --disable-numa --disable-capstone --disable-slirp \
+    --disable-brlapi --disable-curses --disable-linux-aio --disable-linux-io-uring \
+    --disable-usb-redir --disable-vde --disable-tpm --disable-libpmem --disable-libdaxctl \
+    --disable-replication --disable-vhost-user --disable-vhost-vdpa --disable-vhost-kernel \
+    --disable-vhost-net --disable-vhost-crypto
+  (KVM was NOT disabled: "KVM support : YES" in configure.log.)
+
+Build (log: logs/build.log, exit 0, 2329/2329 targets):
+  cd /home/m1-vm/qemu-9.1-build
+  /home/m1-vm/ninja -j8
+Install (log: logs/install.log, exit 0):
+  /home/m1-vm/ninja install
+
+Build attempt 1 (exit 1) - lesson learned:
+  Initial configure was run before the runtime glib2/pixman RPMs were extracted, so
+  qemu-deps/usr/lib64/libglib-2.0.so was a dangling symlink and the linker fell back to the
+  static libglib-2.0.a from glib2-devel. tests/bench/benchmark-crypto-hmac then failed with
+  undefined references to sysprof_clock etc. (static glib was built with sysprof tracing).
+  `meson setup --reconfigure` did NOT re-resolve the cached dependency (still .a), so the
+  build directory was removed and configure re-run after extracting the runtime RPMs.
+  Log: logs/build-attempt1-failed.log (exit 1). This was not a QEMU bug; no tests were disabled.
+
+VERIFICATION (see logs/verify.log, logs/exitcodes.txt)
+------------------------------------------------------
+  qemu-system-loongarch64 --version -> QEMU emulator version 9.1.0
+  qemu-system-loongarch64 -accel help -> "Accelerators supported in QEMU binary: kvm, tcg"
+  qemu-system-loongarch64 -machine help -> "virt (null) (default)", "none"
+  qemu-system-loongarch64 -cpu help -> la132, la464, max
+  file/readelf -> ELF 64-bit LSB pie executable, LoongArch, BuildID 3c64c24a...
+  ldd -> libglib-2.0.so.0 and libpixman-1.so.0 resolve to host /usr/lib64 (matching versions),
+         no "not found".
+
+KVM FAILURE (host kernel limitation; host untouched)
+----------------------------------------------------
+- QEMU 9.1 LoongArch has no "host" CPU model. `-accel kvm -cpu host` exits 1:
+    "unable to find CPU model 'host'"
+- With a supported model (la464/la132/max/default) and a throwaway ELF kernel + -S, QEMU exits 1:
+    "qemu-system-loongarch64: Failed to put registers after init: No such device or address"
+  (All CPU models give the same error. -S prevents guest execution.)
+- Without -kernel, virt_init fires first:
+    "qemu-system-loongarch64: Need kernel filename"
+  This happens after KVM_CREATE_VM, CPU creation and IRQ setup, so VM creation is fine; the
+  failure is at vCPU register synchronization.
+- QEMU trace (logs/kvm-trace.log, `-trace enable=...`):
+    KVM_SET_ONE_REG (KVM_IOC_CPUCFG(0)/(1)) -> EINVAL (non-fatal warnings)
+    KVM_HAS_DEVICE_ATTR group=KVM_LOONGARCH_VCPU_CPUCFG attr=2 -> ENXIO, which aborts
+    kvm_check_cpucfg2() and kvm_arch_put_registers().
+  Root cause: host openEuler 5.10.0-60.116 KVM lacks the CPUCFG2 device-attribute interface
+  required by QEMU 9.1's LoongArch KVM vCPU register setup. Host policy: do not change host
+  kernel/modules.
+  Evidence files: logs/kvm-min-init.log, logs/kvm-min-init-cpu-host-attempt.log,
+  logs/kvm-min-init-tiny-*.log, logs/kvm-trace.log, logs/kvm-trace-stderr.log.
+- TCG control: the same -S run with `-accel tcg -cpu la464` stays alive until `timeout` kills
+  it (exit 124, no error). Log: logs/tcg-min-init.log.
+- Lead's real M1-vm run: TCG boots vmlinux + W3 initramfs and logs W3_INIT_START /
+  W3_SHELL_OK / W3_INIT_DONE, M1_VM_TCG_W3_OK (reports/work/m1-vm-tcg-w3.log);
+  KVM fails with the same error (reports/work/m1-vm-kvm-w3*.log). Per ADR 0005 M1-vm is
+  accepted via TCG; KVM is a later optimization item.
+
+OPTIONAL KVM COMPATIBILITY PROBE (NOT installed, NOT for acceptance)
+--------------------------------------------------------------------
+Saved separately under /home/m1-vm/kvm-compat/ (see kvm-compat/README.txt):
+- kvm-cpucfg2-probe.patch: treat KVM_HAS_DEVICE_ATTR -ENXIO/-EINVAL in kvm_check_cpucfg2()
+  as "unsupported" and continue.
+- Result: build OK, but runtime now exits 1 with
+    "Failed to put registers after init: Invalid argument"
+  Trace shows all 21 CPUCFG KVM_SET_ONE_REG calls return EINVAL, so put_cpucfg() itself
+  returns EINVAL. This needs more than a one-hunk workaround; stopped per instructions.
+- The probe binary was never installed. Official install and build tree were restored to
+  pristine (source has 0 probe markers). Patch/notes/binaries kept for reference; do not use
+  for acceptance.
+
+LOGS AND EXIT CODES
+-------------------
+Remote logs directory: /home/m1-vm/logs/ ; copies in reports/work/loongson-qemu-9.1-*.log
+  configure.log              final clean configure, exit 0
+  build.log                  final build, exit 0 (marker appended after run)
+  install.log                install, exit 0
+  build-attempt1-failed.log  first build, exit 1 (static glib issue)
+  reconfigure.log            meson --reconfigure attempt, exit 0 but superseded
+  verify.log                 version/accel/machine/cpu/file/ldd/sha256 evidence
+  exitcodes.txt              summary of all exit codes/results
+  kvm-min-init*.log          KVM tests (all exit 1 except TCG control)
+  kvm-trace*.log             KVM trace evidence
+  tcg-min-init.log           TCG -S control, timeout exit 124 (success)
+  ninja-build.log            ninja bootstrap build
+  venv-pip.log               meson/tomli pip install
+  kvm-compat-probe*.log      optional probe output/trace
+  README-qemu-build.txt      this file (copy: reports/work/loongson-qemu-9.1-README.txt)
+
+LIMITATIONS / RESIDUE
+---------------------
+- KVM accelerator is compiled in but unusable on this 5.10 host kernel; TCG is the working path.
+- Only loongarch64-softmmu was built; --disable-tools means qemu-img and other tools are NOT
+  installed. If disk-image creation is needed for M1-vm, build qemu-img separately or rebuild
+  with tools enabled.
+- --disable-slirp: no user-mode networking. No edk2/firmware installed; LoongArch virt direct
+  boot requires -kernel (or -bios); lead uses -kernel for M1-vm.
+- Installed binary has no RPATH and uses the host's glib2 2.68.1/pixman 0.40.0 runtime
+  (same versions as the devel headers); it is not a self-contained bundle.
+- The source tree now contains meson-downloaded subprojects; re-running requires network or
+  cached subprojects.
+- Disk use under /home/m1-vm: build ~1.4GB, install ~92MB, qemu-deps ~39MB, venv ~23MB.
+- No git commit; repo README/docs intentionally not modified (lead does that).

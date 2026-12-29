@@ -1,0 +1,13 @@
+[Unit]
+Description=Ubuntu Server installer
+After=local-fs.target systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/ubuntu-installer/ubuntu-installer.sh
+TimeoutStartSec=0
+StandardOutput=append:/dev/console
+StandardError=append:/dev/console
+
+[Install]
+WantedBy=multi-user.target

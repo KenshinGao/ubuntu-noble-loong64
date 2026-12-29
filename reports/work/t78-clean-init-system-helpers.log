@@ -1,0 +1,96 @@
+# T78 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:11:45+08:00
+source: init-system-helpers
+source_version: 1.66ubuntu1
+dsc: data/raw/w3/init-system-helpers/init-system-helpers_1.66ubuntu1.dsc
+dsc_sha256: 99bad9c4c7b98a89f4cb6b2a7151f4ed0dee46d5671712782ae98cc879d1feb2
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting init-system-helpers in /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src
+dpkg-source: info: unpacking init-system-helpers_1.66ubuntu1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package init-system-helpers
+dpkg-buildpackage: info: source version 1.66ubuntu1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_installdirs
+   dh_install
+   debian/rules execute_after_dh_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+[ ! -d debian/init-system-helpers ] || sed -i 's/__VERSION__/1.66ubuntu1/' debian/init-system-helpers/usr/sbin/service
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_bugfiles
+   dh_lintian
+   debian/rules override_dh_perl
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+dh_perl -d --package=init-system-helpers
+dh_perl --no-package=init-system-helpers
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   debian/rules override_dh_gencontrol
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+if dpkg-vendor --derives-from ubuntu; then \
+	dh_gencontrol -- -Valt:sysvinit=""; \
+else \
+	dh_gencontrol -- -Valt:sysvinit="| sysvinit-core"; \
+fi
+dpkg-gencontrol: warning: Depends field of package init-system-helpers: substitution variable ${perl:Depends} used, but is not defined
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/src'
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'init-system-helpers' in '../init-system-helpers_1.66ubuntu1_all.deb'.
+dpkg-deb: building package 'init' in '../init_1.66ubuntu1_loong64.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t78-clean-admin.xuJO0c -O../init-system-helpers_1.66ubuntu1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../init-system-helpers_1.66ubuntu1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  6190 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/init_1.66ubuntu1_loong64.deb
+-rw-r--r-- 1 root root 24534 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/init-system-helpers_1.66ubuntu1_all.deb
+-rw-r--r-- 1 root root  6671 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/init-system-helpers_1.66ubuntu1_loong64.buildinfo
+-rw-r--r-- 1 root root  1674 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/init-system-helpers/init-system-helpers_1.66ubuntu1_loong64.changes
+
+T78_CLEAN_BUILD source=init-system-helpers dsc_version=1.66ubuntu1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

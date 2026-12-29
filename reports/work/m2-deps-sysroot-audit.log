@@ -1,0 +1,34 @@
+=== m2-deps sysroot audit (corrected, updated for unbound/gnutls) 2026-12-27T17:13:14+08:00 ===
+broken_symlinks=0
+--- required dev file checks ---
+PASS libcap-dev
+PASS zlib1g-dev
+PASS libbz2-dev
+PASS liblz4-dev
+PASS liblzma-dev
+PASS libzstd-dev
+PASS libseccomp-dev
+PASS libsystemd-dev
+PASS libudev-dev
+PASS libgpg-error-dev
+PASS libgcrypt20-dev
+PASS libssl-dev
+PASS libgmp-dev
+PASS libmd-dev
+PASS libncurses-dev
+PASS libtinfo-dev
+PASS libunistring-dev
+PASS libidn2-dev
+PASS libtasn1-6-dev
+PASS libffi-dev
+PASS libbsd-dev
+PASS libedit-dev
+PASS nettle-dev
+PASS libexpat1-dev
+PASS libevent-dev
+PASS libxxhash-dev
+PASS libp11-kit-dev
+PASS libunbound-dev
+PASS libgnutls28-dev
+--- ELF machine check (all ELF files in built .debs; ASCII ld scripts skipped) ---
+elf_files_checked=48 non_loongarch=0 non_elf_ld_scripts=1

@@ -1,0 +1,33 @@
+M4C_T94_PHASE=auto-install
+iso=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+iso_sha256=3ac551ee124ef8f342e6338848fd45969fc0a42e293fd5b15396e2b35cb6f470
+firmware=/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/firmware-built/QEMU_EFI.fd
+target=/data/dsh/ubuntu-loongarch64/data/processed/release-t95-test/auto-target.img
+flag_medium=none
+menu_selection=serial FIFO: ArrowDown then Enter at first GRUB menu
+found=1 failed=0
+log=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-install.log
+CHECK_OK installer phase completed
+CHECK_OK present: *Install Ubuntu Server (automated)
+CHECK_OK line[Kernel command line:] contains: ubuntu.autoinstall=1
+CHECK_OK present: UBUNTU_INSTALLER_START
+CHECK_OK UBUNTU_INSTALLER_MODE=auto
+CHECK_OK UBUNTU_INSTALLER_TRIGGER=cmdline
+CHECK_OK UBUNTU_INSTALLER_TARGET=/dev/vda
+CHECK_OK present: UBUNTU_INSTALLER_PARTITIONS_OK
+CHECK_OK present: UBUNTU_INSTALLER_ESP_WRITTEN
+CHECK_OK present: UBUNTU_INSTALLER_ROOT_FS_WRITTEN
+CHECK_OK present: UBUNTU_INSTALLER_ROOTFS_COPIED
+CHECK_OK present: UBUNTU_INSTALLER_FINALIZE_OK
+CHECK_OK absent: UBUNTU_INSTALLER_VERIFY
+CHECK_OK absent: VERIFY_SERVICE
+CHECK_OK absent: ubuntu-release-verify
+CHECK_OK present: UBUNTU_INSTALLER_ROOTFS_UMOUNTED
+CHECK_OK present: UBUNTU_INSTALLER_DONE
+CHECK_OK absent: UBUNTU_INSTALLER_LIVE_APT_UPDATE_RC
+CHECK_OK absent: UBUNTU_INSTALLER_LIVE_APT_REINSTALL_RC
+CHECK_OK absent: UBUNTU_INSTALLER_FAILED=
+CHECK_OK absent: Kernel panic
+CHECK_OK absent(re): Booting.*Try Ubuntu Server
+checks_failed=0
+M4C_T94_AUTO_INSTALL_OK

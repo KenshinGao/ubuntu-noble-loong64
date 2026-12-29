@@ -1,0 +1,74 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 12,
+  "elf_files": 12,
+  "extras": 7,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 5,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t77-clean/p11-kit/libp11-kit-dev_0.25.3-4ubuntu2.2_loong64.deb",
+        "data/processed/m3-t77-clean/p11-kit/libp11-kit0_0.25.3-4ubuntu2.2_loong64.deb",
+        "data/processed/m3-t77-clean/p11-kit/p11-kit-modules_0.25.3-4ubuntu2.2_loong64.deb",
+        "data/processed/m3-t77-clean/p11-kit/p11-kit_0.25.3-4ubuntu2.2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "p11-kit"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t77-clean/libunistring/libunistring-dev_1.1-2build1.1_loong64.deb",
+        "data/processed/m3-t77-clean/libunistring/libunistring5_1.1-2build1.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libunistring"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t77-clean/libmicrohttpd/libmicrohttpd-dev_1.0.0-2.1ubuntu2_loong64.deb",
+        "data/processed/m3-t77-clean/libmicrohttpd/libmicrohttpd12t64_1.0.0-2.1ubuntu2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libmicrohttpd"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t77-clean/argon2/argon2_0~20190702+dfsg-4build1_loong64.deb",
+        "data/processed/m3-t77-clean/argon2/libargon2-1_0~20190702+dfsg-4build1_loong64.deb",
+        "data/processed/m3-t77-clean/argon2/libargon2-dev_0~20190702+dfsg-4build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "argon2"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t77-clean/hostname/hostname_3.23+nmu2ubuntu2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "hostname"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

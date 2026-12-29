@@ -1,0 +1,6 @@
+wrote /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/src/debian/cross/loong64/config.sh.static sha256=c0ef29765cf379bb25423d8a36881ec237bcebff10e6eb02ed1f112859356bbe
+wrote /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/src/debian/cross/loong64/config.sh.shared sha256=ad8dbd3a336ebde17c36d7e5eaaa35298839cb57dbcbb9a44ddee31e67d753ee
+wrote /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/src/debian/cross/loong64/config.sh.debug sha256=ab01676018a9d1e280cfdf7e342a42345e96b46aa03f8f233cf95046d9027bbe
+wrote /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/src/debian/cross/loong64/config.sh.shared.patch sha256=7a00e15bf003118ae8a303da728575416e3001d9af55ae304dc1f61004940d8c size=6009
+wrote /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/src/debian/cross/loong64/config.sh.debug.patch sha256=397c48d5d8dd407691e73fc082641e00a18769c7f488174b6b7374db2ae4bdc2 size=5807
+source deb: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/perl/tools/libperl5.38t64_5.38.2-3.2ubuntu0.9_riscv64.deb sha256=5a999e5283d594cfff85b8c38b3114970d3616ad659eefb8277385b6f0b9f8bb

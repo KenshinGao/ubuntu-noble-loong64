@@ -1,0 +1,10 @@
+2724947 openat(AT_FDCWD, "reports/work/m2-gcc14/hello", O_RDONLY) = 3
+2724947 openat(AT_FDCWD, "/proc/sys/vm/mmap_min_addr", O_RDONLY) = 4
+2724947 openat(AT_FDCWD, "/data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/smoke-root/lib64/ld-linux-loongarch-lp64d.so.1", O_RDONLY) = 3
+2724947 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+2724947 openat(AT_FDCWD, "/data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/smoke-root/lib/loongarch64-linux-gnu/libstdc++.so.6", O_RDONLY|O_CLOEXEC) = 3
+2724947 openat(AT_FDCWD, "/data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/smoke-root/lib/loongarch64-linux-gnu/libgcc_s.so.1", O_RDONLY|O_CLOEXEC) = 3
+2724947 openat(AT_FDCWD, "/data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/smoke-root/lib/loongarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+2724947 openat(AT_FDCWD, "/data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/smoke-root/lib/loongarch64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+2724948 +++ exited with 0 +++
+2724947 +++ exited with 0 +++

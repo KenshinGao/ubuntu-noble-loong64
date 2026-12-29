@@ -1,0 +1,33 @@
+T92 bluez chain — selected commands (build-host only; no host installs)
+Workspace: /data/dsh/ubuntu-loongarch64
+
+# Source acquisition/verification (python-roman only; bluez/libical3/alsa-lib/python-docutils reused from T88)
+python3 scripts/test/m3-fetch-t92-chain.py
+
+# Initial Build-Depends preflight (actual T92 admin: host + T69 + T83 + T86 + T88 + T91)
+python3 scripts/test/m3-check-t92-preflight.py
+
+# Python leaf builds (all-arch; target -A with host Python sysconfig override because host Python
+# has no loongarch64 sysconfigdata; no source/host installs)
+_PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__x86_64-linux-gnu \
+  bash scripts/test/m3-builddeps-t92.sh python-roman \
+  data/raw/t92-sources/python-roman/3.3-3/python-roman_3.3-3.dsc \
+  data/processed/m3-t92-builddeps -A
+
+# extract python3-roman into T92 staging so python-docutils can import roman
+dpkg-deb -x data/processed/m3-t92-builddeps/python-roman/python3-roman_3.3-3_all.deb data/processed/m3-t92-staging
+
+_PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__x86_64-linux-gnu \
+  bash scripts/test/m3-builddeps-t92.sh python-docutils \
+  data/raw/t88-sources/python-docutils/0.20.1+dfsg-3/python-docutils_0.20.1+dfsg-3.dsc \
+  data/processed/m3-t92-builddeps -A
+
+# Verification / post-build Build-Depends rechecks
+python3 scripts/test/m3-verify-t92-chain.py
+python3 scripts/test/m3-check-t92-downstream.py
+
+# Not attempted (exact blockers recorded):
+# bluez: libical-dev, libasound2-dev
+# libical3: libicu-dev, libgirepository1.0-dev, libxml2-dev, valac, gtk-doc-tools, doxygen
+# alsa-lib: python3-dev:native (plus full doxygen/graphviz)
+# python3.12: libbluetooth-dev, systemtap-sdt-dev (plus full python3-sphinx/python3-docs-theme)

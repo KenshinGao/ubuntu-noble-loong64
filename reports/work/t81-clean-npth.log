@@ -1,0 +1,362 @@
+# T81 arch-only clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:33:00+08:00
+source: npth
+source_version: 1.6-3.1build1
+dsc: data/raw/w3/npth/npth_1.6-3.1build1.dsc
+dsc_sha256: 7e83a0dc387e8ab8cf152500526fefd46440b2b652470007b57b65b579539a32
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+CROSS_COMPILE_env=<unset>
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -B -uc -us -j2 (no -d; arch-only)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting npth in /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src
+dpkg-source: info: unpacking npth_1.6.orig.tar.bz2
+dpkg-source: info: unpacking npth_1.6-3.1build1.debian.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: mingw-w64
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, arch-only binary -B) ==
+dpkg-buildpackage: info: source package npth
+dpkg-buildpackage: info: source version 1.6-3.1build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf -a
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:83: warning: The macro `AC_GNU_SOURCE' is obsolete.
+configure.ac:83: You should run autoupdate.
+./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
+configure.ac:83: the top level
+configure.ac:95: warning: The macro `AC_HELP_STRING' is obsolete.
+configure.ac:95: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:95: the top level
+configure.ac:182: warning: The macro `AC_HELP_STRING' is obsolete.
+configure.ac:182: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:182: the top level
+configure.ac:225: warning: The macro `AC_TRY_COMPILE' is obsolete.
+configure.ac:225: You should run autoupdate.
+./lib/autoconf/general.m4:2847: AC_TRY_COMPILE is expanded from...
+lib/m4sugar/m4sh.m4:692: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+./lib/autoconf/general.m4:2249: AC_CACHE_VAL is expanded from...
+lib/m4sugar/m4sh.m4:692: _AS_IF_ELSE is expanded from...
+lib/m4sugar/m4sh.m4:699: AS_IF is expanded from...
+./lib/autoconf/types.m4:149: _AC_CHECK_TYPE_NEW is expanded from...
+./lib/autoconf/types.m4:233: AC_CHECK_TYPE is expanded from...
+m4/socklen.m4:18: gl_TYPE_SOCKLEN_T is expanded from...
+configure.ac:225: the top level
+configure.ac:83: installing 'build-aux/compile'
+configure.ac:74: installing 'build-aux/missing'
+src/Makefile.am: installing 'build-aux/depcomp'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+dh_auto_configure --builddirectory=build -- --enable-static
+	cd build && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --enable-static
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking whether make supports nested variables... (cached) yes
+checking whether make supports the include directive... yes (GNU style)
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking for sys/socket.h... yes
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking for loongarch64-linux-gnu-gcc... (cached) loongarch64-linux-gnu-gcc
+checking whether the compiler supports GNU C... (cached) yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... (cached) yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... (cached) none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... (cached) yes
+checking dependency style of loongarch64-linux-gnu-gcc... (cached) none
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for loongarch64-linux-gnu-windres... no
+checking for windres... no
+checking for sys/socket.h... (cached) yes
+checking for sys/select.h... yes
+checking for unistd.h... (cached) yes
+checking for sys/time.h... yes
+checking for time.h... yes
+checking for signal.h... yes
+checking for socklen_t... yes
+checking for pid_t... yes
+checking for size_t... yes
+checking for ssize_t... yes
+checking for library containing pthread_detach... none required
+checking for pthread_tryjoin_np... yes
+checking for pthread_setname_np... yes
+checking for pthread_getname_np... yes
+checking for pthread_mutex_timedlock... yes
+checking for pthread_rwlock_rdlock... yes
+checking for pthread_rwlock_wrlock... yes
+checking for pthread_rwlock_timedrdlock... yes
+checking for pthread_rwlock_timedwrlock... yes
+checking for pthread_rwlock_tryrdlock... yes
+checking for pthread_rwlock_trywrlock... yes
+checking for pthread_atfork... yes
+checking for select... yes
+checking for pselect... yes
+checking for gettimeofday... yes
+checking for library containing setsockopt... none needed
+checking for library containing clock_gettime... none required
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/npth.h
+config.status: creating src/Makefile
+config.status: creating w32/Makefile
+config.status: creating tests/Makefile
+config.status: creating npth-config
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+        npth v1.6-unknown prepared for make
+
+        Revision: 0000000  (0)
+        Platform: loongarch64-unknown-linux-gnu
+
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+   debian/rules override_dh_auto_build-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+dh_auto_build --builddirectory=build
+	cd build && make -j2
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make  all-recursive
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+Making all in src
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c -o npth.lo ../../src/npth.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c -o npth-sigev.lo ../../src/npth-sigev.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c ../../src/npth-sigev.c  -fPIC -DPIC -o .libs/npth-sigev.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c ../../src/npth.c  -fPIC -DPIC -o .libs/npth.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c ../../src/npth-sigev.c -o npth-sigev.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c ../../src/npth.c -o npth.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1   -Wl,--version-script=../../src/libnpth.vers -version-info 1:2:1 -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libnpth.la -rpath /usr/lib/loongarch64-linux-gnu npth.lo npth-sigev.lo
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/npth.o .libs/npth-sigev.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,--version-script=../../src/libnpth.vers -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libnpth.so.0 -o .libs/libnpth.so.0.1.2
+libtool: link: (cd ".libs" && rm -f "libnpth.so.0" && ln -s "libnpth.so.0.1.2" "libnpth.so.0")
+libtool: link: (cd ".libs" && rm -f "libnpth.so" && ln -s "libnpth.so.0.1.2" "libnpth.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libnpth.a  npth.o npth-sigev.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libnpth.a
+libtool: link: ( cd ".libs" && rm -f "libnpth.la" && ln -s "../libnpth.la" "libnpth.la" )
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+Making all in tests
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -D_POSIX_C_SOURCE=200112L -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c -o t-mutex.o ../../tests/t-mutex.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -D_POSIX_C_SOURCE=200112L -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c -o t-thread.o ../../tests/t-thread.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -D_POSIX_C_SOURCE=200112L -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -c -o t-fork.o ../../tests/t-fork.c
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1  -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-mutex t-mutex.o ../src/libnpth.la
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1  -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-thread t-thread.o ../src/libnpth.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/t-mutex t-mutex.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libnpth.so -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/t-thread t-thread.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libnpth.so -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1  -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-fork t-fork.o ../src/libnpth.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src=/usr/src/npth-1.6-3.1build1 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/t-fork t-fork.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libnpth.so -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   debian/rules override_dh_auto_install-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+dh_auto_install --builddirectory=build
+	cd build && make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+Making install in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libnpth.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libnpth.so.0.1.2 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libnpth.so.0.1.2
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libnpth.so.0.1.2 libnpth.so.0 || { rm -f libnpth.so.0 && ln -s libnpth.so.0.1.2 libnpth.so.0; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libnpth.so.0.1.2 libnpth.so || { rm -f libnpth.so && ln -s libnpth.so.0.1.2 libnpth.so; }; })
+libtool: install: /usr/bin/install -c .libs/libnpth.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libnpth.la
+libtool: install: /usr/bin/install -c .libs/libnpth.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libnpth.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libnpth.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libnpth.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/include'
+ /usr/bin/install -c -m 644 npth.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/include'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/src'
+Making install in tests
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build/tests'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/bin'
+ /usr/bin/install -c npth-config '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/install -c -m 644 ../npth.m4 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/debian/tmp/usr/share/aclocal'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src/build'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+   dh_install -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_installman -a
+   dh_lintian -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+dh_missing: warning: usr/lib/loongarch64-linux-gnu/libnpth.la exists in debian/tmp but is not installed to anywhere
+	The following debhelper tools have reported what they installed (with files per package)
+	 * dh_install: libnpth-mingw-w64-dev (0), libnpth0-dev (5), libnpth0t64 (2)
+	 * dh_installdocs: libnpth-mingw-w64-dev (0), libnpth0-dev (0), libnpth0t64 (0)
+	 * dh_installman: libnpth-mingw-w64-dev (0), libnpth0-dev (1), libnpth0t64 (0)
+	If the missing files are installed by another tool, please file a bug against it.
+	When filing the report, if the tool is not part of debhelper itself, please reference the
+	"Logging helpers and dh_missing" section from the "PROGRAMMING" guide for debhelper (10.6.3+).
+	  (in the debhelper package: /usr/share/doc/debhelper/PROGRAMMING.md.gz)
+	Be sure to test with dpkg-buildpackage -A/-B as the results may vary when only a subset is built
+	If the omission is intentional or no other helper can take care of this consider adding the
+	paths to debian/not-installed.
+
+	Remember to be careful with paths containing "loongarch64-linux-gnu", where you might need to
+	use a wildcard or (assuming compat 13+) e.g. ${DEB_HOST_MULTIARCH} in debian/not-installed
+	to ensure it works on all architectures (see #961104).
+   dh_dwz -a
+   dh_strip -a
+861b2ac30a39eaae505bdfcbd45811b328009978
+   debian/rules override_dh_makeshlibs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+dh_makeshlibs -V
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/src'
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'libnpth0-dev' in '../libnpth0-dev_1.6-3.1build1_loong64.deb'.
+dpkg-deb: building package 'libnpth0t64-dbgsym' in 'debian/.debhelper/scratch-space/build-libnpth0t64/libnpth0t64-dbgsym_1.6-3.1build1_loong64.deb'.
+	Renaming libnpth0t64-dbgsym_1.6-3.1build1_loong64.deb to libnpth0t64-dbgsym_1.6-3.1build1_loong64.ddeb
+dpkg-deb: building package 'libnpth0t64' in '../libnpth0t64_1.6-3.1build1_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t81-clean-admin.tiIwjl -O../npth_1.6-3.1build1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../npth_1.6-3.1build1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 18830 Dec 28 04:33 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/libnpth0-dev_1.6-3.1build1_loong64.deb
+-rw-r--r-- 1 root root  8156 Dec 28 04:33 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/libnpth0t64_1.6-3.1build1_loong64.deb
+-rw-r--r-- 1 root root  6995 Dec 28 04:33 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/npth_1.6-3.1build1_loong64.buildinfo
+-rw-r--r-- 1 root root  1825 Dec 28 04:33 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/npth/npth_1.6-3.1build1_loong64.changes
+
+T81_CLEAN_BUILD source=npth dsc_version=1.6-3.1build1 check_rc=1 check_arch_only_rc=0 build_rc=0 include_style=isystem

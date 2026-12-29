@@ -1,0 +1,129 @@
+# Minimal bootstrap package sets and stages for Noble Loong64.
+# Sources are Ubuntu Noble source package names. Binaries are illustrative.
+metadata:
+  snapshot: "2026-12-26"
+  scope: "M0 design only; no packages were built or installed"
+  recommended_path: "cross-bootstrap from Ubuntu Noble amd64 using Ubuntu's own loong64 cross toolchain, then native builds in a loong64 rootfs"
+
+host_seed:
+  description: "Stage A build host tools. Not part of the final Ubuntu repository."
+  option_a_ubuntu_amd64_cross:
+    base: "Ubuntu 24.04 amd64"
+    packages:
+      - {name: binutils-loongarch64-linux-gnu, version: "2.42-4ubuntu2.12", source: binutils, suite: noble-updates}
+      - {name: gcc-13-loongarch64-linux-gnu, version: "13.3.0-6ubuntu2~24.04cross1", source: gcc-13-cross-ports, suite: noble-updates}
+      - {name: g++-13-loongarch64-linux-gnu, version: "13.3.0-6ubuntu2~24.04cross1", source: gcc-13-cross-ports, suite: noble-updates}
+      - {name: gcc-14-loongarch64-linux-gnu, version: "14.2.0-4ubuntu2~24.04cross1", source: gcc-14-cross-ports, suite: noble-updates}
+      - {name: libc6-dev-loong64-cross, version: "2.39-0ubuntu8.2cross1", source: cross-toolchain-base-ports, suite: noble-updates}
+      - {name: linux-libc-dev-loong64-cross, version: "6.8.0-39.39cross1", source: cross-toolchain-base-ports, suite: noble-updates}
+      - {name: qemu-user-static, version: "1:8.2.2+ds-0ubuntu1.20", source: qemu, suite: noble-updates}
+    caveat: "Ubuntu Noble updates/security archives contain these cross packages as of 2026-12-26; they are bootstrap inputs, not final loong64 binaries."
+  option_b_debian_loong64:
+    description: "Debian sid loong64 machine or porterbox, used only as a build/validation environment."
+    caveat: "Debian sid glibc is newer than Ubuntu Noble's 2.39. Do not link final Ubuntu binaries against the Debian host libc; build inside a Noble loong64 rootfs once available. Debian binaries must not enter the final repository."
+  option_c_qemu_system:
+    description: "qemu-system-loongarch64 from Ubuntu Noble qemu-system-misc for smoke tests; not a hardware compatibility substitute."
+
+runtime_minimum:
+  description: "Essential + Priority: required binaries in Ubuntu Noble main, mapped to 50 source packages (73 binaries)."
+  source_count: 50
+  binary_count: 73
+  sources:
+    - acl
+    - attr
+    - audit
+    - base-files
+    - base-passwd
+    - bash
+    - bzip2
+    - cdebconf
+    - coreutils
+    - dash
+    - debconf
+    - debianutils
+    - diffutils
+    - dpkg
+    - e2fsprogs
+    - findutils
+    - gcc-14
+    - glibc
+    - gmp
+    - grep
+    - gzip
+    - hostname
+    - init-system-helpers
+    - libcap-ng
+    - libcap2
+    - libgcrypt20
+    - libgpg-error
+    - libmd
+    - libselinux
+    - libsemanage
+    - libsepol
+    - libxcrypt
+    - libzstd
+    - lz4
+    - mawk
+    - ncurses
+    - openssl
+    - pam
+    - pcre2
+    - perl
+    - procps
+    - sed
+    - sensible-utils
+    - shadow
+    - systemd
+    - sysvinit
+    - tar
+    - util-linux
+    - xz-utils
+    - zlib
+  file: "manifests/minimal-rootfs-packages.csv"
+
+self_hosting_seed:
+  description: "Adds the toolchain and package-management sources needed to build the rest natively."
+  additional_sources:
+    - binutils
+    - gcc-13
+    - apt
+    - debhelper
+    - make-dfsg
+    - pkgconf
+    - python3-defaults
+    - python3.12
+    - libseccomp
+    - debootstrap
+    - sbuild
+  notes:
+    - "Architecture: all Ubuntu Noble packages (e.g. debhelper, debconf, ca-certificates) may seed the rootfs after verifying contents; they still need provenance tracking and eventual rebuild into the project repository."
+    - "Cross-builds can satisfy `:any`/`:native` build-dependencies with host tools; this is how debhelper/perl/python build-tool cycles are broken."
+    - "libseccomp 2.5.5 in Noble lacks loong64 support; build with seccomp disabled or backport Debian's loong64 patches before enabling seccomp in systemd/apt/chrony."
+
+stages:
+  - id: S0
+    name: "Host preparation"
+    outputs: ["reproducible amd64 cross-build host or Debian loong64 validation host", "pinned toolchain versions and checksums"]
+    acceptance: ["cross compiler produces a static hello-world for loongarch64", "qemu-loongarch64-static runs it", "no host packages are installed/replaced by the audit"]
+  - id: S1
+    name: "Cross-built runtime seed"
+    sources: "runtime_minimum.sources + binutils + gcc-13 + gcc-14 + glibc"
+    notes: ["Use cross-toolchain-base-ports' linux-libc-dev-loong64-cross only as a bootstrap header input; replace with linux-libc-dev built from Ubuntu linux source later.", "Start with C/C++ toolchain; defer test suites, docs and optional features (nocheck/nodoc)."]
+    acceptance: ["dpkg --print-architecture returns loong64", "bash/coreutils/dpkg run under qemu-user-static and on real hardware", "dpkg installs and removes a locally built .deb"]
+  - id: S2
+    name: "Native package management and build tools"
+    sources: [dpkg, apt, perl, python3.12, python3-defaults, debhelper, make-dfsg, pkgconf, systemd, util-linux, libseccomp]
+    notes: ["Rebuild the seed natively in the loong64 rootfs.", "Use build profiles stage1/nocheck/nodoc and host `:any` tools to break cycles.", "Enable libseccomp only after the loong64 backport is verified."]
+    acceptance: ["apt update against a local signed repository works", "sbuild can build a trivial Ubuntu source package natively", "systemd and udev start in QEMU/real hardware"]
+  - id: S3
+    name: "Base server services"
+    sources: [openssh, openssl, ca-certificates, curl, wget, chrony, rsyslog, sudo, initramfs-tools, kmod, iproute2, net-tools, procps]
+    acceptance: ["SSH login, time sync, logging, package upgrade/uninstall tested"]
+  - id: S4
+    name: "Representative applications"
+    sources: [nginx, postgresql-16, mariadb, redis, openjdk-21, docker.io-app, containerd-app, runc-app, qemu]
+    acceptance: ["at least install + core function tests; L3 target"]
+  - id: S5
+    name: "Kernel, boot and installer (M4, not M1)"
+    sources: [linux, grub2, shim, casper, livecd-rootfs]
+    notes: ["linux needs a loong64 kernel config/annotations; grub2 needs a grub-efi-loong64 platform package; shim has no loong64 architecture; Subiquity/Curtin are snaps, not Noble source packages."]

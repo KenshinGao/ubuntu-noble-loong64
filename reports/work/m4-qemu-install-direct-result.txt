@@ -1,0 +1,29 @@
+M4_QEMU_MODE=install-direct
+M4_QEMU_ARTIFACT vmlinux_sha256=60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163
+M4_QEMU_ARTIFACT vmlinuz_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinuz-6.8.0-163-generic
+M4_QEMU_ARTIFACT initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz
+M4_QEMU_ARTIFACT squashfs_sha256=f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs
+M4_QEMU_ARTIFACT iso_sha256=43419b500fe231facf93139edf5d5438daaf1e4d136d4bc18ccd6cd6bddc10f9 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live.iso
+M4_QEMU_ARTIFACT bootdisk_sha256=758026e49ed842300d3de2f9cbe766596241749149739c19b41dd4f648e0b326 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot.img
+M4_QEMU_ARTIFACT firmware_sha256=572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd path=/data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd
+target_image: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img size=2147483648
+run tag=install marker=M4_INSTALL_OK|M4_INSTALL_FAILED|M4_LIVE_AUTOINSTALL_FAILED found=1 elapsed=158s log=/data/dsh/ubuntu-loongarch64/reports/work/m4-qemu-install-direct-install.log
+check OK: M4_INSTALL_START (m4-qemu-install-direct-install.log)
+check OK: M4_INSTALL_PARTITIONS_OK (m4-qemu-install-direct-install.log)
+check OK: M4_INSTALL_ESP_WRITTEN (m4-qemu-install-direct-install.log)
+check OK: M4_INSTALL_CHROOT_DPKG_START (m4-qemu-install-direct-install.log)
+check OK: M4_TARGET_DPKG_LAYER_OK layer=1 (m4-qemu-install-direct-install.log)
+check OK: M4_TARGET_DPKG_LAYER_OK layer=5 (m4-qemu-install-direct-install.log)
+check OK: M4_TARGET_DPKG_OK (m4-qemu-install-direct-install.log)
+check OK: M4_TARGET_DPKG_INSTALLED_COUNT=38 (m4-qemu-install-direct-install.log)
+check OK: M4_INSTALL_OK (m4-qemu-install-direct-install.log)
+install_root_uuid=19bc8024-1dd2-11b2-aa9d-31889c3787dd install_root_partuuid=750500fc-bc6c-4c59-aee7-6a4cbf221223
+run tag=target marker=M4_TARGET_INIT_DONE found=1 elapsed=5s log=/data/dsh/ubuntu-loongarch64/reports/work/m4-qemu-install-direct-target.log
+check OK: M4_TARGET_INIT_START (m4-qemu-install-direct-target.log)
+check OK: M4_TARGET_BOOT_OK (m4-qemu-install-direct-target.log)
+check OK: M4_TARGET_SH_OK (m4-qemu-install-direct-target.log)
+check OK: M4_TARGET_SHELL_DONE (m4-qemu-install-direct-target.log)
+check OK: M4_TARGET_INIT_DONE (m4-qemu-install-direct-target.log)
+check OK: target=/dev/vdb (m4-qemu-install-direct-target.log)
+check OK: M4_TARGET_KERNEL=6.8.12 (m4-qemu-install-direct-target.log)
+M4_QEMU_install-direct_OK

@@ -1,0 +1,19 @@
+# T96 attempt5 local QEMU installer-path validation summary
+qemu=data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+firmware=data/processed/m4-grub/firmware-built/QEMU_EFI.fd
+iso=data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+iso_sha256=3ac551ee124ef8f342e6338848fd45969fc0a42e293fd5b15396e2b35cb6f470
+auto_install=M4C_T94_AUTO_INSTALL_OK
+auto_target=M4C_T94_AUTO_TARGET_OK
+try_live=M4C_T94_TRY_LIVE_OK
+overall=M4C_T94_INSTALLER_PATHS_OK
+T96_QEMU_PATHS_RC=0
+target_hostname=ubuntu-server
+target_os_pretty=Ubuntu 24.04 LTS
+target_issue_ubuntu=yes
+target_repo_release_description=Ubuntu 24.04 LTS loong64 APT archive
+target_repo_release_description_no_local=yes
+target_internal_label_path_count=0
+target_internal_label_content_count=0
+raw_logdir=reports/work/t96-attempt5-paths
+testdir=data/processed/release-t96-test

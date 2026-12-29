@@ -1,0 +1,8 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -18,5 +18,4 @@
+ 	dh_makeshlibs -V --add-udeb="libjson-c5-udeb"
+ 
+ override_dh_auto_build:
+-	cd build && $(MAKE) doc
+ 	dh_auto_build --

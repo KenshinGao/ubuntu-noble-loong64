@@ -1,0 +1,72 @@
+# M3 signed local APT repository build
+date: 2026-12-27T23:37:38+08:00
+outroot: /data/dsh/ubuntu-loongarch64/data/processed/m3-signed-repo
+repo_dir: /data/dsh/ubuntu-loongarch64/data/processed/m3-signed-repo/repo
+key_home: /data/dsh/ubuntu-loongarch64/.secrets/m3-signed-repo-gnupg
+key_home_gitignored: yes
+private_key_outside_repo: yes
+
+== signing key (private key remains outside repo) ==
+M3_REPO_KEYGEN_START
+M3_REPO_KEY_FINGERPRINT=2452AAAFB24A8A1710F72154A1A89B46AE096D95
+
+== select and validate 140 package debs ==
+M3_REPO_SELECTED=140
+M3_REPO_CATEGORY_runtime=7
+M3_REPO_CATEGORY_t57_base=109
+M3_REPO_CATEGORY_t57_dash_pie=1
+M3_REPO_CATEGORY_t59=23
+M3_REPO_ARCH_all=14
+M3_REPO_ARCH_loong64=126
+M3_REPO_ORIGIN_m1_base=38
+M3_REPO_ORIGIN_m2_apt_chrony_closure=60
+M3_REPO_ORIGIN_t46_dbus=7
+M3_REPO_ORIGIN_t46_kmod=2
+M3_REPO_ORIGIN_t52_systemd_helper=3
+M3_REPO_ORIGIN_t60_runtime=7
+M3_REPO_ORIGIN_t60_t59=23
+M3_REPO_NON_UBUNTU_MAINTAINER_PACKAGES=10
+M3_REPO_NON_UBUNTU_MAINTAINER=apt|2.8.4ubuntu0.1|APT Development Team <deity@lists.debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=apt-utils|2.8.4ubuntu0.1|APT Development Team <deity@lists.debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=libapt-pkg-dev|2.8.4ubuntu0.1|APT Development Team <deity@lists.debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=libapt-pkg6.0t64|2.8.4ubuntu0.1|APT Development Team <deity@lists.debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=libdb5.3t64|5.3.28+dfsg2-7|Debian QA Group <packages@qa.debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=libhogweed6t64|3.9.1-2.2build1.1|Magnus Holmgren <holmgren@debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=libnettle8t64|3.9.1-2.2build1.1|Magnus Holmgren <holmgren@debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=sensible-utils|0.0.22|Anibal Monsalve Salazar <anibal@debian.org>
+M3_REPO_NON_UBUNTU_MAINTAINER=ubuntu-keyring|2023.11.28.1|Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+M3_REPO_NON_UBUNTU_MAINTAINER=ucf|3.0043+nmu1|Manoj Srivastava <srivasta@debian.org>
+M3_REPO_PROVENANCE=/data/dsh/ubuntu-loongarch64/reports/work/m3-repo-provenance.tsv
+M3_REPO_SELECT_OK
+
+== generate Packages/Packages.gz ==
+M3_REPO_PACKAGES_ENTRIES=140
+
+== generate Release ==
+M3_REPO_RELEASE_SHA256_INDEX=yes
+
+== sign Release (InRelease + Release.gpg) ==
+M3_REPO_INRELEASE_PRESENT=yes
+M3_REPO_RELEASEGPG_PRESENT=yes
+
+== verify signatures with the exported public key ==
+gpgv: Signature made Sun 27 Dec 2026 11:37:47 PM CST
+gpgv:                using RSA key 2452AAAFB24A8A1710F72154A1A89B46AE096D95
+gpgv: Good signature from "M3 Local APT Repository Signing Key <m3-local-repo@m3.invalid>"
+gpgv: Signature made Sun 27 Dec 2026 11:37:47 PM CST
+gpgv:                using RSA key 2452AAAFB24A8A1710F72154A1A89B46AE096D95
+gpgv: Good signature from "M3 Local APT Repository Signing Key <m3-local-repo@m3.invalid>"
+M3_REPO_INRELEASE_SIGNATURE_VERIFY=PASS
+M3_REPO_RELEASEGPG_SIGNATURE_VERIFY=PASS
+
+== generate an unrelated wrong public key for negative apt testing ==
+M3_REPO_WRONG_KEY_FINGERPRINT=E48695EEB7BFB6E3958951D34D399124A7360F9C
+M3_REPO_WRONG_KEY_PUBLIC_ONLY=yes
+
+== manifests ==
+M3_REPO_MANIFEST=/data/dsh/ubuntu-loongarch64/reports/work/m3-signed-repo-files.sha256
+M3_REPO_SHA256SUMS_SHA256=0aa1794f701bc8a81df0ceb5f7bd72190c232729f5d9b21d637e6a3affea9ad0
+M3_REPO_SOURCE_INDEX=absent
+M3_REPO_DEB_SIGNING=none (Release/InRelease repository metadata signed)
+
+M3_REPO_BUILD_OK

@@ -1,0 +1,1125 @@
+# T91 dependency clean build
+date: 2026-12-28T06:29:48+08:00
+source: krb5
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t86-sources/krb5/1.20.1-6ubuntu2.13/krb5_1.20.1-6ubuntu2.13.dsc
+dsc_sha256: b931304a325de82c7e8d0788f00ef9941a0c12a099b70ff4a9b099b6d24b4930
+outdir: data/processed/m3-t91-builddeps/krb5
+build_flag: -B
+profiles: nocheck,nodoc,stage1
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+prior-T91-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting krb5 in data/processed/m3-t91-builddeps/krb5/src
+dpkg-source: info: unpacking krb5_1.20.1.orig.tar.gz
+dpkg-source: info: unpacking krb5_1.20.1-6ubuntu2.13.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying debian-local/0001-Debian-HURD-compatibility.patch
+dpkg-source: info: applying debian-local/0002-debian-Handle-multi-arch-paths-in-krb5-config.patch
+dpkg-source: info: applying debian-local/0003-debian-osconf.hin-path-changes.patch
+dpkg-source: info: applying debian-local/0004-debian-install-ldap-library-in-subdirectory.patch
+dpkg-source: info: applying debian-local/0005-gssapi-never-unload-mechanisms.patch
+dpkg-source: info: applying debian-local/0006-Add-substpdf-target.patch
+dpkg-source: info: applying debian-local/0007-Fix-pkg-config-library-include-paths.patch
+dpkg-source: info: applying debian-local/0008-Use-isystem-for-include-paths.patch
+dpkg-source: info: applying 0009-Add-.gitignore.patch
+dpkg-source: info: applying upstream/0010-Ensure-array-count-consistency-in-kadm5-RPC.patch
+dpkg-source: info: applying upstream/0011-Work-around-Doxygen-1.9.7-change.patch
+dpkg-source: info: applying Replace-ssl.wrap_socket-for-tests.patch
+dpkg-source: info: applying CVE-2024-37370.patch
+dpkg-source: info: applying CVE-2024-3596.patch
+dpkg-source: info: applying CVE-2024-26458.patch
+dpkg-source: info: applying CVE-2024-26462.patch
+dpkg-source: info: applying CVE-2025-24528.patch
+dpkg-source: info: applying CVE-2025-3576.patch
+dpkg-source: info: applying CVE-2025-3576-post1.patch
+dpkg-source: info: applying CVE-2026-11850.patch
+dpkg-source: info: applying CVE-2026-4035x.patch
+dpkg-source: info: applying lp2161440-add-pkinit-pachecksum2-from-ms-pkca.patch
+dpkg-source: info: applying lp2161440-add-pachecksum2-tests.patch
+dpkg-source: info: applying lp2162744-ts-interval.patch
+dpkg-source: info: applying CVE-2026-71200.patch
+dpkg-source: info: applying CVE-2026-71199.patch
+dpkg-source: info: applying CVE-2026-112322_CVE-2026-112323.patch
+dpkg-source: info: applying CVE-2026-112321.patch
+dpkg-source: info: applying CVE-2026-112320.patch
+dpkg-source: info: applying CVE-2026-112319.patch
+dpkg-source: info: applying CVE-2026-112316.patch
+dpkg-source: info: applying CVE-2026-112315.patch
+dpkg-source: info: applying CVE-2026-112314.patch
+dpkg-source: info: applying CVE-2026-112318.patch
+dpkg-source: info: applying CVE-2026-119079.patch
+dpkg-source: info: applying CVE-2026-112317.patch
+dpkg-source: info: applying CVE-2026-107364.patch
+dpkg-source: info: applying CVE-2026-107884.patch
+dpkg-source: info: applying CVE-2026-118380.patch
+dpkg-source: info: applying CVE-2026-112319-post1.patch
+dpkg-source: info: applying CVE-2026-112322_CVE-2026-112323-post1.patch
+dpkg-source: info: applying CVE-2026-107778.patch
+dpkg-source: info: applying CVE-2026-107708.patch
+dpkg-source: info: applying CVE-2026-107778-post1.patch
+dpkg-source: info: applying CVE-2026-131918.patch
+dpkg-source: info: applying CVE-2026-137717.patch
+dpkg-source: info: applying CVE-2026-138338.patch
+dpkg-source: info: applying CVE-2026-144713.patch
+dpkg-source: info: applying CVE-2026-144714.patch
+dpkg-source: info: applying CVE-2026-144716.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc,stage1) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: doxygen doxygen-latex python3-cheetah python3-lxml python3-sphinx tex-gyre
+check_rc=1
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc,stage1) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package krb5
+dpkg-buildpackage: info: source version 1.20.1-6ubuntu2.13
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Charles Cochran <charles.cochran@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh_testdir
+rm -rf  build doc/tools/*.pyc doc/version.py
+dh_clean build-indep-stamp
+ debian/rules build-arch
+dh build-arch
+   dh_update_autotools_config -a
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf -a
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src'
+dh_auto_configure --sourcedir=src --builddir=build -- --with-system-et --with-system-ss --disable-rpath  \
+	--enable-shared --without-ldap --without-tcl \
+--with-system-verto \
+	--sysconfdir=/etc  \
+	--localstatedir=/etc
+	cd build && ../src/configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-system-et --with-system-ss --disable-rpath --enable-shared --without-ldap --without-tcl --with-system-verto --sysconfdir=/etc --localstatedir=/etc
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to accept ISO C89... none needed
+checking whether we are using the GNU C++ compiler... yes
+checking whether loongarch64-linux-gnu-g++ accepts -g... yes
+checking if C compiler supports -Werror=unknown-warning-option... no
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking for loongarch64-linux-gnu-pkg-config... /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for GNU linker... yes
+configure: adding extra warning flags for gcc
+configure: skipping pedantic warnings on Linux
+configure: adding extra warning flags for g++
+checking if C compiler supports -Wno-format-zero-length... yes
+checking if C compiler supports -Woverflow... yes
+checking if C compiler supports -Wstrict-overflow... yes
+checking if C compiler supports -Wmissing-format-attribute... yes
+checking if C compiler supports -Wmissing-prototypes... yes
+checking if C compiler supports -Wreturn-type... yes
+checking if C compiler supports -Wmissing-braces... yes
+checking if C compiler supports -Wparentheses... yes
+checking if C compiler supports -Wswitch... yes
+checking if C compiler supports -Wunused-function... yes
+checking if C compiler supports -Wunused-label... yes
+checking if C compiler supports -Wunused-variable... yes
+checking if C compiler supports -Wunused-value... yes
+checking if C compiler supports -Wunknown-pragmas... yes
+checking if C compiler supports -Wsign-compare... yes
+checking if C compiler supports -Wnewline-eof... no
+checking if C compiler supports -Werror=uninitialized... yes
+checking if C compiler supports -Wno-maybe-uninitialized... yes
+checking if C compiler supports -Werror=pointer-arith... yes
+checking if C compiler supports -Werror=int-conversion... yes
+checking if C compiler supports -Werror=incompatible-pointer-types... yes
+checking if C compiler supports -Werror=discarded-qualifiers... yes
+checking if C compiler supports -Werror=implicit-int... yes
+checking if C compiler supports -Werror=declaration-after-statement... yes
+checking if C compiler supports -Werror-implicit-function-declaration... yes
+checking which version of com_err to use... system
+checking for com_err... no
+checking for add_error_table in -lcom_err... yes
+checking for remove_error_table in -lcom_err... yes
+checking for compile_et... compile_et
+checking whether compile_et is useful... yes
+checking whether compile_et supports --textdomain... no
+checking which version of subsystem package to use... system
+checking whether system ss package works... assumed
+checking if ss_execute_command needs a prototype provided... yes
+checking for an ANSI C-conforming const... yes
+checking for gethostbyname... yes
+checking for socket... yes
+checking for main in -lresolv... yes
+checking for res_ninit... yes
+checking for res_nclose... yes
+checking for res_ndestroy... no
+checking for res_nsearch... yes
+checking for ns_initparse... yes
+checking for ns_name_uncompress... yes
+checking for dn_skipname... yes
+checking for res_search... yes
+checking whether pragma weak references are supported... yes
+checking for constructor/destructor attribute support... configure: error: Cannot test for constructor/destructor support when cross compiling
+	cd build && tail -v -n \+0 config.log
+==> config.log <==
+This file contains any messages produced by compilers while
+running configure, to aid debugging if configure makes a mistake.
+
+It was created by Kerberos 5 configure 1.20.1, which was
+generated by GNU Autoconf 2.69.  Invocation command line was
+
+  $ ../src/configure --build=x86_64-linux-gnu --prefix=/usr --includedir=${prefix}/include --mandir=${prefix}/share/man --infodir=${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-system-et --with-system-ss --disable-rpath --enable-shared --without-ldap --without-tcl --with-system-verto --sysconfdir=/etc --localstatedir=/etc
+
+## --------- ##
+## Platform. ##
+## --------- ##
+
+hostname = homeserver
+uname -m = x86_64
+uname -r = 6.8.0-124-generic
+uname -s = Linux
+uname -v = #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026
+
+/usr/bin/uname -p = x86_64
+/bin/uname -X     = unknown
+
+/bin/arch              = x86_64
+/usr/bin/arch -k       = unknown
+/usr/convex/getsysinfo = unknown
+/usr/bin/hostinfo      = unknown
+/bin/machine           = unknown
+/usr/bin/oslevel       = unknown
+/bin/universe          = unknown
+
+PATH: /data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/host-tools/pkgconf/bin
+PATH: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin
+PATH: /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-host-tools/bin
+PATH: /root/.nvm/versions/node/v24.24.0/bin
+PATH: /usr/local/sbin
+PATH: /usr/local/bin
+PATH: /usr/sbin
+PATH: /usr/bin
+PATH: /sbin
+PATH: /bin
+PATH: /usr/games
+PATH: /usr/local/games
+PATH: /snap/bin
+
+
+## ----------- ##
+## Core tests. ##
+## ----------- ##
+
+configure:2877: checking for loongarch64-linux-gnu-gcc
+configure:2904: result: loongarch64-linux-gnu-gcc
+configure:3173: checking for C compiler version
+configure:3182: loongarch64-linux-gnu-gcc --version >&5
+loongarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+configure:3193: $? = 0
+configure:3182: loongarch64-linux-gnu-gcc -v >&5
+Using built-in specs.
+COLLECT_GCC=loongarch64-linux-gnu-gcc
+COLLECT_LTO_WRAPPER=/usr/libexec/gcc-cross/loongarch64-linux-gnu/13/lto-wrapper
+Target: loongarch64-linux-gnu
+Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,c++,fortran,objc,obj-c++ --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --with-sysroot=/ --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libsanitizer --disable-libquadmath --disable-libquadmath-support --enable-plugin --with-system-zlib --enable-multiarch --disable-werror --with-abi=lp64d --disable-multilib --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=loongarch64-linux-gnu --program-prefix=loongarch64-linux-gnu- --includedir=/usr/loongarch64-linux-gnu/include --with-build-config=bootstrap-lto-lean --enable-link-serialization=2
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)
+configure:3193: $? = 0
+configure:3182: loongarch64-linux-gnu-gcc -V >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-V'
+loongarch64-linux-gnu-gcc: fatal error: no input files
+compilation terminated.
+configure:3193: $? = 1
+configure:3182: loongarch64-linux-gnu-gcc -qversion >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-qversion'; did you mean '--version'?
+loongarch64-linux-gnu-gcc: fatal error: no input files
+compilation terminated.
+configure:3193: $? = 1
+configure:3213: checking whether the C compiler works
+configure:3235: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c  >&5
+configure:3239: $? = 0
+configure:3287: result: yes
+configure:3290: checking for C compiler default output file name
+configure:3292: result: a.out
+configure:3298: checking for suffix of executables
+configure:3305: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c  >&5
+configure:3309: $? = 0
+configure:3331: result:
+configure:3353: checking whether we are cross compiling
+configure:3391: result: yes
+configure:3396: checking for suffix of object files
+configure:3418: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:3422: $? = 0
+configure:3443: result: o
+configure:3447: checking whether we are using the GNU C compiler
+configure:3466: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:3466: $? = 0
+configure:3475: result: yes
+configure:3484: checking whether loongarch64-linux-gnu-gcc accepts -g
+configure:3504: loongarch64-linux-gnu-gcc -c -g -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:3504: $? = 0
+configure:3545: result: yes
+configure:3562: checking for loongarch64-linux-gnu-gcc option to accept ISO C89
+configure:3625: loongarch64-linux-gnu-gcc  -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:3625: $? = 0
+configure:3638: result: none needed
+configure:3770: checking for C++ compiler version
+configure:3779: loongarch64-linux-gnu-g++ --version >&5
+loongarch64-linux-gnu-g++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+configure:3790: $? = 0
+configure:3779: loongarch64-linux-gnu-g++ -v >&5
+Using built-in specs.
+COLLECT_GCC=loongarch64-linux-gnu-g++
+COLLECT_LTO_WRAPPER=/usr/libexec/gcc-cross/loongarch64-linux-gnu/13/lto-wrapper
+Target: loongarch64-linux-gnu
+Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,c++,fortran,objc,obj-c++ --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --with-sysroot=/ --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libsanitizer --disable-libquadmath --disable-libquadmath-support --enable-plugin --with-system-zlib --enable-multiarch --disable-werror --with-abi=lp64d --disable-multilib --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=loongarch64-linux-gnu --program-prefix=loongarch64-linux-gnu- --includedir=/usr/loongarch64-linux-gnu/include --with-build-config=bootstrap-lto-lean --enable-link-serialization=2
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04)
+configure:3790: $? = 0
+configure:3779: loongarch64-linux-gnu-g++ -V >&5
+loongarch64-linux-gnu-g++: error: unrecognized command-line option '-V'
+loongarch64-linux-gnu-g++: fatal error: no input files
+compilation terminated.
+configure:3790: $? = 1
+configure:3779: loongarch64-linux-gnu-g++ -qversion >&5
+loongarch64-linux-gnu-g++: error: unrecognized command-line option '-qversion'; did you mean '--version'?
+loongarch64-linux-gnu-g++: fatal error: no input files
+compilation terminated.
+configure:3790: $? = 1
+configure:3794: checking whether we are using the GNU C++ compiler
+configure:3813: loongarch64-linux-gnu-g++ -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.cpp >&5
+configure:3813: $? = 0
+configure:3822: result: yes
+configure:3831: checking whether loongarch64-linux-gnu-g++ accepts -g
+configure:3851: loongarch64-linux-gnu-g++ -c -g -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.cpp >&5
+configure:3851: $? = 0
+configure:3892: result: yes
+configure:3918: checking if C compiler supports -Werror=unknown-warning-option
+configure:3935: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:3935: $? = 0
+configure:3949: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=unknown-warning-option -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+cc1: error: '-Werror=unknown-warning-option': no option '-Wunknown-warning-option'
+configure:3949: $? = 1
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "Kerberos 5"
+| #define PACKAGE_TARNAME "krb5"
+| #define PACKAGE_VERSION "1.20.1"
+| #define PACKAGE_STRING "Kerberos 5 1.20.1"
+| #define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+| #define PACKAGE_URL ""
+| /* end confdefs.h.  */
+|
+| int
+| main ()
+| {
+| 1;
+|   ;
+|   return 0;
+| }
+configure:3962: result: no
+configure:3978: checking how to run the C preprocessor
+configure:4009: loongarch64-linux-gnu-gcc -E -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c
+configure:4009: $? = 0
+configure:4023: loongarch64-linux-gnu-gcc -E -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c
+conftest.c:9:10: fatal error: ac_nonexistent.h: No such file or directory
+    9 | #include <ac_nonexistent.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+configure:4023: $? = 1
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "Kerberos 5"
+| #define PACKAGE_TARNAME "krb5"
+| #define PACKAGE_VERSION "1.20.1"
+| #define PACKAGE_STRING "Kerberos 5 1.20.1"
+| #define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+| #define PACKAGE_URL ""
+| /* end confdefs.h.  */
+| #include <ac_nonexistent.h>
+configure:4048: result: loongarch64-linux-gnu-gcc -E
+configure:4068: loongarch64-linux-gnu-gcc -E -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c
+configure:4068: $? = 0
+configure:4082: loongarch64-linux-gnu-gcc -E -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c
+conftest.c:9:10: fatal error: ac_nonexistent.h: No such file or directory
+    9 | #include <ac_nonexistent.h>
+      |          ^~~~~~~~~~~~~~~~~~
+compilation terminated.
+configure:4082: $? = 1
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "Kerberos 5"
+| #define PACKAGE_TARNAME "krb5"
+| #define PACKAGE_VERSION "1.20.1"
+| #define PACKAGE_STRING "Kerberos 5 1.20.1"
+| #define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+| #define PACKAGE_URL ""
+| /* end confdefs.h.  */
+| #include <ac_nonexistent.h>
+configure:4122: checking for loongarch64-linux-gnu-pkg-config
+configure:4140: found /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+configure:4152: result: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+configure:4220: checking pkg-config is at least version 0.9.0
+configure:4223: result: yes
+configure:4245: checking build system type
+configure:4259: result: x86_64-pc-linux-gnu
+configure:4279: checking host system type
+configure:4292: result: loongarch64-unknown-linux-gnu
+configure:4312: checking for a sed that does not truncate output
+configure:4376: result: /usr/bin/sed
+configure:4381: checking for grep that handles long lines and -e
+configure:4439: result: /usr/bin/grep
+configure:4444: checking for egrep
+configure:4506: result: /usr/bin/grep -E
+configure:4525: checking for GNU linker
+configure:4533: loongarch64-linux-gnu-gcc -Wl,-v 2>&1 			| grep GNU ld > /dev/null
+configure:4536: $? = 0
+configure:4542: result: yes
+configure:4575: adding extra warning flags for gcc
+configure:4582: skipping pedantic warnings on Linux
+configure:4592: adding extra warning flags for g++
+configure:4599: checking if C compiler supports -Wno-format-zero-length
+configure:4616: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4616: $? = 0
+configure:4630: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wno-format-zero-length -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4630: $? = 0
+configure:4643: result: yes
+configure:4654: checking if C compiler supports -Woverflow
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Woverflow -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wstrict-overflow
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wstrict-overflow -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wmissing-format-attribute
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wmissing-format-attribute -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wmissing-prototypes
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wmissing-prototypes -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wreturn-type
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wreturn-type -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wmissing-braces
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wmissing-braces -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wparentheses
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wparentheses -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wswitch
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wswitch -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wunused-function
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wunused-function -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wunused-label
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wunused-label -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wunused-variable
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wunused-variable -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wunused-value
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wunused-value -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+conftest.c: In function 'main':
+conftest.c:15:1: warning: statement with no effect [-Wunused-value]
+   15 | 1;
+      | ^
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wunknown-pragmas
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wunknown-pragmas -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wsign-compare
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wsign-compare -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wnewline-eof
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wnewline-eof -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-Wnewline-eof'
+configure:4685: $? = 1
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "Kerberos 5"
+| #define PACKAGE_TARNAME "krb5"
+| #define PACKAGE_VERSION "1.20.1"
+| #define PACKAGE_STRING "Kerberos 5 1.20.1"
+| #define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+| #define PACKAGE_URL ""
+| #define _GNU_SOURCE 1
+| #define __STDC_WANT_LIB_EXT1__ 1
+| /* end confdefs.h.  */
+|
+| int
+| main ()
+| {
+| 1;
+|   ;
+|   return 0;
+| }
+configure:4698: result: no
+configure:4654: checking if C compiler supports -Werror=uninitialized
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=uninitialized -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Wno-maybe-uninitialized
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Wno-maybe-uninitialized -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Werror=pointer-arith
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=pointer-arith -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Werror=int-conversion
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=int-conversion -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Werror=incompatible-pointer-types
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=incompatible-pointer-types -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Werror=discarded-qualifiers
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=discarded-qualifiers -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4654: checking if C compiler supports -Werror=implicit-int
+configure:4671: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4671: $? = 0
+configure:4685: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=implicit-int -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4685: $? = 0
+configure:4698: result: yes
+configure:4721: checking if C compiler supports -Werror=declaration-after-statement
+configure:4738: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4738: $? = 0
+configure:4752: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror=declaration-after-statement -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4752: $? = 0
+configure:4765: result: yes
+configure:4835: checking if C compiler supports -Werror-implicit-function-declaration
+configure:4852: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4852: $? = 0
+configure:4866: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13  -Werror-implicit-function-declaration -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:4866: $? = 0
+configure:4879: result: yes
+configure:5019: checking which version of com_err to use
+configure:5024: result: system
+configure:5036: checking for com_err
+configure:5043: $PKG_CONFIG --exists --print-errors "com_err"
+Package com_err was not found in the pkg-config search path.
+Perhaps you should add the directory containing `com_err.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'com_err', required by 'virtual:world', not found
+configure:5046: $? = 1
+configure:5060: $PKG_CONFIG --exists --print-errors "com_err"
+Package com_err was not found in the pkg-config search path.
+Perhaps you should add the directory containing `com_err.pc'
+to the PKG_CONFIG_PATH environment variable
+Package 'com_err', required by 'virtual:world', not found
+configure:5063: $? = 1
+configure:5077: result: no
+Package 'com_err', required by 'virtual:world', not found
+configure:5110: checking for add_error_table in -lcom_err
+configure:5135: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lcom_err    >&5
+configure:5135: $? = 0
+configure:5144: result: yes
+configure:5152: checking for remove_error_table in -lcom_err
+configure:5177: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lcom_err    >&5
+configure:5177: $? = 0
+configure:5186: result: yes
+configure:5204: checking for compile_et
+configure:5220: found /usr/bin/compile_et
+configure:5231: result: compile_et
+configure:5246: checking whether compile_et is useful
+configure:5267: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:5267: $? = 0
+configure:5278: result: yes
+configure:5280: checking whether compile_et supports --textdomain
+configure:5295: result: no
+configure:5318: checking which version of subsystem package to use
+configure:5322: result: system
+configure:5329: checking whether system ss package works
+configure:5359: result: assumed
+configure:5364: checking if ss_execute_command needs a prototype provided
+configure:5383: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:5383: $? = 0
+configure:5390: result: yes
+configure:5449: checking for an ANSI C-conforming const
+configure:5515: loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu conftest.c >&5
+configure:5515: $? = 0
+configure:5522: result: yes
+configure:5546: checking for gethostbyname
+configure:5546: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c  >&5
+configure:5546: $? = 0
+configure:5546: result: yes
+configure:5736: checking for socket
+configure:5736: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c  >&5
+configure:5736: $? = 0
+configure:5736: result: yes
+configure:5851: checking for main in -lresolv
+configure:5870: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv   >&5
+configure:5870: $? = 0
+configure:5879: result: yes
+configure:5897: checking for res_ninit
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for res_nclose
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for res_ndestroy
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+conftest.c: In function 'main':
+conftest.c:28:43: error: 'res_ndestroy' undeclared (first use in this function)
+   28 |       void (* volatile p)() = (void (*)())res_ndestroy;
+      |                                           ^~~~~~~~~~~~
+conftest.c:28:43: note: each undeclared identifier is reported only once for each function it appears in
+configure:5920: $? = 1
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "Kerberos 5"
+| #define PACKAGE_TARNAME "krb5"
+| #define PACKAGE_VERSION "1.20.1"
+| #define PACKAGE_STRING "Kerberos 5 1.20.1"
+| #define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+| #define PACKAGE_URL ""
+| #define _GNU_SOURCE 1
+| #define __STDC_WANT_LIB_EXT1__ 1
+| #define NEED_SS_EXECUTE_COMMAND_PROTO 1
+| #define HAVE_BT_RSEQ 1
+| #define KRB5_DNS_LOOKUP 1
+| #define HAVE_LIBRESOLV 1
+| #define HAVE_RES_NINIT 1
+| #define HAVE_RES_NCLOSE 1
+| /* end confdefs.h.  */
+| #include <sys/types.h>
+|       #include <netinet/in.h>
+|       #include <arpa/nameser.h>
+|       #include <resolv.h>
+|
+| int
+| main ()
+| {
+| /*
+|        * Use volatile, or else optimization can cause false positives.
+|        */
+|       void (* volatile p)() = (void (*)())res_ndestroy;
+|   ;
+|   return 0;
+| }
+configure:5929: result: no
+configure:5897: checking for res_nsearch
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for ns_initparse
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for ns_name_uncompress
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for dn_skipname
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:5897: checking for res_search
+configure:5920: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:5920: $? = 0
+configure:5929: result: yes
+configure:6049: checking whether pragma weak references are supported
+configure:6066: loongarch64-linux-gnu-gcc -o conftest -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c -lresolv  >&5
+configure:6066: $? = 0
+configure:6074: result: yes
+configure:6119: checking for constructor/destructor attribute support
+configure:6137: error: Cannot test for constructor/destructor support when cross compiling
+
+## ---------------- ##
+## Cache variables. ##
+## ---------------- ##
+
+ac_cv_build=x86_64-pc-linux-gnu
+ac_cv_c_compiler_gnu=yes
+ac_cv_c_const=yes
+ac_cv_cxx_compiler_gnu=yes
+ac_cv_env_CCC_set=
+ac_cv_env_CCC_value=
+ac_cv_env_CC_set=set
+ac_cv_env_CC_value=loongarch64-linux-gnu-gcc
+ac_cv_env_CFLAGS_set=set
+ac_cv_env_CFLAGS_value='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13'
+ac_cv_env_COM_ERR_CFLAGS_set=
+ac_cv_env_COM_ERR_CFLAGS_value=
+ac_cv_env_COM_ERR_LIBS_set=
+ac_cv_env_COM_ERR_LIBS_value=
+ac_cv_env_CPPFLAGS_set=set
+ac_cv_env_CPPFLAGS_value='-Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu'
+ac_cv_env_CPP_set=
+ac_cv_env_CPP_value=
+ac_cv_env_CXXFLAGS_set=set
+ac_cv_env_CXXFLAGS_value='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13'
+ac_cv_env_CXX_set=set
+ac_cv_env_CXX_value=loongarch64-linux-gnu-g++
+ac_cv_env_DB_HEADER_set=
+ac_cv_env_DB_HEADER_value=
+ac_cv_env_DB_LIB_set=
+ac_cv_env_DB_LIB_value=
+ac_cv_env_DEFCCNAME_set=
+ac_cv_env_DEFCCNAME_value=
+ac_cv_env_DEFCKTNAME_set=
+ac_cv_env_DEFCKTNAME_value=
+ac_cv_env_DEFKTNAME_set=
+ac_cv_env_DEFKTNAME_value=
+ac_cv_env_LDFLAGS_set=set
+ac_cv_env_LDFLAGS_value='-Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu'
+ac_cv_env_LD_set=
+ac_cv_env_LD_value=
+ac_cv_env_LIBEDIT_CFLAGS_set=
+ac_cv_env_LIBEDIT_CFLAGS_value=
+ac_cv_env_LIBEDIT_LIBS_set=
+ac_cv_env_LIBEDIT_LIBS_value=
+ac_cv_env_LIBS_set=
+ac_cv_env_LIBS_value=
+ac_cv_env_PKG_CONFIG_LIBDIR_set=
+ac_cv_env_PKG_CONFIG_LIBDIR_value=
+ac_cv_env_PKG_CONFIG_PATH_set=
+ac_cv_env_PKG_CONFIG_PATH_value=
+ac_cv_env_PKG_CONFIG_set=
+ac_cv_env_PKG_CONFIG_value=
+ac_cv_env_SS_LIB_set=
+ac_cv_env_SS_LIB_value=
+ac_cv_env_VERTO_CFLAGS_set=
+ac_cv_env_VERTO_CFLAGS_value=
+ac_cv_env_VERTO_LIBS_set=
+ac_cv_env_VERTO_LIBS_value=
+ac_cv_env_YACC_set=
+ac_cv_env_YACC_value=
+ac_cv_env_YFLAGS_set=
+ac_cv_env_YFLAGS_value=
+ac_cv_env_build_alias_set=set
+ac_cv_env_build_alias_value=x86_64-linux-gnu
+ac_cv_env_host_alias_set=set
+ac_cv_env_host_alias_value=loongarch64-linux-gnu
+ac_cv_env_target_alias_set=
+ac_cv_env_target_alias_value=
+ac_cv_func_gethostbyname=yes
+ac_cv_func_socket=yes
+ac_cv_host=loongarch64-unknown-linux-gnu
+ac_cv_lib_com_err_add_error_table=yes
+ac_cv_lib_com_err_remove_error_table=yes
+ac_cv_lib_resolv_main=yes
+ac_cv_objext=o
+ac_cv_path_EGREP='/usr/bin/grep -E'
+ac_cv_path_GREP=/usr/bin/grep
+ac_cv_path_PKG_CONFIG=/data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+ac_cv_path_SED=/usr/bin/sed
+ac_cv_prog_CC=loongarch64-linux-gnu-gcc
+ac_cv_prog_CPP='loongarch64-linux-gnu-gcc -E'
+ac_cv_prog_cc_c89=
+ac_cv_prog_cc_g=yes
+ac_cv_prog_compile_et=compile_et
+ac_cv_prog_cxx_g=yes
+krb5_cv_cc_flag__dash_Werror_dash_implicit_dash_function_dash_declaration=yes
+krb5_cv_cc_flag__dash_Werror_eq_declaration_dash_after_dash_statement=yes
+krb5_cv_cc_flag__dash_Werror_eq_discarded_dash_qualifiers=yes
+krb5_cv_cc_flag__dash_Werror_eq_implicit_dash_int=yes
+krb5_cv_cc_flag__dash_Werror_eq_incompatible_dash_pointer_dash_types=yes
+krb5_cv_cc_flag__dash_Werror_eq_int_dash_conversion=yes
+krb5_cv_cc_flag__dash_Werror_eq_pointer_dash_arith=yes
+krb5_cv_cc_flag__dash_Werror_eq_uninitialized=yes
+krb5_cv_cc_flag__dash_Werror_eq_unknown_dash_warning_dash_option=no
+krb5_cv_cc_flag__dash_Wmissing_dash_braces=yes
+krb5_cv_cc_flag__dash_Wmissing_dash_format_dash_attribute=yes
+krb5_cv_cc_flag__dash_Wmissing_dash_prototypes=yes
+krb5_cv_cc_flag__dash_Wnewline_dash_eof=no
+krb5_cv_cc_flag__dash_Wno_dash_format_dash_zero_dash_length=yes
+krb5_cv_cc_flag__dash_Wno_dash_maybe_dash_uninitialized=yes
+krb5_cv_cc_flag__dash_Woverflow=yes
+krb5_cv_cc_flag__dash_Wparentheses=yes
+krb5_cv_cc_flag__dash_Wreturn_dash_type=yes
+krb5_cv_cc_flag__dash_Wsign_dash_compare=yes
+krb5_cv_cc_flag__dash_Wstrict_dash_overflow=yes
+krb5_cv_cc_flag__dash_Wswitch=yes
+krb5_cv_cc_flag__dash_Wunknown_dash_pragmas=yes
+krb5_cv_cc_flag__dash_Wunused_dash_function=yes
+krb5_cv_cc_flag__dash_Wunused_dash_label=yes
+krb5_cv_cc_flag__dash_Wunused_dash_value=yes
+krb5_cv_cc_flag__dash_Wunused_dash_variable=yes
+krb5_cv_compile_et_textdomain=no
+krb5_cv_compile_et_useful=yes
+krb5_cv_func_dn_skipname=yes
+krb5_cv_func_ns_initparse=yes
+krb5_cv_func_ns_name_uncompress=yes
+krb5_cv_func_res_nclose=yes
+krb5_cv_func_res_ndestroy=no
+krb5_cv_func_res_ninit=yes
+krb5_cv_func_res_nsearch=yes
+krb5_cv_func_res_search=yes
+krb5_cv_func_ss_execute_command_noproto=yes
+krb5_cv_host=loongarch64-unknown-linux-gnu
+krb5_cv_pragma_weak_ref=yes
+krb5_cv_prog_gnu_ld=yes
+krb5_cv_system_ss_okay=assumed
+
+## ----------------- ##
+## Output variables. ##
+## ----------------- ##
+
+AESNI_FLAGS=''
+AESNI_OBJ=''
+AR=''
+ASAN=''
+ASAN_FLAGS=''
+AUDIT_IMPL_LIBS=''
+AWK=''
+BASH='/bin/sh'
+CC='loongarch64-linux-gnu-gcc'
+CC_LINK=''
+CFLAGS='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13'
+CMOCKA_LIBS=''
+COM_ERR_CFLAGS=''
+COM_ERR_LIB=''
+COM_ERR_LIBS=''
+COM_ERR_VERSION='sys'
+CONFIG_RELTOPDIR='.'
+CPP='loongarch64-linux-gnu-gcc -E'
+CPPFLAGS='-Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu'
+CRYPTO_BUILTIN_TESTS=''
+CRYPTO_IMPL_CFLAGS=''
+CRYPTO_IMPL_LIBS=''
+CXX='loongarch64-linux-gnu-g++'
+CXXFLAGS='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src=/usr/src/krb5-1.20.1-6ubuntu2.13'
+CXX_LINK=''
+DB_EXTRA_LIBS=''
+DB_HEADER='db.h'
+DB_HEADER_VERSION='k5'
+DB_LIB='-ldb'
+DB_VERSION='k5'
+DEFCCNAME=''
+DEFCKTNAME=''
+DEFKTNAME=''
+DEFS=''
+DEPLIBEXT=''
+DIG=''
+DL_LIB=''
+DYNOBJEXT='$(SHLIBEXT)'
+DYNOBJ_EXPDEPS='$(SHLIB_EXPDEPS)'
+DYNOBJ_EXPFLAGS='$(SHLIB_EXPFLAGS)'
+ECHO_C=''
+ECHO_N='-n'
+ECHO_T=''
+EGREP='/usr/bin/grep -E'
+EXEEXT=''
+EXTRA_FILES=''
+EXTRA_SUPPORT_SYMS=''
+FCTSH=''
+FNMATCH_OBJ=''
+FNMATCH_ST_OBJ=''
+GEN_LIB=''
+GETOPT_LONG_OBJ=''
+GETOPT_LONG_ST_OBJ=''
+GETOPT_OBJ=''
+GETOPT_ST_OBJ=''
+GETTIMEOFDAY_OBJ=''
+GETTIMEOFDAY_ST_OBJ=''
+GREP='/usr/bin/grep'
+GROFF=''
+GSSRPC__BSD_TYPEALIASES=''
+GSSRPC__NETDB_H=''
+GSSRPC__SYS_PARAM_H=''
+GSSRPC__SYS_SELECT_H=''
+GSSRPC__SYS_TIME_H=''
+GSSRPC__UNISTD_H=''
+HAVE_CMOCKA=''
+HAVE_GCC='yes'
+HAVE_LMDB=''
+HAVE_PYTHON=''
+HAVE_RESOLV_WRAPPER=''
+HAVE_SASL=''
+HAVE_SPAKE_OPENSSL=''
+HESIOD_DEFS=''
+HESIOD_LIBS=''
+INSTALL_DATA=''
+INSTALL_PROGRAM=''
+INSTALL_SCRIPT=''
+INSTALL_SHLIB='$(INSTALL)'
+KDB5_DB_LIB=''
+KDB5_PLUGIN_DEPLIBS=''
+KDB5_PLUGIN_LIBS=''
+KRB5_RCTMPDIR=''
+KRB5_RUN_ENV=''
+KRB5_RUN_VARS=''
+KRB5_VERSION=''
+KSU_LIBS=''
+LD='loongarch64-linux-gnu-gcc'
+LDAP=''
+LDAP_LIBS=''
+LDFLAGS='-Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu'
+LIBEDIT_CFLAGS=''
+LIBEDIT_LIBS=''
+LIBINSTLIST=''
+LIBLINKS=''
+LIBLIST=''
+LIBOBJS=''
+LIBS='-lresolv '
+LIBUTIL=''
+LMDB_LIBS=''
+LN_S=''
+LTLIBOBJS=''
+MAINT='#'
+MAINTAINER_MODE_FALSE=''
+MAINTAINER_MODE_TRUE='#'
+MAKE_DYNOBJ_COMMAND='$(MAKE_SHLIB_COMMAND)'
+MAKE_SHLIB_COMMAND='$(CC) -shared -fPIC -Wl,-h,$(LIBPREFIX)$(LIBBASE)$(SHLIBSEXT) $(UNDEF_CHECK) -o $@ $$objlist $(SHLIB_EXPFLAGS) $(LDFLAGS) -Wl,--version-script binutils.versions $(EXPORT_CHECK)'
+MKSTEMP_OBJ=''
+MKSTEMP_ST_OBJ=''
+MSGFMT=''
+NSLOOKUP=''
+OBJEXT='o'
+OBJLISTS=''
+OSX=''
+PACKAGE_BUGREPORT='krb5-bugs@mit.edu'
+PACKAGE_NAME='Kerberos 5'
+PACKAGE_STRING='Kerberos 5 1.20.1'
+PACKAGE_TARNAME='krb5'
+PACKAGE_URL=''
+PACKAGE_VERSION='1.20.1'
+PATH_SEPARATOR=':'
+PERL=''
+PFLIBEXT='_p.a'
+PFOBJEXT='.po'
+PICFLAGS='-fPIC'
+PKG_CONFIG='/data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config'
+PKG_CONFIG_LIBDIR=''
+PKG_CONFIG_PATH=''
+PKINIT=''
+PLUGIN=''
+PLUGININST=''
+PLUGINLINK=''
+PRINTF_OBJ=''
+PRINTF_ST_OBJ=''
+PRIOCNTL_HACK=''
+PROFFLAGS='-pg'
+PROG_RPATH_FLAGS='$(RPATH_FLAG)$(PROG_RPATH)'
+PTHREAD_CC=''
+PTHREAD_CFLAGS=''
+PTHREAD_LIBS=''
+PYTHON=''
+PYTHON_MINVERSION=''
+RANLIB=''
+RL_CFLAGS=''
+RL_LIBS=''
+RPATH_FLAG='-Wl,--enable-new-dtags -Wl,-rpath -Wl,'
+SECURE_GETENV_INIT=''
+SECURE_GETENV_OBJ=''
+SECURE_GETENV_ST_OBJ=''
+SED='/usr/bin/sed'
+SETENVOBJ=''
+SH5=''
+SH=''
+SHELL='/bin/sh'
+SHLIBEXT='.so'
+SHLIBSEXT='.so.$(LIBMAJOR)'
+SHLIBVEXT='.so.$(LIBMAJOR).$(LIBMINOR)'
+SHLIB_EXPFLAGS='$(SHLIB_RPATH_FLAGS) $(SHLIB_DIRS) $(SHLIB_EXPLIBS)'
+SHLIB_EXPORT_FILE_DEP='binutils.versions'
+SHLIB_RPATH_FLAGS='$(RPATH_FLAG)$(SHLIB_RDIRS)'
+SHOBJEXT='.so'
+SIZEOF_TIME_T=''
+SPAKE_OPENSSL_LIBS=''
+SS_LIB='-lss'
+SS_VERSION='sys'
+STLIBEXT='.a'
+STOBJEXT='.o'
+STRLCPY_OBJ=''
+STRLCPY_ST_OBJ=''
+SUPPORTLIB_MAJOR=''
+SYSCONFCONF=''
+THREAD_SUPPORT=''
+TLS_IMPL=''
+TLS_IMPL_CFLAGS=''
+TLS_IMPL_LIBS=''
+UNDEF_CHECK='-Wl,--no-undefined'
+VERTO_CFLAGS=''
+VERTO_LIBS=''
+VERTO_VERSION=''
+WARN_CFLAGS=' -Wall -Wcast-align -Wshadow -Wmissing-prototypes -Wno-format-zero-length -Woverflow -Wstrict-overflow -Wmissing-format-attribute -Wmissing-prototypes -Wreturn-type -Wmissing-braces -Wparentheses -Wswitch -Wunused-function -Wunused-label -Wunused-variable -Wunused-value -Wunknown-pragmas -Wsign-compare -Werror=uninitialized -Wno-maybe-uninitialized -Werror=pointer-arith -Werror=int-conversion -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -Werror=implicit-int -Werror=declaration-after-statement -Werror-implicit-function-declaration'
+WARN_CXXFLAGS=' -Wall -Wcast-align -Wshadow'
+YACC=''
+YASM=''
+YFLAGS=''
+ac_ct_CC=''
+ac_ct_CXX=''
+audit_plugin=''
+ax_pthread_config=''
+bindir='${exec_prefix}/bin'
+build='x86_64-pc-linux-gnu'
+build_alias='x86_64-linux-gnu'
+build_cpu='x86_64'
+build_os='linux-gnu'
+build_vendor='pc'
+compile_et='compile_et'
+datadir='${datarootdir}'
+datarootdir='${prefix}/share'
+docdir='${datarootdir}/doc/${PACKAGE_TARNAME}'
+dvidir='${docdir}'
+exec_prefix='NONE'
+host='loongarch64-unknown-linux-gnu'
+host_alias='loongarch64-linux-gnu'
+host_cpu='loongarch64'
+host_os='linux-gnu'
+host_vendor='unknown'
+htmldir='${docdir}'
+include_xom=''
+includedir='${prefix}/include'
+infodir='${prefix}/share/info'
+krb5_cv_host='loongarch64-unknown-linux-gnu'
+ldap_plugin_dir=''
+libdir='${prefix}/lib/loongarch64-linux-gnu'
+libexecdir='${exec_prefix}/libexec'
+lmdb_plugin_dir=''
+localedir='${datarootdir}/locale'
+localstatedir='/etc'
+mandir='${prefix}/share/man'
+oldincludedir='/usr/include'
+pdfdir='${docdir}'
+po=''
+prefix='/usr'
+program_transform_name='s,x,x,'
+psdir='${docdir}'
+rpcent_define=''
+runstatedir='/run'
+sam2_plugin=''
+sbindir='${exec_prefix}/sbin'
+sharedstatedir='${prefix}/com'
+sysconfdir='/etc'
+target_alias=''
+
+## ------------------- ##
+## File substitutions. ##
+## ------------------- ##
+
+lib_frag='../src/./config/lib.in'
+libnodeps_frag='../src/./config/libnodeps.in'
+libnover_frag='../src/./config/libnover.in'
+libobj_frag='../src/./config/libobj.in'
+libpriv_frag='../src/./config/libpriv.in'
+
+## ----------- ##
+## confdefs.h. ##
+## ----------- ##
+
+/* confdefs.h */
+#define PACKAGE_NAME "Kerberos 5"
+#define PACKAGE_TARNAME "krb5"
+#define PACKAGE_VERSION "1.20.1"
+#define PACKAGE_STRING "Kerberos 5 1.20.1"
+#define PACKAGE_BUGREPORT "krb5-bugs@mit.edu"
+#define PACKAGE_URL ""
+#define _GNU_SOURCE 1
+#define __STDC_WANT_LIB_EXT1__ 1
+#define NEED_SS_EXECUTE_COMMAND_PROTO 1
+#define HAVE_BT_RSEQ 1
+#define KRB5_DNS_LOOKUP 1
+#define HAVE_LIBRESOLV 1
+#define HAVE_RES_NINIT 1
+#define HAVE_RES_NCLOSE 1
+#define HAVE_RES_NSEARCH 1
+#define HAVE_NS_INITPARSE 1
+#define HAVE_NS_NAME_UNCOMPRESS 1
+#define HAVE_DN_SKIPNAME 1
+#define HAVE_RES_SEARCH 1
+#define HAVE_PRAGMA_WEAK_REF 1
+#define DELAY_INITIALIZER 1
+
+configure: exit 1
+dh_auto_configure: error: cd build && ../src/configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-system-et --with-system-ss --disable-rpath --enable-shared --without-ldap --without-tcl --with-system-verto --sysconfdir=/etc --localstatedir=/etc returned exit code 1
+make[1]: *** [debian/rules:43: override_dh_auto_configure] Error 255
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/krb5/src'
+make: *** [debian/rules:153: build-arch] Error 2
+dpkg-buildpackage: error: debian/rules build-arch subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T91_BUILD_DEP source=krb5 build_flag=-B check_rc=1 mode_check_rc=0 build_rc=2 include_style=isystem

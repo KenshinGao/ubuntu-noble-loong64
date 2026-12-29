@@ -1,0 +1,65 @@
+# M2 T57 PIE dash + stock chrony rootfs build
+date: 2026-12-27T21:03:27+08:00
+t55_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48
+t55_rootfs_status_sha256_before: a5d96af34280e1b53039640f695e835fff2d00649025bbb223cfc9e245790d4e
+t55_initramfs_sha256_before: 7decf7c8286f43b02d0439c3629c6ab25fbfe38b80bfc8aaa64ebd6df900da12
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48-dashpie
+dash_deb: /data/dsh/ubuntu-loongarch64/data/processed/m2-t57/dash/dash_0.5.12-6ubuntu5_loong64.deb
+dash_deb_sha256: 4b7fc6c89a12048fcaca5fd63be1f16d33e8dd80064fed2fc1f125484ed40ca0
+
+== copy T55 final rootfs ==
+copied
+
+== remove T55-only chrony drop-in and T55 smoke fixture ==
+t55_dropin_removed=yes
+t55_smoke_removed=yes
+
+== install PIE dash with real dpkg ==
+M2_SYSTEMD_DASH_DPKG_OUT=(Reading database ... 6603 files and directories currently installed.)
+M2_SYSTEMD_DASH_DPKG_OUT=Preparing to unpack .../dash_0.5.12-6ubuntu5_loong64.deb ...
+M2_SYSTEMD_DASH_DPKG_OUT=Unpacking dash (0.5.12-6ubuntu5) over (0.5.12-6ubuntu5) ...
+M2_SYSTEMD_DASH_DPKG_OUT=Setting up dash (0.5.12-6ubuntu5) ...
+M2_SYSTEMD_DASH_DPKG_OUT=Processing triggers for debianutils (5.17build1) ...
+M2_SYSTEMD_DASH_DPKG_INSTALL_RC=0
+
+== real dpkg DB and package-set checks ==
+M2_SYSTEMD_DASH_DPKG_AUDIT=clean
+M2_SYSTEMD_DASH_DPKG_CRC=clean
+M2_SYSTEMD_DASH_PACKAGE_COUNT=125
+M2_SYSTEMD_DASH_PACKAGE_INSTALLED=125
+M2_SYSTEMD_DASH_PACKAGE_SET_DIFF=none
+dash_version=0.5.12-6ubuntu5
+dash_status=install ok installed
+
+== PIE dash shell/ELF checks ==
+bin_sh_symlink=dash
+M2_SYSTEMD_DASH_SH_EXEC_OUT=M2_T57_DASH_SH_OK
+M2_SYSTEMD_DASH_SH_OK=yes
+M2_SYSTEMD_DASH_DASH_BIN_SHA256=2c58d3dba15652f4ac5a88ed04f25962444ba8565a7ce1ee0dd1a7f036543e27
+M2_SYSTEMD_DASH_ELF_TYPE=DYN
+M2_SYSTEMD_DASH_TEXTREL_COUNT=0
+M2_SYSTEMD_DASH_BINARY_MATCHES_BUILT=yes
+
+== remove staging qemu-user and dash deb ==
+staging_remaining=0
+
+== install T57 stock-chrony smoke fixture ==
+t57_smoke_service_installed=yes
+
+== stock chrony / policy static checks ==
+M2_SYSTEMD_DASH_CHRONY_DROPIN_COUNT=0
+M2_SYSTEMD_DASH_NO_CHRONY_DROPINS=yes
+M2_SYSTEMD_DASH_STOCK_CHRONY_UNIT=yes
+M2_SYSTEMD_DPKG_NO_MDWX_OFF=yes
+M2_SYSTEMD_DPKG_NO_T49_CONSOLE_DROPINS=yes
+
+== T55 package/ELF audit on T57 rootfs ==
+wrote reports/work/m2-systemd-dash-installed-audit.log
+manifest_packages 125 installed 125 elf_files 846 unresolved 0 problems 0
+result PASS
+M2_SYSTEMD_DASH_INSTALLED_AUDIT_RC=0
+M2_SYSTEMD_DASH_INSTALLED_AUDIT=PASS
+
+== rootfs diff vs T55 final ==
+M2_SYSTEMD_DASH_ROOTFS_DIFF_RC=2
+ERROR: diff -qr failed with rc=2

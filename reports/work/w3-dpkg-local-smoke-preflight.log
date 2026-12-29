@@ -1,0 +1,851 @@
+# M1-vm dpkg install local QEMU/TCG smoke test
+date: 2026-12-27T15:09:12+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel: /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m1-vm-dpkg-initramfs.cpio.gz
+cpu: la464 mem: 1024M smp: 1 timeout: 300s accel: tcg
+
+initramfs_sha256: c62fe265abeb190cda7edaf3be24970c4ef98847bc348523ed583c2ad69c5d9f
+initramfs_bytes: 42316509
+
+qemu_started_pid=1910775
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=ii ai=1
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x2c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x00000000041b0000-0x00000000081b0000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03c18000-0x03c1bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000afffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/init panic=-1 
+[    0.000000] Dentry cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 5, 524288 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65280
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 874528K/1048576K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 174048K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000071] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000157] Constant clock source device register
+[    0.005850] Console: colour dummy device 80x25
+[    0.008326] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.008651] pid_max: default: 32768 minimum: 301
+[    0.009530] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.009742] Yama: becoming mindful.
+[    0.011109] VFS: Disk quotas dquot_6.6.0
+[    0.011268] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.011563] Mount-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.011596] Mountpoint-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.028791] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.028862] Invalid BIOS PPTT
+[    0.036957] rcu: Hierarchical SRCU implementation.
+[    0.036993] rcu: 	Max phase no-delay instances is 1000.
+[    0.038697] smp: Bringing up secondary CPUs ...
+[    0.039280] smp: Brought up 1 node, 1 CPU
+[    0.049783] devtmpfs: initialized
+[    0.059216] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.059321] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.061235] pinctrl core: initialized pinctrl subsystem
+[    0.066259] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.069036] audit: initializing netlink subsys (disabled)
+[    0.071932] audit: type=2000 audit(0.068:1): state=initialized audit_enabled=0 res=1
+[    0.073317] thermal_sys: Registered thermal governor 'step_wise'
+[    0.074329] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.083678] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.083748] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.236271] raid6: lasx     gen()  3524 MB/s
+[    0.304501] raid6: lsx      gen()  3278 MB/s
+[    0.372739] raid6: int64x8  gen()   977 MB/s
+[    0.440924] raid6: int64x4  gen()  2387 MB/s
+[    0.509184] raid6: int64x2  gen()  2501 MB/s
+[    0.577405] raid6: int64x1  gen()  2025 MB/s
+[    0.577477] raid6: using algorithm lasx gen() 3524 MB/s
+[    0.645873] raid6: .... xor() 2312 MB/s, rmw enabled
+[    0.645963] raid6: using lasx recovery algorithm
+[    0.647538] ACPI: Interpreter disabled.
+[    0.647710] iommu: Default domain type: Translated
+[    0.647739] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.648758] SCSI subsystem initialized
+[    0.650376] usbcore: registered new interface driver usbfs
+[    0.650649] usbcore: registered new interface driver hub
+[    0.650760] usbcore: registered new device driver usb
+[    0.652348] pps_core: LinuxPPS API ver. 1 registered
+[    0.652367] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.652414] PTP clock support registered
+[    0.653812] Advanced Linux Sound Architecture Driver Initialized.
+[    0.665348] vgaarb: loaded
+[    0.666543] clocksource: Switched to clocksource Constant
+[    0.669243] netfs: FS-Cache loaded
+[    0.670946] pnp: PnP ACPI: disabled
+[    0.683381] NET: Registered PF_INET protocol family
+[    0.684209] IP idents hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.688840] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.689025] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.689073] TCP established hash table entries: 8192 (order: 2, 65536 bytes, linear)
+[    0.689292] TCP bind hash table entries: 8192 (order: 4, 262144 bytes, linear)
+[    0.689606] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.691196] MPTCP token hash table entries: 1024 (order: 1, 24576 bytes, linear)
+[    0.691418] UDP hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.691603] UDP-Lite hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.692706] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.694574] RPC: Registered named UNIX socket transport module.
+[    0.694618] RPC: Registered udp transport module.
+[    0.694626] RPC: Registered tcp transport module.
+[    0.694633] RPC: Registered tcp-with-tls transport module.
+[    0.694639] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.694694] NET: Registered PF_XDP protocol family
+[    0.694874] PCI: CLS 0 bytes, default 64
+[    0.699632] Initialise system trusted keyrings
+[    0.700920] workingset: timestamp_bits=40 max_order=16 bucket_order=0
+[    0.701064] zbud: loaded
+[    0.711758] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.712965] NFS: Registering the id_resolver key type
+[    0.713311] Key type id_resolver registered
+[    0.713342] Key type id_legacy registered
+[    0.713579] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.713786] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.715973] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.717542] 9p: Installing v9fs 9p2000 file system support
+[    0.718780] Trying to unpack rootfs image as initramfs...
+[    0.722951] xor: measuring software checksum speed
+[    0.724093]    8regs           :  3073 MB/sec
+[    0.725289]    8regs_prefetch  :  2789 MB/sec
+[    0.730350]    32regs          :  3085 MB/sec
+[    0.731546]    32regs_prefetch :  2815 MB/sec
+[    0.732494]    lsx             :  3531 MB/sec
+[    0.733703]    lasx            :  2754 MB/sec
+[    0.733732] xor: using function: lsx (3531 MB/sec)
+[    0.733773] Key type asymmetric registered
+[    0.733806] Asymmetric key parser 'x509' registered
+[    1.593736] Freeing initrd memory: 41312K
+[    1.609013] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    1.609591] io scheduler mq-deadline registered
+[    1.609637] io scheduler kyber registered
+[    1.609772] io scheduler bfq registered
+[    1.619944] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    1.620395] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    1.621044] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    1.621377] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    1.622166] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    1.623528] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    1.623685] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    1.623753] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    1.623788] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    1.624952] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    1.628376] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    1.628583] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    1.628604] pci 0000:00:01.0: BAR 0 [io  size 0x0020]
+[    1.628669] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.628715] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.628776] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    1.630440] pci 0000:00:01.0: ROM [mem 0x40000000-0x4003ffff pref]: assigned
+[    1.631150] pci 0000:00:01.0: BAR 4 [mem 0x40040000-0x40043fff 64bit pref]: assigned
+[    1.631280] pci 0000:00:01.0: BAR 1 [mem 0x40044000-0x40044fff]: assigned
+[    1.631304] pci 0000:00:01.0: BAR 0 [io  0x4000-0x401f]: assigned
+[    1.635291] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    1.635801] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    1.642557] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    1.655977] printk: legacy console [ttyS0] disabled
+[    1.659089] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    1.660411] printk: legacy console [ttyS0] enabled
+[    1.716569] brd: module loaded
+[    1.727601] loop: module loaded
+[    1.728957] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    1.729363] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    1.729669] megasas: 07.727.03.00-rc1
+[    1.730033] mpt3sas version 43.100.00.00 loaded
+[    1.736913] e1000: Intel(R) PRO/1000 Network Driver
+[    1.737112] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    1.737343] e1000e: Intel(R) PRO/1000 Network Driver
+[    1.737495] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    1.737715] igb: Intel(R) Gigabit Ethernet Network Driver
+[    1.737868] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    1.738093] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    1.738339] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    1.741185] i8042: PNP: No PS/2 controller found.
+[    1.741376] i8042: Probing ports directly.
+[    1.742545] i8042: No controller found
+[    1.743322] mousedev: PS/2 mouse device common for all mice
+[    1.748247] loongson-rtc 100d0100.rtc: registered as rtc0
+[    1.748528] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    1.748876] i2c_dev: i2c /dev entries driver
+[    1.749961] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    1.750713] hid: raw HID events driver (C) Jiri Kosina
+[    1.751221] usbcore: registered new interface driver usbhid
+[    1.751391] usbhid: USB HID core driver
+[    1.753765] Initializing XFRM netlink socket
+[    1.754436] NET: Registered PF_INET6 protocol family
+[    1.761577] Segment Routing with IPv6
+[    1.761881] In-situ OAM (IOAM) with IPv6
+[    1.762801] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.766829] NET: Registered PF_PACKET protocol family
+[    1.767144] NET: Registered PF_KEY protocol family
+[    1.768756] NET: Registered PF_RDS protocol family
+[    1.769338] 9pnet: Installing 9P2000 support
+[    1.769671] Key type dns_resolver registered
+[    1.784874] registered taskstats version 1
+[    1.785879] Loading compiled-in X.509 certificates
+[    1.931497] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    1.945466] Btrfs loaded, zoned=yes, fsverity=no
+[    2.155328] clk: Disabling unused clocks
+[    2.155668] ALSA device list:
+[    2.155786]   No soundcards found.
+[    2.185022] Freeing unused kernel image (initmem) memory: 576K
+[    2.185336] This architecture does not have kernel memory protection.
+[    2.185763] Run /init as init process
+M1_DPKG_VM_INIT_START
+m1-vm-dpkg-init: $ /bin/sh /m1-vm-dpkg-test.sh
+M1_DPKG_START
+M1_DPKG_DATE=1970-01-01T00:00:02Z
+M1_DPKG_KERNEL=Linux 6.8.12 loongarch64
+M1_DPKG_UID=0
+M1_DPKG_PATH=/usr/sbin:/usr/bin:/sbin:/bin
+M1_DPKG_DEBIAN_FRONTEND=noninteractive
+M1_DPKG_PRINT_ARCHITECTURE=loong64
+M1_DPKG_PRINT_ARCHITECTURE_RC=0
+M1_DPKG_INITIAL_DPKG_L_COUNT=0
+M1_DPKG_INITIAL_STATUS_BYTES=0
+M1_DPKG_INITIAL_DPKG_L_BEGIN
+sh: 1: pager: not found
+[1mdpkg-query:[0m [1;31merror:[0m showing package list on pager subprocess returned error exit status 127
+M1_DPKG_INITIAL_DPKG_L_END
+M1_DPKG_LAYERS_BEGIN
+1	libc6	/m1-debs/libc6_2.39-0ubuntu8.14_loong64.deb
+2	libc-bin	/m1-debs/libc-bin_2.39-0ubuntu8.14_loong64.deb
+2	libcrypt1	/m1-debs/libcrypt1_4.4.36-4build1_loong64.deb
+2	libzstd1	/m1-debs/libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb
+2	liblzma5	/m1-debs/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+2	libbz2-1.0	/m1-debs/libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb
+2	libmd0	/m1-debs/libmd0_1.1.0-2build1.1_loong64.deb
+2	libpcre2-8-0	/m1-debs/libpcre2-8-0_10.42-4ubuntu2_loong64.deb
+2	libselinux1	/m1-debs/libselinux1_3.5-2ubuntu2.1_loong64.deb
+2	libsepol2	/m1-debs/libsepol2_3.5-2build1_loong64.deb
+2	libcap2	/m1-debs/libcap2_2.66-5ubuntu2.4_loong64.deb
+2	libacl1	/m1-debs/libacl1_2.3.2-1build1.1_loong64.deb
+2	libattr1	/m1-debs/libattr1_2.5.2-1ubuntu0.1_loong64.deb
+2	libtinfo6	/m1-debs/libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	libncursesw6	/m1-debs/libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	libncurses6	/m1-debs/libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	mawk	/m1-debs/mawk_1.3.4.20240123-1build1_loong64.deb
+2	tar	/m1-debs/tar_1.35+dfsg-3build1_loong64.deb
+2	debianutils	/m1-debs/debianutils_5.17build1_loong64.deb
+3	dpkg	/m1-debs/dpkg_1.22.6ubuntu6.7_loong64.deb
+3	base-passwd	/m1-debs/base-passwd_3.6.3build1_loong64.deb
+3	base-files	/m1-debs/base-files_13ubuntu10_loong64.deb
+3	ncurses-base	/m1-debs/ncurses-base_6.4+20240113-1ubuntu2.2_all.deb
+3	ncurses-bin	/m1-debs/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb
+4	dash	/m1-debs/dash_0.5.12-6ubuntu5_loong64.deb
+4	bash	/m1-debs/bash_5.2.21-2ubuntu4_loong64.deb
+4	coreutils	/m1-debs/coreutils_9.4-3ubuntu6.3_loong64.deb
+5	grep	/m1-debs/grep_3.11-4build1_loong64.deb
+5	gzip	/m1-debs/gzip_1.12-1ubuntu3_loong64.deb
+5	sed	/m1-debs/sed_4.9-2build1_loong64.deb
+5	diffutils	/m1-debs/diffutils_3.10-1ubuntu0.1_loong64.deb
+5	findutils	/m1-debs/findutils_4.9.0-5build1_loong64.deb
+5	hostname	/m1-debs/hostname_3.23+nmu2ubuntu2_loong64.deb
+5	xz-utils	/m1-debs/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+5	bzip2	/m1-debs/bzip2_1.0.8-5.1ubuntu0.1_loong64.deb
+5	libcap2-bin	/m1-debs/libcap2-bin_2.66-5ubuntu2.4_loong64.deb
+5	acl	/m1-debs/acl_2.3.2-1build1.1_loong64.deb
+5	attr	/m1-debs/attr_2.5.2-1ubuntu0.1_loong64.deb
+M1_DPKG_LAYERS_END
+
+M1_DPKG_LAYER_START layer=1 count=1
+M1_DPKG_LAYER_DEB layer=1 deb=/m1-debs/libc6_2.39-0ubuntu8.14_loong64.deb
+M1_DPKG_LAYER_DPKG_OUTPUT_BEGIN layer=1
+Selecting previously unselected package libc6:loong64.
+(Reading database ... (Reading database ... 20%(Reading database ... 25%(Reading database ... 45%(Reading database ... 50%(Reading database ... 70%(Reading database ... 75%(Reading database ... 95%(Reading database ... 100%(Reading database ... 0 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc6:loong64 (2.39-0ubuntu8.14) ...
+Setting up libc6:loong64 (2.39-0ubuntu8.14) ...
+/var/lib/dpkg/info/libc6:loong64.postinst: 1: which: not found
+M1_DPKG_LAYER_DPKG_OUTPUT_END layer=1
+M1_DPKG_LAYER_RC layer=1 rc=0
+M1_DPKG_LAYER_OK layer=1
+M1_DPKG_LAYER_INSTALLED layer=1 count=1
+M1_DPKG_AUDIT_CLEAN label=layer=1
+M1_DPKG_AUDIT_RC label=layer=1 rc=0
+
+M1_DPKG_LAYER_START layer=1 count=1
+M1_DPKG_LAYER_DEB layer=1 deb=/m1-debs/libc-bin_2.39-0ubuntu8.14_loong64.deb
+M1_DPKG_LAYER_DPKG_OUTPUT_BEGIN layer=1
+Selecting previously unselected package libc-bin.
+(Reading database ... (Reading database ... 10%(Reading database ... 25%(Reading database ... 35%(Reading database ... 50%(Reading database ... 60%(Reading database ... 75%(Reading database ... 85%(Reading database ... 100%(Reading database ... 298 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.14) ...
+Setting up libc-bin (2.39-0ubuntu8.14) ...
+
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? 
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+   What would you like to do about it ?  Your options are:
+    Y or I  : install the package maintainer's version
+    N or O  : keep your currently-installed version
+      D     : show the differences between the versions
+      Z     : start a shell to examine the situation
+ The default action is to keep your current version.
+*** ld.so.conf (Y/I/N/O/D/Z) [default=N] ? [1mdpkg:[0m error processing package libc-bin (--install):
+ end of file on stdin at conffile prompt
+Errors were encountered while processing:
+ libc-bin
+M1_DPKG_LAYER_DPKG_OUTPUT_END layer=1
+M1_DPKG_LAYER_RC layer=1 rc=1
+M1_DPKG_LAYER_FAILED layer=1 rc=1
+M1_DPKG_LAYER_INSTALLED layer=1 count=1
+M1_DPKG_AUDIT_OUTPUT label=layer=1
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ libc-bin             GNU C Library: Binaries
+M1_DPKG_AUDIT_OUTPUT_END label=layer=1
+M1_DPKG_AUDIT_RC label=layer=1 rc=0
+
+M1_DPKG_LAYER_START layer=1 count=1
+M1_DPKG_LAYER_DEB layer=1 deb=/m1-debs/libcrypt1_4.4.36-4build1_loong64.deb
+M1_DPKG_LAYER_DPKG_OUTPUT_BEGIN layer=1
+Selecting previously unselected package libcrypt1:loong64.
+(Reading database ... (Reading database ... 10%(Reading database ... 20%(Reading database ... 30%(Reading database ... 40%(Reading database ... 50%(Reading database ... 60%(Reading database ... 70%(Reading database ... 80%(Reading database ... 90%(Reading database ... 100%(Reading database ... 343 files and directories currently installed.)
+Preparing to unpack .../libcrypt1_4.4.36-4build1_loong64.deb ...
+Unpacking libcrypt1:loong64 (1:4.4.36-4build1) ...
+Setting up libcrypt1:loong64 (1:4.4.36-4build1) ...
+M1_DPKG_LAYER_DPKG_OUTPUT_END layer=1
+M1_DPKG_LAYER_RC layer=1 rc=0
+M1_DPKG_LAYER_OK layer=1
+M1_DPKG_LAYER_INSTALLED layer=1 count=2
+M1_DPKG_AUDIT_OUTPUT label=layer=1
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ libc-bin             GNU C Library: Binaries
+M1_DPKG_AUDIT_OUTPUT_END label=layer=1
+M1_DPKG_AUDIT_RC label=layer=1 rc=0
+
+M1_DPKG_KEY_CHECKS_BEGIN
+M1_DPKG_CHECK_OK=sh
+M1_DPKG_CHECK_OUT[sh] M1_DPKG_SH_OK
+M1_DPKG_CHECK_OK=ls
+M1_DPKG_CHECK_OUT[ls] lrwxrwxrwx 1 root root 4 Mar 31  2024 /bin/sh -> dash
+M1_DPKG_CHECK_OK=dpkg_version
+M1_DPKG_CHECK_OUT[dpkg_version] Debian 'dpkg' package management program version 1.22.6 (loong64).
+M1_DPKG_CHECK_OUT[dpkg_version] This is free software; see the GNU General Public License version 2 or
+M1_DPKG_CHECK_OUT[dpkg_version] later for copying conditions. There is NO warranty.
+M1_DPKG_CHECK_OK=dpkg_arch
+M1_DPKG_CHECK_OUT[dpkg_arch] loong64
+M1_DPKG_CHECK_FAIL=awk_exists rc=1
+M1_DPKG_CHECK_FAIL=awk rc=127
+M1_DPKG_CHECK_OUT[awk] /m1-vm-dpkg-test.sh: 74: /usr/bin/awk: not found
+M1_DPKG_CHECK_OK=dash
+M1_DPKG_CHECK_OUT[dash] M1_DPKG_DASH_OK
+M1_DPKG_CHECK_OK=bash
+M1_DPKG_CHECK_OUT[bash] M1_DPKG_BASH_OK
+M1_DPKG_CHECK_OK=tar
+M1_DPKG_CHECK_OUT[tar] tar (GNU tar) 1.35
+M1_DPKG_CHECK_OUT[tar] Copyright (C) 2023 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[tar] License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[tar] This is free software: you are free to change and redistribute it.
+M1_DPKG_CHECK_OUT[tar] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[tar] 
+M1_DPKG_CHECK_OUT[tar] Written by John Gilmore and Jay Fenlason.
+M1_DPKG_CHECK_OK=grep
+M1_DPKG_CHECK_OUT[grep] grep (GNU grep) 3.11
+M1_DPKG_CHECK_OUT[grep] Copyright (C) 2023 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[grep] License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[grep] This is free software: you are free to change and redistribute it.
+M1_DPKG_CHECK_OUT[grep] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[grep] 
+M1_DPKG_CHECK_OUT[grep] Written by Mike Haertel and others; see
+M1_DPKG_CHECK_OUT[grep] <https://git.savannah.gnu.org/cgit/grep.git/tree/AUTHORS>.
+M1_DPKG_CHECK_OK=gzip
+M1_DPKG_CHECK_OUT[gzip] gzip 1.12
+M1_DPKG_CHECK_OUT[gzip] Copyright (C) 2018 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[gzip] Copyright (C) 1993 Jean-loup Gailly.
+M1_DPKG_CHECK_OUT[gzip] This is free software.  You may redistribute copies of it under the terms of
+M1_DPKG_CHECK_OUT[gzip] the GNU General Public License <https://www.gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[gzip] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[gzip] 
+M1_DPKG_CHECK_OUT[gzip] Written by Jean-loup Gailly.
+M1_DPKG_CHECK_OK=sed
+M1_DPKG_CHECK_OUT[sed] /usr/bin/sed (GNU sed) 4.9
+M1_DPKG_CHECK_OUT[sed] Packaged by Debian
+M1_DPKG_CHECK_OUT[sed] Copyright (C) 2022 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[sed] License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[sed] This is free software: you are free to change and redistribute it.
+M1_DPKG_CHECK_OUT[sed] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[sed] 
+M1_DPKG_CHECK_OUT[sed] Written by Jay Fenlason, Tom Lord, Ken Pizzini,
+M1_DPKG_CHECK_OUT[sed] Paolo Bonzini, Jim Meyering, and Assaf Gordon.
+M1_DPKG_CHECK_OUT[sed] 
+M1_DPKG_CHECK_OUT[sed] This sed program was built without SELinux support.
+M1_DPKG_CHECK_OUT[sed] 
+M1_DPKG_CHECK_OUT[sed] GNU sed home page: <https://www.gnu.org/software/sed/>.
+M1_DPKG_CHECK_OUT[sed] General help using GNU software: <https://www.gnu.org/gethelp/>.
+M1_DPKG_CHECK_OUT[sed] E-mail bug reports to: <bug-sed@gnu.org>.
+M1_DPKG_CHECK_OK=diff
+M1_DPKG_CHECK_OUT[diff] diff (GNU diffutils) 3.10
+M1_DPKG_CHECK_OUT[diff] Copyright (C) 2023 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[diff] License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[diff] This is free software: you are free to change and redistribute it.
+M1_DPKG_CHECK_OUT[diff] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[diff] 
+M1_DPKG_CHECK_OUT[diff] Written by Paul Eggert, Mike Haertel, David Hayes,
+M1_DPKG_CHECK_OUT[diff] Richard Stallman, and Len Tower.
+M1_DPKG_CHECK_OK=find
+M1_DPKG_CHECK_OUT[find] find (GNU findutils) 4.9.0
+M1_DPKG_CHECK_OUT[find] Copyright (C) 2022 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[find] License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.
+M1_DPKG_CHECK_OUT[find] This is free software: you are free to change and redistribute it.
+M1_DPKG_CHECK_OUT[find] There is NO WARRANTY, to the extent permitted by law.
+M1_DPKG_CHECK_OUT[find] 
+M1_DPKG_CHECK_OUT[find] Written by Eric B. Decker, James Youngman, and Kevin Dalley.
+M1_DPKG_CHECK_OUT[find] Features enabled: D_TYPE O_NOFOLLOW(enabled) LEAF_OPTIMISATION FTS(FTS_CWDFD) CBO(level=2) 
+M1_DPKG_CHECK_OK=hostname
+M1_DPKG_CHECK_OUT[hostname] (none)
+M1_DPKG_CHECK_FAIL=which_exists rc=1
+M1_DPKG_CHECK_FAIL=which rc=127
+M1_DPKG_CHECK_OUT[which] /m1-vm-dpkg-test.sh: 74: /usr/bin/which: not found
+M1_DPKG_CHECK_OK=ldconfig
+M1_DPKG_CHECK_OUT[ldconfig] ldconfig (Ubuntu GLIBC 2.39-0ubuntu8.14) 2.39
+M1_DPKG_CHECK_OUT[ldconfig] Copyright (C) 2024 Free Software Foundation, Inc.
+M1_DPKG_CHECK_OUT[ldconfig] This is free software; see the source for copying conditions.  There is NO
+M1_DPKG_CHECK_OUT[ldconfig] warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+M1_DPKG_CHECK_OUT[ldconfig] Written by Andreas Jaeger.
+M1_DPKG_CHECK_OK=id
+M1_DPKG_CHECK_OUT[id] 0
+M1_DPKG_CHECK_OK=xz
+M1_DPKG_CHECK_OUT[xz] xz (XZ Utils) 5.4.5
+M1_DPKG_CHECK_OUT[xz] liblzma 5.4.5
+M1_DPKG_KEY_CHECKS_END
+
+M1_DPKG_FINAL_AUDIT_BEGIN
+M1_DPKG_FINAL_AUDIT_RC=0
+The following packages have been unpacked but not yet configured.
+They must be configured using dpkg --configure or the configure
+menu option in dselect for them to work:
+ libc-bin             GNU C Library: Binaries
+M1_DPKG_FINAL_AUDIT_OUTPUT_END
+M1_DPKG_FINAL_AUDIT_END
+M1_DPKG_EXPECTED_PACKAGES=38
+M1_DPKG_FINAL_INSTALLED_COUNT=2
+M1_DPKG_COUNT_MISMATCH expected=38 installed=2
+M1_DPKG_FINAL_DPKG_L_BEGIN
+sh: 1: pager: not found
+[1mdpkg-query:[0m [1;31merror:[0m showing package list on pager subprocess returned error exit status 127
+M1_DPKG_FINAL_DPKG_L_END
+
+M1_DPKG_DONE
+M1_DPKG_FAILURES=7
+M1_DPKG_NOT_OK
+m1-vm-dpkg-init: system() status=256
+M1_DPKG_VM_INIT_TEST_EXIT=1
+M1_DPKG_VM_INIT_DONE
+[    7.057748] reboot: Power off not available: System halted instead
+[    7.059006] 
+[    7.059006] 
+[    7.059006] ** You can safely turn off the power now **
+[    7.059006] 
+qemu-system-loongarch64: terminating on signal 15 from pid 1910759 (bash)
+qemu_timeout_or_still_running=yes
+qemu_rc=124
+
+--- layer exit codes ---
+--- failed checks / layers / audit ---
+--- markers ---
+M1_DPKG_START_FOUND=yes
+M1_DPKG_PRINT_ARCHITECTURE_FOUND=yes
+M1_DPKG_INITIAL_DPKG_L_COUNT_FOUND=yes
+M1_DPKG_DONE_FOUND=yes
+M1_DPKG_OK_FOUND=no
+M1_DPKG_NOT_OK_FOUND=yes
+M1_DPKG_VM_INIT_START_FOUND=yes
+M1_DPKG_VM_INIT_DONE_FOUND=yes
+M1_DPKG_VM_INIT_TEST_EXIT_FOUND=yes
+M1_DPKG_FAILURES=7
+M1_DPKG_DONE_FOUND=no
+M1_VM_DPKG_LOCAL_SMOKE_FAILED

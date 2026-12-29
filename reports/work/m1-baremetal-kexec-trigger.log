@@ -1,0 +1,7 @@
+# KEXEC_BAREMETAL trigger 2026-12-27T16:03:26+08:00
+
+Authorized users only. All activities may be monitored and reported.
+KEXEC_BAREMETAL_START 2026-12-27T16:03:26+08:00
+kexec_load_rc=0
+KEXEC_EXEC_NOW
+trigger_rc=124

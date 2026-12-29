@@ -1,0 +1,52 @@
+# M2 apt/gpgv fresh-install initramfs build
+date: 2026-12-27T19:31:14+08:00
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+manifest: /data/dsh/ubuntu-loongarch64/reports/work/m2-apt-chrony-t48-install-manifest.csv
+guest_install: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-guest-install.sh
+verify_real: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-chrony-verify.sh
+wrapper: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-fresh-wrapper.sh
+init_bin: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init
+output: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-fresh-initramfs.cpio.gz
+
+base_status_bytes: 0
+base_init_sha256: 7ea5ad6390cc9cf6b85c736a00b32afb74608a7ec2d1305756fd067f89c4704a
+base_rootfs_entries: 2008
+
+## static init
+/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=f7db569aac31dfa18589ebb49352c2a9ece20fe5, for GNU/Linux 5.19.0, not stripped
+init_bin_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+init_bin_bytes: 606040
+
+build_dir: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-rootfs.lxGBOg
+
+## copy base rootfs
+copied_entries: 2008
+
+## stage debs and metadata
+staged_debs=100
+staged_layers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+expected_packages=100
+
+## install guest scripts and init into the fresh build rootfs
+guest_install_sha256: ff243e2ae6428f4f2b56fac9ec4ea770dc80bc572aa1390446b1199d0ff7606b
+verify_real_sha256: 4893563791da1fe042a43c2309575c4a3dfae5dd70392b0a5cc4f8d82c1d37c6
+wrapper_sha256: bf18401cbfbf19aee407d7c9bfdad5cc25d7c31fa982dcebb74cb95de4d1f5ba
+
+## pack initramfs
+198114 blocks
+
+## verify archive contents
+archive_entries: 2115
+archive_deb_count: 100
+manifest_package_rows: 100
+archive_root_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+expected_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+
+-rw-r--r-- 1 root root 57M Dec 27 19:31 /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-fresh-initramfs.cpio.gz
+initramfs_bytes: 59728523
+initramfs_sha256: ae185cf8b5eef92d6f1f0d70cd9961e216ca87c3db7b9197b261945812a27fa4
+M2_APT_FRESH_INITRAMFS=/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-fresh-initramfs.cpio.gz
+M2_APT_FRESH_INITRAMFS_SHA256=ae185cf8b5eef92d6f1f0d70cd9961e216ca87c3db7b9197b261945812a27fa4
+M2_APT_FRESH_INITRAMFS_BYTES=59728523
+M2_APT_FRESH_INITRAMFS_BUILT=yes
+DONE

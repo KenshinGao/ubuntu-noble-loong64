@@ -1,0 +1,32 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -1,6 +1,6 @@
+ #!/usr/bin/make -f
+ 
+-DEB_CMAKE_EXTRA_FLAGS := -DBUILD_STATIC_LIB=ON -DLIB_INSTALL_DIR=/usr/lib/$(DEB_HOST_MULTIARCH) -DUNIT_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) -DWITH_GSSAPI=ON
++DEB_CMAKE_EXTRA_FLAGS := -DBUILD_STATIC_LIB=ON -DLIB_INSTALL_DIR=/usr/lib/$(DEB_HOST_MULTIARCH) -DUNIT_TESTING=$(if $(filter nocheck,$(DEB_BUILD_OPTIONS)),OFF,ON) -DWITH_GSSAPI=OFF
+ 
+ export DEB_LDFLAGS_MAINT_APPEND = -Wl,-z,defs -Wl,-O1
+ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+--- a/debian/libssh-4.symbols
++++ b/debian/libssh-4.symbols
+@@ -242,8 +242,6 @@
+  ssh_get_status@LIBSSH_4_5_0 0.8.0
+  ssh_get_version@LIBSSH_4_5_0 0.8.0
+  ssh_getpass@LIBSSH_4_5_0 0.8.0
+- ssh_gssapi_get_creds@LIBSSH_4_5_0 0.8.0
+- ssh_gssapi_set_creds@LIBSSH_4_5_0 0.8.0
+  ssh_handle_key_exchange@LIBSSH_4_5_0 0.8.0
+  ssh_init@LIBSSH_4_5_0 0.8.0
+  ssh_is_blocking@LIBSSH_4_5_0 0.8.0
+--- a/debian/libssh-gcrypt-4.symbols
++++ b/debian/libssh-gcrypt-4.symbols
+@@ -242,8 +242,6 @@
+  ssh_get_status@LIBSSH_4_5_0 0.8.0
+  ssh_get_version@LIBSSH_4_5_0 0.8.0
+  ssh_getpass@LIBSSH_4_5_0 0.8.0
+- ssh_gssapi_get_creds@LIBSSH_4_5_0 0.8.0
+- ssh_gssapi_set_creds@LIBSSH_4_5_0 0.8.0
+  ssh_handle_key_exchange@LIBSSH_4_5_0 0.8.0
+  ssh_init@LIBSSH_4_5_0 0.8.0
+  ssh_is_blocking@LIBSSH_4_5_0 0.8.0

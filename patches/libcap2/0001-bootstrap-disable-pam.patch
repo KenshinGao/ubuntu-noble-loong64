@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -30,6 +30,7 @@
+ MAKE_ASSIGNMENTS = \
+ 	prefix=/usr \
+ 	FORCELINKPAM=no \
++	PAM_CAP=no \
+ 	GOLANG=no
+ 
+ %:

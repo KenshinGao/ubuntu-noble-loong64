@@ -1,0 +1,399 @@
+# T78 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:11:36+08:00
+source: debianutils
+source_version: 5.17build1
+dsc: data/raw/w3/debianutils/debianutils_5.17build1.dsc
+dsc_sha256: f6479aa03505646f946cc42d7d093bc0d47dd2d374b7dcc84d84330f7e86095d
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting debianutils in /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src
+dpkg-source: info: unpacking debianutils_5.17build1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package debianutils
+dpkg-buildpackage: info: source version 5.17build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+configure.ac:4: installing './compile'
+configure.ac:2: installing './install-sh'
+configure.ac:2: installing './missing'
+Makefile.am: installing './depcomp'
+   dh_auto_configure
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for po4a-translate... /usr/bin/po4a-translate
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for paths.h... yes
+checking for getopt.h... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating po4a/Makefile
+config.status: creating po4a/de/Makefile
+config.status: creating po4a/es/Makefile
+config.status: creating po4a/fr/Makefile
+config.status: creating po4a/it/Makefile
+config.status: creating po4a/ja/Makefile
+config.status: creating po4a/pl/Makefile
+config.status: creating po4a/pt/Makefile
+config.status: creating po4a/sl/Makefile
+config.status: executing depfiles commands
+   dh_auto_build
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+Making all in po4a
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+Making all in de
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man -a ../../po4a/de/translator_german.add -p ../../po4a/po/de.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+Making all in es
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/es.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+Making all in fr
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man -a ../../po4a/fr/translator_french.add -p ../../po4a/po/fr.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+Making all in it
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/it.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+Making all in ja
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man -a ../../po4a/ja/translator_japanese.add -p ../../po4a/po/ja.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+Making all in pl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man -a ../../po4a/pl/translator_polish.add -p ../../po4a/po/pl.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+Making all in pt
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man  -p ../../po4a/po/pt.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+Making all in sl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../add-shell.8 -l add-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../installkernel.8 -l installkernel.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../remove-shell.8 -l remove-shell.8
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../run-parts.8 -l run-parts.8
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../savelog.8 -l savelog.8
+po4a-translate -k 0 -f man -a ../../po4a/sl/translator_slovene.add -p ../../po4a/po/sl.po -m ../../which.debianutils.1 -l which.debianutils.1
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+po4a-translate is deprecated. The unified po4a(1) program is more convenient and less error prone.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[3]: Nothing to be done for 'all-am'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"debianutils\" -DPACKAGE_TARNAME=\"debianutils\" -DPACKAGE_VERSION=\"5.17\" -DPACKAGE_STRING=\"debianutils\ 5.17\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"debianutils\" -DVERSION=\"5.17\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_PATHS_H=1 -DHAVE_GETOPT_H=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic -c -o run-parts.o run-parts.c
+loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"debianutils\" -DPACKAGE_TARNAME=\"debianutils\" -DPACKAGE_VERSION=\"5.17\" -DPACKAGE_STRING=\"debianutils\ 5.17\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"debianutils\" -DVERSION=\"5.17\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_PATHS_H=1 -DHAVE_GETOPT_H=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic -c -o tempfile.o tempfile.c
+run-parts.c: In function ‘run_part’:
+run-parts.c:297:13: warning: variable ‘ignored’ set but not used [-Wunused-but-set-variable]
+  297 |         int ignored;
+      |             ^~~~~~~
+tempfile.c: In function ‘main’:
+tempfile.c:174:7: warning: ‘fd’ may be used uninitialized [-Wmaybe-uninitialized]
+  174 |   if (close(fd))
+      |       ^~~~~~~~~
+tempfile.c:64:7: note: ‘fd’ was declared here
+   64 |   int fd, optc;
+      |       ^~
+loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"debianutils\" -DPACKAGE_TARNAME=\"debianutils\" -DPACKAGE_VERSION=\"5.17\" -DPACKAGE_STRING=\"debianutils\ 5.17\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DPACKAGE=\"debianutils\" -DVERSION=\"5.17\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_PATHS_H=1 -DHAVE_GETOPT_H=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic -c -o ischroot.o ischroot.c
+loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-z,relro -o tempfile tempfile.o
+loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-z,relro -o ischroot ischroot.o
+loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src=/usr/src/debianutils-5.17build1 -Wall -g -pedantic  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-z,relro -o run-parts run-parts.o
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+dh: command-omitted: The call to "dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_auto_install --destdir=debian/debianutils/
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+Making install in po4a
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+Making install in de
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/de/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/de/man1'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/de/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/de/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/de'
+Making install in es
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/es/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/es/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/es/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/es/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/es'
+Making install in fr
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/fr/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/fr/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/fr/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/fr/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/fr'
+Making install in it
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/it/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/it/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/it/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/it/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/it'
+Making install in ja
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/ja/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/ja/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/ja/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/ja/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/ja'
+Making install in pl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pl/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pl/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pl/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pl/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pl'
+Making install in pt
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pt/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pt/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pt/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/pt/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/pt'
+Making install in sl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/sl/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/sl/man1'
+ /usr/bin/install -c -m 644 add-shell.8 installkernel.8 remove-shell.8 run-parts.8 savelog.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/sl/man8'
+ /usr/bin/install -c -m 644 which.debianutils.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/sl/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a/sl'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/po4a'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/bin'
+ /usr/bin/install -c which.debianutils savelog '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/bin'
+  /usr/bin/install -c run-parts tempfile ischroot '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/sbin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/man1'
+ /usr/bin/install -c installkernel add-shell remove-shell update-shells '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/sbin'
+ /usr/bin/install -c -m 644 tempfile.1 which.debianutils.1 ischroot.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/man8'
+ /usr/bin/install -c -m 644 run-parts.8 installkernel.8 savelog.8 add-shell.8 remove-shell.8 update-shells.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src/debian/debianutils/usr/share/man/man8'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+   debian/rules execute_after_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+install -p -d -m  755 debian/debianutils/usr/bin \
+	       debian/debianutils/usr/sbin \
+	       debian/debianutils/usr/share/debianutils/shells.d \
+	       debian/debianutils/usr/share/debianutils
+install -p    -m  644 debian/shells debian/debianutils/usr/share/debianutils
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/debianutils/usr/bin/tempfile: Unknown DWARF DW_FORM_0x1f20
+c73ae0088b11c8c6cfe464182ed8611906519601
+debugedit: debian/debianutils/usr/bin/run-parts: Unknown DWARF DW_FORM_0x1f20
+c305e4e1ec8b6e3ed50ba1edf11bc475debbcec3
+debugedit: debian/debianutils/usr/bin/ischroot: Unknown DWARF DW_FORM_0x1f20
+c21a19d5090651748ceef8881a2fdd9ed7804e9a
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'debianutils' in '../debianutils_5.17build1_loong64.deb'.
+dpkg-deb: building package 'debianutils-dbgsym' in 'debian/.debhelper/scratch-space/build-debianutils/debianutils-dbgsym_5.17build1_loong64.deb'.
+	Renaming debianutils-dbgsym_5.17build1_loong64.deb to debianutils-dbgsym_5.17build1_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t78-clean-admin.QInt6W -O../debianutils_5.17build1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../debianutils_5.17build1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  6975 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/debianutils_5.17build1_loong64.buildinfo
+-rw-r--r-- 1 root root  1496 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/debianutils_5.17build1_loong64.changes
+-rw-r--r-- 1 root root 89594 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/debianutils/debianutils_5.17build1_loong64.deb
+
+T78_CLEAN_BUILD source=debianutils dsc_version=5.17build1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

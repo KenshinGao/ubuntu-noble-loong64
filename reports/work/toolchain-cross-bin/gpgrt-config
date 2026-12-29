@@ -1,0 +1,6 @@
+#!/bin/sh
+# M1 cross wrapper: run the target sysroot's gpgrt-config against target .pc files.
+: "${TARGET_SYSROOT:?TARGET_SYSROOT must be set}"
+export PKG_CONFIG_PATH="$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu/pkgconfig:$TARGET_SYSROOT/usr/share/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+export PKG_CONFIG_SYSROOT_DIR="$TARGET_SYSROOT"
+exec "$TARGET_SYSROOT/usr/bin/gpgrt-config" "$@"

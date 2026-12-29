@@ -1,0 +1,16 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -68,10 +68,11 @@
+ 	dh_autoreconf
+ 	@mkdir -p stamps
+ ifneq ($(DEB_BUILD_GNU_TYPE),$(DEB_HOST_GNU_TYPE))
+-	./configure --enable-maintainer-mode \
++	env -u CPPFLAGS -u CFLAGS -u CXXFLAGS -u LDFLAGS \
++		./configure --enable-maintainer-mode \
+ 		--enable-libdebuginfod=dummy \
+ 		--disable-debuginfod
+-	$(MAKE) $(USE_JOBS)
++	env -u CPPFLAGS -u CFLAGS -u CXXFLAGS -u LDFLAGS $(MAKE) $(USE_JOBS)
+ 	$(MAKE) clean
+ endif
+ 	CFLAGS="$(CFLAGS)" CXXFLAGS="$(CXXFLAGS)" CPPFLAGS="$(CPPFLAGS)" LDFLAGS="$(LDFLAGS)" \

@@ -1,0 +1,2 @@
+patch_file	sha256	status	source	applies_to	resulting_debian_rules_sha256	notes
+0001-cross-cmake-bootstrap.patch	f0338f3e7a6acd35e2b5f09ca5137a53f6c4da332032fc167829c8f32fb2f510	governed	apt 2.8.4ubuntu0.1	fresh dsc; patch -p1 exact context; dry-run rc0 d9d023e708995aa5ce98af2d079cebb76338ff345b25ff637a45ce61311c9e39	reconstructs T72 apt rules_diff; existing patch file preserved

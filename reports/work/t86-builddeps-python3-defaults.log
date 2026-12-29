@@ -1,0 +1,295 @@
+# T86 dependency clean build
+date: 2026-12-28T05:18:22+08:00
+source: python3-defaults
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t86-sources/python3-defaults/3.12.3-0ubuntu2.1/python3-defaults_3.12.3-0ubuntu2.1.dsc
+dsc_sha256: 79676920120c7f45f1605d92047174fca9cc75a39d9df91c9740be98fb8cc542
+outdir: data/processed/m3-t86-builddeps/python3-defaults
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+prior-T86-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting python3-defaults in data/processed/m3-t86-builddeps/python3-defaults/src
+dpkg-source: info: unpacking python3-defaults_3.12.3-0ubuntu2.1.tar.gz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package python3-defaults
+dpkg-buildpackage: info: source version 3.12.3-0ubuntu2.1
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Marc Deslauriers <marc.deslauriers@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+sed: -e expression #1, char 13: invalid reference \1 on `s' command's RHS
+sed -e "s/@UPSTRVER@/3.12.3-0~/g" \
+    -e "s/@STDLIBVER@/3.12.3-0~/g" \
+    -e "s/@NVER@/3.13 /g" \
+    -e "s/@VER@/3.12/g" \
+    -e "s/@bd_i586@/dpkg-dev (>= 1.17.11), python3.12:any (>= 3.12.3-0~),/g" \
+	<debian/control.in >debian/control.tmp
+m='Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>'; \
+sed -i "/^Maintainer:/s/\(.*\)/Maintainer: $m\nXSBC-Original-\1/" \
+  debian/control.tmp
+[ -e debian/control ] \
+  && cmp -s debian/control debian/control.tmp \
+  && rm -f debian/control.tmp && exit 0; \
+  mv debian/control.tmp debian/control
+dh_testdir
+dh_testroot
+rm -f stamp-*
+rm -f patch-stamp*
+rm -rf policy/_build
+rm -f faq/*.h2 faq/*.html
+set -e;\
+for f in debian/*.in; do \
+    f2=`echo $f | sed "s,PVER,python3.12,g;s/VER/3.12/g;s,\.in$,,"`; \
+    if [ $f2 != debian/control ]; then \
+        rm -f $f2; \
+    fi; \
+done
+rm -f debian/*.py[co]
+make clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+find . -name '*.py[co]' -delete
+find . -name __pycache__ -type d | xargs rm -rf
+rm -f .coverage py3compile.1 py3clean.1
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+dh_clean
+ debian/rules build-arch
+sed: -e expression #1, char 13: invalid reference \1 on `s' command's RHS
+touch stamp-build
+ debian/rules binary-arch
+sed: -e expression #1, char 13: invalid reference \1 on `s' command's RHS
+dh_testdir
+dh_testroot
+dh_installdirs
+#make check_versions
+DESTDIR=debian/python3 PREFIX=/usr make install-dev
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+install -m 755 -d debian/python3/usr/bin \
+	debian/python3/usr/share/python3/runtime.d
+install -m 755 runtime.d/* debian/python3/usr/share/python3/runtime.d/
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+DESTDIR=debian/python3-minimal PREFIX=/usr make install-runtime
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+install -m 755 -d debian/python3-minimal/usr/share/python3/debpython debian/python3-minimal/usr/bin
+install -m 644 debpython/*.py debian/python3-minimal/usr/share/python3/debpython/
+install -m 755 py3compile debian/python3-minimal/usr/bin/
+sed -i -e 's/DEVELV/3.12.3-0ubuntu2.1/' debian/python3-minimal/usr/bin/py3compile
+install -m 755 py3clean debian/python3-minimal/usr/bin/
+sed -i -e 's/DEVELV/3.12.3-0ubuntu2.1/' debian/python3-minimal/usr/bin/py3clean
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t86-builddeps/python3-defaults/src'
+# disabled by default, run manually if you want to update it
+# (requires apt-file and network connection)
+#make dist_fallback
+touch stamp-dh_python
+sed -e "s/@UPSTRVER@/3.12.3-0~/g" \
+    -e "s/@STDLIBVER@/3.12.3-0~/g" \
+    -e "s/@NVER@/3.13 /g" \
+    -e "s/@VER@/3.12/g" \
+    -e "s/@bd_i586@/dpkg-dev (>= 1.17.11), python3.12:any (>= 3.12.3-0~),/g" \
+	<debian/control.in >debian/control.tmp
+m='Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>'; \
+sed -i "/^Maintainer:/s/\(.*\)/Maintainer: $m\nXSBC-Original-\1/" \
+  debian/control.tmp
+[ -e debian/control ] \
+  && cmp -s debian/control debian/control.tmp \
+  && rm -f debian/control.tmp && exit 0; \
+  mv debian/control.tmp debian/control
+: # We have to prepare the various control files
+set -e;\
+for f in debian/*.in; do \
+    f2=`echo $f | sed "s,PVER,python3.12,g;s/VER/3.12/g;s,\.in$,,"`; \
+    if [ $f2 != debian/control ]; then \
+	sed -e "s/@PVER@/python3.12/g;s/@VER@/3.12/g" \
+	    -e "s/@PRIORITY@//g" \
+	    -e "s,@SCRIPTDIR@,/usr/lib/python3.12,g" \
+	  <$f >$f2; \
+    fi; \
+done
+dh_testdir
+dh_testroot
+dh_installdirs
+dh_install
+touch stamp-install
+touch stamp-doc
+dh_testdir -a
+dh_testroot -a
+dh_installman -a
+: # provide the python and python.1 defaults
+mkdir -p debian/python3-minimal/usr/bin
+ln -sf python3.12 debian/python3-minimal/usr/bin/python3
+mkdir -p debian/python3-minimal/usr/share/man/man1
+ln -sf python3.12.1.gz \
+	debian/python3-minimal/usr/share/man/man1/python3.1.gz
+: #
+mkdir -p debian/python3-minimal/usr/share/python3
+cp -p debian/debian_defaults \
+	debian/python3-minimal/usr/share/python3/
+install -m 755 debian/py3versions.py \
+	debian/python3-minimal/usr/share/python3/
+install -m 644 debian/py3versions.1 \
+	debian/python3-minimal/usr/share/man/man1/
+dh_link -ppython3-minimal /usr/share/python3/py3versions.py /usr/bin/py3versions
+mkdir -p debian/python3/usr/bin
+ln -sf pydoc3.12 debian/python3/usr/bin/pydoc3
+ln -sf pygettext3.12 debian/python3/usr/bin/pygettext3
+ln -sf pdb3.12 debian/python3/usr/bin/pdb3
+mkdir -p debian/python3/usr/share/python3
+install -m 644 debian/python.mk \
+	debian/python3/usr/share/python3/
+mkdir -p debian/python3/usr/share/man/man1
+ln -sf pydoc3.12.1.gz \
+	debian/python3/usr/share/man/man1/pydoc3.1.gz
+ln -sf pygettext3.12.1.gz \
+	debian/python3/usr/share/man/man1/pygettext3.1.gz
+ln -sf pdb3.12.1.gz \
+	debian/python3/usr/share/man/man1/pdb3.1.gz
+mkdir -p debian/python3/usr/share/pixmaps
+ln -sf python3.12.xpm debian/python3/usr/share/pixmaps/python3.xpm
+: # add symlinks to policy text file
+mkdir -p debian/python3/usr/share/doc/python3.12
+ln -sf ../python3/python-policy.txt.gz \
+	debian/python3/usr/share/doc/python3.12/python-policy.txt.gz
+: # provide the python3-config default
+mkdir -p debian/python3-dev/usr/bin
+ln -sf python3.12-config debian/python3-dev/usr/bin/python3-config
+mkdir -p debian/python3-dev/usr/share/man/man1
+ln -sf python3.12-config.1.gz \
+	debian/python3-dev/usr/share/man/man1/python3-config.1.gz
+: # provide pkgconfig defaults
+mkdir -p debian/libpython3-dev/usr/lib/loongarch64-linux-gnu/pkgconfig
+ln -sf python-3.12.pc \
+	debian/libpython3-dev/usr/lib/loongarch64-linux-gnu/pkgconfig/python3.pc
+mkdir -p debian/libpython3-dbg/usr/lib/loongarch64-linux-gnu/pkgconfig
+ln -sf python-3.12-dbg.pc \
+	debian/libpython3-dbg/usr/lib/loongarch64-linux-gnu/pkgconfig/python3-dbg.pc
+ln -sf python-3.12d.pc \
+	debian/libpython3-dbg/usr/lib/loongarch64-linux-gnu/pkgconfig/python3d.pc
+ln -sf python-3.12-embed.pc \
+	debian/libpython3-dev/usr/lib/loongarch64-linux-gnu/pkgconfig/python3-embed.pc
+ln -sf python-3.12d-embed.pc \
+	debian/libpython3-dbg/usr/lib/loongarch64-linux-gnu/pkgconfig/python3d-embed.pc
+ln -sf python-3.12d-embed.pc \
+	debian/libpython3-dbg/usr/lib/loongarch64-linux-gnu/pkgconfig/python3-dbg-embed.pc
+: # provide the python-dbg and python-dbg.1 defaults
+mkdir -p debian/python3-dbg/usr/bin
+ln -sf python3.12d debian/python3-dbg/usr/bin/python3d
+ln -sf python3.12d-config debian/python3-dbg/usr/bin/python3d-config
+ln -sf python3.12-dbg debian/python3-dbg/usr/bin/python3-dbg
+ln -sf python3.12-dbg-config debian/python3-dbg/usr/bin/python3-dbg-config
+mkdir -p debian/python3-dbg/usr/share/man/man1
+ln -sf python3.12d.1.gz \
+	debian/python3-dbg/usr/share/man/man1/python3d.1.gz
+ln -sf python3.12d-config.1.gz \
+	debian/python3-dbg/usr/share/man/man1/python3d-config.1.gz
+ln -sf python3.12-dbg.1.gz \
+	debian/python3-dbg/usr/share/man/man1/python3-dbg.1.gz
+ln -sf python3.12-dbg-config.1.gz \
+	debian/python3-dbg/usr/share/man/man1/python3-dbg-config.1.gz
+mkdir -p debian/python3-dbg/usr/share/doc/python3
+ln -sf ../python3.12/SpecialBuilds.txt.gz \
+	debian/python3-dbg/usr/share/doc/python3/SpecialBuilds.txt.gz
+ln -sf ../python3.12/README.debug \
+	debian/python3-dbg/usr/share/doc/python3/README.debug
+mkdir -p debian/python3/usr/lib/valgrind
+cp -p debian/valgrind-python.supp \
+	debian/python3/usr/lib/valgrind/python3.supp
+: # provide the DEB_HOST_GNU_TYPE/DEB_HOST_MULTIRACH python-config defaults
+mkdir -p debian/libpython3-dev/usr/bin
+ln -sf loongarch64-linux-gnu-python3.12-config \
+	debian/libpython3-dev/usr/bin/loongarch64-linux-gnu-python3-config
+mkdir -p debian/libpython3-dev/usr/share/man/man1
+ln -sf loongarch64-linux-gnu-python3.12-config.1.gz \
+	debian/libpython3-dev/usr/share/man/man1/loongarch64-linux-gnu-python3-config.1.gz
+mkdir -p debian/libpython3-dbg/usr/bin
+ln -sf loongarch64-linux-gnu-python3.12d-config \
+	debian/libpython3-dbg/usr/bin/loongarch64-linux-gnu-python3d-config
+ln -sf loongarch64-linux-gnu-python3.12-dbg-config \
+	debian/libpython3-dbg/usr/bin/loongarch64-linux-gnu-python3-dbg-config
+mkdir -p debian/libpython3-dbg/usr/share/man/man1
+ln -sf loongarch64-linux-gnu-python3.12d-config.1.gz \
+	debian/libpython3-dbg/usr/share/man/man1/loongarch64-linux-gnu-python3d-config.1.gz
+ln -sf loongarch64-linux-gnu-python3.12-dbg-config.1.gz \
+	debian/libpython3-dbg/usr/share/man/man1/loongarch64-linux-gnu-python3-dbg-config.1.gz
+: # python3-nopie
+mkdir -p debian/python3-nopie/usr/bin
+ln -sf python3.12-pie debian/python3-nopie/usr/bin/python3-pie
+dh_lintian -a
+dh_installdocs -a -Npython3-doc --all debian/README.Debian
+dh_installchangelogs -a -Npython3-doc
+for p in all all-dev all-dbg dbg dev nopie venv full; do \
+  case $p in idle*) : ;; *) p=python3-$p; esac; \
+  rm -rf debian/$p/usr/share/doc/$p; \
+  ln -sf python3 debian/$p/usr/share/doc/$p; \
+done
+rm -rf debian/libpython3-all-dev/usr/share/doc/libpython3-all-dev
+ln -sf libpython3-dev debian/libpython3-all-dev/usr/share/doc/libpython3-all-dev
+rm -rf debian/libpython3-all-dbg/usr/share/doc/libpython3-all-dbg
+ln -sf libpython3-dbg debian/libpython3-all-dbg/usr/share/doc/libpython3-all-dbg
+dh_compress -a -Npython3-doc
+dh_fixperms -a -Npython3-doc
+dh_installdeb -a -Npython3-doc
+dh_gencontrol -a -Npython3-doc
+dpkg-gencontrol: warning: Depends field of package python3-dev: substitution variable ${sphinxdoc:Depends} used, but is not defined
+dpkg-gencontrol: warning: Built-Using field of package python3-dev: substitution variable ${sphinxdoc:Built-Using} used, but is not defined
+dpkg-gencontrol: warning: Depends field of package python3-full: substitution variable ${shlibs:Depends} used, but is not defined
+dh_md5sums -a -Npython3-doc
+dh_builddeb -a -Npython3-doc
+dpkg-deb: building package 'libpython3-dbg' in '../libpython3-dbg_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3' in '../python3_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-all' in '../python3-all_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-venv' in '../python3-venv_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-all-dev' in '../python3-all-dev_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-minimal' in '../python3-minimal_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-all-dbg' in '../python3-all-dbg_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-all-venv' in '../python3-all-venv_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-nopie' in '../python3-nopie_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'libpython3-all-dev' in '../libpython3-all-dev_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-dev' in '../python3-dev_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'libpython3-all-dbg' in '../libpython3-all-dbg_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'libpython3-dev' in '../libpython3-dev_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-full' in '../python3-full_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'libpython3-stdlib' in '../libpython3-stdlib_3.12.3-0ubuntu2.1_loong64.deb'.
+dpkg-deb: building package 'python3-dbg' in '../python3-dbg_3.12.3-0ubuntu2.1_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.qCkGnu -O../python3-defaults_3.12.3-0ubuntu2.1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../python3-defaults_3.12.3-0ubuntu2.1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   916 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/libpython3-all-dbg_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root   912 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/libpython3-all-dev_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root 10110 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/libpython3-dbg_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root 10122 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/libpython3-dev_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root  9850 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/libpython3-stdlib_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root 15012 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root   888 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-all_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root   910 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-all-dbg_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root   908 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-all-dev_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root  9868 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-all-venv_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root  1070 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-dbg_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root 11402 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-defaults_3.12.3-0ubuntu2.1_loong64.buildinfo
+-rw-r--r-- 1 root root  7357 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-defaults_3.12.3-0ubuntu2.1_loong64.changes
+-rw-r--r-- 1 root root  1030 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-dev_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root  1160 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-full_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root 25520 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-minimal_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root   920 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-nopie_3.12.3-0ubuntu2.1_loong64.deb
+-rw-r--r-- 1 root root  1032 Dec 28 05:18 data/processed/m3-t86-builddeps/python3-defaults/python3-venv_3.12.3-0ubuntu2.1_loong64.deb
+
+T86_BUILD_DEP source=python3-defaults build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

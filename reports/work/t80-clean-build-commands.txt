@@ -1,0 +1,73 @@
+T80 commands (batch 8; sed governed rule series and final full-satisfied source)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T70/T71/T72/T73/T74/T75/T76/T77/T78/T79
+outputs were not modified.
+
+Selected source:
+  sed  4.9-2build1  (T69 full-satisfied; final full-satisfied source)
+
+Existing sed patch files preserved:
+  patches/sed/0001-bootstrap-rm-rf-info.patch  (existing legacy patch)
+  patches/sed/README.md
+The existing 0001 patch has stale context (`ifneq (,$(filter ...))`) and
+applies to the fresh dsc only with fuzz 2, so it was not used by the governed
+series.
+
+New governed series:
+  patches/sed/0002-bootstrap-rm-rf-info.patch
+    exact-context regenerated rule patch replacing:
+      rmdir debian/sed/usr/share/info
+    with:
+      rm -rf debian/sed/usr/share/info
+    SHA256 7c1a543aaeeaf3e42fd4d084c6cd1c4e2e8f36437c5c42566fe04ecf0fc0c60f
+  patches/sed/series
+    contains: 0002-bootstrap-rm-rf-info.patch
+    SHA256 1c931fd208af54e823a25d44ef1109cc8dae1cd8194e9d2ac24d315a2d7d03c2
+Fresh dsc + series verified: patch_rc=0 (no fuzz); patched debian/rules
+SHA256 1e15ca6c8b2772c799c8223d2cabe4d8108449b0e34023cb6ee97ea86ec313a1
+matches T62 data/processed/w3-build/sed/src/debian/rules exactly.
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  (cd data/processed/w3-build/sed/src && \
+    dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+      -P nocheck,nodoc debian/control)
+  # rc=0
+
+Build command:
+  bash scripts/test/m3-clean-build-t80-isystem.sh \
+    sed data/processed/m3-t80-clean patches/sed/series
+
+What the script does:
+  - fresh dpkg-source --no-check -x data/raw/w3/sed/sed_4.9-2build1.dsc \
+      data/processed/m3-t80-clean/sed/src
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 packages); --admindir
+  - applies governed series with patch -p1 --batch --forward; records
+      series/patch SHA and patch_rc=0
+  - check and arch-only -B check with -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc, CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"; DEB_BUILD_OPTIONS="nocheck nodoc"
+  - standardized target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc)
+  - no host packages; no canonical target sysroot/shlibs writes
+
+Result log (check_rc=0, check_arch_only_rc=0, build_rc=0,
+include_style=isystem, no -I fallback):
+  reports/work/t80-clean-sed.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t80-clean-builds.py
+  -> reports/work/t80-clean-build-verify.log
+     reports/work/t80-clean-build-results.tsv
+     reports/work/t80-clean-builds-manifest.tsv
+     reports/work/t80-clean-build-summary.json
+
+Output under data/processed/m3-t80-clean/sed/:
+  sed_4.9-2build1_loong64.deb  (1 clean deb; 1 T62 match; no extras)

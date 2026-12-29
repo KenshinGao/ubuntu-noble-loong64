@@ -1,0 +1,10 @@
+--- a/debian/rules.defs
++++ b/debian/rules.defs
+@@ -46,7 +46,6 @@ BINUTILS_BASECONF = \
+ 	--enable-obsolete \
+ 	--enable-plugins \
+ 	--enable-threads \
+-	--enable-jansson \
+ 	--enable-deterministic-archives \
+ 	--disable-compressed-debug-sections \
+ 	--enable-new-dtags \

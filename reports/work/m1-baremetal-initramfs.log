@@ -1,0 +1,15 @@
+# M1-baremetal initramfs build
+date: 2026-12-27T16:02:06+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m1-baremetal-initramfs.cpio.gz
+
+## compile static init
+/data/dsh/ubuntu-loongarch64/data/processed/m1-baremetal-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=64fe019b165d1fd6ba39fce882196e4e4fd4737b, for GNU/Linux 5.19.0, not stripped
+-rwxr-xr-x 1 root root 691184 Dec 27 16:02 /data/dsh/ubuntu-loongarch64/data/processed/m1-baremetal-init
+
+## stage rootfs + init
+
+## build initramfs
+-rw-r--r-- 1 root root 84M Dec 27 16:02 /data/dsh/ubuntu-loongarch64/data/processed/m1-baremetal-initramfs.cpio.gz
+91bd526cdaa1b2e0c4551f180411d26464699bd673c8066ac1710cddda9635a4  /data/dsh/ubuntu-loongarch64/data/processed/m1-baremetal-initramfs.cpio.gz
+DONE

@@ -1,0 +1,46 @@
+25a26
+> binutils-loongarch64-linux-gnu	2.42-4ubuntu2.12	amd64	install ok installed
+54a56
+> cpp-13-loongarch64-linux-gnu	13.3.0-6ubuntu2~24.04cross1	amd64	install ok installed
+55a58
+> cpp-14-loongarch64-linux-gnu	14.2.0-4ubuntu2~24.04cross1	amd64	install ok installed
+118a122
+> g++-13-loongarch64-linux-gnu	13.3.0-6ubuntu2~24.04cross1	amd64	install ok installed
+123a128,130
+> gcc-13-cross-base-ports	13.3.0-6ubuntu2~24.04cross1	all	install ok installed
+> gcc-13-loongarch64-linux-gnu	13.3.0-6ubuntu2~24.04cross1	amd64	install ok installed
+> gcc-13-loongarch64-linux-gnu-base	13.3.0-6ubuntu2~24.04cross1	amd64	install ok installed
+125a133,135
+> gcc-14-cross-base-ports	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+> gcc-14-loongarch64-linux-gnu	14.2.0-4ubuntu2~24.04cross1	amd64	install ok installed
+> gcc-14-loongarch64-linux-gnu-base	14.2.0-4ubuntu2~24.04cross1	amd64	install ok installed
+205a216
+> libasan8-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+209a221
+> libatomic1-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+242a255,256
+> libc6-dev-loong64-cross	2.39-0ubuntu8.2cross1	all	install ok installed
+> libc6-loong64-cross	2.39-0ubuntu8.2cross1	all	install ok installed
+340a355,356
+> libgcc-13-dev-loong64-cross	13.3.0-6ubuntu2~24.04cross1	all	install ok installed
+> libgcc-14-dev-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+341a358
+> libgcc-s1-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+366a384
+> libgomp1-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+414a433
+> libitm1-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+461a481
+> liblsan0-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+619a640
+> libstdc++-13-dev-loong64-cross	13.3.0-6ubuntu2~24.04cross1	all	install ok installed
+620a642
+> libstdc++6-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+647a670
+> libtsan2-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+655a679
+> libubsan1-loong64-cross	14.2.0-4ubuntu2~24.04cross1	all	install ok installed
+765a790
+> linux-libc-dev-loong64-cross	6.8.0-39.39cross1	all	install ok installed
+1326a1352
+> qemu-user-static	1:8.2.2+ds-0ubuntu1.20	amd64	install ok installed

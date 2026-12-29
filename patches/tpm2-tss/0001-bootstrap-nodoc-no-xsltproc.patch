@@ -1,0 +1,20 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -23,7 +23,7 @@
+ endif
+ 
+ override_dh_auto_configure:
+-	dh_auto_configure -- --enable-unit --enable-doxygen-doc
++	dh_auto_configure -- --enable-unit
+ 
+ override_dh_autoreconf_clean:
+ 	rm -f compile depcomp ltmain.sh config.sub missing config.guess \
+@@ -31,7 +31,7 @@
+ 		m4/ltsugar.m4 m4/lt\~obsolete.m4
+ 	dh_autoreconf_clean
+ 
+-override_dh_auto_build: resourcemgr.1 tpmclient.1 tpmtest.1
++override_dh_auto_build:
+ 	dh_auto_build
+ 
+ override_dh_install:

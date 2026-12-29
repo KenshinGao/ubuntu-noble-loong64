@@ -1,0 +1,15 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -41,9 +41,9 @@
+ 	dh_auto_configure -- \
+ 		--libdir=/usr/lib/${DEB_HOST_MULTIARCH} \
+ 		--enable-shared=audit \
+-		--enable-gssapi-krb5 \
+-		--with-apparmor \
+-		--with-libwrap \
++		--disable-gssapi-krb5 \
++		--without-apparmor \
++		--without-libwrap \
+ 		--with-libcap-ng \
+ 		--with-io_uring \
+ 		$(CONFIGURE_FLAGS) \

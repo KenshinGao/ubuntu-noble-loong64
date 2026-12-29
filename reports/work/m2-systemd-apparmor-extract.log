@@ -1,0 +1,42 @@
+gpgv: Signature made Mon 21 Sep 2026 10:41:07 PM CST
+gpgv:                using RSA key CED62F17BB727A48FC50762E2A15898770574541
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/apparmor/apparmor_4.0.1really4.0.1-0ubuntu0.24.04.9.dsc: no acceptable signature found
+dpkg-source: info: extracting apparmor in data/processed/w3-build/apparmor/src
+dpkg-source: info: unpacking apparmor_4.0.1really4.0.1.orig.tar.gz
+dpkg-source: info: unpacking apparmor_4.0.1really4.0.1-0ubuntu0.24.04.9.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying ubuntu/transmission-attach-disconnected.patch
+dpkg-source: info: applying debian/add-debian-integration-to-lighttpd.patch
+dpkg-source: info: applying debian/libapparmor-layout-deb.patch
+dpkg-source: info: applying debian/etc-writable.patch
+dpkg-source: info: applying debian/Enable-writing-cache.patch
+dpkg-source: info: applying ubuntu/communitheme-snap-support.patch
+dpkg-source: info: applying ubuntu/mimeinfo-snap-support.patch
+dpkg-source: info: applying ubuntu/profiles-grant-access-to-systemd-resolved.patch
+dpkg-source: info: applying ubuntu/samba-systemd-interaction.patch
+dpkg-source: info: applying ubuntu/userns-runtime-disable.patch
+dpkg-source: info: applying ubuntu/parser-add-support-for-prompting.patch
+dpkg-source: info: applying ubuntu/profiles-add-unconfined-balena-etcher-profile.patch
+dpkg-source: info: applying ubuntu/mountrule-relaxing-constraints-on-fstype.patch
+dpkg-source: info: applying ubuntu/fix-redefinition-of-ignored-var.patch
+dpkg-source: info: applying ubuntu/profiles-pci-hex-mr-1725.patch
+dpkg-source: info: applying ubuntu/delete-the-busybox-profile.patch
+dpkg-source: info: applying ubuntu/-0002-tests-regression-fix-regression-test-for-upstream.patch
+dpkg-source: info: applying ubuntu/-0001-tests-regressions-fix-unix_socket_pathname.sh-for.patch
+dpkg-source: info: applying ubuntu/0000-tests-regression-increase-unix-socket-test-timeout.patch
+dpkg-source: info: applying ubuntu/0001-tests-regression-Update-socketpair-test-for-upstream.patch
+dpkg-source: info: applying ubuntu/0002-tests-regression-update-socketpair-tests-to-detect-d.patch
+dpkg-source: info: applying ubuntu/0003-tests-regression-update-test-requires-for-v9-af_unix.patch
+dpkg-source: info: applying ubuntu/0004-tests-regressions-Improve-output-of-require_any_of_k.patch
+dpkg-source: info: applying ubuntu/0005-tests-regression-update-network-requirements-for-v9.patch
+dpkg-source: warning: diff 'data/processed/w3-build/apparmor/src/debian/patches/ubuntu/0006-regression-tests-update-logic-to-support-v9-af_unix-.patch' patches file data/processed/w3-build/apparmor/src/tests/regression/apparmor/abis/af_unix-v9 more than once
+dpkg-source: info: applying ubuntu/0006-regression-tests-update-logic-to-support-v9-af_unix-.patch
+dpkg-source: info: applying ubuntu/0007-tests-regressions-Fix-socket-pair-for-v7-semantics.patch
+dpkg-source: info: applying ubuntu/libapparmor-feature-match-prefixes.patch
+dpkg-source: info: applying ubuntu/libapparmor-bump-patch-version-for-features-prefix.patch
+dpkg-source: info: applying ubuntu/libapparmor-add-test-for-libapparmor-features-prefix.patch
+dpkg-source: info: applying ubuntu/parser-fix-handling-of-norelatime-mount-rule-flag.patch
+dpkg-source: info: applying ubuntu/fix-incorrect-mount-flag-apparmor.d-docs.patch
+dpkg-source: info: applying ubuntu/regression-verify-documented-mount-flag-behavior.patch
+dpkg-source: info: applying ubuntu/parser-dont-add-mediation-classes-to-unconfined.patch

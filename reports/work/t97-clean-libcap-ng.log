@@ -1,0 +1,513 @@
+# T97 clean build: T62 no-Python libcap-ng configuration
+date: 2026-12-28T08:06:03+08:00
+source: libcap-ng
+source_version: 0.8.4-2build2
+dsc: data/raw/w3/libcap-ng/libcap-ng_0.8.4-2build2.dsc
+dsc_sha256: fb7456a3439418628d6c62c5545da55a7ee1a65e539b44b48c39ee9c2d3d9ce4
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng
+governed_options_manifest: patches/libcap-ng-t97/build-options.tsv
+governed_options_sha256: e32eb8c08fbd08971e743c81917abe374d837f1e211dbf3c1f4277344406912f
+profiles: nopython nocheck nodoc
+profiles_csv: nopython,nocheck,nodoc
+profile_source: source-provided nopython Build-Profile in debian/control and debian/rules
+series: patches/libcap-ng/series
+series_sha256: 7af265c1527cc4a5bb96991920c3a9b17c5a2932917364293393e706cf1f04e1
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T83_manifest_sha256: a08b4039e1bdec6c3db91fb5f225990525983e2bd626284ed58b27ad3ad2d027
+temp_admin_chain: host+t69-target+t83+t86+t88+successful-t91+t92
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp-host+target+T83+T86+T88+T91+T92-deps> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91_T92deps=yes
+t83_artifact_count=5
+t86_deb_count=22
+t88_deb_count=18
+t91_success_deb_count=42
+t92_deb_count=4
+
+== fresh source extraction ==
+dpkg-source: info: extracting libcap-ng in /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src
+dpkg-source: info: unpacking libcap-ng_0.8.4.orig.tar.gz
+dpkg-source: info: unpacking libcap-ng_0.8.4-2build2.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying use-version-specific-python3-config.patch
+dpkg-source: info: applying remove-python-global-exception-handler-since-its-deprecat.patch
+
+== apply governed patch series ==
+series_file=/data/dsh/ubuntu-loongarch64/patches/libcap-ng/series
+series_sha256=7af265c1527cc4a5bb96991920c3a9b17c5a2932917364293393e706cf1f04e1
+applying_patch=/data/dsh/ubuntu-loongarch64/patches/libcap-ng/0001-bootstrap-nopython-install.patch
+applying_patch_sha256=a9b68fe2daa5896b302e086cf6bb5ad206de2709ae8adaf25fd4b7273fef3973
+patching file debian/rules
+Hunk #1 succeeded at 41 with fuzz 1 (offset 5 lines).
+patch_rc[0001-bootstrap-nopython-install.patch]=0
+patched_debian_rules_sha256=92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb
+
+== dpkg-checkbuilddeps (full; temp host+target+T83+T86+T88+T91+T92 deps; profiles nopython,nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; temp host+target+T83+T86+T88+T91+T92 deps; profiles nopython,nocheck,nodoc) ==
+check_arch_only_rc=0
+
+PATH_triehash=/data/dsh/ubuntu-loongarch64/data/processed/m2-tools/triehash/usr/bin/triehash
+PATH_cross_pkg_config=/data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+DEB_BUILD_PROFILES=nopython nocheck nodoc
+
+== dpkg-buildpackage (no -d, no -nc; clean arch-only binary -B with nopython profile) ==
+dpkg-buildpackage: info: source package libcap-ng
+dpkg-buildpackage: info: source version 0.8.4-2build2
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+for V in dummy; do \
+	dh_auto_clean --builddir=build-py$V; \
+done
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+   debian/rules execute_before_dh_autoreconf
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+touch NEWS
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+   dh_autoreconf -a
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:42: installing './compile'
+configure.ac:40: installing './config.guess'
+configure.ac:40: installing './config.sub'
+configure.ac:41: installing './install-sh'
+configure.ac:41: installing './missing'
+bindings/python3/Makefile.am: installing './depcomp'
+bindings/python3/Makefile.am:31: installing './py-compile'
+parallel-tests: installing './test-driver'
+bindings/src/Makefile.am:24: warning: variable 'SWIG_SOURCES' is defined but no program or
+bindings/src/Makefile.am:24: library has 'SWIG' as canonical name (possible typo)
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+for V in dummy; do \
+	dh_auto_configure --builddir=build-py$V -- \
+		--without-python3; \
+done
+	cd build-pydummy && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --without-python3
+Configuring libcap-ng
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking target system type... loongarch64-unknown-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking how to print strings... printf
+checking whether make supports the include directive... yes (GNU style)
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+.
+Checking for programs
+checking for loongarch64-linux-gnu-gcc... (cached) loongarch64-linux-gnu-gcc
+checking whether the compiler supports GNU C... (cached) yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... (cached) yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... (cached) none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... (cached) yes
+checking dependency style of loongarch64-linux-gnu-gcc... (cached) none
+checking for gawk... (cached) gawk
+.
+Checking for header files
+checking for linux/capability.h... yes
+checking for sys/xattr.h... yes
+checking for linux/securebits.h... yes
+checking for pthread.h... yes
+checking for library containing pthread_atfork... none required
+checking for sys/vfs.h... yes
+checking for linux/magic.h... yes
+checking __attr_dealloc_free support... yes
+checking for -Wformat-truncation... yes
+checking for sys/syscall.h... yes
+checking for loongarch64-linux-gnu-gcc options needed to detect all undeclared functions... none needed
+checking whether PR_CAP_AMBIENT is declared... yes
+checking whether VFS_CAP_REVISION_2 is declared... yes
+checking whether VFS_CAP_REVISION_3 is declared... yes
+checking whether CAP_EPOLLWAKEUP is declared... no
+checking whether CAP_WAKE_ALARM is declared... yes
+checking whether CAP_BLOCK_SUSPEND is declared... yes
+checking whether CAP_AUDIT_READ is declared... yes
+checking whether CAP_PERFMON is declared... yes
+checking whether CAP_BPF is declared... yes
+checking whether CAP_CHECKPOINT_RESTORE is declared... yes
+checking for swig... yes
+checking whether to create python3 bindings... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating src/libcap-ng.pc
+config.status: creating src/test/Makefile
+config.status: creating bindings/Makefile
+config.status: creating bindings/python3/Makefile
+config.status: creating bindings/src/Makefile
+config.status: creating bindings/python3/test/Makefile
+config.status: creating utils/Makefile
+config.status: creating m4/Makefile
+config.status: creating docs/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+.
+
+
+  libcap-ng Version:      0.8.4
+  Target:                 loongarch64-unknown-linux-gnu
+  Installation prefix:    /usr
+  PYTHON3_PREFIX:
+  Compiler:               loongarch64-linux-gnu-gcc
+  Compiler flags:
+                          -g -O2
+                          -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=.
+                          -fstack-protector-strong
+                          -Wformat -Werror=format-security
+                          -fno-stack-clash-protection
+                          -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2
+  __attr_dealloc_free support:  yes
+
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+for V in dummy; do \
+	dh_auto_build --builddir=build-py$V; \
+done
+	cd build-pydummy && make -j2
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make  all-recursive
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+Making all in src
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+Making all in test
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o cap-ng.lo ../../src/cap-ng.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o lookup_table.lo ../../src/lookup_table.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/cap-ng.c  -fPIC -DPIC -o .libs/cap-ng.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/lookup_table.c  -fPIC -DPIC -o .libs/lookup_table.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/lookup_table.c -o lookup_table.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o libdrop_ambient.lo ../../src/libdrop_ambient.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/libdrop_ambient.c  -fPIC -DPIC -o .libs/libdrop_ambient.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/libdrop_ambient.c -o libdrop_ambient.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libdrop_ambient.la -rpath /usr/lib/loongarch64-linux-gnu libdrop_ambient.lo
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libdrop_ambient.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libdrop_ambient.so.0 -o .libs/libdrop_ambient.so.0.0.0
+libtool: link: (cd ".libs" && rm -f "libdrop_ambient.so.0" && ln -s "libdrop_ambient.so.0.0.0" "libdrop_ambient.so.0")
+libtool: link: (cd ".libs" && rm -f "libdrop_ambient.so" && ln -s "libdrop_ambient.so.0.0.0" "libdrop_ambient.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libdrop_ambient.a  libdrop_ambient.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libdrop_ambient.a
+libtool: link: ( cd ".libs" && rm -f "libdrop_ambient.la" && ln -s "../libdrop_ambient.la" "libdrop_ambient.la" )
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -I. -I../.. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c ../../src/cap-ng.c -o cap-ng.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -fPIC -DPIC -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -Wl,-z,relro -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libcap-ng.la -rpath /usr/lib/loongarch64-linux-gnu cap-ng.lo lookup_table.lo
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/cap-ng.o .libs/lookup_table.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,-z -Wl,relro -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libcap-ng.so.0 -o .libs/libcap-ng.so.0.0.0
+libtool: link: (cd ".libs" && rm -f "libcap-ng.so.0" && ln -s "libcap-ng.so.0.0.0" "libcap-ng.so.0")
+libtool: link: (cd ".libs" && rm -f "libcap-ng.so" && ln -s "libcap-ng.so.0.0.0" "libcap-ng.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libcap-ng.a  cap-ng.o lookup_table.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libcap-ng.a
+libtool: link: ( cd ".libs" && rm -f "libcap-ng.la" && ln -s "../libcap-ng.la" "libcap-ng.la" )
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+Making all in utils
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../utils -I..  -I../.. -I../../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o pscap.o ../../utils/pscap.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../utils -I..  -I../.. -I../../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o netcap.o ../../utils/netcap.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../utils -I..  -I../.. -I../../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o proc-llist.o ../../utils/proc-llist.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../utils -I..  -I../.. -I../../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o filecap.o ../../utils/filecap.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../utils -I..  -I../.. -I../../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -c -o captest.o ../../utils/captest.c
+../../utils/captest.c: In function ‘report’:
+../../utils/captest.c:75:25: warning: ignoring return value of ‘setuid’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   75 |                         setuid(0);
+      |                         ^~~~~~~~~
+../../utils/captest.c:79:33: warning: ignoring return value of ‘setgid’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   79 |                                 setgid(0);
+      |                                 ^~~~~~~~~
+../../utils/captest.c:198:25: warning: ignoring return value of ‘system’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  198 |                         system("/usr/bin/captest --no-child --text");
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../../utils/captest.c:200:25: warning: ignoring return value of ‘system’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  200 |                         system("/usr/bin/captest --no-child");
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o pscap pscap.o  -L../src -lcap-ng
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o netcap netcap.o proc-llist.o  -L../src -lcap-ng
+libtool: link: loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o pscap pscap.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L../src -lcap-ng
+libtool: link: loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o netcap netcap.o proc-llist.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L../src -lcap-ng
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o filecap filecap.o  -L../src -lcap-ng
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o captest captest.o  -L../src -lcap-ng
+libtool: link: loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o filecap filecap.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L../src -lcap-ng
+libtool: link: loongarch64-linux-gnu-gcc -W -Wall -Wshadow -Wno-format-truncation -Wundef -D_GNU_SOURCE -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src=/usr/src/libcap-ng-0.8.4-2build2 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o captest captest.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L../src -lcap-ng
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+Making all in m4
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+Making all in docs
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+Making all in bindings
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+Making all in src
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   dh_installdirs -a
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+# Move Python files to separate folders so they don't overwrite
+# each other at install time.
+for V in dummy; do \
+	dh_auto_install --builddir=build-py$V; \
+	if [ "$V" != "dummy" ]; then \
+		mv /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/python3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/python$V; \
+	fi; \
+done
+	cd build-pydummy && make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+Making install in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+Making install in test
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src/test'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libcap-ng.la libdrop_ambient.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libcap-ng.so.0.0.0 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libcap-ng.so.0.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libcap-ng.so.0.0.0 libcap-ng.so.0 || { rm -f libcap-ng.so.0 && ln -s libcap-ng.so.0.0.0 libcap-ng.so.0; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libcap-ng.so.0.0.0 libcap-ng.so || { rm -f libcap-ng.so && ln -s libcap-ng.so.0.0.0 libcap-ng.so; }; })
+libtool: install: /usr/bin/install -c .libs/libcap-ng.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libcap-ng.la
+libtool: install: /usr/bin/install -c .libs/libdrop_ambient.so.0.0.0 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdrop_ambient.so.0.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libdrop_ambient.so.0.0.0 libdrop_ambient.so.0 || { rm -f libdrop_ambient.so.0 && ln -s libdrop_ambient.so.0.0.0 libdrop_ambient.so.0; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libdrop_ambient.so.0.0.0 libdrop_ambient.so || { rm -f libdrop_ambient.so && ln -s libdrop_ambient.so.0.0.0 libdrop_ambient.so; }; })
+libtool: install: /usr/bin/install -c .libs/libdrop_ambient.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdrop_ambient.la
+libtool: install: /usr/bin/install -c .libs/libcap-ng.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libcap-ng.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libcap-ng.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libcap-ng.a
+libtool: install: /usr/bin/install -c .libs/libdrop_ambient.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdrop_ambient.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdrop_ambient.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdrop_ambient.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/include'
+ /usr/bin/install -c -m 644 ../../src/cap-ng.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/include'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 libcap-ng.pc '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/src'
+Making install in utils
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c pscap netcap filecap captest '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin'
+libtool: install: /usr/bin/install -c pscap /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin/pscap
+libtool: install: /usr/bin/install -c netcap /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin/netcap
+libtool: install: /usr/bin/install -c filecap /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin/filecap
+libtool: install: /usr/bin/install -c captest /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/bin/captest
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man8'
+ /usr/bin/install -c -m 644 ../../utils/pscap.8 ../../utils/netcap.8 ../../utils/filecap.8 ../../utils/captest.8 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/utils'
+Making install in m4
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/install -c -m 644 ../../m4/cap-ng.m4 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/aclocal'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/m4'
+Making install in docs
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man3'
+ /usr/bin/install -c -m 644 ../../docs/capng_clear.3 ../../docs/capng_fill.3 ../../docs/capng_setpid.3 ../../docs/capng_get_caps_process.3 ../../docs/capng_update.3 ../../docs/capng_updatev.3 ../../docs/capng_apply.3 ../../docs/capng_lock.3 ../../docs/capng_change_id.3 ../../docs/capng_get_caps_fd.3 ../../docs/capng_apply_caps_fd.3 ../../docs/capng_have_capabilities.3 ../../docs/capng_get_rootid.3 ../../docs/capng_set_rootid.3 ../../docs/capng_have_capability.3 ../../docs/capng_print_caps_numeric.3 ../../docs/capng_print_caps_text.3 ../../docs/capng_name_to_capability.3 ../../docs/capng_capability_to_name.3 ../../docs/capng_save_state.3 ../../docs/capng_restore_state.3 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man3'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man7'
+ /usr/bin/install -c -m 644 ../../docs/libdrop_ambient.7 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp/usr/share/man/man7'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/docs'
+Making install in bindings
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+Making install in src
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings/src'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/bindings'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/build-pydummy'
+find /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src/debian/tmp -name *.la -delete
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/src'
+   dh_install -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_installman -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/libcap-ng-utils/usr/bin/netcap: Unknown DWARF DW_FORM_0x1f20
+95bae48d9fdd8df27813a25730891b089ea94abd
+debugedit: debian/libcap-ng0/usr/lib/loongarch64-linux-gnu/libcap-ng.so.0.0.0: Unknown DWARF DW_FORM_0x1f20
+c597c51be0489892db493525adef612e0418c66a
+debugedit: debian/libcap-ng-utils/usr/bin/captest: Unknown DWARF DW_FORM_0x1f20
+f46e4e9cfd681cc5aaf2c0e8db278ccbc36847d5
+debugedit: debian/libcap-ng0/usr/lib/loongarch64-linux-gnu/libdrop_ambient.so.0.0.0: Unknown DWARF DW_FORM_0x1f21
+c3453df210758f626d73d619afe86e48e1f87637
+debugedit: debian/libcap-ng-utils/usr/bin/pscap: Unknown DWARF DW_FORM_0x1f20
+bb99508e1b2f702def27e934b323b49d3d9c593a
+debugedit: debian/libcap-ng-utils/usr/bin/filecap: Unknown DWARF DW_FORM_0x1f20
+a1a0ad6b0b464a59a644ef0b7f57f4b4546742ca
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'libcap-ng-utils' in '../libcap-ng-utils_0.8.4-2build2_loong64.deb'.
+dpkg-deb: building package 'libcap-ng-dev' in '../libcap-ng-dev_0.8.4-2build2_loong64.deb'.
+dpkg-deb: building package 'libcap-ng-utils-dbgsym' in 'debian/.debhelper/scratch-space/build-libcap-ng-utils/libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.deb'.
+	Renaming libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.deb to libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.ddeb
+dpkg-deb: building package 'libcap-ng0' in '../libcap-ng0_0.8.4-2build2_loong64.deb'.
+dpkg-deb: building package 'libcap-ng0-dbgsym' in 'debian/.debhelper/scratch-space/build-libcap-ng0/libcap-ng0-dbgsym_0.8.4-2build2_loong64.deb'.
+	Renaming libcap-ng0-dbgsym_0.8.4-2build2_loong64.deb to libcap-ng0-dbgsym_0.8.4-2build2_loong64.ddeb
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t97-libcap-ng-admin.WbPJlG -O../libcap-ng_0.8.4-2build2_loong64.buildinfo
+ dpkg-genchanges --build=any -O../libcap-ng_0.8.4-2build2_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 15500 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng0_0.8.4-2build2_loong64.deb
+-rw-r--r-- 1 root root  7678 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.buildinfo
+-rw-r--r-- 1 root root  2592 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.changes
+-rw-r--r-- 1 root root 23722 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng0-dbgsym_0.8.4-2build2_loong64.ddeb
+-rw-r--r-- 1 root root 41454 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng-dev_0.8.4-2build2_loong64.deb
+-rw-r--r-- 1 root root 19220 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils_0.8.4-2build2_loong64.deb
+-rw-r--r-- 1 root root 33770 Dec 28 08:06 /data/dsh/ubuntu-loongarch64/data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.ddeb
+
+python_bindings_configured_no=yes
+python3_cap_ng_or_libcap_ng_deb_present=no
+python_config_log=data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/config.log
+
+T97_CLEAN_BUILD source=libcap-ng dsc_version=0.8.4-2build2 profiles=nopython,nocheck,nodoc build_rc=0 build_result=SUCCESS python_guard=yes include_style=isystem

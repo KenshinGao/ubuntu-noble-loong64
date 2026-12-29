@@ -1,0 +1,49 @@
+Optional KVM compatibility probe (NOT installed, NOT for acceptance)
+====================================================================
+Date: 2026-12-27 (Asia/Shanghai)
+Author: vm-eng
+Scope: time-boxed experiment only. Official QEMU install and build tree were restored to
+       pristine afterwards. Host was not modified.
+
+Why: QEMU 9.1 KVM on this host fails in kvm_check_cpucfg2(): KVM_HAS_DEVICE_ATTR
+     (group=KVM_LOONGARCH_VCPU_CPUCFG, attr=2) returns ENXIO. The host kernel is
+     5.10.0-60.116.0.143.oe2203.loongarch64.
+
+Probe change (one hunk, target/loongarch/kvm/kvm.c, kvm_check_cpucfg2):
+  if (ret == -ENXIO || ret == -EINVAL) { return 0; }  /* treat as unsupported */
+  See kvm-cpucfg2-probe.patch.
+
+Build:
+  cd /home/m1-vm/qemu-9.1-build
+  PATH=/home/m1-vm/venv/bin:/home/m1-vm:$PATH /home/m1-vm/ninja -j8 qemu-system-loongarch64
+  -> exit 0 (5 steps, clean.)
+
+Runtime test:
+  timeout 8 /home/m1-vm/qemu-9.1-build/qemu-system-loongarch64 \
+    -machine virt -accel kvm -cpu la464 -m 512 -smp 1 -kernel /home/m1-vm/tiny-kernel \
+    -display none -nodefaults -monitor none -serial none -S \
+    [-trace ...]
+  -> exit 1: "Failed to put registers after init: Invalid argument"
+
+Trace result:
+  all 21 KVM_SET_ONE_REG KVM_IOC_CPUCFG(0..20) calls return EINVAL
+  (ids 0x9030000000040000 + 8*i). put_cpucfg() returns EINVAL and vCPU init still fails.
+  Therefore the host 5.10 KVM does not implement the CPUCFG one-reg / CPUCFG2
+  device-attribute model expected by QEMU 9.1; more invasive changes would be needed.
+  Stopped per lead's one-change/time-box instruction.
+
+Files kept here:
+  kvm-cpucfg2-probe.patch                 the one-hunk probe patch
+  kvm.c.pristine, kvm.c.patched           pristine/patched kvm.c copies
+  qemu-system-loongarch64.cpucfg2-probe   built probe binary (RPATH to qemu-deps; NOT installed)
+       sha256 67ebe4c15b390abe60d0398d0e0f3093634aebc167c57810b7c05c455671b5be
+  qemu-system-loongarch64.pristine        backup of build-tree binary (not installed binary)
+  Logs: /home/m1-vm/logs/kvm-compat-probe.log, kvm-compat-probe-trace.log,
+        kvm-compat-probe-trace2.log, kvm-compat-probe-trace2-stderr.log
+
+Official install (unchanged, sha256 6a6217f8a370aa62033d5b3fe914f2d79a83788658f1e6171d6118e5fd0da7dc):
+  /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+Build tree restored to the same source as official build; source has no probe changes.
+
+Not for acceptance: M1-vm acceptance uses TCG per ADR 0005. KVM may become usable with a newer
+host kernel (CPUCFG/CPUCFG2 KVM support) or a QEMU version matched to the 5.10 KVM ABI.

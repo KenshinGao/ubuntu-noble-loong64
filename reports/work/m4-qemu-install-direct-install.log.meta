@@ -1,0 +1,12 @@
+# M4 QEMU run tag=install timeout=500s
+# date: 2026-12-27T17:30:56+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto\ m4.autoinstall=1\ m4.target=/dev/vdb -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs\,format=raw\,if=virtio\,readonly=on -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=install timeout=600s
+# date: 2026-12-27T17:57:43+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto\ m4.autoinstall=1\ m4.target=/dev/vdb -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs\,format=raw\,if=virtio\,readonly=on -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=install timeout=700s
+# date: 2026-12-27T18:12:55+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto\ m4.autoinstall=1\ m4.target=/dev/vdb -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs\,format=raw\,if=virtio\,readonly=on -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio

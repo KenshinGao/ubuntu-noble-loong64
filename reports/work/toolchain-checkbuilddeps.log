@@ -1,0 +1,27 @@
+# dpkg-checkbuilddeps checks against Ubuntu Noble source control files
+# captured 2026-12-26; no packages installed for these checks
+
+===== binutils_2.42-4ubuntu2.12 : loong64 host, profiles cross,nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: texinfo dejagnu quilt chrpath dwz debugedit (>= 4.16) zlib1g-dev help2man libjansson-dev libzstd-dev
+
+===== binutils_2.42-4ubuntu2.12 : amd64 host, profiles nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: texinfo dejagnu quilt chrpath dwz debugedit (>= 4.16) help2man libjansson-dev
+
+===== gcc-13_13.3.0-6ubuntu2~24.04.2 : loong64 host, profiles cross,nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper (>= 9.20141010) libc6-dev (>= 2.13-0ubuntu6) libc6-dbg autoconf2.69 gcc-14-base dwz patchutils libzstd-dev zlib1g-dev systemtap-sdt-dev gperf (>= 3.0.1) texinfo (>= 4.3) locales-all sharutils libisl-dev (>= 0.20) libmpc-dev (>= 1.0) libmpfr-dev (>= 3.0.0-9~) libgmp-dev (>= 2:5.0.1~) chrpath quilt pkgconf libgc-dev g++-13-for-host gobjc-13-for-host gfortran-13-for-host gdc-13-for-host gccgo-13-for-host gnat-13-for-host
+
+===== gcc-13_13.3.0-6ubuntu2~24.04.2 : amd64 host, profiles nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper (>= 9.20141010) g++-multilib libc6-dev-i386 lib32gcc-s1 libc6-dev-x32 libx32gcc-s1 libc6-dbg autoconf2.69 dwz patchutils systemtap-sdt-dev binutils-hppa64-linux-gnu:native (>= 2.39) gperf (>= 3.0.1) nvptx-tools amdgcn-tools texinfo (>= 4.3) locales-all sharutils gnat-13:native gdc-13:native libisl-dev (>= 0.20) libmpc-dev (>= 1.0) libmpfr-dev (>= 3.0.0-9~) libgmp-dev (>= 2:5.0.1~) lib32z1-dev libx32z1-dev chrpath quilt libgc-dev
+
+===== gcc-14_14.2.0-4ubuntu2~24.04.2 : loong64 host, profiles cross,nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper (>= 11) libc6-dev (>= 2.13-0ubuntu6) libc6-dbg autoconf2.69 dwz patchutils libzstd-dev zlib1g-dev systemtap-sdt-dev gperf texinfo locales-all sharutils gnat-14:native g++-14:native gdc-14:native cargo libisl-dev (>= 0.20) libmpc-dev (>= 1.0) libmpfr-dev (>= 3.0.0-9~) libgmp-dev (>= 2:5.0.1~) chrpath quilt pkgconf libgc-dev g++-14-for-host gobjc-14-for-host gfortran-14-for-host gdc-14-for-host gnat-14-for-host gm2-14-for-host
+
+===== gcc-14_14.2.0-4ubuntu2~24.04.2 : amd64 host, profiles nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: debhelper (>= 11) g++-multilib libc6-dev-i386 lib32gcc-s1 libc6-dev-x32 libx32gcc-s1 libc6-dbg autoconf2.69 dwz patchutils systemtap-sdt-dev binutils-hppa64-linux-gnu:native (>= 2.39) gperf nvptx-tools amdgcn-tools-18 texinfo locales-all sharutils gnat-14:native g++-14:native gdc-14:native cargo libisl-dev (>= 0.20) libmpc-dev (>= 1.0) libmpfr-dev (>= 3.0.0-9~) libgmp-dev (>= 2:5.0.1~) lib32z1-dev libx32z1-dev chrpath quilt libgc-dev
+
+===== glibc_2.39-0ubuntu8.14 : loong64 host, profiles cross,nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: quilt debhelper-compat (= 13) rdfind symlinks gperf linux-libc-dev (>= 3.9) systemtap-sdt-dev libaudit-dev libcap-dev libselinux1-dev binutils-for-host (>= 2.38) libgd-dev perl po-debconf (>= 1.0)
+
+===== glibc_2.39-0ubuntu8.14 : amd64 host, profiles nocheck,nodoc
+dpkg-checkbuilddeps: error: Unmet build dependencies: quilt debhelper-compat (= 13) rdfind symlinks gperf systemtap-sdt-dev libaudit-dev libcap-dev binutils-for-host (>= 2.38) g++-multilib po-debconf (>= 1.0)
+

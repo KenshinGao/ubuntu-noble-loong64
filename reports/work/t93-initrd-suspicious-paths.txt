@@ -1,0 +1,3 @@
+usr/lib/ubuntu-installer/verify.service
+usr/lib/ubuntu-installer/verify-service.sh
+usr/lib/ubuntu-installer/verify.timer

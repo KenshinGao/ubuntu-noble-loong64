@@ -1,0 +1,32 @@
+M4C_T70_PHASE=auto-install
+iso=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+iso_sha256=cfad5212fe3c8ae8caa98d01e391b806162097ce77a833c58ded953b6a8844d0
+firmware=/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/firmware-built/QEMU_EFI.fd
+target=/data/dsh/ubuntu-loongarch64/data/processed/release-t70-test/auto-target.img
+flag_medium=none
+menu_selection=serial FIFO: ArrowDown then Enter at first GRUB menu
+found=1 failed=0
+log=/data/dsh/ubuntu-loongarch64/reports/work/m4c-release-attempt4/paths/m4c-release-installer-paths-auto-install.log
+CHECK_OK installer phase completed
+CHECK_OK present: *Install Ubuntu Server (automated)
+CHECK_OK line[Kernel command line:] contains: ubuntu.autoinstall=1
+CHECK_OK present: UBUNTU_INSTALLER_START
+CHECK_OK UBUNTU_INSTALLER_MODE=auto
+CHECK_OK UBUNTU_INSTALLER_VERIFY=0
+CHECK_OK UBUNTU_INSTALLER_TRIGGER=cmdline
+CHECK_OK UBUNTU_INSTALLER_TARGET=/dev/vda
+CHECK_OK present: UBUNTU_INSTALLER_PARTITIONS_OK
+CHECK_OK present: UBUNTU_INSTALLER_ESP_WRITTEN
+CHECK_OK present: UBUNTU_INSTALLER_ROOT_FS_WRITTEN
+CHECK_OK present: UBUNTU_INSTALLER_ROOTFS_COPIED
+CHECK_OK present: UBUNTU_INSTALLER_FINALIZE_OK
+CHECK_OK UBUNTU_INSTALLER_VERIFY_SERVICE_INSTALLED=no
+CHECK_OK present: UBUNTU_INSTALLER_ROOTFS_UMOUNTED
+CHECK_OK present: UBUNTU_INSTALLER_DONE
+CHECK_OK absent: UBUNTU_INSTALLER_LIVE_APT_UPDATE_RC
+CHECK_OK absent: UBUNTU_INSTALLER_LIVE_APT_REINSTALL_RC
+CHECK_OK absent: UBUNTU_INSTALLER_FAILED=
+CHECK_OK absent: Kernel panic
+CHECK_OK absent(re): Booting.*Try Ubuntu Server
+checks_failed=0
+M4C_T70_AUTO_INSTALL_OK

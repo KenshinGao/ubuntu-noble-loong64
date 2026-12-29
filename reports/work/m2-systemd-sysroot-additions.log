@@ -1,0 +1,78 @@
+=== add-w3-sysroot-debs 2026-12-27T19:12:13+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/libkmod2_31+20240202-2ubuntu7.2_loong64.deb
+  package: libkmod2 31+20240202-2ubuntu7.2 (loong64)
+  sha256: 66663ab4c596c7bc78bbf5e7dfdc28fd9a83f2e841604cd0687f1f988b6160c4
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libkmod.so.2.4.1
+    + ./usr/share/doc/libkmod2/changelog.Debian.gz
+    + ./usr/share/doc/libkmod2/changelog.gz
+    + ./usr/share/doc/libkmod2/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libkmod.so.2
+deb: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/libkmod-dev_31+20240202-2ubuntu7.2_loong64.deb
+  package: libkmod-dev 31+20240202-2ubuntu7.2 (loong64)
+  sha256: a55a71d1febcadc1cec54d77a25f92911f7e63df938fec0f46c67f007517d463
+  new_files: 6 conflicts: 0
+    + ./usr/include/libkmod.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/kmod.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libkmod.pc
+    + ./usr/share/doc/libkmod2/README.libkmod
+    + ./usr/lib/loongarch64-linux-gnu/libkmod.so
+    + ./usr/share/doc/libkmod-dev
+=== summary ===
+added_packages: 2
+added_files: 11
+conflict_files: 0
+added: libkmod2 31+20240202-2ubuntu7.2 loong64
+added: libkmod-dev 31+20240202-2ubuntu7.2 loong64
+=== add-w3-sysroot-debs 2026-12-27T19:13:26+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb
+  package: libdbus-1-3 1.14.10-4ubuntu4.2 (loong64)
+  sha256: 4f73f58ef9253e8f264ce900c5e5fb6911c9e153eba688c027b27680a7b02ec4
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libdbus-1.so.3.32.4
+    + ./usr/share/doc/libdbus-1-3/changelog.Debian.gz
+    + ./usr/share/doc/libdbus-1-3/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libdbus-1.so.3
+deb: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/libdbus-1-dev_1.14.10-4ubuntu4.2_loong64.deb
+  package: libdbus-1-dev 1.14.10-4ubuntu4.2 (loong64)
+  sha256: 90f67a0ad76c311141b8ac2a26c6ca383ca692f451b38f31663e85b399b132e8
+  new_files: 29 conflicts: 0
+    + ./usr/include/dbus-1.0/dbus/dbus-address.h
+    + ./usr/include/dbus-1.0/dbus/dbus-bus.h
+    + ./usr/include/dbus-1.0/dbus/dbus-connection.h
+    + ./usr/include/dbus-1.0/dbus/dbus-errors.h
+    + ./usr/include/dbus-1.0/dbus/dbus-macros.h
+    + ./usr/include/dbus-1.0/dbus/dbus-memory.h
+    + ./usr/include/dbus-1.0/dbus/dbus-message.h
+    + ./usr/include/dbus-1.0/dbus/dbus-misc.h
+    + ./usr/include/dbus-1.0/dbus/dbus-pending-call.h
+    + ./usr/include/dbus-1.0/dbus/dbus-protocol.h
+    + ./usr/include/dbus-1.0/dbus/dbus-server.h
+    + ./usr/include/dbus-1.0/dbus/dbus-shared.h
+    + ./usr/include/dbus-1.0/dbus/dbus-signature.h
+    + ./usr/include/dbus-1.0/dbus/dbus-syntax.h
+    + ./usr/include/dbus-1.0/dbus/dbus-threads.h
+    + ./usr/include/dbus-1.0/dbus/dbus-types.h
+    + ./usr/include/dbus-1.0/dbus/dbus.h
+    + ./usr/lib/loongarch64-linux-gnu/cmake/DBus1/DBus1Config.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/DBus1/DBus1ConfigVersion.cmake
+    + ./usr/lib/loongarch64-linux-gnu/dbus-1.0/include/dbus/dbus-arch-deps.h
+    + ./usr/lib/loongarch64-linux-gnu/libdbus-1.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/dbus-1.pc
+    + ./usr/share/doc/libdbus-1-dev/changelog.Debian.gz
+    + ./usr/share/doc/libdbus-1-dev/copyright
+    + ./usr/share/lintian/overrides/libdbus-1-dev
+    + ./usr/share/xml/dbus-1/busconfig.dtd
+    + ./usr/share/xml/dbus-1/catalog.xml
+    + ./usr/share/xml/dbus-1/introspect.dtd
+    + ./usr/lib/loongarch64-linux-gnu/libdbus-1.so
+=== summary ===
+added_packages: 2
+added_files: 33
+conflict_files: 0
+added: libdbus-1-3 1.14.10-4ubuntu4.2 loong64
+added: libdbus-1-dev 1.14.10-4ubuntu4.2 loong64

@@ -1,0 +1,16 @@
+# M4 QEMU run tag=target timeout=180s
+# date: 2026-12-27T17:34:25+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -append $'root=PARTUUID=180befa2-235a-4e6c-82d4-ffa6077ca670\r rw console=ttyS0 init=/sbin/m4-target-init m4.target.poweroff=1 panic=-1' -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=120s
+# date: 2026-12-27T17:35:04+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -append $'root=PARTUUID=180befa2-235a-4e6c-82d4-ffa6077ca670\r rw console=ttyS0 init=/sbin/m4-target-init m4.target.poweroff=1 panic=-1' -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=240s
+# date: 2026-12-27T18:00:49+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -append $'root=PARTUUID=c891088b-a033-46ad-9858-f4a7557b5eb6\r rw console=ttyS0 init=/sbin/m4-target-init m4.target.poweroff=1 panic=-1' -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=target timeout=300s
+# date: 2026-12-27T18:15:33+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -append $'root=PARTUUID=750500fc-bc6c-4c59-aee7-6a4cbf221223\r rw console=ttyS0 init=/sbin/m4-target-init m4.target.poweroff=1 panic=-1' -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio

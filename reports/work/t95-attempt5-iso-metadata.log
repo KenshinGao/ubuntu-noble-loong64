@@ -1,0 +1,26 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :      11 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 65170 data blocks,  127m data,  718g free
+Volume id    : 'Ubuntu 24.04 LTS loong64'
+Drive current: -indev '/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso'
+PVD address  : 16s
+Volume Id    : Ubuntu 24.04 LTS loong64
+Volume Set Id:
+Publisher Id :
+Preparer Id  : XORRISO-1.5.6 2023.06.07.180001, LIBISOBURN-1.5.6, LIBISOFS-1.5.6, LIBBURN-1.5.6
+App Id       :
+System Id    :
+CopyrightFile:
+Abstract File:
+Biblio File  :
+Creation Time: 1980010100000000
+Modif. Time  : 1980010100000000
+Expir. Time  : 0000000000000000
+Eff. Time    : 0000000000000000

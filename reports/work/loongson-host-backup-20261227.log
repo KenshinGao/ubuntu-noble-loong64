@@ -1,0 +1,10 @@
+# Loongson test host backup to USB backup disk (2026-12-27)
+backup_dir=/home/bak-usbT/ubuntu-test-bak/host-backup-20261227-155606
+size=2.8G
+contents=etc.tar.gz boot.tar.gz root.tar.gz home.tar.gz meta/ SHA256SUMS
+8b9972d1faca34eb1c501cdb3beb721b5eccd95c1cc47b41903a9bef5b4f9110  etc.tar.gz
+6ac9d6d46aa4fbf19ae4b382746e6ee47d909de0719c2a0971e0f60aa4e1e163  boot.tar.gz
+1dfcdc753bf12350721b43b662100511947955de2976a3cd317d3272296a795d  root.tar.gz
+efbf46760a7a37f15aad126350aec8a1db382c42fcc53714d2dbba34a0a4e0cd  home.tar.gz
+# tar warnings: sockets ignored (normal): /var/agentx/master, mysql.sock, gssproxy, samba msg.sock
+# backup disk: /dev/sdb2 NTFS 3.5T; remounted read-write via extracted ntfs-3g after closing idle pts/0

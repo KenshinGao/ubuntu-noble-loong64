@@ -1,0 +1,128 @@
+=== M2 T46 systemd 255.4 clean build artifacts (2026-12-27T19:26:05+08:00) ===
+build log: reports/work/w3-extra-systemd-kmod-dbus.log (rc=0 at :255064)
+
+== .deb SHA256 ==
+215fde8f471b589368fd8f44b97ca9676e04d03817f47f797853be2b6ab14373  data/processed/w3-build/systemd/libnss-myhostname_255.4-1ubuntu8.19_loong64.deb
+a0f4a76e91a763684de8adbe0e56f2486f2cf8b0ed8a83885527ec9a401968c6  data/processed/w3-build/systemd/libnss-mymachines_255.4-1ubuntu8.19_loong64.deb
+a6782982518feb4f4b6892fc1b2e7e796fc3475a0d7ee44c625eb24b2031743c  data/processed/w3-build/systemd/libnss-resolve_255.4-1ubuntu8.19_loong64.deb
+6de51fb8474f03d357ef454ab9e3b4a01172c24b04227d81c05a34f5ad23d88f  data/processed/w3-build/systemd/libnss-systemd_255.4-1ubuntu8.19_loong64.deb
+56d40996b52ccf36e5b22e8a586b06b021cc565484219cc68bff37db3c8e9efd  data/processed/w3-build/systemd/libpam-systemd_255.4-1ubuntu8.19_loong64.deb
+e811609d9b454d0cfe28505c67d4786fc5c3ad423c503910f5214950405914fc  data/processed/w3-build/systemd/libsystemd0_255.4-1ubuntu8.19_loong64.deb
+3903addfc27e593fe7e17d7aa64355227f6b7d32200017ad128346a2d7da5b81  data/processed/w3-build/systemd/libsystemd-dev_255.4-1ubuntu8.19_loong64.deb
+f9fdc37b4cc6b40aef58f6405f4157074044a3a461d02858de8504ce464f3769  data/processed/w3-build/systemd/libsystemd-shared_255.4-1ubuntu8.19_loong64.deb
+8113a0a431d5ed697d20a344c5886ad094723e48aa03381e140718322ae42fc2  data/processed/w3-build/systemd/libudev1_255.4-1ubuntu8.19_loong64.deb
+36b20bdf2cb61230848390b9580e121ec3ccff38508c4aab31ff7218847dffd3  data/processed/w3-build/systemd/libudev-dev_255.4-1ubuntu8.19_loong64.deb
+d1263deb5c9c772173434d6fcdce5d092d82b316e5f0d9bf3cfbda8566b3ba15  data/processed/w3-build/systemd/systemd_255.4-1ubuntu8.19_loong64.deb
+125fae3dd6351636965957bb18be826f6a3ddfeaa107c40235bcd4f5af5c5d98  data/processed/w3-build/systemd/systemd-dev_255.4-1ubuntu8.19_all.deb
+24ee404f4c3ea00d8bd97f6eadfd0c2ea32eed46eb285441a8ea4431ef58fd1c  data/processed/w3-build/systemd/systemd-oomd_255.4-1ubuntu8.19_loong64.deb
+3c5d947b1071da3ec67fb2c9beb38c3aea43dd098ac10013f2de0541cf9645df  data/processed/w3-build/systemd/systemd-resolved_255.4-1ubuntu8.19_loong64.deb
+94ff4ddb794fe2d1011ec59a43a529459297acc7a268930328e294adf8aa03e8  data/processed/w3-build/systemd/systemd-standalone-sysusers_255.4-1ubuntu8.19_loong64.deb
+5e595347e3651d545f754958629d73b207181d10d654ed1a237c800fd0509545  data/processed/w3-build/systemd/systemd-standalone-tmpfiles_255.4-1ubuntu8.19_loong64.deb
+95b5382d7e299e9887d87ddd0fb7350acec1503cbc75ea8421083e331fb06116  data/processed/w3-build/systemd/systemd-sysv_255.4-1ubuntu8.19_loong64.deb
+e29565b01826905c14a51dcf27a30ce448b8048231e827991e4075ee7c514606  data/processed/w3-build/systemd/systemd-timesyncd_255.4-1ubuntu8.19_loong64.deb
+cfe2c99a42fc42d604c21ee2215ed4edaabfd8b50c9512ccd38311a83a748de7  data/processed/w3-build/systemd/udev_255.4-1ubuntu8.19_loong64.deb
+
+== artifact counts ==
+.deb=19 .ddeb=15
+-rw-r--r-- 1 root root 19680 Dec 27 19:24 data/processed/w3-build/systemd/systemd_255.4-1ubuntu8.19_loong64.buildinfo
+-rw-r--r-- 1 root root 14368 Dec 27 19:24 data/processed/w3-build/systemd/systemd_255.4-1ubuntu8.19_loong64.changes
+
+== key package Depends ==
+--- systemd
+Package: systemd
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libacl1 (>= 2.2.23), libfdisk1 (>= 2.33), libkmod2 (>= 30~), libpam0g (>= 1.5.3), libseccomp2 (>= 2.5.5-1ubuntu3.1), libsystemd-shared (= 255.4-1ubuntu8.19), libsystemd0 (
+= 255.4-1ubuntu8.19), systemd-dev (>= 255.4-1ubuntu8.19), mount
+--- udev
+Package: udev
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libacl1 (>= 2.2.23), libblkid1 (>= 2.31), libc6 (>= 2.39), libcap2 (>= 1:2.63), libkmod2 (>= 30~), libselinux1 (>= 3.5), systemd | systemd-standalone-sysusers | systemd-sy
+susers, libudev1 (= 255.4-1ubuntu8.19), systemd-dev (>= 255.4-1ubuntu8.19)
+--- libsystemd-shared
+Package: libsystemd-shared
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libacl1 (>= 2.2.23), libblkid1 (>= 2.31), libc6 (>= 2.39), libcap2 (>= 1:2.63), libcrypt1 (>= 1:4.4.10), libgcrypt20 (>= 1.10.3), libkmod2 (>= 30~), liblz4-1 (>= 1.9.4), l
+iblzma5 (>= 5.1.1alpha+20120614), libmount1 (>= 2.33), libpam0g (>= 1.5.3), libseccomp2 (>= 2.5.5-1ubuntu3.1), libselinux1 (>= 3.5), libzstd1 (>= 1.5.5)
+--- systemd-dev
+Package: systemd-dev
+Version: 255.4-1ubuntu8.19
+Architecture: all
+--- libsystemd0
+Package: libsystemd0
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.63), libgcrypt20 (>= 1.10.3), liblz4-1 (>= 1.9.4), liblzma5 (>= 5.1.1alpha+20120614), libzstd1 (>= 1.5.5)
+--- libudev1
+Package: libudev1
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.63)
+--- systemd-oomd
+Package: systemd-oomd
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libsystemd-shared (= 255.4-1ubuntu8.19), systemd | systemd-standalone-sysusers | systemd-sysusers
+--- systemd-resolved
+Package: systemd-resolved
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libgcrypt20 (>= 1.10.3), libgpg-error0 (>= 1.47), libsystemd-shared (= 255.4-1ubuntu8.19), systemd (= 255.4-1ubuntu8.19), default-dbus-system-bus | dbus-s
+ystem-bus
+--- systemd-timesyncd
+Package: systemd-timesyncd
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libsystemd-shared (= 255.4-1ubuntu8.19), systemd
+--- systemd-sysv
+Package: systemd-sysv
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: systemd (= 255.4-1ubuntu8.19)
+--- libpam-systemd
+Package: libpam-systemd
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.63), libpam0g (>= 1.5.3), systemd (= 255.4-1ubuntu8.19), libpam-runtime, default-dbus-system-bus | dbus-system-bus, systemd-sysv
+--- libnss-systemd
+Package: libnss-systemd
+Version: 255.4-1ubuntu8.19
+Architecture: loong64
+Depends: libc6 (>= 2.39), libcap2 (>= 1:2.63), systemd (= 255.4-1ubuntu8.19)
+
+== restored kmod/udev/interface files ==
+-- systemd package kmod files --
+-rw-r--r-- root/root       711 2026-10-15 23:58 ./usr/lib/systemd/system/kmod-static-nodes.service
+-rw-r--r-- root/root      1019 2026-10-15 23:58 ./usr/lib/systemd/system/systemd-modules-load.service
+-rwxr-xr-x root/root     18904 2026-10-15 23:58 ./usr/lib/systemd/systemd-modules-load
+lrwxrwxrwx root/root         0 2026-10-15 23:58 ./usr/lib/systemd/system/kmod.service -> systemd-modules-load.service
+lrwxrwxrwx root/root         0 2026-10-15 23:58 ./usr/lib/systemd/system/sysinit.target.wants/kmod-static-nodes.service -> ../kmod-static-nodes.service
+lrwxrwxrwx root/root         0 2026-10-15 23:58 ./usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service -> ../systemd-modules-load.service
+-- udev 80-drivers.rules --
+-rw-r--r-- root/root       600 2024-02-28 01:26 ./usr/lib/udev/rules.d/80-drivers.rules
+-- systemd-dev dbus interfaces xml count --
+37
+-- build tmp interfaces xml count --
+37
+
+== config.h ==
+302:#define HAVE_DBUS 1
+346:#define HAVE_KMOD 1
+356:#define HAVE_LIBFDISK 1
+398:#define HAVE_PAM 1
+422:#define HAVE_SECCOMP 1
+426:#define HAVE_SELINUX 1
+
+== build log key lines ==
+222:Run-time dependency libseccomp found: YES 2.5.5
+230:Run-time dependency libkmod found: YES 31
+260:Run-time dependency dbus-1 found: YES 1.14.10
+266:Program tools/dbus_exporter.py found: YES (/data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/tools/dbus_exporter.py)
+409:    D-Bus policy directory         : /usr/share/dbus-1/system.d/
+410:    D-Bus session directory        : /usr/share/dbus-1/services
+411:    D-Bus system directory         : /usr/share/dbus-1/system-services
+412:    D-Bus interfaces directory     : /usr/share/dbus-1/interfaces
+253720:[1447/1447] /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/tools/dbus_exporter.py interfaces /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-hostnamed /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-localed /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-logind /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-machined /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-networkd /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-oomd /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-portabled /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-resolved /data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd/src/obj-loongarch64-linux-gnu/systemd-timedated
+255064:===== EXIT systemd rc=0 =====

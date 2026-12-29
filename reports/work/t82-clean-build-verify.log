@@ -1,0 +1,84 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 14,
+  "elf_files": 24,
+  "extras": 8,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 6,
+  "sources": [
+    {
+      "build_rc": 2,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [],
+      "include_style": "isystem",
+      "result": "FAILED_NO_BINARY_ARTIFACTS",
+      "source": "debconf"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t82-clean/gnutls28/gnutls-bin_3.8.3-1.1ubuntu3.6_loong64.deb",
+        "data/processed/m3-t82-clean/gnutls28/libgnutls-dane0t64_3.8.3-1.1ubuntu3.6_loong64.deb",
+        "data/processed/m3-t82-clean/gnutls28/libgnutls-openssl27t64_3.8.3-1.1ubuntu3.6_loong64.deb",
+        "data/processed/m3-t82-clean/gnutls28/libgnutls28-dev_3.8.3-1.1ubuntu3.6_loong64.deb",
+        "data/processed/m3-t82-clean/gnutls28/libgnutls30t64_3.8.3-1.1ubuntu3.6_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "gnutls28"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t82-clean/libgcrypt20/libgcrypt20-dev_1.10.3-2ubuntu0.2_loong64.deb",
+        "data/processed/m3-t82-clean/libgcrypt20/libgcrypt20_1.10.3-2ubuntu0.2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libgcrypt20"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t82-clean/libtasn1-6/libtasn1-6-dev_4.19.0-3ubuntu0.24.04.2_loong64.deb",
+        "data/processed/m3-t82-clean/libtasn1-6/libtasn1-6_4.19.0-3ubuntu0.24.04.2_loong64.deb",
+        "data/processed/m3-t82-clean/libtasn1-6/libtasn1-bin_4.19.0-3ubuntu0.24.04.2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libtasn1-6"
+    },
+    {
+      "build_rc": 2,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [],
+      "include_style": "isystem",
+      "result": "FAILED_NO_BINARY_ARTIFACTS",
+      "source": "tzdata"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t82-clean/xz-utils/liblzma-dev_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb",
+        "data/processed/m3-t82-clean/xz-utils/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb",
+        "data/processed/m3-t82-clean/xz-utils/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb",
+        "data/processed/m3-t82-clean/xz-utils/xzdec_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "xz-utils"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

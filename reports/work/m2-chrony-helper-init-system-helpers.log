@@ -1,0 +1,70 @@
+gpgv: Signature made Wed 06 Dec 2023 03:53:28 PM CST
+gpgv:                using RSA key AC483F68DE728F43F2202FCA568D30F321B2133D
+gpgv:                issuer "steve.langasek@ubuntu.com"
+gpgv: Note: signatures using the SHA1 algorithm are rejected
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for /data/dsh/ubuntu-loongarch64/data/raw/w3/init-system-helpers/init-system-helpers_1.66ubuntu1.dsc: no acceptable signature found
+dpkg-source: info: extracting init-system-helpers in /data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src
+dpkg-source: info: unpacking init-system-helpers_1.66ubuntu1.tar.xz
+===== BUILD init-system-helpers 1.66ubuntu1 =====
+dpkg-buildpackage: info: source package init-system-helpers
+dpkg-buildpackage: info: source version 1.66ubuntu1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_installdirs
+   dh_install
+   debian/rules execute_after_dh_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+[ ! -d debian/init-system-helpers ] || sed -i 's/__VERSION__/1.66ubuntu1/' debian/init-system-helpers/usr/sbin/service
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_bugfiles
+   dh_lintian
+   debian/rules override_dh_perl
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+dh_perl -d --package=init-system-helpers
+dh_perl --no-package=init-system-helpers
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   debian/rules override_dh_gencontrol
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+if dpkg-vendor --derives-from ubuntu; then \
+	dh_gencontrol -- -Valt:sysvinit=""; \
+else \
+	dh_gencontrol -- -Valt:sysvinit="| sysvinit-core"; \
+fi
+dpkg-gencontrol: warning: Depends field of package init-system-helpers: substitution variable ${perl:Depends} used, but is not defined
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/init-system-helpers/src'
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'init-system-helpers' in '../init-system-helpers_1.66ubuntu1_all.deb'.
+dpkg-deb: building package 'init' in '../init_1.66ubuntu1_loong64.deb'.
+ dpkg-genbuildinfo --build=binary -O../init-system-helpers_1.66ubuntu1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../init-system-helpers_1.66ubuntu1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+===== EXIT init-system-helpers rc=0 =====

@@ -1,0 +1,34 @@
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/adduser/adduser_3.137ubuntu1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/adduser/adduser_3.137ubuntu1.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/adduser/adduser_3.137ubuntu1.tar.xz
+source ready: adduser 3.137ubuntu1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/u/ucf/ucf_3.0043+nmu1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/u/ucf/ucf_3.0043+nmu1.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/ucf/ucf_3.0043+nmu1.tar.xz
+source ready: ucf 3.0043+nmu1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/init-system-helpers/init-system-helpers_1.66ubuntu1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/init-system-helpers/init-system-helpers_1.66ubuntu1.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/init-system-helpers/init-system-helpers_1.66ubuntu1.tar.xz
+source ready: init-system-helpers 1.66ubuntu1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tzdata/tzdata_2026f-0ubuntu0.24.04.1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tzdata/tzdata_2026f.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/tzdata/tzdata_2026f.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tzdata/tzdata_2026f.orig.tar.gz.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/tzdata/tzdata_2026f.orig.tar.gz.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tzdata/tzdata_2026f-0ubuntu0.24.04.1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/tzdata/tzdata_2026f-0ubuntu0.24.04.1.debian.tar.xz
+source ready: tzdata 2026f-0ubuntu0.24.04.1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iproute2/iproute2_6.1.0-1ubuntu6.4.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iproute2/iproute2_6.1.0.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/iproute2/iproute2_6.1.0.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iproute2/iproute2_6.1.0-1ubuntu6.4.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/iproute2/iproute2_6.1.0-1ubuntu6.4.debian.tar.xz
+source ready: iproute2 6.1.0-1ubuntu6.4
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libm/libmnl/libmnl_1.0.5-2build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libm/libmnl/libmnl_1.0.5.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libm/libmnl/libmnl_1.0.5.orig.tar.bz2.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5.orig.tar.bz2.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libm/libmnl/libmnl_1.0.5-2build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5-2build1.debian.tar.xz
+source ready: libmnl 1.0.5-2build1

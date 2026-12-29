@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -41,7 +41,7 @@
+ 	$(BUILD_FGREP) "#define LIBCAP_MAJOR $(VERSION)" libcap/include/sys/capability.h
+ 	$(BUILD_FGREP) "#define LIBCAP_MINOR $(MINOR)" libcap/include/sys/capability.h
+ 	@echo "Now validate that everything is checked in to a clean tree.."
+-	test -z "$$(test -x /usr/bin/git && git status --ignored -s)"
++	: # bootstrap: skip upstream git-clean release check
+ 	@echo "All good!"
+ 
+ release: distclean

@@ -1,0 +1,58 @@
+T89 ncurses + sqlite3 commands
+===============================
+Build host only; no host package installs or /etc /usr writes; no SSH/BMC/
+kexec; no host QEMU; no git/docs edits; no candidate/repo/rootfs/ISO
+changes. T69-T88 outputs were read-only; canonical target sysroot/shlibs
+were not modified.
+
+ncurses (T72 provenance: no local rules diff, no local patch; T62 modified
+source files are autotools-generated only):
+  python3 scripts/test/m3-clean-build-t89-series.sh ncurses \
+    data/processed/m3-t89-clean none
+  # fresh dsc; T83+T86+T88 temp admin; target CC/CXX; -isystem; -B;
+  # profiles nocheck,nodoc; no -d.
+  python3 scripts/test/m3-verify-t89-clean-builds.py
+  # result: 6 debs; 4 T62 matches; 2 extras; 0 byte-identical; 103 ELF;
+  # 0 foreign. ncurses-base is arch-all and not built by -B.
+
+sqlite3 isolated TCL staging and host-native lynx:
+  # T88 failure was hard-coded /usr/lib/loongarch64-linux-gnu/tcl8.6.
+  # Stage T88 tcl8.6-dev + libtcl8.6 into
+  # data/processed/m3-t89-sqlite3-staging (not canonical target sysroot).
+  # MAKEFLAGS confflags override used by the build script:
+  #   --build x86_64-linux-gnu --host loongarch64-linux-gnu \
+  #   --with-tcl=<staging>/usr/lib/loongarch64-linux-gnu/tcl8.6
+  # Staged tcl.h/libtcl8.6.so passed via DEB_CPPFLAGS_APPEND and
+  # DEB_LDFLAGS_APPEND; TCL_CONFIG_SH exported only as a trace value.
+  #
+  # First T89 attempt reached packaging and failed because no host lynx:
+  # preserve as sqlite3-failed-no-lynx and
+  # t89-clean-sqlite3-failed-no-lynx.log.
+  #
+  # Build host-native lynx from T88 verified lynx source:
+  dpkg-source --no-check -x \
+    data/raw/t88-sources/lynx/2.9.0rel.0-2build2/lynx_2.9.0rel.0-2build2.dsc \
+    data/processed/m3-t89-host-tools/lynx/src
+  cd data/processed/m3-t89-host-tools/lynx/src
+  ./configure --prefix="$PWD/../out" --without-ssl --without-gnutls \
+    --disable-idna --without-bzlib --with-zlib --without-brotli \
+    --disable-nls --disable-ipv6
+  make -j2
+  make install
+  # Host lynx SHA256:
+  # 0ec069fb717e570ee155a79b954d92147571cd2737cf50a5e57ac02a9677084b
+  #
+  python3 scripts/test/m3-clean-build-t89-sqlite3.sh
+  # fresh sqlite3 dsc; T83+T86+T88 admin; MAKEFLAGS confflags; staged Tcl;
+  # host lynx on PATH with LYNX_CFG=/dev/null; -B; no -d.
+  # Result: 6 deps; 10 ELF all LoongArch; 0 foreign; no T62 references.
+
+Verification/status:
+  python3 scripts/test/m3-verify-t89-sqlite3.py
+  python3 scripts/test/m3-verify-t89-chain.py
+  # t89-blocked-after.tsv: 28 T69 blocked sources (unchanged);
+  # t89-downstream-preflight.tsv: libnsl, libtirpc, bluez, krb5,
+  # systemtap, python3.12 remain blocked. python3.12 arch-only now misses
+  # libbluetooth-dev, libnsl-dev, systemtap-sdt-dev.
+
+No adoption; no full M3 claim; host attempt4 pending.

@@ -1,0 +1,19 @@
+# Native gcc-13 verification under qemu-user
+date: 2026-12-26T16:06:27+00:00
+repo: /data/dsh/ubuntu-loongarch64
+test root: /data/dsh/ubuntu-loongarch64/data/processed/native-gcc-test
+qemu: /usr/bin/qemu-loongarch64-static
+
+## extract packages
+
+## compile hello with built gcc
+/data/dsh/ubuntu-loongarch64/data/processed/native-gcc-test/hello: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=c0b9199f92a926a7ab0f160e9ee75f699639076b, for GNU/Linux 5.19.0, not stripped
+
+## run hello under qemu
+hello from built loong64 gcc
+hello_rc=0
+
+## built gcc version
+loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+DONE

@@ -1,0 +1,292 @@
+# M2 T55 real-dpkg + T52 PIE systemd rootfs/initramfs build
+date: 2026-12-27T20:40:00+08:00
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-rootfs
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-dpkg-initramfs.cpio.gz
+qemu_user_static: /usr/bin/qemu-loongarch64-static
+
+== T55 plan ==
+T52 TSV packages: 39 (18 systemd minus libnss-mymachines, 2 kmod, 7 dbus, 12 helpers)
+T52 real-dpkg-compatible: 36 (excluded 3: systemd-standalone-sysusers, systemd-standalone-tmpfiles, systemd-timesyncd)
+T48 packages: 100
+install actions: 27 (25 new + 2 same-version PIE replacements)
+overlap kept from T48: 9
+final package set: 125
+action layers: L16=8, L17=7, L18=2, L19=4, L20=2, L21=2, L22=2
+layer cumulative counts: L16->106, L17->113, L18->115, L19->119, L20->121, L21->123, L22->125
+dependency closure: 27 actions, 0 missing (T48+T52 package/provides/version check)
+final manifest: reports/work/m2-systemd-dpkg-install-manifest.csv
+action layers: reports/work/m2-systemd-dpkg-install-layers.tsv
+expected packages: reports/work/m2-systemd-dpkg-expected-packages.tsv
+M2_SYSTEMD_DPKG_PLAN_OK
+
+base_package_count=100
+base_status_sha256=bebe3fbd1f3cc5eee1cf50ec6385eba101f417390c18e0cc2241fbb5333c72ef
+
+== copy T48 base rootfs -> T55 rootfs ==
+copied
+
+== stage 27 action debs and qemu-user ==
+staged_actions=27
+
+== real dpkg layer installs (L16-L22) ==
+M2_SYSTEMD_DPKG_LAYER_START layer=16 count=8 expected_installed_after=106
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 5589 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libsystemd0_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libsystemd0:loong64 (255.4-1ubuntu8.19) over (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libudev1_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libudev1:loong64 (255.4-1ubuntu8.19) over (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libexpat1:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libexpat1_2.6.1-2ubuntu0.10_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libexpat1:loong64 (2.6.1-2ubuntu0.10) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libkmod2:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libkmod2_31+20240202-2ubuntu7.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libkmod2:loong64 (31+20240202-2ubuntu7.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libfdisk1:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libfdisk1_2.39.3-9ubuntu6.7_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libfdisk1:loong64 (2.39.3-9ubuntu6.7) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package mount.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../mount_2.39.3-9ubuntu6.7_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking mount (2.39.3-9ubuntu6.7) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package systemd-dev.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../systemd-dev_255.4-1ubuntu8.19_all.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking systemd-dev (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libnss-myhostname:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libnss-myhostname_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libnss-myhostname:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libsystemd0:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libudev1:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libexpat1:loong64 (2.6.1-2ubuntu0.10) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libkmod2:loong64 (31+20240202-2ubuntu7.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libfdisk1:loong64 (2.39.3-9ubuntu6.7) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up mount (2.39.3-9ubuntu6.7) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up systemd-dev (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libnss-myhostname:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=16 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=16 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=16 count=106 expected=106
+
+M2_SYSTEMD_DPKG_LAYER_START layer=17 count=7 expected_installed_after=113
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package kmod.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 5676 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../kmod_31+20240202-2ubuntu7.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking kmod (31+20240202-2ubuntu7.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libsystemd-shared:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libsystemd-shared_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libsystemd-shared:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libsystemd-dev:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libsystemd-dev_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libsystemd-dev:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libudev-dev:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libudev-dev_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libudev-dev:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libdbus-1-3:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libdbus-1-3:loong64 (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus-system-bus-common.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus-session-bus-common.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up kmod (31+20240202-2ubuntu7.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=sed: can't read /etc/modules: No such file or directory
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libsystemd-shared:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libsystemd-dev:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libudev-dev:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libdbus-1-3:loong64 (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=17 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=17 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=17 count=113 expected=113
+
+M2_SYSTEMD_DPKG_LAYER_START layer=18 count=2 expected_installed_after=115
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package systemd.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 5764 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../systemd_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking systemd (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus-bin.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus-bin_1.14.10-4ubuntu4.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus-bin (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up systemd (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/getty.target.wants/getty@tty1.service -> /usr/lib/systemd/system/getty@.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/multi-user.target.wants/remote-fs.target -> /usr/lib/systemd/system/remote-fs.target.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/sysinit.target.wants/systemd-pstore.service -> /usr/lib/systemd/system/systemd-pstore.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=Initializing machine ID from random generator.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted, but required for successful operation of systemd-tmpfiles. Please mount /proc/. Alternatively, consider using the --root= or --image= switches.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'systemd-journal' with GID 999.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'systemd-network' with GID 998.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating user 'systemd-network' (systemd Network Management) with UID 998 and GID 998.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted, but required for successful operation of systemd-tmpfiles. Please mount /proc/. Alternatively, consider using the --root= or --image= switches.
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=18 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=18 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=18 count=115 expected=115
+
+M2_SYSTEMD_DPKG_LAYER_START layer=19 count=4 expected_installed_after=119
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package systemd-sysv.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 6379 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../systemd-sysv_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking systemd-sysv (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package systemd-oomd.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../systemd-oomd_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking systemd-oomd (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package udev.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../udev_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking udev (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus-daemon.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus-daemon_1.14.10-4ubuntu4.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus-daemon (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up systemd-sysv (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up systemd-oomd (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'systemd-oom' with GID 997.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating user 'systemd-oom' (systemd Userspace OOM Killer) with UID 997 and GID 997.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/dbus-org.freedesktop.oom1.service -> /usr/lib/systemd/system/systemd-oomd.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/multi-user.target.wants/systemd-oomd.service -> /usr/lib/systemd/system/systemd-oomd.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/sockets.target.wants/systemd-oomd.socket -> /usr/lib/systemd/system/systemd-oomd.socket.
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up udev (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'input' with GID 996.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'sgx' with GID 995.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'kvm' with GID 994.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'render' with GID 993.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted, but required for successful operation of systemd-tmpfiles. Please mount /proc/. Alternatively, consider using the --root= or --image= switches.
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted, but required for successful operation of systemd-tmpfiles. Please mount /proc/. Alternatively, consider using the --root= or --image= switches.
+M2_SYSTEMD_DPKG_LAYER_RC layer=19 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=19 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=19 count=119 expected=119
+
+M2_SYSTEMD_DPKG_LAYER_START layer=20 count=2 expected_installed_after=121
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 6540 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus_1.14.10-4ubuntu4.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libnss-systemd:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libnss-systemd_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libnss-systemd:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libnss-systemd:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=20 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=20 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=20 count=121 expected=121
+
+M2_SYSTEMD_DPKG_LAYER_START layer=21 count=2 expected_installed_after=123
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package systemd-resolved.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 6560 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../systemd-resolved_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking systemd-resolved (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libpam-systemd:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libpam-systemd_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libpam-systemd:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up systemd-resolved (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Converting /etc/resolv.conf to a symlink to /run/systemd/resolve/stub-resolv.conf...
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating group 'systemd-resolve' with GID 992.
+M2_SYSTEMD_DPKG_DPKG_OUT=Creating user 'systemd-resolve' (systemd Resolver) with UID 992 and GID 992.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted, but required for successful operation of systemd-tmpfiles. Please mount /proc/. Alternatively, consider using the --root= or --image= switches.
+M2_SYSTEMD_DPKG_DPKG_OUT=/proc/ is not mounted. This is not a supported mode of operation. Please fix
+M2_SYSTEMD_DPKG_DPKG_OUT=your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+M2_SYSTEMD_DPKG_DPKG_OUT=Your mileage may vary.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/dbus-org.freedesktop.resolve1.service -> /usr/lib/systemd/system/systemd-resolved.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=Created symlink /etc/systemd/system/sysinit.target.wants/systemd-resolved.service -> /usr/lib/systemd/system/systemd-resolved.service.
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libpam-systemd:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Processing triggers for dbus (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=21 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=21 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=21 count=123 expected=123
+
+M2_SYSTEMD_DPKG_LAYER_START layer=22 count=2 expected_installed_after=125
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package libnss-resolve:loong64.
+M2_SYSTEMD_DPKG_DPKG_OUT=(Reading database ... 6586 files and directories currently installed.)
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../libnss-resolve_255.4-1ubuntu8.19_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking libnss-resolve:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Selecting previously unselected package dbus-user-session.
+M2_SYSTEMD_DPKG_DPKG_OUT=Preparing to unpack .../dbus-user-session_1.14.10-4ubuntu4.2_loong64.deb ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Unpacking dbus-user-session (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up libnss-resolve:loong64 (255.4-1ubuntu8.19) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+M2_SYSTEMD_DPKG_DPKG_OUT=Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_SYSTEMD_DPKG_LAYER_RC layer=22 rc=0
+M2_SYSTEMD_DPKG_LAYER_AUDIT_CLEAN layer=22 yes
+M2_SYSTEMD_DPKG_LAYER_INSTALLED layer=22 count=125 expected=125
+
+== final real-dpkg database checks ==
+M2_SYSTEMD_DPKG_DPKG_AUDIT=clean
+M2_SYSTEMD_DPKG_DPKG_CRC=clean
+M2_SYSTEMD_DPKG_FINAL_COUNT=125
+M2_SYSTEMD_DPKG_FINAL_INSTALLED=125
+M2_SYSTEMD_DPKG_FINAL_PACKAGES_FILE=/data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-dpkg-final-packages.tsv
+expected_packages=125 actual_packages=125 status_bad=0
+missing_packages=0 []
+extra_packages=0 []
+version_mismatches=0 []
+M2_SYSTEMD_DPKG_DB_MATCH=yes
+M2_SYSTEMD_DPKG_DB_OK
+
+== remove staging/qemu-user; final rootfs must be clean ==
+staging_remaining=0
+
+== T48 ELF/package audit on the 125-package merged rootfs ==
+wrote reports/work/m2-systemd-dpkg-installed-audit.log
+manifest_packages 125 installed 125 elf_files 846 unresolved 0 problems 0
+result PASS
+M2_SYSTEMD_DPKG_T48_AUDIT_RC=0
+M2_SYSTEMD_DPKG_T48_AUDIT=PASS
+
+== systemd fixtures ==
+systemd_sysv_init_link=../lib/systemd/systemd
+M2_SYSTEMD_DPKG_NO_MDWX_OFF=yes
+M2_SYSTEMD_DPKG_NO_T49_CONSOLE_DROPINS=yes
+machine_id=b7a4f2d1c3e59087654321abcdef1234 hostname=loong64-m2-systemd-dpkg
+default_target=/usr/lib/systemd/system/multi-user.target
+== core unit / enable-link checks ==
+unit_present usr/lib/systemd/system/dbus.service
+unit_present usr/lib/systemd/system/dbus.socket
+unit_present usr/lib/systemd/system/systemd-udevd.service
+unit_present usr/lib/systemd/system/systemd-modules-load.service
+unit_present usr/lib/systemd/system/systemd-journald.service
+unit_present usr/lib/systemd/system/systemd-sysusers.service
+unit_present usr/lib/systemd/system/systemd-tmpfiles-setup.service
+unit_present usr/lib/systemd/system/kmod-static-nodes.service
+enable_link_present usr/lib/systemd/system/multi-user.target.wants/dbus.service
+enable_link_present usr/lib/systemd/system/sockets.target.wants/dbus.socket
+enable_link_present usr/lib/systemd/system/sysinit.target.wants/systemd-udevd.service
+enable_link_present usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service
+enable_link_present usr/lib/systemd/system/sysinit.target.wants/kmod-static-nodes.service
+enable_link_present usr/lib/systemd/system/sysinit.target.wants/systemd-sysusers.service
+enable_link_present usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup.service
+enable_link_present etc/systemd/system/multi-user.target.wants/chrony.service
+enable_link_present etc/systemd/system/timers.target.wants/apt-daily.timer
+enable_link_present etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer
+
+== readelf PIE check (T52) ==
+M2_SYSTEMD_DPKG_SYSTEMD_PIE=yes
+M2_SYSTEMD_DPKG_SYSTEMD_TEXTREL_COUNT=0
+
+== pack initramfs ==
+-rw-r--r-- 1 root root 64M Dec 27 20:42 /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-dpkg-initramfs.cpio.gz
+b5d2ff35995a829a23c6b75c6c4202157e15b74c2c37ae37ac87d4c460bd6279  /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-dpkg-initramfs.cpio.gz
+a5d96af34280e1b53039640f695e835fff2d00649025bbb223cfc9e245790d4e  /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48/var/lib/dpkg/status
+initramfs_bytes=66278010
+rootfs_size=201M
+rootfs_package_count=125
+t48_base_untouched=yes
+M2_SYSTEMD_DPKG_ROOTFS_BUILD_OK

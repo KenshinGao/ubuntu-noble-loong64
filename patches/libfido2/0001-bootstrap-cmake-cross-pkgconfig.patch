@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -7,7 +7,8 @@
+ 
+ override_dh_auto_configure:
+ 	dh_auto_configure -- -DUDEV_RULES_DIR=/lib/udev/rules.d \
+-	                     -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON
++	                     -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON \
++	                     -DPKG_CONFIG_EXECUTABLE=$(shell command -v loongarch64-linux-gnu-pkg-config)
+ 
+ override_dh_makeshlibs:
+ 	dh_makeshlibs -- -c4

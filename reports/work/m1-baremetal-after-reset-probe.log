@@ -1,0 +1,14 @@
+
+Authorized users only. All activities may be monitored and reported.
+=== HOST RECOVERED ===
+2026-12-27T16:22:52+08:00
+Linux localhost.localdomain 5.10.0-60.116.0.143.oe2203.loongarch64 #1 SMP Fri Nov 10 16:39:05 UTC 2023 loongarch64 loongarch64 loongarch64 GNU/Linux
+ 16:22:52 up 1 min,  1 user,  load average: 0.65, 0.33, 0.12
+=== boot files ===
+ls: cannot access '/boot/m1-baremetal-result.txt': No such file or directory
+=== result head ===
+head: cannot open '/boot/m1-baremetal-result.txt' for reading: No such file or directory
+=== result markers ===
+grep: /boot/m1-baremetal-result.txt: No such file or directory
+=== host cmdline ===
+root=/dev/mapper/openeuler-root ro resume=/dev/mapper/openeuler-swap rd.lvm.lv=openeuler/root rd.lvm.lv=openeuler/swap video=efifb:off console=tty0 rhgb quiet rd_start=0x90000000ec430000 rd_size=0x173fb86 initrd=0xec430000,0x173fb86

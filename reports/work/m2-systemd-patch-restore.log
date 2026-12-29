@@ -1,0 +1,37 @@
+=== T46 revert T20 bootstrap source edits (patches 0004-0007) 2026-12-27T19:15:45+08:00 ===
+== reverse: 0004-bootstrap-drop-kmod-install-entries ==
+patching file debian/systemd.install
+patching file debian/udev.install
+rc=0
+== reverse: 0005-bootstrap-drop-cross-dbus-interfaces-install ==
+patching file debian/systemd-dev.install
+rc=0
+== reverse: 0006-bootstrap-pass-debian-shlibs-local ==
+patching file debian/rules
+rc=0
+== reverse: 0007-bootstrap-add-libseccomp-shlibs-entry ==
+patching file debian/shlibs.local.in
+rc=0
+== restored entries check ==
+debian/systemd.install:128:usr/lib/systemd/systemd-modules-load
+debian/systemd.install:206:usr/lib/systemd/system/kmod-static-nodes.service
+debian/systemd.install:275:usr/lib/systemd/system/sysinit.target.wants/kmod-static-nodes.service
+debian/systemd.install:289:usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service
+debian/systemd.install:352:usr/lib/systemd/system/systemd-modules-load.service
+debian/udev.install:56:usr/lib/udev/rules.d/80-drivers.rules
+debian/systemd-dev.install:1:usr/share/dbus-1/interfaces/
+== rules override_dh_shlibdeps ==
+271:override_dh_shlibdeps:
+272-	dh_shlibdeps -psystemd -Llibsystemd-shared -- \
+273-		-dPre-Depends -edebian/systemd/usr/bin/systemctl \
+274-		-dDepends
+275-	dh_shlibdeps -plibsystemd-shared -lusr/lib/$(DEB_HOST_MULTIARCH)/systemd
+276-	dh_shlibdeps --remaining-packages -Llibsystemd-shared
+277-
+278-override_dh_makeshlibs:
+279-	sed 's/SHARED_LIB_VERSION/$(PROJECT_VERSION)/' debian/shlibs.local.in > debian/shlibs.local
+== shlibs.local.in ==
+udeb: libudev 1 libudev1-udeb
+libsystemd 0 libsystemd0 (= ${binary:Version})
+libsystemd-shared SHARED_LIB_VERSION libsystemd-shared (= ${binary:Version})
+libsystemd-core SHARED_LIB_VERSION libsystemd-shared (= ${binary:Version})

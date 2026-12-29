@@ -1,0 +1,108 @@
+# T77 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:04:54+08:00
+source: hostname
+source_version: 3.23+nmu2ubuntu2
+dsc: data/raw/w3/hostname/hostname_3.23+nmu2ubuntu2.dsc
+dsc_sha256: 547a860636d92c3696b47ca33807293b74a0c80a92e6f1210b75aa1f27650e79
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting hostname in /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src
+dpkg-source: info: unpacking hostname_3.23+nmu2ubuntu2.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package hostname
+dpkg-buildpackage: info: source version 3.23+nmu2ubuntu2
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh_testdir
+dh_testroot
+rm -f build-stamp
+# Cleaning package
+[ ! -f Makefile ] || /usr/bin/make clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+rm -f hostname.o hostname dnsdomainname domainname nisdomainname ypdomainname
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+dh_clean
+ debian/rules build
+dh_testdir
+# Building package
+[ "3.23" = "3.23" ] || exit 1
+CFLAGS="`dpkg-buildflags --get CFLAGS` -Wall" CPPFLAGS="`dpkg-buildflags --get CPPFLAGS`" LDFLAGS="`dpkg-buildflags --get LDFLAGS`" /usr/bin/make CC=loongarch64-linux-gnu-gcc
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src=/usr/src/hostname-3.23+nmu2ubuntu2 -Wall -O2 -Wall -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o hostname.o hostname.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src=/usr/src/hostname-3.23+nmu2ubuntu2 -Wall -O2 -Wall -D_GNU_SOURCE -o hostname hostname.o -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu
+ln -fs hostname dnsdomainname
+ln -fs hostname domainname
+ln -fs hostname ypdomainname
+ln -fs hostname nisdomainname
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+touch build-stamp
+ debian/rules binary
+dh_testdir
+dh_testroot
+dh_prep
+dh_installdirs
+# Installing package
+/usr/bin/make install BASEDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname BINDIR=/usr/bin CC=loongarch64-linux-gnu-gcc
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1
+install -o root -g root -m 0644 hostname.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1
+ln -fs hostname.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1/dnsdomainname.1
+ln -fs hostname.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1/domainname.1
+ln -fs hostname.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1/ypdomainname.1
+ln -fs hostname.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/share/man/man1/nisdomainname.1
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin
+install -o root -g root -m 0755 hostname /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin
+ln -fs hostname /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin/dnsdomainname
+ln -fs hostname /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin/domainname
+ln -fs hostname /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin/nisdomainname
+ln -fs hostname /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src/debian/hostname/usr/bin/ypdomainname
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/src'
+dh_testdir
+dh_testroot
+dh_installchangelogs
+dh_installdocs
+dh_install
+dh_strip
+4c8b3775084cb2cb67f5e0eaf7b4d375884029c1
+dh_compress
+dh_fixperms
+dh_installdeb
+dh_shlibdeps
+dh_gencontrol
+dh_md5sums
+dh_builddeb
+dpkg-deb: building package 'hostname' in '../hostname_3.23+nmu2ubuntu2_loong64.deb'.
+dpkg-deb: building package 'hostname-dbgsym' in 'debian/.debhelper/scratch-space/build-hostname/hostname-dbgsym_3.23+nmu2ubuntu2_loong64.deb'.
+	Renaming hostname-dbgsym_3.23+nmu2ubuntu2_loong64.deb to hostname-dbgsym_3.23+nmu2ubuntu2_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t77-clean-admin.QLQarR -O../hostname_3.23+nmu2ubuntu2_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../hostname_3.23+nmu2ubuntu2_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  6709 Dec 28 04:04 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/hostname_3.23+nmu2ubuntu2_loong64.buildinfo
+-rw-r--r-- 1 root root  1531 Dec 28 04:04 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/hostname_3.23+nmu2ubuntu2_loong64.changes
+-rw-r--r-- 1 root root 11192 Dec 28 04:04 /data/dsh/ubuntu-loongarch64/data/processed/m3-t77-clean/hostname/hostname_3.23+nmu2ubuntu2_loong64.deb
+
+T77_CLEAN_BUILD source=hostname dsc_version=3.23+nmu2ubuntu2 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

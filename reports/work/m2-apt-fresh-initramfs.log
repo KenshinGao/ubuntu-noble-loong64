@@ -1,0 +1,52 @@
+# M2 apt/gpgv fresh-install initramfs build
+date: 2026-12-27T18:47:48+08:00
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+manifest: /data/dsh/ubuntu-loongarch64/reports/work/m2-apt-install-manifest.csv
+guest_install: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-guest-install.sh
+verify_real: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-verify.sh
+wrapper: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-fresh-wrapper.sh
+init_bin: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init
+output: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-initramfs.cpio.gz
+
+base_status_bytes: 0
+base_init_sha256: 7ea5ad6390cc9cf6b85c736a00b32afb74608a7ec2d1305756fd067f89c4704a
+base_rootfs_entries: 2008
+
+## static init
+/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=f7db569aac31dfa18589ebb49352c2a9ece20fe5, for GNU/Linux 5.19.0, not stripped
+init_bin_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+init_bin_bytes: 606040
+
+build_dir: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-rootfs.YiSspw
+
+## copy base rootfs
+copied_entries: 2008
+
+## stage debs and metadata
+staged_debs=66
+staged_layers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+expected_packages=66
+
+## install guest scripts and init into the fresh build rootfs
+guest_install_sha256: 9b767bf3b7bc6d6e04180b718ef414eef86bcd18b6f52852360386a7168752e1
+verify_real_sha256: aca05e7b9b37cfa9b7f806cf444aefa1e656ad54f40ecf28e4c92e860641b82b
+wrapper_sha256: bf18401cbfbf19aee407d7c9bfdad5cc25d7c31fa982dcebb74cb95de4d1f5ba
+
+## pack initramfs
+179931 blocks
+
+## verify archive contents
+archive_entries: 2081
+archive_deb_count: 66
+manifest_package_rows: 66
+archive_root_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+expected_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+
+-rw-r--r-- 1 root root 49M Dec 27 18:47 /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-initramfs.cpio.gz
+initramfs_bytes: 50446740
+initramfs_sha256: 5e6e0159d42006b0ab1fb7ca86e05b23c1a62601966212575a30f439fd548ee3
+M2_APT_FRESH_INITRAMFS=/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-initramfs.cpio.gz
+M2_APT_FRESH_INITRAMFS_SHA256=5e6e0159d42006b0ab1fb7ca86e05b23c1a62601966212575a30f439fd548ee3
+M2_APT_FRESH_INITRAMFS_BYTES=50446740
+M2_APT_FRESH_INITRAMFS_BUILT=yes
+DONE

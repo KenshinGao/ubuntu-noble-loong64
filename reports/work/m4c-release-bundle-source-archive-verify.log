@@ -1,0 +1,13 @@
+# T70 attempt4 source asset extraction/verification
+asset=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/ubuntu-24.04-live-server-loong64-source-repo.tar.zst
+extract_rc=0
+files=404
+subset_checksum_rc=0 ok=404 entries=404
+inrelease_rc=0 gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+release_rc=0 gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+base_files_pool=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+Depends: libc6 (>= 2.39), libcrypt1 (>= 1:4.4.10-10ubuntu3)
+Size: 102286
+sources_sha256=2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f
+sources_gz_sha256=63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71
+source_packages=81

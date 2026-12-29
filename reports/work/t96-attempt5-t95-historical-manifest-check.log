@@ -1,0 +1,21 @@
+# T96 historical T95 manifest status after lead T95-report edits and before preservation refresh
+t95_manifest_rc=1
+reports/work/m4c-release-attempt5-report.md: FAILED
+reports/work/t95-attempt5-iso-metadata.log: FAILED
+reports/work/t95-attempt5-qemu-auto-install.log: FAILED
+reports/work/t95-attempt5-qemu-auto-target-boot.log: FAILED
+reports/work/t95-attempt5-qemu-try-live.log: FAILED
+sha256sum: WARNING: 5 computed checksums did NOT match
+t95_preservation_rc=1
+reports/work/m4c-release-attempt5-report.md: FAILED
+reports/work/t95-attempt5-iso-metadata.log: FAILED
+reports/work/t95-attempt5-qemu-auto-install.log: FAILED
+reports/work/t95-attempt5-qemu-auto-target-boot.log: FAILED
+reports/work/t95-attempt5-qemu-try-live.log: FAILED
+sha256sum: WARNING: 5 computed checksums did NOT match
+t95_qemu_manifest_rc=1
+reports/work/t95-attempt5-qemu-auto-install.log: FAILED
+reports/work/t95-attempt5-qemu-auto-target-boot.log: FAILED
+reports/work/t95-attempt5-qemu-try-live.log: FAILED
+scripts/test/m4c-release-attempt5-target-inspect.sh: FAILED
+sha256sum: WARNING: 4 computed checksums did NOT match

@@ -1,0 +1,4 @@
+title @LOADER_ENTRY_TITLE@
+linux /boot/@KERNEL_NAME@
+initrd /boot/@INITRD_NAME@
+options @KERNEL_CMDLINE@

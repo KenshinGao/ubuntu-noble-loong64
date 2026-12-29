@@ -1,0 +1,27 @@
+T90 libcap-ng Python preflight (no build; no -d; no-nopython not used)
+date=2026-12-28T06:18:15+08:00
+dsc=data/raw/w3/libcap-ng/libcap-ng_0.8.4-2build2.dsc
+== dpkg-checkbuilddeps full target arch
+rc=0
+== dpkg-checkbuilddeps arch-only -B target arch
+rc=0
+== host python/perl
+/usr/bin/python3
+Python 3.12.3
+/usr/bin/python3.12
+python3-config: absent
+python3.12-config: absent
+host Python.h: absent
+unknown ok not-installed
+== target python3.12 files
+(end target files)
+== T87 configure failure evidence
+checking for python3-config... no
+Python3 bindings were selected but python3-config was not found.
+configure:14223: checking for python3-config
+build_rc=2
+T87_CLEAN_BUILD source=libcap-ng dsc_version=0.8.4-2build2 series=patches/libcap-ng/series patch_apply_rc=0 check_rc=0 check_arch_only_rc=0 build_rc=2 include_style=isystem
+== explicit host package availability
+python3-dev: unknown ok not-installed
+libpython3.12-dev: not-installed/absent
+python3.12-dev: not-installed/absent

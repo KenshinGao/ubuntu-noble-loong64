@@ -1,0 +1,482 @@
+dpkg-source: info: extracting libmnl in /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src
+dpkg-source: info: unpacking libmnl_1.0.5.orig.tar.bz2
+dpkg-source: info: unpacking libmnl_1.0.5-2build1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying documentation-fixes.patch
+===== BUILD libmnl 1.0.5-2build1 =====
+dpkg-buildpackage: info: source package libmnl
+dpkg-buildpackage: info: source version 1.0.5-2build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-source: info: using options from src/debian/source/options: --extend-diff-ignore=.gbp.conf
+ debian/rules clean
+dh clean
+   dh_clean
+	rm -f debian/debhelper-build-stamp
+	rm -rf debian/.debhelper/
+	rm -f -- debian/libmnl-dev.substvars debian/libmnl0.substvars debian/files
+	rm -fr -- debian/libmnl-dev/ debian/tmp/ debian/libmnl0/
+	find .  \( \( \
+		\( -path .\*/.git -o -path .\*/.svn -o -path .\*/.bzr -o -path .\*/.hg -o -path .\*/CVS -o -path .\*/.pc -o -path .\*/_darcs \) -prune -o -type f -a \
+	        \( -name '#*#' -o -name '.*~' -o -name '*~' -o -name DEADJOE \
+		 -o -name '*.orig' -o -name '*.rej' -o -name '*.bak' \
+		 -o -name '.*.orig' -o -name .*.rej -o -name '.SUMS' \
+		 -o -name TAGS -o \( -path '*/.deps/*' -a -name '*.P' \) \
+		\) -exec rm -f {} + \) -o \
+		\( -type d -a \( -name autom4te.cache -o -name __pycache__ \) -prune -exec rm -rf {} + \) \)
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+	cp -an --reflink=auto build-aux/config.guess debian/.debhelper/bucket/files/19c12bb2ca19e68724c2854ed0512469518df19b0710cc2011a5ca540810979c.tmp
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+	mv debian/.debhelper/bucket/files/19c12bb2ca19e68724c2854ed0512469518df19b0710cc2011a5ca540810979c.tmp debian/.debhelper/bucket/files/19c12bb2ca19e68724c2854ed0512469518df19b0710cc2011a5ca540810979c
+	cp -f /usr/share/misc/config.guess ./build-aux/config.guess
+	cp -an --reflink=auto build-aux/config.sub debian/.debhelper/bucket/files/f7197ddfb309e86d5fbd7d3b440a5ababfbd4aac1e1f53b492e28e54db58b222.tmp
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+	mv debian/.debhelper/bucket/files/f7197ddfb309e86d5fbd7d3b440a5ababfbd4aac1e1f53b492e28e54db58b222.tmp debian/.debhelper/bucket/files/f7197ddfb309e86d5fbd7d3b440a5ababfbd4aac1e1f53b492e28e54db58b222
+	cp -f /usr/share/misc/config.sub ./build-aux/config.sub
+   dh_autoreconf
+	find ! -ipath "./debian/*" -a ! \( -path '*/.git/*' -o -path '*/.hg/*' -o -path '*/.bzr/*' -o -path '*/.svn/*' -o -path '*/CVS/*' \) -a  -type f -exec md5sum {} + -o -type l -printf "symlink  %p
+" > debian/autoreconf.before
+	grep -q ^XDT_ configure.ac
+	autoreconf -f -i
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:13: installing 'build-aux/compile'
+configure.ac:8: installing 'build-aux/missing'
+examples/genl/Makefile.am: installing 'build-aux/depcomp'
+	find ! -ipath "./debian/*" -a ! \( -path '*/.git/*' -o -path '*/.hg/*' -o -path '*/.bzr/*' -o -path '*/.svn/*' -o -path '*/CVS/*' \) -a  -type f -exec md5sum {} + -o -type l -printf "symlink  %p
+" > debian/autoreconf.after
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+dh_auto_configure -- --enable-static
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --enable-static
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking how to create a pax tar archive... gnutar
+checking whether make supports nested variables... (cached) yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking whether compiler accepts -fvisibility=hidden... yes
+checking for doxygen... no
+checking for dot... no
+configure: WARNING: Doxygen not found - continuing without Doxygen support
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating include/Makefile
+config.status: creating include/libmnl/Makefile
+config.status: creating include/linux/Makefile
+config.status: creating include/linux/netfilter/Makefile
+config.status: creating examples/Makefile
+config.status: creating examples/genl/Makefile
+config.status: creating examples/kobject/Makefile
+config.status: creating examples/netfilter/Makefile
+config.status: creating examples/rtnl/Makefile
+config.status: creating libmnl.pc
+config.status: creating doxygen.cfg
+config.status: creating doxygen/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+
+libmnl configuration:
+  doxygen:          no
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+   dh_auto_build
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make  all-recursive
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+Making all in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations 	-Wmissing-prototypes -Wshadow -Wstrict-prototypes 	-Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c -o socket.lo socket.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations 	-Wmissing-prototypes -Wshadow -Wstrict-prototypes 	-Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c -o callback.lo callback.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c socket.c  -fPIC -DPIC -o .libs/socket.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c callback.c  -fPIC -DPIC -o .libs/callback.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c callback.c -o callback.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c socket.c -o socket.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations 	-Wmissing-prototypes -Wshadow -Wstrict-prototypes 	-Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c -o nlmsg.lo nlmsg.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c nlmsg.c  -fPIC -DPIC -o .libs/nlmsg.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations 	-Wmissing-prototypes -Wshadow -Wstrict-prototypes 	-Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c -o attr.lo attr.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c attr.c  -fPIC -DPIC -o .libs/attr.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c nlmsg.c -o nlmsg.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -D_FILE_OFFSET_BITS=64 -D_REENTRANT -I../include -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Waggregate-return -Wmissing-declarations -Wmissing-prototypes -Wshadow -Wstrict-prototypes -Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -c attr.c -o attr.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -Wall -Waggregate-return -Wmissing-declarations 	-Wmissing-prototypes -Wshadow -Wstrict-prototypes 	-Wformat=2 -pipe -fvisibility=hidden -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src=/usr/src/libmnl-1.0.5-2build1 -Wl,--version-script=./libmnl.map -version-info 2:0:2 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libmnl.la -rpath /usr/lib/loongarch64-linux-gnu socket.lo callback.lo nlmsg.lo attr.lo  
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/socket.o .libs/callback.o .libs/nlmsg.o .libs/attr.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,--version-script=./libmnl.map -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libmnl.so.0 -o .libs/libmnl.so.0.2.0
+libtool: link: (cd ".libs" && rm -f "libmnl.so.0" && ln -s "libmnl.so.0.2.0" "libmnl.so.0")
+libtool: link: (cd ".libs" && rm -f "libmnl.so" && ln -s "libmnl.so.0.2.0" "libmnl.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libmnl.a  socket.o callback.o nlmsg.o attr.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libmnl.a
+libtool: link: ( cd ".libs" && rm -f "libmnl.la" && ln -s "../libmnl.la" "libmnl.la" )
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+Making all in include
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+Making all in libmnl
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+Making all in linux
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+Making all in netfilter
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[5]: Nothing to be done for 'all'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+Making all in examples
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+Making all in genl
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+Making all in kobject
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+Making all in netfilter
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+Making all in rtnl
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[4]: Nothing to be done for 'all-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+Making all in doxygen
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+dh: command-omitted: The call to "dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+	rm -f -- debian/libmnl-dev.substvars debian/libmnl0.substvars
+	rm -fr -- debian/.debhelper/generated/libmnl-dev/ debian/libmnl-dev/ debian/tmp/ debian/.debhelper/generated/libmnl0/ debian/libmnl0/
+   dh_auto_install
+	install -m0755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp
+	make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+Making install in src
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libmnl.la '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libmnl.so.0.2.0 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libmnl.so.0.2.0 libmnl.so.0 || { rm -f libmnl.so.0 && ln -s libmnl.so.0.2.0 libmnl.so.0; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libmnl.so.0.2.0 libmnl.so || { rm -f libmnl.so && ln -s libmnl.so.0.2.0 libmnl.so; }; })
+libtool: install: /usr/bin/install -c .libs/libmnl.lai /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.la
+libtool: install: /usr/bin/install -c .libs/libmnl.a /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/src'
+Making install in include
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+Making install in libmnl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/include/libmnl'
+ /usr/bin/install -c -m 644 libmnl.h '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/include/libmnl'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/libmnl'
+Making install in linux
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+Making install in netfilter
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux/netfilter'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include/linux'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/include'
+Making install in examples
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+Making install in genl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/genl'
+Making install in kobject
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/kobject'
+Making install in netfilter
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/netfilter'
+Making install in rtnl
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples/rtnl'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/examples'
+Making install in doxygen
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/doxygen'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 libmnl.pc '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+   dh_install
+	install -m0755 -d debian/libmnl-dev//usr/include
+	cp --reflink=auto -a debian/tmp/usr/include/libmnl debian/libmnl-dev//usr/include/
+	install -m0755 -d debian/libmnl-dev//usr/lib/loongarch64-linux-gnu
+	cp --reflink=auto -a debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.a debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.so debian/libmnl-dev//usr/lib/loongarch64-linux-gnu/
+	install -m0755 -d debian/libmnl-dev//usr/lib/loongarch64-linux-gnu/pkgconfig
+	cp --reflink=auto -a debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig/libmnl.pc debian/libmnl-dev//usr/lib/loongarch64-linux-gnu/pkgconfig/
+	install -m0755 -d debian/libmnl0//usr/lib/loongarch64-linux-gnu
+	cp --reflink=auto -a debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.so.0 debian/tmp/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0 debian/libmnl0//usr/lib/loongarch64-linux-gnu/
+   dh_installdocs
+	install -m0755 -d debian/libmnl-dev/usr/share/doc/libmnl-dev
+	install -p -m0644 debian/copyright debian/libmnl-dev/usr/share/doc/libmnl-dev/copyright
+	install -m0755 -d debian/libmnl0/usr/share/doc/libmnl0
+	install -p -m0644 debian/copyright debian/libmnl0/usr/share/doc/libmnl0/copyright
+   dh_installchangelogs
+	install -m0755 -d debian/libmnl0/usr/share/doc/libmnl0
+	install -p -m0644 debian/.debhelper/generated/libmnl0/dh_installchangelogs.dch.trimmed debian/libmnl0/usr/share/doc/libmnl0/changelog.Debian
+	install -m0755 -d debian/libmnl-dev/usr/share/doc/libmnl-dev
+	install -p -m0644 debian/.debhelper/generated/libmnl-dev/dh_installchangelogs.dch.trimmed debian/libmnl-dev/usr/share/doc/libmnl-dev/changelog.Debian
+   dh_installexamples
+   dh_perl
+   dh_link
+	rm -f debian/libmnl-dev/usr/lib/loongarch64-linux-gnu/libmnl.so
+	ln -s libmnl.so.0.2.0 debian/libmnl-dev/usr/lib/loongarch64-linux-gnu/libmnl.so
+	rm -f debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0
+	ln -s libmnl.so.0.2.0 debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0
+   dh_strip_nondeterminism
+   dh_compress
+	cd debian/libmnl-dev
+	cd debian/libmnl0
+	chmod a-x usr/share/doc/libmnl-dev/changelog.Debian
+	chmod a-x usr/share/doc/libmnl0/changelog.Debian
+	gzip -9nf usr/share/doc/libmnl-dev/changelog.Debian
+	gzip -9nf usr/share/doc/libmnl0/changelog.Debian
+	cd '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+	cd '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libmnl/src'
+   dh_fixperms
+	find debian/libmnl-dev ! -type l -a -true -a -true -print0 2>/dev/null | xargs -0r chmod go=rX,u+rw,a-s
+	find debian/libmnl0 ! -type l -a -true -a -true -print0 2>/dev/null | xargs -0r chmod go=rX,u+rw,a-s
+	find debian/libmnl-dev/usr/share/doc -type f -a -true -a ! -regex 'debian/libmnl-dev/usr/share/doc/[^/]*/examples/.*' -print0 2>/dev/null | xargs -0r chmod 0644
+	find debian/libmnl0/usr/share/doc -type f -a -true -a ! -regex 'debian/libmnl0/usr/share/doc/[^/]*/examples/.*' -print0 2>/dev/null | xargs -0r chmod 0644
+	find debian/libmnl-dev/usr/share/doc -type d -a -true -a -true -print0 2>/dev/null | xargs -0r chmod 0755
+	find debian/libmnl0/usr/share/doc -type d -a -true -a -true -print0 2>/dev/null | xargs -0r chmod 0755
+	find debian/libmnl0 -type f \( -name '*.so.*' -o -name '*.so' -o -name '*.la' -o -name '*.a' -o -name '*.js' -o -name '*.css' -o -name '*.scss' -o -name '*.sass' -o -name '*.jpeg' -o -name '*.jpg' -o -name '*.png' -o -name '*.gif' -o -name '*.cmxs' -o -name '*.node' \) -a -true -a -true -print0 2>/dev/null | xargs -0r chmod 0644
+	find debian/libmnl-dev/usr/include -type f -a -true -a -true -print0 2>/dev/null | xargs -0r chmod 0644
+	find debian/libmnl0/usr/lib -type f -name '*.ali' -a -true -a -true -print0 2>/dev/null | xargs -0r chmod uga-w
+	find debian/libmnl-dev -type f \( -name '*.so.*' -o -name '*.so' -o -name '*.la' -o -name '*.a' -o -name '*.js' -o -name '*.css' -o -name '*.scss' -o -name '*.sass' -o -name '*.jpeg' -o -name '*.jpg' -o -name '*.png' -o -name '*.gif' -o -name '*.cmxs' -o -name '*.node' \) -a -true -a -true -print0 2>/dev/null | xargs -0r chmod 0644
+	find debian/libmnl-dev/usr/lib -type f -name '*.ali' -a -true -a -true -print0 2>/dev/null | xargs -0r chmod uga-w
+   dh_missing
+   dh_dwz -a
+	dwz -- debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+   dh_strip -a
+	loongarch64-linux-gnu-strip --strip-debug --remove-section=.comment --remove-section=.note --enable-deterministic-archives -R .gnu.lto_\* -R .gnu.debuglto_\* -N __gnu_lto_slim -N __gnu_lto_v1 debian/libmnl-dev/usr/lib/loongarch64-linux-gnu/libmnl.a
+	debugedit --build-id --build-id-seed=libmnl0/1.0.5-2build1 debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+	readelf -W --section-headers debian/libmnl-dev/usr/lib/loongarch64-linux-gnu/libmnl.a | sed -n '/^ *\[[ 0-9]*]/s/ *\[[ 0-9]*\] *//p' | awk 'BEGIN {rv=1} /^NULL/ {next} $1 ~ /^.(text|data|(preinit|init|fini)_array$)/ {if ($5 !~ /^0+$/) rv=0} END { exit rv}'
+142111c21b6f68ce2d4883c72cdaca2d60c913d6
+	install -m0755 -d debian/.debhelper/libmnl0/dbgsym-root/usr/lib/debug/.build-id/14
+	loongarch64-linux-gnu-objcopy --only-keep-debug --compress-debug-sections debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0 debian/.debhelper/libmnl0/dbgsym-root/usr/lib/debug/.build-id/14/2111c21b6f68ce2d4883c72cdaca2d60c913d6.debug
+	chmod 0644 -- debian/.debhelper/libmnl0/dbgsym-root/usr/lib/debug/.build-id/14/2111c21b6f68ce2d4883c72cdaca2d60c913d6.debug
+	loongarch64-linux-gnu-strip --remove-section=.comment --remove-section=.note --strip-unneeded -o /tmp/bjJnOKD1Dj/stripDQQ0rQ debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+	chmod --reference debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0 /tmp/bjJnOKD1Dj/stripDQQ0rQ
+	cat '/tmp/bjJnOKD1Dj/stripDQQ0rQ' > 'debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0'
+	chmod --reference /tmp/bjJnOKD1Dj/stripDQQ0rQ debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+	loongarch64-linux-gnu-objcopy --add-gnu-debuglink debian/.debhelper/libmnl0/dbgsym-root/usr/lib/debug/.build-id/14/2111c21b6f68ce2d4883c72cdaca2d60c913d6.debug debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0 /tmp/bjJnOKD1Dj/objcopyboEeim
+	chmod --reference debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0 /tmp/bjJnOKD1Dj/objcopyboEeim
+	cat '/tmp/bjJnOKD1Dj/objcopyboEeim' > 'debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0'
+	chmod --reference /tmp/bjJnOKD1Dj/objcopyboEeim debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+	install -m0755 -d debian/.debhelper/libmnl0/dbgsym-root/usr/share/doc
+	ln -s libmnl0 debian/.debhelper/libmnl0/dbgsym-root/usr/share/doc/libmnl0-dbgsym
+	install -m0755 -d debian/.debhelper/libmnl0
+   dh_makeshlibs -a
+	rm -f debian/libmnl-dev/DEBIAN/shlibs
+	rm -f debian/libmnl0/DEBIAN/shlibs
+	install -m0755 -d debian/libmnl0/DEBIAN
+	echo "libmnl 0 libmnl0 (>= 1.0.5)" >> debian/libmnl0/DEBIAN/shlibs
+	chmod 0644 -- debian/libmnl0/DEBIAN/shlibs
+	dpkg-gensymbols -plibmnl0 -Idebian/libmnl0.symbols -Pdebian/libmnl0 -edebian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+	mv debian/.debhelper/generated/libmnl0/triggers.new debian/.debhelper/generated/libmnl0/triggers
+   dh_shlibdeps -a
+	install -m0755 -d debian/libmnl0/DEBIAN
+	dpkg-shlibdeps -Tdebian/libmnl0.substvars -l/usr/loongarch64-linux-gnu/lib debian/libmnl0/usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+   dh_installdeb
+	install -m0755 -d debian/libmnl-dev/DEBIAN
+	install -m0755 -d debian/libmnl0/DEBIAN
+	install -p -m0644 debian/.debhelper/generated/libmnl0/triggers debian/libmnl0/DEBIAN/triggers
+   dh_gencontrol
+	install -m0755 -d debian/libmnl-dev/DEBIAN
+	echo misc:Depends= >> debian/libmnl-dev.substvars
+	echo misc:Pre-Depends= >> debian/libmnl-dev.substvars
+	dpkg-gencontrol -plibmnl-dev -ldebian/changelog -Tdebian/libmnl-dev.substvars -Pdebian/libmnl-dev
+	install -m0755 -d debian/libmnl0/DEBIAN
+	echo misc:Depends= >> debian/libmnl0.substvars
+	echo misc:Pre-Depends= >> debian/libmnl0.substvars
+	install -m0755 -d debian/.debhelper/libmnl0/dbgsym-root/DEBIAN
+	dpkg-gencontrol -plibmnl0 -ldebian/changelog -Tdebian/libmnl0.substvars -Pdebian/.debhelper/libmnl0/dbgsym-root -UPre-Depends -URecommends -USuggests -UEnhances -UProvides -UEssential -UConflicts -DPriority=optional -UHomepage -UImportant -DAuto-Built-Package=debug-symbols -UProtected -UBuilt-Using -UStatic-Built-Using -DPackage=libmnl0-dbgsym "-DDepends=libmnl0 (= \${binary:Version})" "-DDescription=debug symbols for libmnl0" -DBuild-Ids=142111c21b6f68ce2d4883c72cdaca2d60c913d6 -DSection=debug -DPackage-Type=ddeb -UReplaces -UBreaks
+	chmod 0644 -- debian/.debhelper/libmnl0/dbgsym-root/DEBIAN/control
+	dpkg-gencontrol -plibmnl0 -ldebian/changelog -Tdebian/libmnl0.substvars -Pdebian/libmnl0
+	chmod 0644 -- debian/libmnl-dev/DEBIAN/control
+	chmod 0644 -- debian/libmnl0/DEBIAN/control
+   dh_md5sums
+	install -m0755 -d debian/libmnl-dev/DEBIAN
+	install -m0755 -d debian/libmnl0/DEBIAN
+	cd debian/libmnl0 >/dev/null && xargs -r0 md5sum | perl -pe 'if (s@^\\@@) { s/\\\\/\\/g; }' > DEBIAN/md5sums
+	cd debian/libmnl-dev >/dev/null && xargs -r0 md5sum | perl -pe 'if (s@^\\@@) { s/\\\\/\\/g; }' > DEBIAN/md5sums
+	chmod 0644 -- debian/libmnl0/DEBIAN/md5sums
+	install -m0755 -d debian/.debhelper/libmnl0/dbgsym-root/DEBIAN
+	chmod 0644 -- debian/libmnl-dev/DEBIAN/md5sums
+	cd debian/.debhelper/libmnl0/dbgsym-root >/dev/null && xargs -r0 md5sum | perl -pe 'if (s@^\\@@) { s/\\\\/\\/g; }' > DEBIAN/md5sums
+	chmod 0644 -- debian/.debhelper/libmnl0/dbgsym-root/DEBIAN/md5sums
+   dh_builddeb
+	dpkg-deb --root-owner-group --build debian/libmnl-dev ..
+dpkg-deb: building package 'libmnl-dev' in '../libmnl-dev_1.0.5-2build1_loong64.deb'.
+	dpkg-deb --root-owner-group --build debian/.debhelper/libmnl0/dbgsym-root debian/.debhelper/scratch-space/build-libmnl0
+dpkg-deb: building package 'libmnl0-dbgsym' in 'debian/.debhelper/scratch-space/build-libmnl0/libmnl0-dbgsym_1.0.5-2build1_loong64.deb'.
+	Renaming libmnl0-dbgsym_1.0.5-2build1_loong64.deb to libmnl0-dbgsym_1.0.5-2build1_loong64.ddeb
+	mv debian/.debhelper/scratch-space/build-libmnl0/libmnl0-dbgsym_1.0.5-2build1_loong64.deb ../libmnl0-dbgsym_1.0.5-2build1_loong64.ddeb
+	dpkg-deb --root-owner-group --build debian/libmnl0 ..
+dpkg-deb: building package 'libmnl0' in '../libmnl0_1.0.5-2build1_loong64.deb'.
+ dpkg-genbuildinfo --build=binary -O../libmnl_1.0.5-2build1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../libmnl_1.0.5-2build1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-source: info: using options from src/debian/source/options: --extend-diff-ignore=.gbp.conf
+dpkg-buildpackage: info: binary-only upload (no source included)
+===== EXIT libmnl rc=0 =====

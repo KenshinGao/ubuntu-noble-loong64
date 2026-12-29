@@ -1,0 +1,104 @@
+=== M2 T46 kmod/dbus build artifacts (2026-12-27T19:16:28+08:00) ===
+
+== kmod .deb SHA256 ==
+3ddbe7955dc80c3895e07d1565992f1c01eafd25fd3729ddd107ab41c79da482  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/kmod_31+20240202-2ubuntu7.2_loong64.deb
+66663ab4c596c7bc78bbf5e7dfdc28fd9a83f2e841604cd0687f1f988b6160c4  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/libkmod2_31+20240202-2ubuntu7.2_loong64.deb
+a55a71d1febcadc1cec54d77a25f92911f7e63df938fec0f46c67f007517d463  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/libkmod-dev_31+20240202-2ubuntu7.2_loong64.deb
+
+== dbus .deb SHA256 ==
+b01e6168795c0cb5482cf3a31e208604baf3cab18d49a3a5fa3b8f7f1d6be0f9  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus_1.14.10-4ubuntu4.2_loong64.deb
+2e5c0b43448443637702522cbe1b8b64deaad8b9cc11222da00a0e16c7317564  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-bin_1.14.10-4ubuntu4.2_loong64.deb
+f0ad004df1079aa97159b234d9c04b38a5996e2c7200e573ef7cc00dfbedcdea  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-daemon_1.14.10-4ubuntu4.2_loong64.deb
+6979b315ec596c8559adb54e62c00a5cc3a3dead1cefd8d225031c1b196b7b8e  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb
+8e6e7e8bd884d57e031905cbaff841bd0b9bc00d420adccc43fd10e8f8642c05  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb
+60d9661ac5e1c6c6d7f076353dc608409c49fb5c012a2f1af5ba0ebd9f1de4a2  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-user-session_1.14.10-4ubuntu4.2_loong64.deb
+a2cc4b542b9c8dfa68cf4f276567c7f9beca6a5ff9fdaa4a73c0387ce9023160  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/dbus-x11_1.14.10-4ubuntu4.2_loong64.deb
+4f73f58ef9253e8f264ce900c5e5fb6911c9e153eba688c027b27680a7b02ec4  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb
+90f67a0ad76c311141b8ac2a26c6ca383ca692f451b38f31663e85b399b132e8  /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dbus/libdbus-1-dev_1.14.10-4ubuntu4.2_loong64.deb
+
+== package metadata ==
+--- kmod_31+20240202-2ubuntu7.2_loong64.deb
+Package: kmod
+Version: 31+20240202-2ubuntu7.2
+Architecture: loong64
+Depends: libc6 (>= 2.39), liblzma5 (>= 5.1.1alpha+20120614), libssl3t64 (>= 3.0.13), libzstd1 (>= 1.5.5), libkmod2 (= 31+20240202-2ubuntu7.2)
+--- libkmod2_31+20240202-2ubuntu7.2_loong64.deb
+Package: libkmod2
+Version: 31+20240202-2ubuntu7.2
+Architecture: loong64
+Depends: libc6 (>= 2.39), liblzma5 (>= 5.1.1alpha+20120614), libssl3t64 (>= 3.0.13), libzstd1 (>= 1.5.5)
+--- libkmod-dev_31+20240202-2ubuntu7.2_loong64.deb
+Package: libkmod-dev
+Version: 31+20240202-2ubuntu7.2
+Architecture: loong64
+Depends: libkmod2 (= 31+20240202-2ubuntu7.2)
+--- dbus_1.14.10-4ubuntu4.2_loong64.deb
+Package: dbus
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: dbus-bin (= 1.14.10-4ubuntu4.2), dbus-daemon (= 1.14.10-4ubuntu4.2), dbus-system-bus-common (>= 1.14.10-4ubuntu4.2), libc6 (>= 2.39), libdbus-1-3 (= 1.14.10-4ubuntu4.2), libexpat1 (>= 1.95.8), libsystemd0 (>= 255.4)
+--- dbus-bin_1.14.10-4ubuntu4.2_loong64.deb
+Package: dbus-bin
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: libc6 (>= 2.39), libdbus-1-3 (= 1.14.10-4ubuntu4.2)
+--- dbus-daemon_1.14.10-4ubuntu4.2_loong64.deb
+Package: dbus-daemon
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: dbus-bin (= 1.14.10-4ubuntu4.2), dbus-session-bus-common (>= 1.14.10-4ubuntu4.2), libaudit1 (>= 1:3.1.2), libc6 (>= 2.39), libcap-ng0 (>= 0.8.4), libdbus-1-3 (= 1.14.10-4ubuntu4.2), libexpat1 (>= 1.95.8), libselinux1 (>= 3.5), libsystemd0 (>= 255.4)
+--- dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb
+Package: dbus-session-bus-common
+Version: 1.14.10-4ubuntu4.2
+Architecture: all
+--- dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb
+Package: dbus-system-bus-common
+Version: 1.14.10-4ubuntu4.2
+Architecture: all
+Depends: adduser
+--- dbus-user-session_1.14.10-4ubuntu4.2_loong64.deb
+Package: dbus-user-session
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: dbus-daemon (= 1.14.10-4ubuntu4.2) | dbus-broker, dbus-session-bus-common (>= 1.14.10-4ubuntu4.2), libpam-systemd, systemd
+--- dbus-x11_1.14.10-4ubuntu4.2_loong64.deb
+Package: dbus-x11
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: dbus-bin (= 1.14.10-4ubuntu4.2), dbus-daemon (= 1.14.10-4ubuntu4.2), dbus-session-bus-common (>= 1.14.10-4ubuntu4.2), libc6 (>= 2.39), libdbus-1-3 (= 1.14.10-4ubuntu4.2)
+--- libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb
+Package: libdbus-1-3
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: libc6 (>= 2.39), libsystemd0 (>= 255.4)
+--- libdbus-1-dev_1.14.10-4ubuntu4.2_loong64.deb
+Package: libdbus-1-dev
+Version: 1.14.10-4ubuntu4.2
+Architecture: loong64
+Depends: libdbus-1-3 (= 1.14.10-4ubuntu4.2), pkgconf, xml-core (>= 0.14)
+
+== actual DEBIAN/shlibs ==
+--- libkmod2_31+20240202-2ubuntu7.2_loong64.deb
+libkmod 2 libkmod2 (>= 30~)
+udeb: libkmod 2 libkmod2-udeb (>= 30~)
+--- libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb
+libdbus-1 3 libdbus-1-3 (>= 1.14.10)
+udeb: libdbus-1 3 libdbus-1-3-udeb (>= 1.14.10)
+
+== target-shlibs.local T46 entries ==
+90:# M2 T46 kmod (2026-12-27; actual DEBIAN/shlibs of libkmod2_31+20240202-2ubuntu7.2_loong64)
+91:libkmod 2 libkmod2 (>= 30~)
+92:# M2 T46 dbus (2026-12-27; actual DEBIAN/shlibs of libdbus-1-3_1.14.10-4ubuntu4.2_loong64)
+93:libdbus-1 3 libdbus-1-3 (>= 1.14.10)
+
+== dbus configure summary ==
+583:        Building SELinux support: yes
+584:        Building AppArmor support: no
+587:        Building systemd support: yes
+589:        Building X11 code:        no
+
+== kmod configure summary ==
+22:touch libkmod/docs/gtk-doc.make
+46:dh_auto_configure --builddir=build-deb -- --sysconfdir=/etc --libdir=/usr/lib/loongarch64-linux-gnu --with-module-directory=/lib/modules --with-rootlibdir=/usr/lib/loongarch64-linux-gnu ASFLAGS="" ASFLAGS_FOR_BUILD="" CFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" CFLAGS_FOR_BUILD="-g -O2" CPPFLAGS="-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" CPPFLAGS_FOR_BUILD="" CXXFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" CXXFLAGS_FOR_BUILD="-g -O2" DFLAGS="-frelease" DFLAGS_FOR_BUILD="-frelease" FCFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" FCFLAGS_FOR_BUILD="-g -O2" FFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" FFLAGS_FOR_BUILD="-g -O2" LDFLAGS="-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu" LDFLAGS_FOR_BUILD="" OBJCFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" OBJCFLAGS_FOR_BUILD="-g -O2" OBJCXXFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" OBJCXXFLAGS_FOR_BUILD="-g -O2" RUSTFLAGS="" RUSTFLAGS_FOR_BUILD=""  --with-openssl --with-xz --with-zstd --disable-test-modules --disable-manpages --enable-debug
+47:	cd build-deb && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --sysconfdir=/etc --libdir=/usr/lib/loongarch64-linux-gnu --with-module-directory=/lib/modules --with-rootlibdir=/usr/lib/loongarch64-linux-gnu ASFLAGS= ASFLAGS_FOR_BUILD= "CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "CFLAGS_FOR_BUILD=-g -O2" "CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" CPPFLAGS_FOR_BUILD= "CXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "CXXFLAGS_FOR_BUILD=-g -O2" DFLAGS=-frelease DFLAGS_FOR_BUILD=-frelease "FCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "FCFLAGS_FOR_BUILD=-g -O2" "FFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "FFLAGS_FOR_BUILD=-g -O2" "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu" LDFLAGS_FOR_BUILD= "OBJCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "OBJCFLAGS_FOR_BUILD=-g -O2" "OBJCXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/kmod/src=/usr/src/kmod-31+20240202-2ubuntu7.2" "OBJCXXFLAGS_FOR_BUILD=-g -O2" RUSTFLAGS= RUSTFLAGS_FOR_BUILD= --with-openssl --with-xz --with-zstd --disable-test-modules --disable-manpages --enable-debug
+5556:===== EXIT kmod rc=0 =====

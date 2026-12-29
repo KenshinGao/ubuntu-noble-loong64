@@ -1,0 +1,5 @@
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble InRelease [2892 B]
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble InRelease [2892 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main Sources [75.0 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main loong64 Packages [60.6 kB]
+Reading package lists...

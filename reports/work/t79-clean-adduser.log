@@ -1,0 +1,213 @@
+# T79 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:14:20+08:00
+source: adduser
+source_version: 3.137ubuntu1
+dsc: data/raw/w3/adduser/adduser_3.137ubuntu1.dsc
+dsc_sha256: 3f9e61ffef61902c9eaf1c8738bb987ff882dbba2d22385fccefaa3fcd53a77b
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting adduser in /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src
+dpkg-source: info: unpacking adduser_3.137ubuntu1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package adduser
+dpkg-buildpackage: info: source version 3.137ubuntu1
+dpkg-buildpackage: info: source distribution mantic
+dpkg-buildpackage: info: source changed by Mateus Rodrigues de Morais <mateus.morais@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+cd doc/po4a && po4a --keep 95 --previous --rm-translations po4a.conf
+ (349 entries)
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+# generate man pages
+cd doc/po4a && po4a --keep 95 --previous po4a.conf
+Discard ../adduser.da.8 (116 of 310 strings; only 37.41% translated; need 95%).
+Discard ../adduser.conf.da.5 (40 of 75 strings; only 53.33% translated; need 95%).
+Discard ../deluser.da.8 (74 of 156 strings; only 47.43% translated; need 95%).
+Discard ../deluser.conf.da.5 (18 of 28 strings; only 64.28% translated; need 95%).
+Discard ../adduser.de.8 (206 of 310 strings; only 66.45% translated; need 95%).
+Discard ../deluser.de.8 (118 of 156 strings; only 75.64% translated; need 95%).
+Discard ../adduser.es.8 (125 of 310 strings; only 40.32% translated; need 95%).
+Discard ../adduser.conf.es.5 (40 of 75 strings; only 53.33% translated; need 95%).
+Discard ../deluser.es.8 (81 of 156 strings; only 51.92% translated; need 95%).
+Discard ../deluser.conf.es.5 (18 of 28 strings; only 64.28% translated; need 95%).
+Discard ../adduser.fr.8 (206 of 310 strings; only 66.45% translated; need 95%).
+Discard ../deluser.fr.8 (118 of 156 strings; only 75.64% translated; need 95%).
+Discard ../adduser.it.8 (114 of 310 strings; only 36.77% translated; need 95%).
+Discard ../adduser.conf.it.5 (40 of 75 strings; only 53.33% translated; need 95%).
+Discard ../deluser.it.8 (73 of 156 strings; only 46.79% translated; need 95%).
+Discard ../deluser.conf.it.5 (19 of 28 strings; only 67.85% translated; need 95%).
+Discard ../adduser.nl.8 (206 of 310 strings; only 66.45% translated; need 95%).
+Discard ../deluser.nl.8 (118 of 156 strings; only 75.64% translated; need 95%).
+Discard ../adduser.pl.8 (123 of 310 strings; only 39.67% translated; need 95%).
+Discard ../adduser.conf.pl.5 (40 of 75 strings; only 53.33% translated; need 95%).
+Discard ../deluser.pl.8 (80 of 156 strings; only 51.28% translated; need 95%).
+Discard ../deluser.conf.pl.5 (19 of 28 strings; only 67.85% translated; need 95%).
+Discard ../adduser.pt.8 (206 of 310 strings; only 66.45% translated; need 95%).
+Discard ../deluser.pt.8 (118 of 156 strings; only 75.64% translated; need 95%).
+Discard ../adduser.pt_BR.8 (110 of 310 strings; only 35.48% translated; need 95%).
+Discard ../adduser.conf.pt_BR.5 (39 of 75 strings; only 52% translated; need 95%).
+Discard ../deluser.pt_BR.8 (72 of 156 strings; only 46.15% translated; need 95%).
+Discard ../deluser.conf.pt_BR.5 (19 of 28 strings; only 67.85% translated; need 95%).
+Discard ../adduser.ru.8 (104 of 310 strings; only 33.54% translated; need 95%).
+Discard ../adduser.conf.ru.5 (33 of 75 strings; only 44% translated; need 95%).
+Discard ../deluser.ru.8 (74 of 156 strings; only 47.43% translated; need 95%).
+Discard ../deluser.conf.ru.5 (20 of 28 strings; only 71.42% translated; need 95%).
+Discard ../adduser.sv.8 (120 of 310 strings; only 38.7% translated; need 95%).
+Discard ../adduser.conf.sv.5 (40 of 75 strings; only 53.33% translated; need 95%).
+Discard ../deluser.sv.8 (75 of 156 strings; only 48.07% translated; need 95%).
+Discard ../deluser.conf.sv.5 (20 of 28 strings; only 71.42% translated; need 95%).
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_installdirs
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+/usr/bin/make -C po install DESTDIR=`pwd`/debian/adduser
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src/po'
+Updating ca.po.......................... done.
+Updating cs.po............................ done.
+Updating da.po......................... done.
+Updating de.po............................. done.
+Updating es.po............................ done.
+Updating eu.po........................... done.
+Updating fr.po............................ done.
+Updating gl.po........................... done.
+Updating hu.po........................... done.
+Updating it.po.......................... done.
+Updating ja.po.......................... done.
+Updating ko.po......................... done.
+Updating nb.po........................ done.
+Updating nl.po........................ done.
+Updating pl.po.......................... done.
+Updating pt_BR.po............................... done.
+Updating pt.po........................ done.
+Updating ru.po........................... done.
+Updating sk.po........................... done.
+Updating sv.po........................... done.
+Updating uk.po............................ done.
+Updating vi.po........................... done.
+Updating zh_CN.po.......................... done.
+msgfmt -o ca.mo ca.po
+msgfmt -o cs.mo cs.po
+msgfmt -o da.mo da.po
+msgfmt -o de.mo de.po
+msgfmt -o es.mo es.po
+msgfmt -o eu.mo eu.po
+msgfmt -o fr.mo fr.po
+msgfmt -o gl.mo gl.po
+msgfmt -o hu.mo hu.po
+msgfmt -o it.mo it.po
+msgfmt -o ja.mo ja.po
+msgfmt -o ko.mo ko.po
+msgfmt -o nb.mo nb.po
+msgfmt -o nl.mo nl.po
+msgfmt -o pl.mo pl.po
+msgfmt -o pt_BR.mo pt_BR.po
+msgfmt -o pt.mo pt.po
+msgfmt -o ru.mo ru.po
+msgfmt -o sk.mo sk.po
+msgfmt -o sv.mo sv.po
+msgfmt -o uk.mo uk.po
+msgfmt -o vi.mo vi.po
+msgfmt -o zh_CN.mo zh_CN.po
+for i in ca.mo cs.mo da.mo de.mo es.mo eu.mo fr.mo gl.mo hu.mo it.mo ja.mo ko.mo nb.mo nl.mo pl.mo pt_BR.mo pt.mo ru.mo sk.mo sv.mo uk.mo vi.mo zh_CN.mo ; do \
+  t=/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src/debian/adduser//usr/share/locale/`basename $i .mo`/LC_MESSAGES ;\
+  install -d $t ;\
+  install -m 644 $i $t/adduser.mo ;\
+done
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src/po'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+   debian/rules override_dh_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+dh_install
+sed -e s/DVERSION/3.137ubuntu1/g adduser > debian/adduser/usr/sbin/adduser
+sed -e s/DVERSION/3.137ubuntu1/g deluser > debian/adduser/usr/sbin/deluser
+sed -e s/DVERSION/3.137/g AdduserCommon.pm > debian/adduser/usr/share/perl5/Debian/AdduserCommon.pm
+sed -e s/DVERSION/3.137/g AdduserLogging.pm > debian/adduser/usr/share/perl5/Debian/AdduserLogging.pm
+sed -e s/DVERSION/3.137/g AdduserRetvalues.pm > debian/adduser/usr/share/perl5/Debian/AdduserRetvalues.pm
+ln -s adduser debian/adduser/usr/sbin/addgroup
+ln -s deluser debian/adduser/usr/sbin/delgroup
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installexamples
+   dh_installman
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+	Normalized debian/adduser/usr/share/locale/fr/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/cs/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/ja/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/ko/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/ru/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/pl/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/vi/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/de/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/sk/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/gl/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/hu/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/nb/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/pt_BR/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/sv/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/it/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/nl/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/eu/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/ca/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/uk/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/zh_CN/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/es/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/pt/LC_MESSAGES/adduser.mo
+	Normalized debian/adduser/usr/share/locale/da/LC_MESSAGES/adduser.mo
+   debian/rules override_dh_compress
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+dh_compress -X examples/adduser.local
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/src'
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+dpkg-gencontrol: warning: package adduser: substitution variable ${perl:Depends} unused, but is defined
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'adduser' in '../adduser_3.137ubuntu1_all.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t79-clean-admin.9nQ7Yd -O../adduser_3.137ubuntu1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../adduser_3.137ubuntu1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 85786 Dec 28 04:14 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/adduser_3.137ubuntu1_all.deb
+-rw-r--r-- 1 root root  6639 Dec 28 04:14 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/adduser_3.137ubuntu1_loong64.buildinfo
+-rw-r--r-- 1 root root  2516 Dec 28 04:14 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/adduser/adduser_3.137ubuntu1_loong64.changes
+
+T79_CLEAN_BUILD source=adduser dsc_version=3.137ubuntu1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

@@ -1,0 +1,36 @@
+# M3 T62 signed local APT repository rootfs
+date: 2026-12-27T23:43:40+08:00
+t60_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-full-t60
+t60_rootfs_status_sha256_before: dfe105fac63feb41fac537d74fc96f45fe7bf287aa7cbaee8dcff4afe12ab87c
+t60_initramfs_sha256_before: ad452161b7df5b9be4d5540a4377db8711c2e2712c864bc35183c4cb628c0b81
+repo_dir_source: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo/repo
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/m3-apt-repo-rootfs
+
+== copy T60 rootfs ==
+== remove T60 smoke fixture ==
+t60_smoke_removed=yes
+
+== add formal local signed APT repository ==
+apt_repo_path=/var/lib/apt/local-ubuntu-repo
+apt_source_signed_by=/etc/apt/keyrings/ubuntu-noble-loong64-archive.gpg
+apt_source_uri=file:/var/lib/apt/local-ubuntu-repo
+
+== install T62 apt smoke fixture ==
+t62_smoke_service_installed=yes
+
+== static checks ==
+M3_APT_ROOTFS_PACKAGE_COUNT=140
+M3_APT_ROOTFS_REPO_PACKAGES=140
+M3_APT_ROOTFS_REPO_PATH=/var/lib/apt/local-ubuntu-repo
+M3_APT_ROOTFS_SOURCE_SIGNED_BY=yes
+M3_APT_ROOTFS_NO_TRUSTED_YES=yes
+M3_APT_ROOTFS_PRIVATE_KEY_ABSENT=yes
+
+== pack T62 initramfs ==
+541bb1de1233b1d0f96f30ddf8d2eff6adf9b3d848e2247257491a4ac50948b7  /data/dsh/ubuntu-loongarch64/data/processed/m3-apt-repo-initramfs.cpio.gz
+dfe105fac63feb41fac537d74fc96f45fe7bf287aa7cbaee8dcff4afe12ab87c  /data/dsh/ubuntu-loongarch64/data/processed/m3-apt-repo-rootfs/var/lib/dpkg/status
+initramfs_bytes=116475516
+rootfs_size=255M
+rootfs_package_count=140
+M3_APT_T60_UNTOUCHED=yes
+M3_APT_ROOTFS_BUILD_OK

@@ -1,0 +1,2 @@
+patch_file	sha256	status	source	applies_to	resulting_path	resulting_sha256	notes
+0001-bootstrap-nopython-install.patch	a9b68fe2daa5896b302e086cf6bb5ad206de2709ae8adaf25fd4b7273fef3973	governed	libcap-ng 0.8.4-2build2	fresh dsc; patch -p1 rc0 (fuzz 1, offset 5); resulting file matches T62	debian/rules	92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb	reconstructs T72 rules_diff; existing patch preserved; fuzzy context accepted, resulting hash equals T62

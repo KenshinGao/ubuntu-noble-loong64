@@ -1,0 +1,37 @@
+# M1 meta packages for the linux-loong source, Debian-style names per ADR 0002.
+# The flavour packages come from linux-loong:
+#   linux-image-${kernel-abi-version}-generic
+#   linux-modules-${kernel-abi-version}-generic
+#   linux-headers-${kernel-abi-version}-generic
+
+Package: linux-headers-loong64${variant:suffix}
+Architecture: loong64
+Section: kernel
+Depends: ${misc:Depends}, linux-headers-${kernel-abi-version}-generic
+Description: Linux kernel headers for LoongArch 64-bit systems
+ This package will always depend on the latest generic Linux kernel headers
+ available for LoongArch 64-bit (loong64) systems.
+
+Package: linux-modules-loong64${variant:suffix}
+Architecture: loong64
+Section: kernel
+Depends: ${misc:Depends}, linux-modules-${kernel-abi-version}-generic
+Description: Linux kernel modules for LoongArch 64-bit systems
+ This package will always depend on the latest generic Linux kernel modules
+ available for LoongArch 64-bit (loong64) systems.
+
+Package: linux-image-loong64${variant:suffix}
+Architecture: loong64
+Section: kernel
+Depends: ${misc:Depends}, linux-image-${kernel-abi-version}-generic, linux-modules-${kernel-abi-version}-generic
+Description: Linux kernel image for LoongArch 64-bit systems
+ This package will always depend on the latest generic Linux kernel image
+ available for LoongArch 64-bit (loong64) systems.
+
+Package: linux-loong64${variant:suffix}
+Architecture: loong64
+Section: kernel
+Depends: ${misc:Depends}, linux-image-loong64${variant:suffix} (= ${binary:Version}), linux-headers-loong64${variant:suffix} (= ${binary:Version}), linux-modules-loong64${variant:suffix} (= ${binary:Version})
+Description: Complete Linux kernel and headers for LoongArch 64-bit systems
+ This package will always depend on the latest complete Linux kernel,
+ modules and headers for LoongArch 64-bit (loong64) systems.

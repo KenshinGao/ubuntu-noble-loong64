@@ -1,0 +1,75 @@
+{
+  "byte_identical": 2,
+  "clean_debs": 13,
+  "elf_files": 13,
+  "extras": 8,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 5,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t74-clean/grep/grep_3.11-4build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "grep"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t74-clean/findutils/findutils_4.9.0-5build1_loong64.deb",
+        "data/processed/m3-t74-clean/findutils/locate_4.9.0-5build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "findutils"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t74-clean/tar/tar-scripts_1.35+dfsg-3build1_all.deb",
+        "data/processed/m3-t74-clean/tar/tar_1.35+dfsg-3build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "tar"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t74-clean/libevent/libevent-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb",
+        "data/processed/m3-t74-clean/libevent/libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb",
+        "data/processed/m3-t74-clean/libevent/libevent-dev_2.1.12-stable-9ubuntu2.3_loong64.deb",
+        "data/processed/m3-t74-clean/libevent/libevent-extra-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb",
+        "data/processed/m3-t74-clean/libevent/libevent-openssl-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb",
+        "data/processed/m3-t74-clean/libevent/libevent-pthreads-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libevent"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t74-clean/libmnl/libmnl-dev_1.0.5-2build1_loong64.deb",
+        "data/processed/m3-t74-clean/libmnl/libmnl0_1.0.5-2build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libmnl"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

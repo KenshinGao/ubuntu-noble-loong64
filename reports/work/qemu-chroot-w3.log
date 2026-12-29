@@ -1,0 +1,15 @@
+# W3 qemu-user chroot test
+date: 2026-12-27T00:44:39+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3
+qemu: /usr/bin/qemu-loongarch64-static
+
+W3_CHROOT_OK
+kernel: Linux 6.8.0-124-generic loongarch64
+arch: loongarch64
+os: Ubuntu 24.04 LTS
+shell: /usr/bin/dash
+gcc: gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+ld: GNU ld (GNU Binutils for Ubuntu) 2.42
+hello from W3 chroot native gcc
+W3_CHROOT_COMPILE_OK
+chroot_rc=0

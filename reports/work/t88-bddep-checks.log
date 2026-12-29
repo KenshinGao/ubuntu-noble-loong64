@@ -1,0 +1,7 @@
+T88 Build-Depends checks with host+T69+T83+T86+T88 temp admin
+libcap-ng full rc=0
+libcap-ng arch rc=0
+debconf full rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: perl
+debconf arch rc=0
+tzdata full rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-natsort python3-polib
+tzdata arch rc=0

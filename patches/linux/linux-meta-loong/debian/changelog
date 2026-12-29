@@ -1,0 +1,7 @@
+linux-meta-loong (6.8.0-163.163.1) noble; urgency=medium
+
+  * Initial M1 loong64 meta package skeleton (Debian-style package names,
+    ADR 0002): linux-image-loong64, linux-headers-loong64,
+    linux-modules-loong64, linux-loong64.
+
+ -- Noble Loong64 project <noble-loong64@localhost>  Sat, 26 Dec 2026 00:00:00 +0800

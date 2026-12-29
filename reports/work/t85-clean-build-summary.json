@@ -1,0 +1,30 @@
+{
+  "byte_identical": 0,
+  "clean_debs": 5,
+  "elf_files": 4,
+  "extras": 4,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 1,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t85-clean/zlib/libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb",
+        "data/processed/m3-t85-clean/zlib/libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb",
+        "data/processed/m3-t85-clean/zlib/minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb",
+        "data/processed/m3-t85-clean/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb",
+        "data/processed/m3-t85-clean/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "patches/zlib/series",
+      "source": "zlib"
+    }
+  ],
+  "sources_needing_include_fallback": [],
+  "t62_closure_total": 140
+}

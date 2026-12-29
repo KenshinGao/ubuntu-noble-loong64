@@ -1,0 +1,245 @@
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2026-10-15 15:45:31.000000000 +0000
++++ b/debian/control	2026-12-26 14:04:07.610269690 +0000
+@@ -67,7 +67,7 @@
+                python3-jinja2:native,
+                python3-lxml:native,
+                python3-pefile:native <!stage1 !nocheck> <!stage1 !noinsttest>,
+-               python3-pyelftools [amd64 i386 arm64 armhf riscv64] <!stage1>,
++               python3-pyelftools [amd64 i386 arm64 armhf loong64 riscv64] <!stage1>,
+                python3-pyparsing <!nocheck>,
+                python3-evdev:native <!nocheck>,
+                tzdata-legacy <!nocheck> | tzdata (<< 2024a-1) <!nocheck>,
+@@ -485,7 +485,7 @@
+ 
+ Package: systemd-boot
+ Build-Profiles: <!stage1>
+-Architecture: amd64 i386 arm64 armhf riscv64
++Architecture: amd64 i386 arm64 armhf loong64 riscv64
+ Depends: ${shlibs:Depends},
+          ${misc:Depends},
+          systemd-boot-efi (= ${binary:Version}),
+@@ -505,7 +505,7 @@
+ 
+ Package: systemd-boot-efi
+ Build-Profiles: <!stage1>
+-Architecture: amd64 i386 arm64 armhf riscv64
++Architecture: amd64 i386 arm64 armhf loong64 riscv64
+ Multi-Arch: same
+ Pre-Depends: ${misc:Pre-Depends},
+ Depends: ${misc:Depends},
+diff -ruN a/debian/systemd.install b/debian/systemd.install
+--- a/debian/systemd.install	2026-10-15 15:45:31.000000000 +0000
++++ b/debian/systemd.install	2026-12-26 14:04:07.611269679 +0000
+@@ -129,7 +129,7 @@
+ usr/lib/systemd/systemd-networkd
+ usr/lib/systemd/systemd-networkd-wait-online
+ usr/lib/systemd/systemd-network-generator
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/systemd-pcrextend
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/systemd-pcrextend
+ [!i386] <!stage1> usr/lib/systemd/systemd-pcrlock
+ usr/lib/systemd/systemd-pstore
+ usr/lib/systemd/systemd-quotacheck
+@@ -148,7 +148,7 @@
+ <!stage1> usr/lib/systemd/systemd-sysupdate
+ usr/lib/systemd/systemd-timedated
+ usr/lib/systemd/systemd-time-wait-sync
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/systemd-tpm2-setup
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/systemd-tpm2-setup
+ usr/lib/systemd/systemd-update-done
+ usr/lib/systemd/systemd-update-utmp
+ usr/lib/systemd/systemd-user-runtime-dir
+@@ -197,7 +197,7 @@
+ usr/lib/systemd/system/initrd.target
+ usr/lib/systemd/system/initrd.target.wants/systemd-battery-check.service
+ [!i386] <!stage1> usr/lib/systemd/system/initrd.target.wants/systemd-bsod.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/initrd.target.wants/systemd-pcrphase-initrd.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/initrd.target.wants/systemd-pcrphase-initrd.service
+ usr/lib/systemd/system/initrd-udevadm-cleanup-db.service
+ usr/lib/systemd/system/initrd-usr-fs.target
+ <!stage1> usr/lib/systemd/system/integritysetup-pre.target
+@@ -251,14 +251,14 @@
+ usr/lib/systemd/system/slices.target
+ usr/lib/systemd/system/smartcard.target
+ usr/lib/systemd/system/sockets.target
+-[amd64 i386 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-bootctl.socket
++[amd64 i386 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-bootctl.socket
+ <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-creds.socket
+ usr/lib/systemd/system/sockets.target.wants/systemd-initctl.socket
+ <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-hostnamed.socket
+ usr/lib/systemd/system/sockets.target.wants/systemd-journald-dev-log.socket
+ usr/lib/systemd/system/sockets.target.wants/systemd-journald.socket
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sockets.target.wants/systemd-pcrextend.socket
+-[amd64 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-pcrlock.socket
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sockets.target.wants/systemd-pcrextend.socket
++[amd64 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/sockets.target.wants/systemd-pcrlock.socket
+ usr/lib/systemd/system/sockets.target.wants/systemd-sysext.socket
+ usr/lib/systemd/system/soft-reboot.target
+ usr/lib/systemd/system/sound.target
+@@ -287,9 +287,9 @@
+ usr/lib/systemd/system/sysinit.target.wants/systemd-journal-flush.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-machine-id-commit.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrmachine.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrphase.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrphase-sysinit.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrmachine.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrphase.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-pcrphase-sysinit.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-random-seed.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-repart.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-sysctl.service
+@@ -297,8 +297,8 @@
+ usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev-early.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup-dev.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-tpm2-setup-early.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-tpm2-setup.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-tpm2-setup-early.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/sysinit.target.wants/systemd-tpm2-setup.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-update-done.service
+ usr/lib/systemd/system/sysinit.target.wants/systemd-update-utmp.service
+ <!stage1> usr/lib/systemd/system/sysinit.target.wants/veritysetup.target
+@@ -313,8 +313,8 @@
+ usr/lib/systemd/system/systemd-backlight@.service
+ usr/lib/systemd/system/systemd-battery-check.service
+ usr/lib/systemd/system/systemd-binfmt.service
+-[amd64 i386 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-bootctl.socket
+-[amd64 i386 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-bootctl@.service
++[amd64 i386 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-bootctl.socket
++[amd64 i386 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-bootctl@.service
+ usr/lib/systemd/system/systemd-boot-check-no-failures.service
+ [!i386] <!stage1> usr/lib/systemd/system/systemd-bsod.service
+ usr/lib/systemd/system/systemd-confext.service
+@@ -355,23 +355,23 @@
+ usr/lib/systemd/system/systemd-networkd-wait-online.service
+ usr/lib/systemd/system/systemd-networkd-wait-online@.service
+ usr/lib/systemd/system/systemd-network-generator.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrextend@.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrextend.socket
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrfs-root.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrfs@.service
+-[amd64 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-pcrlock.socket
+-[amd64 arm64 armhf riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-pcrlock@.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-file-system.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-firmware-code.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-firmware-config.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-machine-id.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-make-policy.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-secureboot-authority.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-secureboot-policy.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrmachine.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase-initrd.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase-sysinit.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrextend@.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrextend.socket
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrfs-root.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrfs@.service
++[amd64 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-pcrlock.socket
++[amd64 arm64 armhf loong64 riscv64] <pkg.systemd.upstream> usr/lib/systemd/system/systemd-pcrlock@.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-file-system.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-firmware-code.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-firmware-config.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-machine-id.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-make-policy.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-secureboot-authority.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrlock-secureboot-policy.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrmachine.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase-initrd.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-pcrphase-sysinit.service
+ usr/lib/systemd/system/systemd-poweroff.service
+ usr/lib/systemd/system/systemd-pstore.service
+ usr/lib/systemd/system/systemd-quotacheck.service
+@@ -401,8 +401,8 @@
+ usr/lib/systemd/system/systemd-tmpfiles-setup-dev-early.service
+ usr/lib/systemd/system/systemd-tmpfiles-setup-dev.service
+ usr/lib/systemd/system/systemd-tmpfiles-setup.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-tpm2-setup-early.service
+-[amd64 arm64 armhf riscv64] <!stage1> usr/lib/systemd/system/systemd-tpm2-setup.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-tpm2-setup-early.service
++[amd64 arm64 armhf loong64 riscv64] <!stage1> usr/lib/systemd/system/systemd-tpm2-setup.service
+ usr/lib/systemd/system/systemd-update-done.service
+ usr/lib/systemd/system/systemd-update-utmp-runlevel.service
+ usr/lib/systemd/system/systemd-update-utmp.service
+diff -ruN a/debian/systemd.manpages b/debian/systemd.manpages
+--- a/debian/systemd.manpages	2026-10-15 15:45:31.000000000 +0000
++++ b/debian/systemd.manpages	2026-12-26 14:04:07.611269679 +0000
+@@ -23,7 +23,7 @@
+ debian/tmp/usr/share/man/man1/systemd-id128.1
+ debian/tmp/usr/share/man/man1/systemd-inhibit.1
+ debian/tmp/usr/share/man/man1/systemd-machine-id-setup.1
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man1/systemd-measure.1
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man1/systemd-measure.1
+ debian/tmp/usr/share/man/man1/systemd-mount.1
+ debian/tmp/usr/share/man/man1/systemd-notify.1
+ debian/tmp/usr/share/man/man1/systemd-path.1
+@@ -112,7 +112,7 @@
+ debian/tmp/usr/share/man/man7/daemon.7
+ debian/tmp/usr/share/man/man7/file-hierarchy.7
+ debian/tmp/usr/share/man/man7/kernel-command-line.7
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man7/sd-stub.7
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man7/sd-stub.7
+ debian/tmp/usr/share/man/man7/smbios-type-11.7
+ debian/tmp/usr/share/man/man7/systemd.directives.7
+ debian/tmp/usr/share/man/man7/systemd.environment-generator.7
+@@ -123,7 +123,7 @@
+ debian/tmp/usr/share/man/man7/systemd.net-naming-scheme.7
+ debian/tmp/usr/share/man/man7/systemd.offline-updates.7
+ debian/tmp/usr/share/man/man7/systemd.special.7
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man7/systemd-stub.7
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man7/systemd-stub.7
+ debian/tmp/usr/share/man/man7/systemd.syntax.7
+ debian/tmp/usr/share/man/man7/systemd.system-credentials.7
+ debian/tmp/usr/share/man/man7/systemd.time.7
+@@ -208,21 +208,21 @@
+ debian/tmp/usr/share/man/man8/systemd-networkd-wait-online@.service.8
+ debian/tmp/usr/share/man/man8/systemd-network-generator.8
+ debian/tmp/usr/share/man/man8/systemd-network-generator.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrextend.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrfs-root.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrfs@.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-file-system.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-firmware-code.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-firmware-config.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-machine-id.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-make-policy.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-secureboot-authority.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-secureboot-policy.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrmachine.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase-initrd.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase-sysinit.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrextend.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrfs-root.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrfs@.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-file-system.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-firmware-code.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-firmware-config.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-machine-id.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-make-policy.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-secureboot-authority.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrlock-secureboot-policy.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrmachine.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase-initrd.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-pcrphase-sysinit.service.8
+ debian/tmp/usr/share/man/man8/systemd-poweroff.service.8
+ debian/tmp/usr/share/man/man8/systemd-pstore.8
+ debian/tmp/usr/share/man/man8/systemd-pstore.service.8
+@@ -273,9 +273,9 @@
+ debian/tmp/usr/share/man/man8/systemd-tmpfiles-setup-dev.service.8
+ debian/tmp/usr/share/man/man8/systemd-tmpfiles-setup.service.8
+ <pkg.systemd.upstream> debian/tmp/usr/share/man/man8/systemd-tpm2-generator.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup-early.service.8
+-[amd64 i386 arm64 armhf riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup-early.service.8
++[amd64 i386 arm64 armhf loong64 riscv64] <!stage1> debian/tmp/usr/share/man/man8/systemd-tpm2-setup.service.8
+ debian/tmp/usr/share/man/man8/systemd-udev-settle.service.8
+ debian/tmp/usr/share/man/man8/systemd-update-done.8
+ debian/tmp/usr/share/man/man8/systemd-update-done.service.8

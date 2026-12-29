@@ -1,0 +1,49 @@
+# T70 repo verification
+=== data/processed/ubuntu-noble-loong64-apt-repo-release-t70 top-level SHA256SUMS ===
+sha_rc=0 entries=411 ok=411
+signature:
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+=== data/processed/ubuntu-noble-loong64-apt-repo-t70 top-level SHA256SUMS ===
+sha_rc=0 entries=152 ok=152
+signature:
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+=== originals preserved ===
+data/processed/ubuntu-noble-loong64-apt-repo-release rc=0 entries=411 ok=411
+data/processed/ubuntu-noble-loong64-apt-repo rc=0 entries=152 ok=152
+=== T70 source metadata vs T67b ===
+repo/dists/noble/main/source/Sources old=2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f new=2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f unchanged=yes
+repo/dists/noble/main/source/Sources.gz old=63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71 new=63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71 unchanged=yes
+repo/pool/main/b/base-files/base-files_13ubuntu10.dsc old=d65e1ff3a24e9790db3753f1e6331e24dc743197d26b61fc9dbcf465d4668624 new=d65e1ff3a24e9790db3753f1e6331e24dc743197d26b61fc9dbcf465d4668624 unchanged=yes
+repo/pool/main/b/base-files/base-files_13ubuntu10.tar.xz old=a9f11adb8de40460e0b814a1b4421c4d2d2089b4baccef46f1385c7d29a1104e new=a9f11adb8de40460e0b814a1b4421c4d2d2089b4baccef46f1385c7d29a1104e unchanged=yes
+=== T70 base-files clean in Packages/pool ===
+-- data/processed/ubuntu-noble-loong64-apt-repo-release-t70/repo
+Version: 13ubuntu10
+Installed-Size: 423
+Depends: libc6 (>= 2.39), libcrypt1 (>= 1:4.4.10-10ubuntu3)
+Size: 102286
+2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f  data/processed/ubuntu-noble-loong64-apt-repo-release-t70/repo/pool/main/b/base-files/base-files_13ubuntu10_loong64.deb
+-- data/processed/ubuntu-noble-loong64-apt-repo-t70/repo
+Version: 13ubuntu10
+Installed-Size: 423
+Depends: libc6 (>= 2.39), libcrypt1 (>= 1:4.4.10-10ubuntu3)
+Size: 102286
+2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f  data/processed/ubuntu-noble-loong64-apt-repo-t70/repo/pool/main/b/base-files/base-files_13ubuntu10_loong64.deb
+=== clean expected ===
+2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f  data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.deb
+=== repo Release source hashes ===
+ 7fd88c3d825203eb6beaa1e0bec2c51f           256081 main/source/Sources
+ 04a2d57cbc2177ac4232024c7c0ecb96            75006 main/source/Sources.gz
+ f4432edfa8a988fc27795131fc5f1f85728160c3           256081 main/source/Sources
+ 4fd8d5b13c7b20fe0b02deeb4aeeac20b4739959            75006 main/source/Sources.gz
+ 2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f           256081 main/source/Sources
+ 63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71            75006 main/source/Sources.gz
+ 9b5cdecfea8eb84a8322e0a1d97125bf2b6cdde755fb120d468ddab36e1c667638bb104775ae7879f991e88df90e7760bb4efe53bb89d70159273d3ec14edd8e           256081 main/source/Sources
+ 44ecdeacb8b6df58c09c0495c87a8cb6e8103f7da95c73b5a17a25485b942332fd3e0f9eef5f20dea97ded4871021af7b68497941fe465e674e7c887fe2cff35            75006 main/source/Sources.gz
+=== embedded binary repo has no source pool ===
+main

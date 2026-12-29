@@ -1,0 +1,16 @@
+{
+  "build_rc": 0,
+  "byte_identical": 0,
+  "check_rc": 0,
+  "clean_debs": 5,
+  "elf_files": 4,
+  "extras": 4,
+  "foreign_elf": 0,
+  "matched_t62": 1,
+  "patch": "patches/zlib/0001-bootstrap-cross-minizip.patch",
+  "patch_matches_legacy": true,
+  "patch_rc": 0,
+  "patch_sha256": "3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7",
+  "result": "SUCCESS",
+  "source": "zlib"
+}

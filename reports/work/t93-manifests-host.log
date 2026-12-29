@@ -1,0 +1,7 @@
+ubuntu-24.04-live-server-loong64.iso: OK
+ubuntu-24.04-live-server-loong64.esp.img: OK
+ubuntu-24.04-live-server-loong64.initrd: OK
+ubuntu-24.04-live-server-loong64-target-esp.img: OK
+test/ubuntu-autoinstall-flag.img: OK
+scripts/test/m4c-release-qemu.sh: OK
+QEMU_EFI.fd: OK

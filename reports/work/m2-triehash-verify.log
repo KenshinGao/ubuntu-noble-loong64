@@ -1,0 +1,7 @@
+== triehash verification 2026-12-27T17:12:33+08:00
+-rwxr-xr-x 1 root root 25085 Dec 27 17:04 data/processed/m2-tools/triehash/usr/bin/triehash
+b7c196a92160a3e9db04978f00403003e4239719ab1607f4a56a6789d49276f5  data/processed/m2-tools/triehash/usr/bin/triehash
+functional check: triehash --ignore-case against apt-2.8.4ubuntu0.1/apt-pkg/tagfile-keys.list
+-rw-r--r-- 1 root root 145771 Dec 27 17:04 /tmp/m2-triehash-test/tagfile-keys.cc
+-rw-r--r-- 1 root root   1915 Dec 27 17:04 /tmp/m2-triehash-test/tagfile-keys.h
+triehash_rc=0 (from preceding run)

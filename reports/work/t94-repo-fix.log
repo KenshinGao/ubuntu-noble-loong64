@@ -1,0 +1,12 @@
+# T94 fixed binary repo
+new_repo=data/processed/ubuntu-noble-loong64-apt-repo-attempt5
+preserved_T70_repo=data/processed/ubuntu-noble-loong64-apt-repo-t70
+description=Description: Ubuntu 24.04 LTS loong64 APT archive
+inrelease_sha256=cd13e0f4c812f759620d79a2505a22823e54736e78a255bb4bda838c066e9e8c
+release_sha256=ec1fd50d63617d69b6587d93dcc9b4721d131cb789d9060aaf0aea0cd3074884
+top_sha256sums_entries=152
+top_sha256sums_verify_ok=152
+top_manifest_matches_T70_path_list=yes
+inrelease_gpgv=Good
+release_gpgv=Good
+source_release_description=Description: Ubuntu 24.04 LTS loong64 APT archive

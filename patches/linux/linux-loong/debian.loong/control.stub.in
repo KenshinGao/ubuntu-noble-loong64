@@ -1,0 +1,41 @@
+# M1 linux-loong packaging skeleton (derived from Ubuntu Noble linux 6.8.0-163.163).
+#
+# Build-Depends below is deliberately reduced to the M1 kernel image/modules/
+# headers build.  The full Ubuntu list (tools/perf/bpftool, Rust, BTF, dkms,
+# doc deps) is intentionally not required yet; see patches/linux/README.md.
+#
+# Tools/cloud-tools packages are omitted for M1 (do_tools=false).  Add them
+# following debian.riscv/control.stub.in when those features are enabled.
+Source: SRCPKGNAME
+Section: devel
+Priority: optional
+Maintainer: Ubuntu Kernel Team <kernel-team@lists.ubuntu.com>
+Rules-Requires-Root: no
+Standards-Version: 3.9.4.0
+Build-Depends:
+ debhelper-compat (= 10),
+ cpio,
+ kmod <!stage1>,
+ rsync <!i386> <!stage1>,
+ gawk <!stage1>,
+ python3 <!stage1>,
+ flex <!stage1>,
+ bison <!stage1>,
+ bc <!stage1>,
+ openssl <!stage1>,
+ libssl-dev <!stage1>,
+ zstd <!stage1>,
+Vcs-Git: git://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/=SERIES=
+XS-Testsuite: autopkgtest
+
+Package: SRCPKGNAME-headers-PKGVER-ABINUM
+Build-Profiles: <!stage1>
+Architecture: all
+Multi-Arch: foreign
+Section: devel
+Priority: optional
+Depends: ${misc:Depends}, coreutils
+Description: Header files related to Linux kernel version PKGVER
+ This package provides kernel header files for version PKGVER, for sites
+ that want the latest kernel headers. Please read
+ /usr/share/doc/SRCPKGNAME-headers-PKGVER-ABINUM/debian.README.gz for details

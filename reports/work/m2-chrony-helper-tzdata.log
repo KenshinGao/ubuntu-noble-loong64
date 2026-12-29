@@ -1,0 +1,119 @@
+dpkg-source: info: extracting tzdata in /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src
+dpkg-source: info: unpacking tzdata_2026f.orig.tar.gz
+dpkg-source: info: unpacking tzdata_2026f-0ubuntu0.24.04.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying Correct-timezone-symlinks-when-using-BACKWARD-backward-PA.patch
+dpkg-source: info: applying Revert-Fix-POSIX-conformance-of-old-SysV-names.patch
+dpkg-source: info: applying Move-UNIX-System-V-zones-back-from-backzone-to-backwards.patch
+===== BUILD tzdata 2026f-0ubuntu0.24.04.1 =====
+dpkg-buildpackage: info: source package tzdata
+dpkg-buildpackage: info: source version 2026f-0ubuntu0.24.04.1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Finn Rayk Gartner <finn.gartner@canonical.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+rm -rf /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen *.res le/ be/
+dh_auto_clean
+	make -j2 clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+rm -fr *.ckd *.dir
+rm -f *.ck *.core *.o *.out *.t core core.* \
+	  date tzdir.h tzselect version.h zdump zic libtz.a
+rm -fr tzdb-*/
+rm -f *.zi to2050new.tzs
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+   debian/rules override_dh_auto_build-indep
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+# Generate a tzdata.zi and leapseconds file
+/usr/bin/make AWK=gawk BACKWARD="backward" DATAFORM=rearguard PACKRATDATA=backzone PACKRATLIST=zone.tab VERSION_DEPS= tzdata.zi leapseconds
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+gawk \
+	  -v DATAFORM=rearguard \
+	  -v PACKRATDATA='backzone' \
+	  -v PACKRATLIST='zone.tab' \
+	  -f ziguard.awk \
+	  africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone >rearguard.zi.out
+mv rearguard.zi.out rearguard.zi
+read -r version <version && \
+	  LC_ALL=C gawk \
+	    -v dataform='rearguard' \
+	    -v deps='ziguard.awk africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone zone.tab zishrink.awk' \
+	    -v redo='posix_only' \
+	    -v version="$version" \
+	    -f zishrink.awk \
+	    rearguard.zi >tzdata.zi.out
+mv tzdata.zi.out tzdata.zi
+gawk -v EXPIRES_LINE=0 \
+	  -f leapseconds.awk leap-seconds.list >leapseconds.out
+mv leapseconds.out leapseconds
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+# Build the timezone data
+/usr/sbin/zic -b fat -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen -L /dev/null tzdata.zi
+/usr/sbin/zic -b fat -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/right -L leapseconds tzdata.zi
+warning: "leapseconds", line 85: "#expires" is obsolescent; use "Expires"
+# Replace hardlinks by symlinks
+grep '^L ' /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzdata.zi | while read L target name ; do \
+	absolute_name="/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/$name"; \
+	relative_target=$(realpath -m -s --relative-to="${absolute_name%/*}" "/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/$target"); \
+	ln -sf "$relative_target" "/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/$name" ; \
+	ln -sf "$relative_target" "/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/right/$name" ; \
+done
+# Generate a posixrules file
+ln -s America/New_York /data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen/posixrules
+debian/generate_debconf_templates -d "/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src/tzgen" > debian/tzdata.templates
+debconf-updatepo
+mkdir -p le be
+for icu in metaZones timezoneTypes windowsZones zoneinfo64; do \
+    genrb --formatVersion 2 debian/icu/$icu.txt; \
+    icupkg -tl $icu.res le/$icu.res; \
+    icupkg -tb $icu.res be/$icu.res; \
+done
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+mkdir -p debian/tmp/usr/share/zoneinfo
+cp -r tzgen/* debian/tmp/usr/share/zoneinfo
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+   dh_install
+   dh_installdocs
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+cp NEWS debian/tzdata/usr/share/doc/tzdata
+dh_installchangelogs
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/tzdata/src'
+   dh_installdebconf
+   dh_lintian
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'tzdata' in '../tzdata_2026f-0ubuntu0.24.04.1_all.deb'.
+dpkg-deb: building package 'tzdata-legacy' in '../tzdata-legacy_2026f-0ubuntu0.24.04.1_all.deb'.
+dpkg-deb: building package 'tzdata-icu' in '../tzdata-icu_2026f-0ubuntu0.24.04.1_all.deb'.
+ dpkg-genbuildinfo --build=binary -O../tzdata_2026f-0ubuntu0.24.04.1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../tzdata_2026f-0ubuntu0.24.04.1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+===== EXIT tzdata rc=0 =====

@@ -1,0 +1,126 @@
+# T79 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:15:42+08:00
+source: ubuntu-keyring
+source_version: 2023.11.28.1
+dsc: data/raw/w3/ubuntu-keyring/ubuntu-keyring_2023.11.28.1.dsc
+dsc_sha256: c71c8e5a1dd5e8ef682b7104645a88f0bc9eeb9380bf64288adcf78f40bcf68b
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting ubuntu-keyring in /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src
+dpkg-source: info: unpacking ubuntu-keyring_2023.11.28.1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package ubuntu-keyring
+dpkg-buildpackage: info: source version 2023.11.28.1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Dimitri John Ledkov <dimitri.ledkov@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src'
+rm -rf .gnupg verified current
+dh_clean
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src'
+ debian/rules build
+dh build
+   dh_update_autotools_config
+   dh_autoreconf
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary
+HOME=/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src gpg --no-default-keyring --keyring /usr/share/keyrings/debian-keyring.gpg --decrypt SHA512SUMS.txt.asc | tee verified | sha512sum -c -
+keyrings/ubuntu-archive-keyring.gpg: OK
+gpg: Signature made Tue 28 Nov 2023 09:43:02 AM CST
+gpg:                using RSA key 10613B9B21177FF0378081BABD8205930270C1A5
+keyrings/ubuntu-archive-removed-keys.gpg: OK
+keyrings/ubuntu-cloud-keyring.gpg: OK
+keyrings/ubuntu-cloud-removed-keys.gpg: OK
+keyrings/ubuntu-cloudimage-keyring.gpg: OK
+keyrings/ubuntu-cloudimage-removed-keys.gpg: OK
+keyrings/ubuntu-dbgsym-keyring.gpg: OK
+keyrings/ubuntu-dbgsym-removed-keys.gpg: OK
+keyrings/ubuntu-keyring-2008-oem.gpg: OK
+keyrings/ubuntu-keyring-2012-cdimage.gpg: OK
+keyrings/ubuntu-keyring-2012-cloud-archive.gpg: OK
+keyrings/ubuntu-keyring-2016-dbgsym.gpg: OK
+keyrings/ubuntu-keyring-2018-archive.gpg: OK
+keyrings/ubuntu-keyring-2020-oem.gpg: OK
+keyrings/ubuntu-master-keyring.gpg: OK
+keyrings/ubuntu-oem-keyring.gpg: OK
+keyrings/ubuntu-oem-removed-keys.gpg: OK
+gpg: directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src/.gnupg' created
+gpg: /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src/.gnupg/trustdb.gpg: trustdb created
+gpg: Good signature from "Dimitri John Ledkov <xnox@spi-inc.org>" [unknown]
+gpg:                 aka "Dimitri John Ledkov <xnox@debian.org>" [unknown]
+gpg:                 aka "Dimitri John Ledkov <xnox@ubuntu.com>" [unknown]
+gpg:                 aka "Dimitri John Ledkov <dimitri.ledkov@surgut.co.uk>" [unknown]
+gpg:                 aka "Dimitri John Ledkov <dimitri.ledkov@canonical.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 1061 3B9B 2117 7FF0 3780  81BA BD82 0593 0270 C1A5
+# Check what are the current fragments
+sha512sum keyrings/*.gpg > current
+# Check that all fragments were in the verified SHA512SUMS file
+! grep -f verified -v current
+rm -rf .gnupg/
+dh binary
+   dh_testroot
+   dh_prep
+   dh_install
+   dh_installdocs
+   dh_installchangelogs
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   debian/rules override_dh_installdeb
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src'
+dh_installdeb
+# currently all keyring snippets are _not_ conffiles, keep it that way.
+rm -f debian/*/DEBIAN/conffiles
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/src'
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'ubuntu-dbgsym-keyring' in '../ubuntu-dbgsym-keyring_2023.11.28.1_all.deb'.
+dpkg-deb: building package 'ubuntu-keyring' in '../ubuntu-keyring_2023.11.28.1_all.deb'.
+dpkg-deb: building package 'ubuntu-cloudimage-keyring' in '../ubuntu-cloudimage-keyring_2023.11.28.1_all.deb'.
+dpkg-deb: building package 'ubuntu-cloud-keyring' in '../ubuntu-cloud-keyring_2023.11.28.1_all.deb'.
+dpkg-deb: building package 'ubuntu-oem-keyring' in '../ubuntu-oem-keyring_2023.11.28.1_all.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t79-clean-admin.86EoIZ -O../ubuntu-keyring_2023.11.28.1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../ubuntu-keyring_2023.11.28.1_loong64.changes
+dpkg-genchanges: warning: package ubuntu-keyring-udeb in control file but not in files list
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  2544 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-cloudimage-keyring_2023.11.28.1_all.deb
+-rw-r--r-- 1 root root  4352 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-cloud-keyring_2023.11.28.1_all.deb
+-rw-r--r-- 1 root root  4528 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-dbgsym-keyring_2023.11.28.1_all.deb
+-rw-r--r-- 1 root root 11124 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-keyring_2023.11.28.1_all.deb
+-rw-r--r-- 1 root root  8554 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-keyring_2023.11.28.1_loong64.buildinfo
+-rw-r--r-- 1 root root  2806 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-keyring_2023.11.28.1_loong64.changes
+-rw-r--r-- 1 root root  4652 Dec 28 04:15 /data/dsh/ubuntu-loongarch64/data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-oem-keyring_2023.11.28.1_all.deb
+
+T79_CLEAN_BUILD source=ubuntu-keyring dsc_version=2023.11.28.1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

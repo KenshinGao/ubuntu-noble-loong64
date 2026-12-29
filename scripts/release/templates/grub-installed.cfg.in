@@ -1,0 +1,8 @@
+set timeout=@GRUB_TIMEOUT@
+set default=0
+set pager=0
+menuentry '@INSTALLED_GRUB_MENU_TITLE@' --id @INSTALLED_GRUB_MENU_ID@ {
+  search --no-floppy --file --set=root /boot/@KERNEL_NAME@
+  linux /boot/@KERNEL_NAME@ root=PARTUUID=@ROOT_PARTUUID@ ro @INSTALLED_KERNEL_CMDLINE@
+  boot
+}

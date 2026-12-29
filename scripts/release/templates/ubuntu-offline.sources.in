@@ -1,0 +1,5 @@
+Types: deb
+URIs: @APT_URI@
+Suites: @APT_SUITE@
+Components: @APT_COMPONENTS@
+Signed-By: @APT_SIGNED_BY@

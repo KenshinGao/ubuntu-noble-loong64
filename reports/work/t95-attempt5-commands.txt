@@ -1,0 +1,30 @@
+# T95 attempt5 reproduction commands (build-host; no SSH/BMC/kexec)
+# Local QEMU installer-path validation:
+M4C_T94_ISO="$PWD/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso" \
+M4C_T94_FIRMWARE="$PWD/data/processed/m4-grub/firmware-built/QEMU_EFI.fd" \
+M4C_T94_QEMU="$PWD/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64" \
+M4C_T94_TESTDIR="$PWD/data/processed/release-t95-test" \
+M4C_T94_LOGDIR="$PWD/reports/work/t95-attempt5-paths" \
+M4C_T94_REF_RELEASE_DIR="$PWD/data/processed/release-final/ubuntu-24.04-live-server-loong64" \
+M4C_T94_PHASE=all M4C_T94_TIMEOUT_INSTALL=1800 M4C_T94_TIMEOUT_TARGET=900 \
+bash scripts/test/m4c-release-attempt5-installer-paths-qemu.sh > /tmp/t95-attempt5-paths.console 2>&1
+
+# Label audit tools use the workspace xorriso under data/processed/tools/iso/root:
+export LD_LIBRARY_PATH="$PWD/data/processed/tools/iso/root/usr/lib/x86_64-linux-gnu"
+"$PWD/data/processed/tools/iso/root/usr/bin/xorriso" -indev "$ISO" -pvd_info
+"$PWD/data/processed/tools/iso/root/usr/bin/xorriso" -indev "$ISO" -report_el_torito plain
+"$PWD/data/processed/tools/iso/root/usr/bin/xorriso" -osirrox on -indev "$ISO" -extract / "$TMP/iso"
+
+# Attempt5 bundle build and signature (temp GPG home copy; passphrase never printed):
+# source archive from data/processed/ubuntu-noble-loong64-apt-repo-release-t70/repo
+# requested data/processed/repo-release-t70/A5 absent; see t95-attempt5-source-repo-note.log
+tar --zstd -cf "$BUNDLE/ubuntu-24.04-live-server-loong64-source-repo.tar.zst" -C "$SRC" repo
+(cd "$BUNDLE" && sha256sum ../ubuntu-24.04-live-server-loong64.iso ../ubuntu-24.04-live-server-loong64.esp.img ../ubuntu-24.04-live-server-loong64.initrd ../ubuntu-24.04-live-server-loong64-target-esp.img ubuntu-24.04-live-server-loong64-source-repo.tar.zst SIGNING-NOTICE.txt release-keyring.gpg release-keyring.asc release-keyring.fingerprint > SHA256SUMS)
+gpg --homedir "$TMP_GPG" --batch --yes --pinentry-mode loopback \
+  --passphrase-file "$PWD/.secrets/ubuntu-noble-loong64-archive-gnupg/passphrase" \
+  --armor --detach-sign --output "$BUNDLE/SHA256SUMS.asc" "$BUNDLE/SHA256SUMS"
+(cd "$BUNDLE" && sha256sum -c SHA256SUMS)
+gpgv --keyring "$BUNDLE/release-keyring.gpg" "$BUNDLE/SHA256SUMS.asc" "$BUNDLE/SHA256SUMS"
+
+# Host re-run (not executed by T95; host is OFF):
+scripts/test/m4c-release-qemu-host.sh

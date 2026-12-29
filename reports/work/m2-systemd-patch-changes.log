@@ -1,0 +1,14 @@
+=== M2 T46 patch changes (for lead review/commit) ===
+Deleted (T20 bootstrap omissions no longer needed):
+  patches/systemd/0004-bootstrap-drop-kmod-install-entries.patch
+  patches/systemd/0005-bootstrap-drop-cross-dbus-interfaces-install.patch
+  patches/systemd/0006-bootstrap-pass-debian-shlibs-local.patch
+  patches/systemd/0007-bootstrap-add-libseccomp-shlibs-entry.patch
+Added:
+  patches/systemd/0005-enable-cross-dbus-interfaces.patch (meson.build: cross export of D-Bus XML; dirs from datadir not pkg-config sysroot variables)
+  patches/kmod/0001-bootstrap-disable-docs.patch (debian/rules + libkmod-dev.files: no gtk-doc/manpages)
+  patches/dbus/0001-bootstrap-disable-apparmor.patch (debian/rules: --disable-apparmor)
+Changed:
+  reports/work/toolchain-cross-bin/target-shlibs.local (added libkmod 2 libkmod2 (>= 30~) and libdbus-1 3 libdbus-1-3 (>= 1.14.10), from actual DEBIAN/shlibs)
+Not changed:
+  no README.md/docs/handoff.md/doc edits; no shared dpkg-shlibdeps wrapper changes.

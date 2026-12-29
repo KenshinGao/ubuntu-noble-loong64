@@ -1,0 +1,7 @@
+2:# Upload the attempt-4 final release artifacts to the Loongson openEuler test
+8:# Env: M4C_HOST_DIR (default /home/m1-vm/m4c-release-attempt4)
+15:REMOTE_DIR="${M4C_HOST_DIR:-/home/m1-vm/m4c-release-attempt4}"
+20:BUNDLE="${M4C_HOST_BUNDLE:-$REPO/reports/work/m4c-release-host-bundle-attempt4.tar.gz}"
+21:LOG="$REPO/reports/work/m4c-release-host-attempt4.log"
+23:REMOTE_LOGS_TAR="$REPO/reports/work/m4c-release-host-logs-attempt4.tar.gz"
+60:REMOTE_DIR=$1; QEMU=$2

@@ -1,0 +1,100 @@
+# final release QEMU test on Loongson test host
+date_utc=2026-12-27T16:39:03Z
+host_arch=loongarch64 host_kernel=5.10.0-60.116.0.143.oe2203.loongarch64
+qemu=/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+artifacts:
+-rw-r--r-- 1 root root 2.0M Dec 28 00:31 /home/m1-vm/m4c-release/bundle/test/ubuntu-autoinstall-flag.img
+-rw-r--r-- 1 root root 128M Dec 28 00:31 /home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64.iso
+-rw-r--r-- 1 root root  64M Dec 28 00:31 /home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64-target-esp.img
+bundle manifest:
+sha256sum: ubuntu-24.04-live-server-loong64.iso: No such file or directory
+ubuntu-24.04-live-server-loong64.iso: FAILED open or read
+sha256sum: ubuntu-24.04-live-server-loong64.esp.img: No such file or directory
+ubuntu-24.04-live-server-loong64.esp.img: FAILED open or read
+sha256sum: ubuntu-24.04-live-server-loong64.initrd: No such file or directory
+ubuntu-24.04-live-server-loong64.initrd: FAILED open or read
+sha256sum: ubuntu-24.04-live-server-loong64-target-esp.img: No such file or directory
+ubuntu-24.04-live-server-loong64-target-esp.img: FAILED open or read
+sha256sum: test/ubuntu-autoinstall-flag.img: No such file or directory
+test/ubuntu-autoinstall-flag.img: FAILED open or read
+sha256sum: scripts/test/m4c-release-qemu.sh: No such file or directory
+scripts/test/m4c-release-qemu.sh: FAILED open or read
+sha256sum: QEMU_EFI.fd: No such file or directory
+QEMU_EFI.fd: FAILED open or read
+sha256sum: WARNING: 7 listed files could not be read
+
+########## HOST install phase
+M4C_QEMU_PHASE=install
+iso=/home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64.iso sha256=99b35b7ec4eb47d371109185e3740fcaa94eeaa6edb3394fc52aa83dae6dd582
+target_image=/home/m1-vm/m4c-release/target.img flag_image=/home/m1-vm/m4c-release/bundle/test/ubuntu-autoinstall-flag.img
+found=1 failed=0
+CHECK_OK UBUNTU_INSTALLER_START
+CHECK_OK UBUNTU_INSTALLER_MODE contains auto
+CHECK_OK UBUNTU_INSTALLER_VERIFY=1
+CHECK_OK UBUNTU_INSTALLER_TARGET=/dev/vda
+CHECK_OK UBUNTU_INSTALLER_PARTITIONS_OK
+CHECK_OK UBUNTU_INSTALLER_ESP_WRITTEN
+CHECK_OK UBUNTU_INSTALLER_ROOT_FS_WRITTEN
+CHECK_OK UBUNTU_INSTALLER_ROOTFS_COPIED
+CHECK_OK UBUNTU_INSTALLER_FINALIZE_OK
+CHECK_OK UBUNTU_INSTALLER_VERIFY_SERVICE_INSTALLED=yes
+CHECK_OK UBUNTU_INSTALLER_LIVE_APT_UPDATE_RC=0
+CHECK_OK UBUNTU_INSTALLER_LIVE_APT_REINSTALL_RC=0
+CHECK_OK UBUNTU_INSTALLER_ROOTFS_UMOUNTED
+CHECK_OK UBUNTU_INSTALLER_DONE
+checks_failed=0
+M4C_RELEASE_INSTALL_OK
+M4C_RELEASE_QEMU_OK
+install_rc=0
+
+########## HOST target phase
+M4C_QEMU_PHASE=target
+target_image=/home/m1-vm/m4c-release/target.img
+found=1 failed=0
+CHECK_OK UBUNTU_TARGET_START
+CHECK_OK UBUNTU_TARGET_PID1_COMM=systemd
+CHECK_OK UBUNTU_TARGET_PID1_EXE=/usr/lib/systemd/systemd
+CHECK_FAIL UBUNTU_TARGET_IS_SYSTEM_RUNNING expected=running got=starting
+CHECK_FAIL UBUNTU_TARGET_IS_SYSTEM_RUNNING_FINAL expected=running got=starting
+CHECK_OK UBUNTU_TARGET_FAILED_UNIT_COUNT=0
+CHECK_OK UBUNTU_TARGET_DPKG_TOTAL=140
+CHECK_OK UBUNTU_TARGET_DPKG_INSTALLED=140
+CHECK_OK UBUNTU_TARGET_DPKG_AUDIT=clean
+CHECK_OK UBUNTU_TARGET_DPKG_CRC=clean
+CHECK_OK UBUNTU_TARGET_DPKG_TOTAL_AFTER=140
+CHECK_OK UBUNTU_TARGET_DPKG_INSTALLED_AFTER=140
+CHECK_OK UBUNTU_TARGET_DPKG_AUDIT_AFTER=clean
+CHECK_OK UBUNTU_TARGET_DPKG_CRC_AFTER=clean
+CHECK_OK UBUNTU_TARGET_CHRONY_STATUS=install ok installed
+CHECK_OK UBUNTU_TARGET_CHRONY_ACTIVE=active
+CHECK_OK UBUNTU_TARGET_CHRONY_DROPIN_COUNT=0
+CHECK_OK UBUNTU_TARGET_CHRONY_MDWX=yes
+CHECK_OK UBUNTU_TARGET_APT_SOURCE_SIGNED_BY=yes
+CHECK_OK UBUNTU_TARGET_APT_UPDATE_RC=0
+CHECK_OK UBUNTU_TARGET_APT_SIGNED=yes
+CHECK_OK UBUNTU_TARGET_APT_SOURCE=file:/var/lib/ubuntu-apt/repo
+CHECK_OK UBUNTU_TARGET_APT_REINSTALL_RC=0
+CHECK_OK UBUNTU_TARGET_HOSTNAME=ubuntu-server
+CHECK_OK UBUNTU_TARGET_OS_PRETTY=Ubuntu 24.04 LTS
+CHECK_OK UBUNTU_TARGET_GRUB_MENU_TITLE=Ubuntu Server
+CHECK_OK UBUNTU_TARGET_INSTALLER_PAYLOAD_ABSENT=yes
+CHECK_OK UBUNTU_TARGET_CMDLINE contains root=PARTUUID=
+CHECK_OK UBUNTU_TARGET_DONE
+checks_failed=2
+M4C_RELEASE_TARGET_FAIL
+M4C_RELEASE_QEMU_FAIL
+target_rc=1
+
+M4C_RELEASE_HOST_FAIL
+M4C_HOST_EXIT=1
+--- ssh stderr (banner/errors) ---
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+ssh_rc=0
+M4C_RELEASE_QEMU_HOST_FAILED

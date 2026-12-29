@@ -1,0 +1,15 @@
+id	status	detail
+Q1-qemu-present	PASS	path=/data/dsh/ubuntu-loongarch64/data/processed/tools/qemu/usr/bin/qemu-loongarch64-static static=yes
+Q2-qemu-version	PASS	qemu-loongarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1)
+Q3-qemu-help-L	PASS	--help lists -L / QEMU_LD_PREFIX
+Q4-static-hello-fixture	PASS	bundled libc-free static fixture ran
+Q5-exit-code	PASS	fixture exited 42 (qemu propagated status)
+Q6-libc-static-hello	PASS	static libc hello: argv/env/output ok
+Q7-libc-dynamic-hello	PASS	-L /usr/loongarch64-linux-gnu; argv/env/output ok
+Q8-rootfs-present	SKIP	no --rootfs given
+Q9-rootfs-elf-arch	SKIP	no --rootfs given
+Q10-rootfs-dpkg-status-arch	SKIP	no --rootfs given
+Q11-rootfs-dpkg-exec	SKIP	no --rootfs given
+Q12-chroot-basic-commands	SKIP	not requested (--chroot); requires root + binfmt_misc
+Q13-chroot-dpkg-arch	SKIP	not requested (--chroot); requires root + binfmt_misc
+Q14-chroot-deb-install-remove	SKIP	not requested (--chroot); requires root + binfmt_misc + --test-deb

@@ -1,0 +1,43 @@
+# M2 apt/gpgv dpkg install closure audit
+date: 2026-12-27T18:57:49.533063+08:00
+mode: extended-chrony-helpers
+base_manifest: manifests/w3-dpkg-install-manifest.csv
+deb_roots: data/processed/w2-build, data/processed/w3-build, data/processed/libseccomp-build
+metadata_source: dpkg-deb -f on selected .deb; dpkg --compare-versions for constraints
+targets: apt, libapt-pkg6.0t64, apt-utils, libapt-pkg-dev, gpgv, ubuntu-keyring, gcc-14-base, libgcc-s1, libstdc++6, adduser, chrony, debconf, init-system-helpers, iproute2, libaudit-common, libaudit1, libbsd0, libcap-ng0, libedit2, libevent-2.1-7t64, libgnutls-dane0t64, libmnl0, libpam-modules, libpam-modules-bin, libpam0g, libseccomp2, libssl3t64, libunbound8, passwd, perl-base, sensible-utils, sysvinit-utils, tzdata, tzdata-legacy, ucf
+
+packages_total: 92
+base_packages: 38
+new_packages: 54
+layers: L1=1, L2=18, L3=5, L4=3, L5=11, L6=24, L7=11, L8=8, L9=4, L10=3, L11=2, L12=1, L13=1
+architectures: all=10, loong64=82
+
+## layer contents
+L1 (1): libc6
+L2 (18): debianutils libacl1 libattr1 libbz2-1.0 libc-bin libcap2 libcrypt1 liblzma5 libmd0 libncurses6 libncursesw6 libpcre2-8-0 libselinux1 libsepol2 libtinfo6 libzstd1 mawk tar
+L3 (5): base-files base-passwd dpkg ncurses-base ncurses-bin
+L4 (3): bash coreutils dash
+L5 (11): acl attr bzip2 diffutils findutils grep gzip hostname libcap2-bin sed xz-utils
+L6 (24): gcc-14-base libaudit-common libbsd0 libcap-ng0 libdb5.3t64 libevent-2.1-7t64 libffi8 libgmp10 libgpg-error0 liblz4-1 libmnl0 libnettle8t64 libnpth0t64 libseccomp2 libssl3t64 libtasn1-6 libudev1 libunistring5 libxxhash0 perl-base sensible-utils sysvinit-utils ubuntu-keyring zlib1g
+L7 (11): debconf init-system-helpers libassuan0 libaudit1 libedit2 libgcc-s1 libgcrypt20 libhogweed6t64 libidn2-0 libp11-kit0 libunbound8
+L8 (8): gpgv iproute2 libgnutls30t64 libpam0g libstdc++6 libsystemd0 tzdata ucf
+L9 (4): libapt-pkg6.0t64 libgnutls-dane0t64 libpam-modules-bin tzdata-legacy
+L10 (3): apt libapt-pkg-dev libpam-modules
+L11 (2): apt-utils passwd
+L12 (1): adduser
+L13 (1): chrony
+
+## dependency closure
+missing_dependency_alternatives: 0
+version_constraint_failures: 0
+conflicts_or_breaks_hits: 0
+
+## notes
+- Base layers 1..5 are the M1 W3 dpkg-test base set and were already installed/validated in M1.
+- New packages use layers >=6 with strict earlier-layer provider ordering (Pre-Depends and Depends).
+- Extended mode includes the T41 chrony/helper runtime package set (26 extra roots beyond the apt/gpgv closure).
+- Synthetic runtime-order constraints (not declared in control): perl-base before debconf/adduser/ucf/init-system-helpers; init-system-helpers before apt.
+- apt's base-passwd|adduser alternative is satisfied by base-passwd; adduser is installed as a chrony helper path, not for apt.
+- chrony postinst uses adduser/ucf/invoke-rc.d/update-rc.d/deb-systemd-helper; /sbin/init is absent and there is no systemd, so invoke-rc.d defaults to block (returns 0).
+- apt's Recommends: ca-certificates is not installed (not a hard dependency).
+result: PASS

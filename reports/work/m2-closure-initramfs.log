@@ -1,0 +1,12 @@
+# M2 closure initramfs build
+date: 2026-12-27T18:45:49+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-closure-initramfs.cpio.gz
+
+## compile static init
+/data/dsh/ubuntu-loongarch64/data/processed/m2-closure-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=3493f7c786e54d40db0b894b0501b6bcfae78aad, for GNU/Linux 5.19.0, not stripped
+
+## build initramfs
+-rw-r--r-- 1 root root 40M Dec 27 18:46 /data/dsh/ubuntu-loongarch64/data/processed/m2-closure-initramfs.cpio.gz
+sha256: d298a9cdfd9d72f147fde92b19ceccc83076dfe2232f04e5c69bf3458e4b6474
+DONE

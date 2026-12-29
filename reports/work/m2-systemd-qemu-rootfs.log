@@ -1,0 +1,96 @@
+# M2 T49 systemd staging rootfs build
+date: 2026-12-27T19:54:16+08:00
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-systemd
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+w3_build_tree: /data/dsh/ubuntu-loongarch64/data/processed/w3-build
+
+== collect overlay debs ==
+overlay_deb_count=37
+  systemd_255.4-1ubuntu8.19_loong64.deb
+  libsystemd0_255.4-1ubuntu8.19_loong64.deb
+  libudev1_255.4-1ubuntu8.19_loong64.deb
+  libsystemd-shared_255.4-1ubuntu8.19_loong64.deb
+  libsystemd-dev_255.4-1ubuntu8.19_loong64.deb
+  libudev-dev_255.4-1ubuntu8.19_loong64.deb
+  systemd-dev_255.4-1ubuntu8.19_all.deb
+  systemd-oomd_255.4-1ubuntu8.19_loong64.deb
+  systemd-resolved_255.4-1ubuntu8.19_loong64.deb
+  systemd-sysv_255.4-1ubuntu8.19_loong64.deb
+  systemd-timesyncd_255.4-1ubuntu8.19_loong64.deb
+  systemd-standalone-sysusers_255.4-1ubuntu8.19_loong64.deb
+  systemd-standalone-tmpfiles_255.4-1ubuntu8.19_loong64.deb
+  libnss-myhostname_255.4-1ubuntu8.19_loong64.deb
+  libnss-resolve_255.4-1ubuntu8.19_loong64.deb
+  libnss-systemd_255.4-1ubuntu8.19_loong64.deb
+  libpam-systemd_255.4-1ubuntu8.19_loong64.deb
+  udev_255.4-1ubuntu8.19_loong64.deb
+  kmod_31+20240202-2ubuntu7.2_loong64.deb
+  libkmod2_31+20240202-2ubuntu7.2_loong64.deb
+  dbus_1.14.10-4ubuntu4.2_loong64.deb
+  dbus-bin_1.14.10-4ubuntu4.2_loong64.deb
+  dbus-daemon_1.14.10-4ubuntu4.2_loong64.deb
+  dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb
+  dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb
+  dbus-user-session_1.14.10-4ubuntu4.2_loong64.deb
+  libdbus-1-3_1.14.10-4ubuntu4.2_loong64.deb
+  mount_2.39.3-9ubuntu6.7_loong64.deb
+  libfdisk1_2.39.3-9ubuntu6.7_loong64.deb
+  libblkid1_2.39.3-9ubuntu6.7_loong64.deb
+  libmount1_2.39.3-9ubuntu6.7_loong64.deb
+  libsmartcols1_2.39.3-9ubuntu6.7_loong64.deb
+  libuuid1_2.39.3-9ubuntu6.7_loong64.deb
+  libexpat1_2.6.1-2ubuntu0.10_loong64.deb
+  libgcrypt20_1.10.3-2ubuntu0.2_loong64.deb
+  libgpg-error0_1.47-3build2.1_loong64.deb
+  libpam-runtime_1.5.3-5ubuntu5.7_all.deb
+
+excluded: libnss-mymachines (requires systemd-container, not built under stage1)
+excluded: libdbus-1-dev, libkmod-dev, dbus-x11 (not needed for runtime smoke)
+
+== copy base rootfs -> new staging rootfs ==
+copy done
+
+== extraction-only overlay ==
+overlay extracted
+
+removing stray x86-64 baseline ELF: /usr/bin/locale-check
+== configure systemd init/dirs/state ==
+init: /sbin/init -> /usr/lib/systemd/systemd; /init -> /sbin/init
+machine-id: b7a4f2d1c3e59087654321abcdef1234
+smoke unit: /etc/systemd/system/m2-systemd-smoke.service
+unit_present dbus.service
+unit_present dbus.socket
+unit_present systemd-udevd.service
+unit_present systemd-modules-load.service
+unit_present kmod-static-nodes.service
+unit_present systemd-sysusers.service
+unit_present systemd-tmpfiles-setup.service
+unit_present systemd-journald.service
+enable_link_present /usr/lib/systemd/system/multi-user.target.wants/dbus.service
+enable_link_present /usr/lib/systemd/system/sockets.target.wants/dbus.socket
+enable_link_present /usr/lib/systemd/system/sysinit.target.wants/systemd-udevd.service
+enable_link_present /usr/lib/systemd/system/sysinit.target.wants/systemd-modules-load.service
+enable_link_present /usr/lib/systemd/system/sysinit.target.wants/kmod-static-nodes.service
+enable_link_present /usr/lib/systemd/system/sysinit.target.wants/systemd-sysusers.service
+enable_link_present /usr/lib/systemd/system/sysinit.target.wants/systemd-tmpfiles-setup.service
+
+== write overlay package manifest ==
+packages: 37; manifest: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-systemd/etc/m2-systemd-staging-packages.txt
+
+== static dependency + ELF closure audit ==
+overlay_packages=37
+elf_files_checked=739
+missing_elf_libs=0 []
+missing_interpreter=0 []
+package_dependency_gaps:
+  (none)
+manifest=/data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-closure.tsv
+M2_SYSTEMD_ROOTFS_DEPS_CHECK=OK
+
+== build initramfs ==
+-rw-r--r-- 1 root root 55M Dec 27 19:54 /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+0078029d2e8452f4dc5ff6d1eb8585cc730fdd2e7b5f0a8848836ff28122b6f1  /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+initramfs_bytes=57013748
+ROOTFS_SIZE=163M
+M2_SYSTEMD_ROOTFS_BUILD_OK

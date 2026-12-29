@@ -1,0 +1,31 @@
+{
+  "architectures": [
+    "loong64"
+  ],
+  "builds": 7,
+  "debs": 42,
+  "elf_files": 75,
+  "elf_machine": "LoongArch (258)",
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "key_packages": {
+    "comerr-dev": true,
+    "docbook-to-man": true,
+    "libkeyutils-dev": true,
+    "libkrb5-dev": true,
+    "libnsl-dev": true,
+    "libnsl2": true,
+    "libtirpc-dev": true,
+    "libverto-dev": true,
+    "ss-dev": true
+  },
+  "successful_sources": [
+    "docbook-to-man",
+    "e2fsprogs",
+    "keyutils",
+    "krb5",
+    "libnsl",
+    "libtirpc",
+    "libverto"
+  ]
+}

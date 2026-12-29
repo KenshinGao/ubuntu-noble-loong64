@@ -1,0 +1,456 @@
+# T90 native arch-independent clean build (-A, no -d)
+date: 2026-12-28T06:16:16+08:00
+source: debconf
+source_version: 1.5.86ubuntu1
+dsc: data/raw/w3/debconf/debconf_1.5.86ubuntu1.dsc
+dsc_sha256: fc3475b7134c7780b34d21dde63bea3be2a225215a3e9f9c90e27df40189f1bc
+outdir: data/processed/m3-t90-clean/debconf
+build_mode: -A native host (no -a loong64)
+profiles: nocheck nodoc
+T90_pythonpath: data/processed/m3-t90-pythonpath/usr/lib/python3/dist-packages
+T90_helper_debs: data/raw/t90-bins/noble/universe/binary-amd64
+command: dpkg-buildpackage --admindir=<host+T69+T83+T86+T88+T90helpers> -A -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T90helpers=yes
+
+== host/indep tool checks ==
+python3=Python 3.12.3
+perl=Thisisperl5,version38,subversion2(v5.38.2)builtforx86_64-linux-gnu-thread-multi
+python3_path=/usr/bin/python3
+perl_path=/usr/bin/perl
+pythonpath_helper_import=8.0.2 1.1.1
+
+== fresh source extraction ==
+dpkg-source: info: extracting debconf in data/processed/m3-t90-clean/debconf/src
+dpkg-source: info: unpacking debconf_1.5.86ubuntu1.tar.xz
+
+== dpkg-checkbuilddeps (native full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (native -A; profiles nocheck,nodoc) ==
+check_indep_only_rc=0
+
+CC=gcc CXX=g++
+PYTHONPATH=/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-pythonpath/usr/lib/python3/dist-packages
+
+== dpkg-buildpackage (-A; no -d, no -nc) ==
+dpkg-buildpackage: info: source package debconf
+dpkg-buildpackage: info: source version 1.5.86ubuntu1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Benjamin Drung <bdrung@ubuntu.com>
+ dpkg-source --before-build .
+ debian/rules clean
+dh clean --with python3
+   dh_auto_clean
+	make -j2 clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+find . \( -name \*~ -o -name \*.pyc -o -name \*.pyo \) | xargs rm -f
+rm -rf __pycache__
+make -C doc clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/doc'
+cd man && po4a --rm-translations po4a/po4a.cfg
+ (695 entries)
+rm -f man/po4a/po/*~
+rm -f hierarchy.txt
+rm -rf man/gen
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/doc'
+make -C po clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+rm -f ar.mo ast.mo bg.mo bn.mo bs.mo ca.mo cs.mo da.mo de.mo dz.mo el.mo eo.mo es.mo eu.mo fi.mo fr.mo gl.mo he.mo hu.mo id.mo it.mo ja.mo km.mo ko.mo ku.mo mr.mo nb.mo ne.mo nl.mo nn.mo oc.mo pa.mo pl.mo pt_BR.mo pt.mo ro.mo ru.mo ru_UA.mo sk.mo sl.mo sv.mo th.mo tl.mo tr.mo uk.mo vi.mo zh_CN.mo zh_TW.mo debconf.pot.new messages messages.mo
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   dh_clean
+ debian/rules build-indep
+dh build-indep --with python3
+   dh_update_autotools_config -i
+   dh_autoreconf -i
+   dh_auto_configure -i
+   dh_auto_build -i
+	make -j2 "INSTALL=install --strip-program=true"
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+make -C doc
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/doc'
+cd man && po4a po4a/po4a.cfg
+Discard debconf-apt-progress.da.1.pod (32 of 42 strings; only 76.19% translated; need 80%).
+Discard debconf-escape.da.1.pod (7 of 10 strings; only 70% translated; need 80%).
+Discard debconf-communicate.da.1.pod (13 of 17 strings; only 76.47% translated; need 80%).
+Discard debconf-copydb.da.1.pod (12 of 32 strings; only 37.5% translated; need 80%).
+Discard debconf-getlang.da.1.pod (14 of 23 strings; only 60.86% translated; need 80%).
+Discard debconf-loadtemplate.da.1.pod (8 of 12 strings; only 66.66% translated; need 80%).
+Discard debconf-mergetemplate.da.1.pod (7 of 19 strings; only 36.84% translated; need 80%).
+Discard debconf-set-selections.da.1.pod (9 of 25 strings; only 36% translated; need 80%).
+Discard debconf-show.da.1.pod (6 of 17 strings; only 35.29% translated; need 80%).
+Discard dpkg-reconfigure.da.8.pod (16 of 30 strings; only 53.33% translated; need 80%).
+Discard debconf.conf.da.5 (34 of 171 strings; only 19.88% translated; need 80%).
+Discard confmodule.da.3 (5 of 14 strings; only 35.71% translated; need 80%).
+Discard debconf.da.7 (26 of 117 strings; only 22.22% translated; need 80%).
+Discard debconf-devel.da.7 (75 of 239 strings; only 31.38% translated; need 80%).
+Discard debconf.pt_BR.1.pod (10 of 27 strings; only 37.03% translated; need 80%).
+Discard Debconf::Client::ConfModule.pt_BR.3.pod (5 of 18 strings; only 27.77% translated; need 80%).
+Discard debconf-apt-progress.pt_BR.1.pod (5 of 42 strings; only 11.9% translated; need 80%).
+Discard debconf-escape.pt_BR.1.pod (5 of 10 strings; only 50% translated; need 80%).
+Discard debconf-copydb.pt_BR.1.pod (25 of 32 strings; only 78.12% translated; need 80%).
+Discard debconf-get-selections.pt_BR.1.pod (4 of 9 strings; only 44.44% translated; need 80%).
+Discard debconf-mergetemplate.pt_BR.1.pod (11 of 19 strings; only 57.89% translated; need 80%).
+Discard debconf-set-selections.pt_BR.1.pod (8 of 25 strings; only 32% translated; need 80%).
+Discard debconf-show.pt_BR.1.pod (6 of 17 strings; only 35.29% translated; need 80%).
+Discard dpkg-reconfigure.pt_BR.8.pod (17 of 30 strings; only 56.66% translated; need 80%).
+Discard debconf.conf.pt_BR.5 (123 of 171 strings; only 71.92% translated; need 80%).
+Discard debconf.pt_BR.7 (59 of 117 strings; only 50.42% translated; need 80%).
+Discard debconf-devel.pt_BR.7 (15 of 239 strings; only 6.27% translated; need 80%).
+for pod in man/*.pod; do \
+	perl -pi -e '/^=encoding/ and $seen = 1; if (not $seen and /^=head1/) { print "=encoding UTF-8\n\n"; $seen = 1; }' $pod; \
+done
+install -d man/gen
+for num in 1 3 8; do \
+	find man -maxdepth 1 -type f -name "*.$num.pod" -printf '%P\n' | \
+		xargs -i sh -c "cd man ; pod2man -c Debconf -r '' --utf8 --section=$num {} > gen/\`basename {} .pod\`"; \
+done
+pod2man -c Debconf -r '' --utf8 --section=3 ../Debconf/Client/ConfModule.pm \
+	> man/gen/Debconf::Client::ConfModule.3pm
+find .. -maxdepth 1 -perm /100 -type f \( -name debconf -or -name 'debconf-*' \) -printf '%P\n' | \
+	xargs -i sh -c "cd .. ; pod2man -c Debconf -r '' --utf8 --section=1 {} > doc/man/gen/{}.1"
+find .. -maxdepth 1 -perm /100 -type f -name 'dpkg-*' -printf '%P\n' | \
+	xargs -i sh -c "cd .. ; pod2man -c Debconf -r '' --utf8 --section=8 {} > doc/man/gen/{}.8"
+./graph.pl `find .. -name \*.pm` > hierarchy.txt
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/doc'
+make -C po
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+Rebuilding the pot file
+TZ=UTC xgettext ../Debconf/AutoSelect.pm ../Debconf/Base.pm ../Debconf/Client/ConfModule.pm ../Debconf/ConfModule.pm ../Debconf/Config.pm ../Debconf/Db.pm ../Debconf/DbDriver.pm ../Debconf/DbDriver/Backup.pm ../Debconf/DbDriver/Cache.pm ../Debconf/DbDriver/Copy.pm ../Debconf/DbDriver/Debug.pm ../Debconf/DbDriver/DirTree.pm ../Debconf/DbDriver/Directory.pm ../Debconf/DbDriver/File.pm ../Debconf/DbDriver/LDAP.pm ../Debconf/DbDriver/PackageDir.pm ../Debconf/DbDriver/Pipe.pm ../Debconf/DbDriver/Stack.pm ../Debconf/Element.pm ../Debconf/Element/Dialog/Boolean.pm ../Debconf/Element/Dialog/Error.pm ../Debconf/Element/Dialog/Multiselect.pm ../Debconf/Element/Dialog/Note.pm ../Debconf/Element/Dialog/Password.pm ../Debconf/Element/Dialog/Progress.pm ../Debconf/Element/Dialog/Select.pm ../Debconf/Element/Dialog/String.pm ../Debconf/Element/Dialog/Text.pm ../Debconf/Element/Editor/Boolean.pm ../Debconf/Element/Editor/Error.pm ../Debconf/Element/Editor/Multiselect.pm ../Debconf/Element/Editor/Note.pm ../Debconf/Element/Editor/Password.pm ../Debconf/Element/Editor/Progress.pm ../Debconf/Element/Editor/Select.pm ../Debconf/Element/Editor/String.pm ../Debconf/Element/Editor/Text.pm ../Debconf/Element/Gnome.pm ../Debconf/Element/Gnome/Boolean.pm ../Debconf/Element/Gnome/Error.pm ../Debconf/Element/Gnome/Multiselect.pm ../Debconf/Element/Gnome/Note.pm ../Debconf/Element/Gnome/Password.pm ../Debconf/Element/Gnome/Progress.pm ../Debconf/Element/Gnome/Select.pm ../Debconf/Element/Gnome/String.pm ../Debconf/Element/Gnome/Text.pm ../Debconf/Element/Multiselect.pm ../Debconf/Element/Noninteractive.pm ../Debconf/Element/Noninteractive/Boolean.pm ../Debconf/Element/Noninteractive/Error.pm ../Debconf/Element/Noninteractive/Multiselect.pm ../Debconf/Element/Noninteractive/Note.pm ../Debconf/Element/Noninteractive/Password.pm ../Debconf/Element/Noninteractive/Progress.pm ../Debconf/Element/Noninteractive/Select.pm ../Debconf/Element/Noninteractive/String.pm ../Debconf/Element/Noninteractive/Text.pm ../Debconf/Element/Select.pm ../Debconf/Element/Teletype/Boolean.pm ../Debconf/Element/Teletype/Error.pm ../Debconf/Element/Teletype/Multiselect.pm ../Debconf/Element/Teletype/Note.pm ../Debconf/Element/Teletype/Password.pm ../Debconf/Element/Teletype/Progress.pm ../Debconf/Element/Teletype/Select.pm ../Debconf/Element/Teletype/String.pm ../Debconf/Element/Teletype/Text.pm ../Debconf/Element/Web/Boolean.pm ../Debconf/Element/Web/Error.pm ../Debconf/Element/Web/Multiselect.pm ../Debconf/Element/Web/Note.pm ../Debconf/Element/Web/Password.pm ../Debconf/Element/Web/Progress.pm ../Debconf/Element/Web/Select.pm ../Debconf/Element/Web/String.pm ../Debconf/Element/Web/Text.pm ../Debconf/Encoding.pm ../Debconf/Format.pm ../Debconf/Format/822.pm ../Debconf/FrontEnd.pm ../Debconf/FrontEnd/Dialog.pm ../Debconf/FrontEnd/Editor.pm ../Debconf/FrontEnd/Gnome.pm ../Debconf/FrontEnd/Kde.pm ../Debconf/FrontEnd/Noninteractive.pm ../Debconf/FrontEnd/Passthrough.pm ../Debconf/FrontEnd/Readline.pm ../Debconf/FrontEnd/ScreenSize.pm ../Debconf/FrontEnd/Teletype.pm ../Debconf/FrontEnd/Text.pm ../Debconf/FrontEnd/Web.pm ../Debconf/Gettext.pm ../Debconf/Iterator.pm ../Debconf/Log.pm ../Debconf/Path.pm ../Debconf/Priority.pm ../Debconf/Question.pm ../Debconf/Template.pm ../Debconf/Template/Transient.pm ../Debconf/TmpFile.pm ../dpkg-* ../debconf-* ../debconf -o debconf.pot.new -Lperl
+if [ -f debconf.pot ]; then \
+	./remove-potcdate.pl < debconf.pot > debconf.1po && \
+	./remove-potcdate.pl < debconf.pot.new > debconf.2po && \
+	if cmp debconf.1po debconf.2po >/dev/null 2>&1; then \
+		rm -f debconf.1po debconf.2po debconf.pot.new; \
+	else \
+		rm -f debconf.1po debconf.2po && \
+		mv debconf.pot.new debconf.pot; \
+	fi; \
+else \
+	mv debconf.pot.new debconf.pot; \
+fi
+Merging debconf.pot and ar.poMerging debconf.pot and ast.po...................................... done.
+... done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and bg.po68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and bn.po.................. done.
+..................... done.
+69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and bs.po67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+.............Merging debconf.pot and ca.po.... done.
+.................67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+ done.
+Merging debconf.pot and cs.po69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+................Merging debconf.pot and da.po.. done.
+....................69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+. done.
+Merging debconf.pot and de.po69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+..................Merging debconf.pot and dz.po.. done.
+..................77 translated messages.
+.Merging debconf.pot and el.po. done.
+.................... done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and eo.po67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and es.po................. done.
+..............69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+.Merging debconf.pot and eu.po done.
+................69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and fi.po.. done.
+69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and fr.po.................. done.
+.................... done.
+68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and gl.po77 translated messages.
+Merging debconf.pot and he.po.................... done.
+.................66 translated messages, 7 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and hu.po.. done.
+................68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+.Merging debconf.pot and id.po done.
+...............67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and it.po... done.
+................77 translated messages.
+.. done.
+Merging debconf.pot and ja.po67 translated messages, 6 fuzzy translations, 4 untranslated messages..............
+........Merging debconf.pot and km.po. done.
+...............69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+...Merging debconf.pot and ko.po done.
+.................. done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and ku.po67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+.................Merging debconf.pot and mr.po. done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+...................Merging debconf.pot and nb.po. done.
+................66 translated messages, 7 fuzzy translations, 4 untranslated messages.
+..Merging debconf.pot and ne.po done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+..............Merging debconf.pot and nl.po.... done.
+................ done.
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and nn.po77 translated messages.
+Merging debconf.pot and oc.po................... done.
+.................. done.
+58 translated messages, 7 fuzzy translations, 12 untranslated messages.
+Merging debconf.pot and pa.po................77 translated messages.
+.. done.
+Merging debconf.pot and pl.po...............66 translated messages, 6 fuzzy translations, 5 untranslated messages.
+Merging debconf.pot and pt_BR.po... done.
+................73 translated messages, 4 fuzzy translations.
+..Merging debconf.pot and pt.po... done.
+................. done.
+69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and ro.po69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and ru.po.................. done.
+..................... done.
+77 translated messages.
+Merging debconf.pot and ru_UA.po76 translated messages, 1 fuzzy translation.
+Merging debconf.pot and sk.po.................. done.
+76 translated messages, 1 fuzzy translation.
+.............Merging debconf.pot and sl.po..... done.
+..................... done.
+68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and sv.po69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+Merging debconf.pot and th.po..................... done.
+.................69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+.Merging debconf.pot and tl.po done.
+.............69 translated messages, 4 fuzzy translations, 4 untranslated messages.
+..... done.
+Merging debconf.pot and tr.po66 translated messages, 7 fuzzy translations, 4 untranslated messages.
+..................... done.
+Merging debconf.pot and uk.po67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+..................Merging debconf.pot and vi.po. done.
+...................67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+..Merging debconf.pot and zh_CN.po. done.
+...................68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+..Merging debconf.pot and zh_TW.po. done.
+.....................68 translated messages, 5 fuzzy translations, 4 untranslated messages.
+msgfmt -o ar.mo ar.po
+ done.
+msgfmt -o ast.mo ast.po
+msgfmt -o bg.mo bg.po
+67 translated messages, 6 fuzzy translations, 4 untranslated messages.
+msgfmt -o bn.mo bn.po
+msgfmt -o bs.mo bs.po
+msgfmt -o ca.mo ca.po
+msgfmt -o cs.mo cs.po
+msgfmt -o da.mo da.po
+msgfmt -o de.mo de.po
+msgfmt -o dz.mo dz.po
+msgfmt -o el.mo el.po
+msgfmt -o eo.mo eo.po
+msgfmt -o es.mo es.po
+msgfmt -o eu.mo eu.po
+msgfmt -o fi.mo fi.po
+msgfmt -o fr.mo fr.po
+msgfmt -o gl.mo gl.po
+msgfmt -o he.mo he.po
+msgfmt -o hu.mo hu.po
+msgfmt -o id.mo id.po
+msgfmt -o it.mo it.po
+msgfmt -o ja.mo ja.po
+msgfmt -o km.mo km.po
+msgfmt -o ko.mo ko.po
+msgfmt -o ku.mo ku.po
+msgfmt -o mr.mo mr.po
+msgfmt -o nb.mo nb.po
+msgfmt -o ne.mo ne.po
+msgfmt -o nl.mo nl.po
+msgfmt -o nn.mo nn.po
+msgfmt -o oc.mo oc.po
+msgfmt -o pa.mo pa.po
+msgfmt -o pl.mo pl.po
+msgfmt -o pt_BR.mo pt_BR.po
+msgfmt -o pt.mo pt.po
+msgfmt -o ro.mo ro.po
+msgfmt -o ru.mo ru.po
+msgfmt -o ru_UA.mo ru_UA.po
+msgfmt -o sk.mo sk.po
+msgfmt -o sl.mo sl.po
+msgfmt -o sv.mo sv.po
+msgfmt -o th.mo th.po
+msgfmt -o tl.mo tl.po
+msgfmt -o tr.mo tr.po
+msgfmt -o uk.mo uk.po
+msgfmt -o vi.mo vi.po
+msgfmt -o zh_CN.mo zh_CN.po
+msgfmt -o zh_TW.mo zh_TW.po
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+dh: command-omitted: The call to "dh_auto_test -i" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary-indep
+dh binary-indep --with python3
+   dh_testroot -i
+   dh_prep -i
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+/usr/bin/make prefix=`pwd`/debian/debconf-utils install-utils
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf-utils/usr/bin
+find . -maxdepth 1 -perm /100 -type f -name 'debconf-*' | grep -v debconf-set-selections | grep -v debconf-show | grep -v debconf-copydb | grep -v debconf-communicate | grep -v debconf-apt-progress | grep -v debconf-escape | \
+	xargs -i install {} /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf-utils/usr/bin
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+/usr/bin/make prefix=`pwd`/debian/debconf-i18n install-i18n
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+/usr/bin/make -C po install
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+for file in ar.mo ast.mo bg.mo bn.mo bs.mo ca.mo cs.mo da.mo de.mo dz.mo el.mo eo.mo es.mo eu.mo fi.mo fr.mo gl.mo he.mo hu.mo id.mo it.mo ja.mo km.mo ko.mo ku.mo mr.mo nb.mo ne.mo nl.mo nn.mo oc.mo pa.mo pl.mo pt_BR.mo pt.mo ro.mo ru.mo ru_UA.mo sk.mo sl.mo sv.mo th.mo tl.mo tr.mo uk.mo vi.mo zh_CN.mo zh_TW.mo; do \
+	lang=`echo $file | sed 's/\.mo//'`; \
+	install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf-i18n/usr/share/locale/$lang/LC_MESSAGES/; \
+	install -m 0644 $file /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf-i18n/usr/share/locale/$lang/LC_MESSAGES/debconf.mo; \
+done
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/po'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+/usr/bin/make prefix=`pwd`/debian/python3-debconf install-python3
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/python3-debconf/usr/lib/python3/dist-packages
+install -m 0644 debconf.py /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/python3-debconf/usr/lib/python3/dist-packages/
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+/usr/bin/make prefix=`pwd`/debian/debconf install-rest
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/etc \
+	/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/var/cache/debconf \
+	/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf \
+	/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/pixmaps
+install -m 0644 debconf.conf /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/etc/
+install -m 0644 debian-logo.png /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/pixmaps/
+# This one is the ultimate backup copy.
+grep -v '^#' debconf.conf > /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/debconf.conf
+# Make module directories.
+find Debconf -type d |grep -v CVS | \
+	xargs -i install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf//usr/share/perl5/{}
+# Install modules.
+find Debconf -type f -name '*.pm' |grep -v CVS | \
+	xargs -i install -m 0644 {} /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf//usr/share/perl5/{}
+# Special case for back-compatability.
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf//usr/share/perl5/Debian/DebConf/Client
+cp Debconf/Client/ConfModule.stub \
+	/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf//usr/share/perl5/Debian/DebConf/Client/ConfModule.pm
+# Other libs and helper stuff.
+install -m 0644 confmodule.sh confmodule /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/
+install frontend /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/
+install -m 0755 fix_db.pl /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/
+# Install essential programs.
+install -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/sbin /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/bin
+find . -maxdepth 1 -perm /100 -type f -name 'dpkg-*' | \
+	xargs -i install {} /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/sbin
+find . -maxdepth 1 -perm /100 -type f -name debconf -or -name debconf-show -or -name debconf-copydb -or -name debconf-communicate -or -name debconf-set-selections -or -name debconf-apt-progress -or -name debconf-escape | \
+	xargs -i install {} /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/bin
+# Now strip all pod documentation from all .pm files and scripts.
+find /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf//usr/share/perl5/ /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/sbin		\
+     /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/frontend 			\
+     /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/share/debconf/*.pl /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf/usr/bin		\
+     -name '*.pl' -or -name '*.pm' -or -name 'dpkg-*' -or	\
+     -name 'debconf-*' -or -name 'frontend' | 			\
+     grep -v Client/ConfModule | xargs perl -i.bak -ne ' print $_."# This file was preprocessed, do not edit!\n" if m:^#!/usr/bin/perl:; $cutting=1 if /^=/; $cutting="" if /^=cut/; next if /use lib/; next if $cutting || /^(=|\s*#)/; print $_ '
+find /data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src/debian/debconf -name '*.bak' | xargs rm -f
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   dh_install -i
+   debian/rules override_dh_installdocs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+dh_installdocs -Ndebconf-doc --link-doc=debconf
+dh_installdocs -pdebconf-doc
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   debian/rules execute_before_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+# Changelog reduction hack for debconf. Only include top 100 entries.
+perl -ne '$c++ if /^debconf /; last if $c > 100 ; print $_' \
+	< debian/changelog > debian/debconf.changelog
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   dh_installchangelogs -i
+   dh_installexamples -i
+   dh_installman -i
+   debian/rules override_dh_installdebconf
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+# Don't modify postrm, I purge differently than normal packages
+# using me
+dh_installdebconf -n
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   dh_python3 -i
+   dh_lintian -i
+   dh_perl -i
+   dh_link -i
+   dh_strip_nondeterminism -i
+	Normalized debian/debconf-i18n/usr/share/locale/ro/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/fi/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/nb/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/he/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/pt_BR/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ru_UA/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/sv/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/it/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/nl/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/eu/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ca/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/tl/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/uk/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/zh_CN/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ast/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/es/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/bg/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/bn/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/pt/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/nn/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ne/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/da/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/oc/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/fr/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ar/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ku/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/km/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/th/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/cs/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/mr/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/el/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/tr/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ja/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ko/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/ru/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/pa/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/eo/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/zh_TW/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/sl/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/dz/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/pl/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/id/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/vi/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/de/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/bs/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/sk/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/gl/LC_MESSAGES/debconf.mo
+	Normalized debian/debconf-i18n/usr/share/locale/hu/LC_MESSAGES/debconf.mo
+   debian/rules override_dh_compress
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+dh_compress -X demo.templates -X tutorial.templates
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t90-clean/debconf/src'
+   dh_fixperms -i
+   dh_missing -i
+   dh_installdeb -i
+   dh_gencontrol -i
+dpkg-gencontrol: warning: package debconf-utils: substitution variable ${perl:Depends} unused, but is defined
+dpkg-gencontrol: warning: package debconf: substitution variable ${perl:Depends} unused, but is defined
+   dh_md5sums -i
+   dh_builddeb -i
+dpkg-deb: building package 'debconf-utils' in '../debconf-utils_1.5.86ubuntu1_all.deb'.
+dpkg-deb: building package 'debconf' in '../debconf_1.5.86ubuntu1_all.deb'.
+dpkg-deb: building package 'python3-debconf' in '../python3-debconf_1.5.86ubuntu1_all.deb'.
+dpkg-deb: building package 'debconf-i18n' in '../debconf-i18n_1.5.86ubuntu1_all.deb'.
+dpkg-deb: building package 'debconf-doc' in '../debconf-doc_1.5.86ubuntu1_all.deb'.
+ dpkg-genbuildinfo --build=all --admindir=/tmp/t90-indep-admin.BTSAZN -O../debconf_1.5.86ubuntu1_all.buildinfo
+ dpkg-genchanges --build=all -O../debconf_1.5.86ubuntu1_all.changes
+dpkg-genchanges: info: binary-only arch-indep upload (source code and arch-specific packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   7845 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf_1.5.86ubuntu1_all.buildinfo
+-rw-r--r-- 1 root root   2606 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf_1.5.86ubuntu1_all.changes
+-rw-r--r-- 1 root root 108270 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf_1.5.86ubuntu1_all.deb
+-rw-r--r-- 1 root root   5466 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf-doc_1.5.86ubuntu1_all.deb
+-rw-r--r-- 1 root root 105388 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf-i18n_1.5.86ubuntu1_all.deb
+-rw-r--r-- 1 root root   5718 Dec 28 06:16 data/processed/m3-t90-clean/debconf/debconf-utils_1.5.86ubuntu1_all.deb
+-rw-r--r-- 1 root root   4158 Dec 28 06:16 data/processed/m3-t90-clean/debconf/python3-debconf_1.5.86ubuntu1_all.deb
+
+T90_CLEAN_BUILD source=debconf dsc_version=1.5.86ubuntu1 build_mode=A_native check_rc=0 check_indep_only_rc=0 build_rc=0 include_style=native

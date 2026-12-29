@@ -1,0 +1,4 @@
+# TCG control test, no guest execution (-S)
+# cmd: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64 -machine virt -accel tcg -cpu la464 -m 512 -smp 1 -kernel /home/m1-vm/tiny-kernel -display none -nodefaults -monitor none -serial none -S
+qemu-system-loongarch64: terminating on signal 15 from pid 25046 (timeout)
+TIMEOUT_RC=124

@@ -1,0 +1,12 @@
+diff --git a/debian/rules b/debian/rules
+--- a/debian/rules
++++ b/debian/rules
+@@ -36,7 +36,7 @@
+ ifeq ($(DEB_HOST_ARCH_OS),linux)
+ # Non-bootstrap build on Linux: add Linux-specifics
+ common_configure_flags += \
+-		--enable-apparmor \
++		--disable-apparmor \
+ 		--enable-libaudit \
+ 		--enable-selinux \
+ 		--enable-systemd \

@@ -1,0 +1,4 @@
+release_initrd=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.initrd
+initrd_bytes=102880946
+initrd_sha256=44f5f16e459f2a2eafbc9c48dc5eaaace8083b4ff6ca1e72dd229c7556123bf3
+RELEASE_INITRAMFS_ZSTD_BUILT=yes

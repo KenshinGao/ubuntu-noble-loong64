@@ -1,0 +1,222 @@
+flowchart LR
+  binutils["binutils"]
+  gcc_13["gcc-13"]
+  gcc_14["gcc-14"]
+  glibc["glibc"]
+  linux["linux"]
+  dpkg["dpkg"]
+  apt["apt"]
+  debhelper["debhelper"]
+  make_dfsg["make-dfsg"]
+  cmake["cmake"]
+  pkgconf["pkgconf"]
+  debootstrap["debootstrap"]
+  sbuild["sbuild"]
+  autopkgtest["autopkgtest"]
+  reprepro["reprepro"]
+  aptly["aptly"]
+  libseccomp["libseccomp"]
+  grub2["grub2"]
+  shim["shim"]
+  casper["casper"]
+  livecd_rootfs["livecd-rootfs"]
+  bash["bash"]
+  coreutils["coreutils"]
+  systemd["systemd"]
+  util_linux["util-linux"]
+  procps["procps"]
+  iproute2["iproute2"]
+  net_tools["net-tools"]
+  kmod["kmod"]
+  initramfs_tools["initramfs-tools"]
+  openssh["openssh"]
+  openssl["openssl"]
+  ca_certificates["ca-certificates"]
+  curl["curl"]
+  wget["wget"]
+  chrony["chrony"]
+  rsyslog["rsyslog"]
+  sudo["sudo"]
+  python3_defaults["python3-defaults"]
+  python3.12["python3.12"]
+  perl["perl"]
+  nginx["nginx"]
+  postgresql_16["postgresql-16"]
+  mariadb["mariadb"]
+  redis["redis"]
+  openjdk_21["openjdk-21"]
+  docker.io_app["docker.io-app"]
+  containerd_app["containerd-app"]
+  runc_app["runc-app"]
+  qemu["qemu"]
+  apt --> cmake
+  apt --> debhelper
+  apt --> dpkg
+  apt --> pkgconf
+  apt --> systemd
+  aptly --> debhelper
+  autopkgtest --> debhelper
+  autopkgtest --> python3_defaults
+  bash --> debhelper
+  binutils --> dpkg
+  binutils --> pkgconf
+  binutils --> procps
+  binutils --> python3_defaults
+  ca_certificates --> debhelper
+  ca_certificates --> openssl
+  ca_certificates --> python3_defaults
+  casper --> debhelper
+  casper --> pkgconf
+  chrony --> debhelper
+  chrony --> pkgconf
+  cmake --> curl
+  cmake --> debhelper
+  cmake --> procps
+  containerd_app --> debhelper
+  containerd_app --> libseccomp
+  containerd_app --> pkgconf
+  coreutils --> debhelper
+  coreutils --> openssl
+  curl --> ca_certificates
+  curl --> debhelper
+  curl --> dpkg
+  curl --> openssl
+  debhelper --> dpkg
+  debhelper --> perl
+  debootstrap --> debhelper
+  docker.io_app --> ca_certificates
+  docker.io_app --> cmake
+  docker.io_app --> debhelper
+  docker.io_app --> libseccomp
+  docker.io_app --> pkgconf
+  docker.io_app --> procps
+  docker.io_app --> systemd
+  dpkg --> debhelper
+  dpkg --> pkgconf
+  gcc_13 --> binutils
+  gcc_13 --> coreutils
+  gcc_13 --> debhelper
+  gcc_13 --> dpkg
+  gcc_13 --> gcc_14
+  gcc_13 --> glibc
+  gcc_13 --> pkgconf
+  gcc_13 --> procps
+  gcc_13 --> python3_defaults
+  gcc_14 --> binutils
+  gcc_14 --> coreutils
+  gcc_14 --> debhelper
+  gcc_14 --> dpkg
+  gcc_14 --> glibc
+  gcc_14 --> pkgconf
+  gcc_14 --> procps
+  gcc_14 --> python3_defaults
+  glibc --> binutils
+  glibc --> debhelper
+  glibc --> dpkg
+  glibc --> linux
+  glibc --> perl
+  glibc --> python3_defaults
+  grub2 --> debhelper
+  grub2 --> pkgconf
+  grub2 --> python3_defaults
+  initramfs_tools --> debhelper
+  initramfs_tools --> pkgconf
+  initramfs_tools --> systemd
+  iproute2 --> debhelper
+  iproute2 --> linux
+  iproute2 --> pkgconf
+  kmod --> debhelper
+  kmod --> openssl
+  kmod --> pkgconf
+  libseccomp --> debhelper
+  libseccomp --> linux
+  libseccomp --> python3_defaults
+  linux --> debhelper
+  linux --> gcc_13
+  livecd_rootfs --> debhelper
+  make_dfsg --> debhelper
+  make_dfsg --> pkgconf
+  make_dfsg --> procps
+  mariadb --> cmake
+  mariadb --> curl
+  mariadb --> debhelper
+  mariadb --> openssl
+  mariadb --> perl
+  mariadb --> systemd
+  mariadb --> util_linux
+  net_tools --> debhelper
+  nginx --> debhelper
+  nginx --> openssl
+  nginx --> perl
+  openjdk_21 --> debhelper
+  openjdk_21 --> gcc_13
+  openjdk_21 --> pkgconf
+  openjdk_21 --> procps
+  openssh --> debhelper
+  openssh --> openssl
+  openssh --> pkgconf
+  openssh --> systemd
+  openssl --> debhelper
+  openssl --> dpkg
+  perl --> debhelper
+  perl --> dpkg
+  pkgconf --> debhelper
+  postgresql_16 --> debhelper
+  postgresql_16 --> dpkg
+  postgresql_16 --> openssl
+  postgresql_16 --> perl
+  postgresql_16 --> pkgconf
+  postgresql_16 --> python3_defaults
+  postgresql_16 --> systemd
+  postgresql_16 --> util_linux
+  procps --> debhelper
+  procps --> pkgconf
+  procps --> systemd
+  python3_defaults --> debhelper
+  python3_defaults --> dpkg
+  python3_defaults --> python3.12
+  python3.12 --> debhelper
+  python3.12 --> dpkg
+  python3.12 --> glibc
+  python3.12 --> net_tools
+  python3.12 --> openssl
+  python3.12 --> python3_defaults
+  qemu --> curl
+  qemu --> debhelper
+  qemu --> openssl
+  qemu --> python3_defaults
+  qemu --> systemd
+  redis --> debhelper
+  redis --> dpkg
+  redis --> openssl
+  redis --> pkgconf
+  redis --> systemd
+  reprepro --> debhelper
+  rsyslog --> curl
+  rsyslog --> debhelper
+  rsyslog --> openssl
+  rsyslog --> pkgconf
+  rsyslog --> postgresql_16
+  rsyslog --> systemd
+  rsyslog --> util_linux
+  runc_app --> debhelper
+  runc_app --> libseccomp
+  runc_app --> pkgconf
+  sbuild --> debhelper
+  sbuild --> dpkg
+  sbuild --> python3_defaults
+  shim --> debhelper
+  sudo --> debhelper
+  sudo --> pkgconf
+  sudo --> systemd
+  systemd --> debhelper
+  systemd --> kmod
+  systemd --> pkgconf
+  systemd --> python3_defaults
+  systemd --> util_linux
+  util_linux --> debhelper
+  util_linux --> pkgconf
+  wget --> debhelper
+  wget --> openssl
+  wget --> pkgconf
+  wget --> util_linux

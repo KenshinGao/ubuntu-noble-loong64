@@ -1,0 +1,223 @@
+=== T53 UEFI/full deps fetch 2026-12-27T21:13:35+08:00 ===
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/e/elfutils/elfutils_0.190-1.1ubuntu0.2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/e/elfutils/elfutils_0.190.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/elfutils/elfutils_0.190.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/e/elfutils/elfutils_0.190-1.1ubuntu0.2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/elfutils/elfutils_0.190-1.1ubuntu0.2.debian.tar.xz
+source ready: elfutils 0.190-1.1ubuntu0.2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5.orig.tar.bz2.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmnl/libmnl_1.0.5-2build1.debian.tar.xz
+source ready: libmnl 1.0.5-2build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnfnetlink/libnfnetlink_1.0.2-2build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnfnetlink/libnfnetlink_1.0.2.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnfnetlink/libnfnetlink_1.0.2.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnfnetlink/libnfnetlink_1.0.2.orig.tar.bz2.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnfnetlink/libnfnetlink_1.0.2.orig.tar.bz2.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnfnetlink/libnfnetlink_1.0.2-2build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnfnetlink/libnfnetlink_1.0.2-2build1.debian.tar.xz
+source ready: libnfnetlink 1.0.2-2build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnftnl/libnftnl_1.2.6-2build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnftnl/libnftnl_1.2.6.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnftnl/libnftnl_1.2.6.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnftnl/libnftnl_1.2.6.orig.tar.xz.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnftnl/libnftnl_1.2.6.orig.tar.xz.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnftnl/libnftnl_1.2.6-2build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnftnl/libnftnl_1.2.6-2build1.debian.tar.xz
+source ready: libnftnl 1.2.6-2build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnetfilter-conntrack/libnetfilter-conntrack_1.0.9-6build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnetfilter-conntrack/libnetfilter-conntrack_1.0.9.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnetfilter-conntrack/libnetfilter-conntrack_1.0.9.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libn/libnetfilter-conntrack/libnetfilter-conntrack_1.0.9-6build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libnetfilter-conntrack/libnetfilter-conntrack_1.0.9-6build1.debian.tar.xz
+source ready: libnetfilter-conntrack 1.0.9-6build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iptables/iptables_1.8.10-3ubuntu2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iptables/iptables_1.8.10.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/iptables/iptables_1.8.10.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/i/iptables/iptables_1.8.10-3ubuntu2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/iptables/iptables_1.8.10-3ubuntu2.debian.tar.xz
+source ready: iptables 1.8.10-3ubuntu2
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/libm/libmicrohttpd/libmicrohttpd_1.0.0-2.1ubuntu2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/libm/libmicrohttpd/libmicrohttpd_1.0.0.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmicrohttpd/libmicrohttpd_1.0.0.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/libm/libmicrohttpd/libmicrohttpd_1.0.0-2.1ubuntu2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libmicrohttpd/libmicrohttpd_1.0.0-2.1ubuntu2.debian.tar.xz
+source ready: libmicrohttpd 1.0.0-2.1ubuntu2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.43-5ubuntu0.7.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.43.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libpng1.6/libpng1.6_1.6.43.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libp/libpng1.6/libpng1.6_1.6.43-5ubuntu0.7.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libpng1.6/libpng1.6_1.6.43-5ubuntu0.7.debian.tar.xz
+source ready: libpng1.6 1.6.43-5ubuntu0.7
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/q/qrencode/qrencode_4.1.1-1build2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/q/qrencode/qrencode_4.1.1.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/qrencode/qrencode_4.1.1.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/q/qrencode/qrencode_4.1.1-1build2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/qrencode/qrencode_4.1.1-1build2.debian.tar.xz
+source ready: qrencode 4.1.1-1build2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/python-pyelftools/python-pyelftools_0.30-1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/python-pyelftools/python-pyelftools_0.30.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/python-pyelftools/python-pyelftools_0.30.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/python-pyelftools/python-pyelftools_0.30-1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/python-pyelftools/python-pyelftools_0.30-1.debian.tar.xz
+source ready: python-pyelftools 0.30-1
+RC=0
+=== T53 second-wave fetch 2026-12-27T21:29:01+08:00 ===
+curl: (22) The requested URL returned error: 404
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/curl/curl_8.5.0.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/curl/curl_8.5.0.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/curl/curl_8.5.0-2ubuntu10.17.debian.tar.xz
+source ready: curl 8.5.0-2ubuntu10.17
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/cryptsetup/cryptsetup_2.7.0-1ubuntu4.2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/cryptsetup/cryptsetup_2.7.0.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/cryptsetup/cryptsetup_2.7.0.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/c/cryptsetup/cryptsetup_2.7.0-1ubuntu4.2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/cryptsetup/cryptsetup_2.7.0-1ubuntu4.2.debian.tar.xz
+source ready: cryptsetup 2.7.0-1ubuntu4.2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.80.0-6ubuntu3.10.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.80.0.orig-unicode-data.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/glib2.0/glib2.0_2.80.0.orig-unicode-data.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.80.0.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/glib2.0/glib2.0_2.80.0.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/g/glib2.0/glib2.0_2.80.0-6ubuntu3.10.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/glib2.0/glib2.0_2.80.0-6ubuntu3.10.debian.tar.xz
+source ready: glib2.0 2.80.0-6ubuntu3.10
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/polkit_124-2ubuntu1.24.04.4.dsc
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 118, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 113, in main
+    fetch(source, binary, version, args.proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 69, in fetch
+    curl(dsc_url, dsc, proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 48, in curl
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '-fsSL', '--max-time', '600', '-x', 'http://192.0.2.11:7890', '-o', '/data/dsh/ubuntu-loongarch64/data/raw/w3/polkit/polkit_124-2ubuntu1.24.04.4.dsc.tmp', 'https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/polkit_124-2ubuntu1.24.04.4.dsc']' returned non-zero exit status 22.
+RC=1
+=== T53 second-wave fetch part2 2026-12-27T21:29:16+08:00 ===
+curl: (22) The requested URL returned error: 404
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/policykit-1_124-2ubuntu1.24.04.4.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/policykit-1_124.orig-polkit-pkla-compat.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/policykit-1/policykit-1_124.orig-polkit-pkla-compat.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/policykit-1_124.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/policykit-1/policykit-1_124.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/policykit-1/policykit-1_124-2ubuntu1.24.04.4.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/policykit-1/policykit-1_124-2ubuntu1.24.04.4.debian.tar.xz
+source ready: policykit-1 124-2ubuntu1.24.04.4
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tpm2-tss/tpm2-tss_4.0.1-7.1ubuntu5.1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tpm2-tss/tpm2-tss_4.0.1.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/tpm2-tss/tpm2-tss_4.0.1.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/t/tpm2-tss/tpm2-tss_4.0.1-7.1ubuntu5.1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/tpm2-tss/tpm2-tss_4.0.1-7.1ubuntu5.1.debian.tar.xz
+source ready: tpm2-tss 4.0.1-7.1ubuntu5.1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libf/libfido2/libfido2_1.14.0-1build3.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libf/libfido2/libfido2_1.14.0.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libfido2/libfido2_1.14.0.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libf/libfido2/libfido2_1.14.0.orig.tar.gz.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libfido2/libfido2_1.14.0.orig.tar.gz.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libf/libfido2/libfido2_1.14.0-1build3.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libfido2/libfido2_1.14.0-1build3.debian.tar.xz
+source ready: libfido2 1.14.0-1build3
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libc/libcbor/libcbor_0.10.2-1.2ubuntu2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libc/libcbor/libcbor_0.10.2.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libcbor/libcbor_0.10.2.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libc/libcbor/libcbor_0.10.2-1.2ubuntu2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libcbor/libcbor_0.10.2-1.2ubuntu2.debian.tar.xz
+source ready: libcbor 0.10.2-1.2ubuntu2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/argon2/libargon2_0~20190702+dfsg-4build1.dsc
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 118, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 113, in main
+    fetch(source, binary, version, args.proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 69, in fetch
+    curl(dsc_url, dsc, proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 48, in curl
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '-fsSL', '--max-time', '600', '-x', 'http://192.0.2.11:7890', '-o', '/data/dsh/ubuntu-loongarch64/data/raw/w3/libargon2/libargon2_0~20190702+dfsg-4build1.dsc.tmp', 'https://mirrors.aliyun.com/ubuntu/pool/main/a/argon2/libargon2_0~20190702+dfsg-4build1.dsc']' returned non-zero exit status 22.
+RC=1
+=== T53 second-wave fetch part3 2026-12-27T21:29:27+08:00 ===
+curl: (22) The requested URL returned error: 404
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/argon2/argon2_0~20190702+dfsg-4build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/argon2/argon2_0~20190702+dfsg.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/argon2/argon2_0~20190702+dfsg.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/a/argon2/argon2_0~20190702+dfsg-4build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/argon2/argon2_0~20190702+dfsg-4build1.debian.tar.xz
+source ready: argon2 0~20190702+dfsg-4build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/l/lvm2/lvm2_1.02.185-3ubuntu3.2.dsc
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 118, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 113, in main
+    fetch(source, binary, version, args.proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 69, in fetch
+    curl(dsc_url, dsc, proxy)
+  File "/data/dsh/ubuntu-loongarch64/scripts/bootstrap/fetch-w3-sources.py", line 48, in curl
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['curl', '-fsSL', '--max-time', '600', '-x', 'http://192.0.2.11:7890', '-o', '/data/dsh/ubuntu-loongarch64/data/raw/w3/lvm2/lvm2_1.02.185-3ubuntu3.2.dsc.tmp', 'https://mirrors.aliyun.com/ubuntu/pool/main/l/lvm2/lvm2_1.02.185-3ubuntu3.2.dsc']' returned non-zero exit status 22.
+RC=1
+=== T53 second-wave fetch part4 2026-12-27T21:29:42+08:00 ===
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/j/json-c/json-c_0.17-1build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/j/json-c/json-c_0.17.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/json-c/json-c_0.17.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/j/json-c/json-c_0.17-1build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/json-c/json-c_0.17-1build1.debian.tar.xz
+source ready: json-c 0.17-1build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/popt/popt_1.19+dfsg-1ubuntu0.1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/popt/popt_1.19+dfsg.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/popt/popt_1.19+dfsg.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/p/popt/popt_1.19+dfsg-1ubuntu0.1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/popt/popt_1.19+dfsg-1ubuntu0.1.debian.tar.xz
+source ready: popt 1.19+dfsg-1ubuntu0.1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libs/libssh/libssh_0.10.6-2ubuntu0.6.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libs/libssh/libssh_0.10.6.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libssh/libssh_0.10.6.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libs/libssh/libssh_0.10.6.orig.tar.xz.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libssh/libssh_0.10.6.orig.tar.xz.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libs/libssh/libssh_0.10.6-2ubuntu0.6.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libssh/libssh_0.10.6-2ubuntu0.6.debian.tar.xz
+source ready: libssh 0.10.6-2ubuntu0.6
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libt/libtpms/libtpms_0.9.3-0ubuntu4.24.04.1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libt/libtpms/libtpms_0.9.3.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libtpms/libtpms_0.9.3.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libt/libtpms/libtpms_0.9.3-0ubuntu4.24.04.1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libtpms/libtpms_0.9.3-0ubuntu4.24.04.1.debian.tar.xz
+source ready: libtpms 0.9.3-0ubuntu4.24.04.1
+RC=0
+=== T53 fetch lvm2 2026-12-27T21:30:05+08:00 ===
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/l/lvm2/lvm2_2.03.16-3ubuntu3.2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/l/lvm2/lvm2_2.03.16.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/lvm2/lvm2_2.03.16.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/l/lvm2/lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/lvm2/lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+source ready: lvm2 2.03.16-3ubuntu3.2
+RC=0
+=== T53 fetch cmocka 2026-12-27T21:45:51+08:00 ===
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/c/cmocka/cmocka_1.1.7-3.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/c/cmocka/cmocka_1.1.7.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/cmocka/cmocka_1.1.7.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/c/cmocka/cmocka_1.1.7.orig.tar.xz.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/cmocka/cmocka_1.1.7.orig.tar.xz.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/c/cmocka/cmocka_1.1.7-3.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/cmocka/cmocka_1.1.7-3.debian.tar.xz
+source ready: cmocka 1.1.7-3
+RC=0
+=== T53 fetch libaio 2026-12-27T21:49:04+08:00 ===
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libaio/libaio_0.3.113-6build1.1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libaio/libaio_0.3.113.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libaio/libaio_0.3.113.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libaio/libaio_0.3.113-6build1.1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libaio/libaio_0.3.113-6build1.1.debian.tar.xz
+source ready: libaio 0.3.113-6build1.1
+RC=0

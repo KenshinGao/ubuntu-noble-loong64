@@ -1,0 +1,46 @@
+data/raw/*
+!data/raw/.gitkeep
+__pycache__/
+*.pyc
+
+data/processed/*
+
+reports/work/toolchain-w2-*.log
+!reports/work/toolchain-w2-*-artifacts.log
+
+# local credentials (never commit)
+.secrets/
+reports/work/known_hosts-loongson
+reports/work/*.ssh.stderr
+
+# Large build logs and temporary extraction dirs (evidence/artifacts logs kept)
+reports/work/w3-extra-systemd-clean.log
+reports/work/w3-extra-systemd.log
+reports/work/w3-extra-systemd-attempt4-configure-ok-build-fail.log
+reports/work/w3-extra-systemd-attempt5-dh_install-fail.log
+reports/work/w3-extra-util-linux.log
+reports/work/w3-extra-util-linux-retry*.log
+reports/work/w3-extra-util-linux-full*.log
+reports/work/w3-extra-openssl.log
+reports/work/w3-dpkg-tmp/
+
+# Per-package W3/M2 build logs are large/local-only; reports/audit summaries are tracked
+reports/work/w3-extra-*.log
+reports/work/m2-*-build*.log
+reports/work/m4-grub-build.log
+reports/work/m2-chrony-helper-iproute2.log
+reports/work/m2-chrony-helper-iproute2-retry.log
+reports/work/m4-grub-edk2-build.log
+reports/work/m4-grub-grub-install-qemu.log
+reports/work/m4-grub-target-build.log
+reports/work/m2-closure-perl.log
+reports/work/m2-closure-shadow.log
+reports/work/m2-closure-libaudit-common.log
+reports/work/m2-pam-runtime.log
+reports/work/m2-pam-runtime-retry.log
+reports/work/m4c-release-host-bundle.tar.gz
+reports/work/m4c-release-host-bundle*.tar.gz
+reports/work/m4c-release-attempt*/m4c-release-host-bundle.tar.gz
+
+# Large release assets are staged locally for GitHub Releases, not committed
+/release-assets/

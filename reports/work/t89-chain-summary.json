@@ -1,0 +1,49 @@
+{
+  "blocked_sources_after": 28,
+  "blocked_sources_before": 33,
+  "downstream": [
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: libtirpc-dev",
+      "full_rc": 1,
+      "source": "libnsl"
+    },
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: libkrb5-dev",
+      "full_rc": 1,
+      "source": "libtirpc"
+    },
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev python3-docutils",
+      "full_rc": 1,
+      "source": "bluez"
+    },
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: comerr-dev docbook-to-man libkeyutils-dev libldap2-dev libsasl2-dev libverto-dev (>= 0.2.4) ss-dev",
+      "full_rc": 1,
+      "source": "krb5"
+    },
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: libdebuginfod-dev texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended libnss3-dev libnspr4-dev libnss3-tools xmlto python3-lxml latex2html libavahi-client-dev g++-12",
+      "full_rc": 1,
+      "source": "systemtap"
+    },
+    {
+      "arch_rc": 1,
+      "arch_result": "dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev libnsl-dev systemtap-sdt-dev",
+      "full_rc": 1,
+      "source": "python3.12"
+    }
+  ],
+  "unblocked_sources": [
+    "apt",
+    "cryptsetup",
+    "dpkg",
+    "libcap-ng",
+    "ncurses"
+  ]
+}

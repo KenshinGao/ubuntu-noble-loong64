@@ -1,0 +1,261 @@
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=ii ai=1m.iemdaat
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x3c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000004630000-0x0000000008630000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x04098000-0x0409bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000efffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/init panic=-1 m4.live.media=auto 
+[    0.000000] Dentry cache hash table entries: 262144 (order: 7, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1962592K/2097152K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 134560K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000074] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000160] Constant clock source device register
+[    0.008232] Console: colour dummy device 80x25
+[    0.010451] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.010831] pid_max: default: 32768 minimum: 301
+[    0.011933] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.012170] Yama: becoming mindful.
+[    0.013706] VFS: Disk quotas dquot_6.6.0
+[    0.013875] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.014188] Mount-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.014223] Mountpoint-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.035644] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.035735] Invalid BIOS PPTT
+[    0.045270] rcu: Hierarchical SRCU implementation.
+[    0.045325] rcu: 	Max phase no-delay instances is 1000.
+[    0.047493] smp: Bringing up secondary CPUs ...
+[    0.048246] smp: Brought up 1 node, 1 CPU
+[    0.060670] devtmpfs: initialized
+[    0.073988] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.074117] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.076310] pinctrl core: initialized pinctrl subsystem
+[    0.082059] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.085164] audit: initializing netlink subsys (disabled)
+[    0.088613] audit: type=2000 audit(0.084:1): state=initialized audit_enabled=0 res=1
+[    0.090307] thermal_sys: Registered thermal governor 'step_wise'
+[    0.091541] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.114578] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.114627] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.282497] raid6: lasx     gen()  4196 MB/s
+[    0.351183] raid6: lsx      gen()  3166 MB/s
+[    0.419906] raid6: int64x8  gen()   938 MB/s
+[    0.488569] raid6: int64x4  gen()  2295 MB/s
+[    0.557325] raid6: int64x2  gen()  2422 MB/s
+[    0.626020] raid6: int64x1  gen()  1945 MB/s
+[    0.626140] raid6: using algorithm lasx gen() 4196 MB/s
+[    0.695011] raid6: .... xor() 2399 MB/s, rmw enabled
+[    0.695108] raid6: using lasx recovery algorithm
+[    0.696652] ACPI: Interpreter disabled.
+[    0.696844] iommu: Default domain type: Translated
+[    0.696872] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.697998] SCSI subsystem initialized
+[    0.701022] usbcore: registered new interface driver usbfs
+[    0.701294] usbcore: registered new interface driver hub
+[    0.701427] usbcore: registered new device driver usb
+[    0.702006] pps_core: LinuxPPS API ver. 1 registered
+[    0.702022] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.702073] PTP clock support registered
+[    0.703720] Advanced Linux Sound Architecture Driver Initialized.
+[    0.716458] vgaarb: loaded
+[    0.717797] clocksource: Switched to clocksource Constant
+[    0.723552] netfs: FS-Cache loaded
+[    0.724234] pnp: PnP ACPI: disabled
+[    0.739592] NET: Registered PF_INET protocol family
+[    0.740936] IP idents hash table entries: 32768 (order: 4, 262144 bytes, linear)
+[    0.746979] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.747080] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.747135] TCP established hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.747332] TCP bind hash table entries: 16384 (order: 5, 524288 bytes, linear)
+[    0.747908] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.750096] MPTCP token hash table entries: 2048 (order: 2, 49152 bytes, linear)
+[    0.750451] UDP hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.750700] UDP-Lite hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.751984] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.754692] RPC: Registered named UNIX socket transport module.
+[    0.754754] RPC: Registered udp transport module.
+[    0.754763] RPC: Registered tcp transport module.
+[    0.754770] RPC: Registered tcp-with-tls transport module.
+[    0.754777] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.754837] NET: Registered PF_XDP protocol family
+[    0.755024] PCI: CLS 0 bytes, default 64
+[    0.760217] Initialise system trusted keyrings
+[    0.762781] Trying to unpack rootfs image as initramfs...
+[    0.766704] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    0.766904] zbud: loaded
+[    0.769319] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.775101] NFS: Registering the id_resolver key type
+[    0.775490] Key type id_resolver registered
+[    0.775527] Key type id_legacy registered
+[    0.775780] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.775991] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.782593] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.784413] 9p: Installing v9fs 9p2000 file system support
+[    0.790129] xor: measuring software checksum speed
+[    0.791342]    8regs           :  2933 MB/sec
+[    0.792603]    8regs_prefetch  :  2683 MB/sec
+[    0.797722]    32regs          :  2748 MB/sec
+[    0.798992]    32regs_prefetch :  2714 MB/sec
+[    0.799992]    lsx             :  3388 MB/sec
+[    0.801223]    lasx            :  2721 MB/sec
+[    0.801259] xor: using function: lsx (3388 MB/sec)
+[    0.801320] Key type asymmetric registered
+[    0.801359] Asymmetric key parser 'x509' registered
+[    0.803012] Freeing initrd memory: 288K
+[    0.822066] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.822811] io scheduler mq-deadline registered
+[    0.822878] io scheduler kyber registered
+[    0.823014] io scheduler bfq registered
+[    0.834874] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    0.835370] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    0.836073] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    0.836421] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    0.837244] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    0.838835] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    0.839020] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    0.839094] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    0.839127] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    0.840365] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.844223] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.844460] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    0.844496] pci 0000:00:01.0: BAR 0 [io  size 0x0080]
+[    0.844568] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    0.844611] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    0.846550] pci 0000:00:01.0: BAR 4 [mem 0x40000000-0x40003fff 64bit pref]: assigned
+[    0.846824] pci 0000:00:01.0: BAR 1 [mem 0x40004000-0x40004fff]: assigned
+[    0.846859] pci 0000:00:01.0: BAR 0 [io  0x4000-0x407f]: assigned
+[    0.851712] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    0.852267] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    0.862280] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    0.879115] printk: legacy console [ttyS0] disabled
+[    0.882949] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    0.884405] printk: legacy console [ttyS0] enabled
+[    0.944710] brd: module loaded
+[    0.958816] loop: module loaded
+[    0.959926] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.967108] virtio_blk virtio0: [vda] 195680 512-byte logical blocks (100 MB/95.5 MiB)
+[    0.977391] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    0.978227] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    0.978620] megasas: 07.727.03.00-rc1
+[    0.979015] mpt3sas version 43.100.00.00 loaded
+[    0.988209] e1000: Intel(R) PRO/1000 Network Driver
+[    0.988438] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.988718] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.988865] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.989094] igb: Intel(R) Gigabit Ethernet Network Driver
+[    0.989251] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.989478] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    0.989790] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    0.992983] i8042: PNP: No PS/2 controller found.
+[    0.993209] i8042: Probing ports directly.
+[    0.994499] i8042: No controller found
+[    0.997910] mousedev: PS/2 mouse device common for all mice
+[    1.003286] loongson-rtc 100d0100.rtc: registered as rtc0
+[    1.003634] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    1.004056] i2c_dev: i2c /dev entries driver
+[    1.005505] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    1.006406] hid: raw HID events driver (C) Jiri Kosina
+[    1.006964] usbcore: registered new interface driver usbhid
+[    1.007144] usbhid: USB HID core driver
+[    1.010173] Initializing XFRM netlink socket
+[    1.010825] NET: Registered PF_INET6 protocol family
+[    1.018754] Segment Routing with IPv6
+[    1.019116] In-situ OAM (IOAM) with IPv6
+[    1.020063] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.022661] NET: Registered PF_PACKET protocol family
+[    1.022989] NET: Registered PF_KEY protocol family
+[    1.024784] NET: Registered PF_RDS protocol family
+[    1.025450] 9pnet: Installing 9P2000 support
+[    1.026186] Key type dns_resolver registered
+[    1.045179] registered taskstats version 1
+[    1.046888] Loading compiled-in X.509 certificates
+[    1.206251] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    1.220868] Btrfs loaded, zoned=yes, fsverity=no
+[    1.450902] clk: Disabling unused clocks
+[    1.451262] ALSA device list:
+[    1.451384]   No soundcards found.
+[    1.482755] Freeing unused kernel image (initmem) memory: 576K
+[    1.483137] This architecture does not have kernel memory protection.
+[    1.483447] Run /init as init process
+M4_LIVE_INIT_START
+M4_LIVE_KERNEL=6.8.12 #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 loongarch64
+M4_LIVE_CMDLINE=console=ttyS0 rdinit=/init panic=-1 m4.live.media=auto 
+[    1.567896] virtio_scsi: disagrees about version of symbol module_layout
+m4-live-init: init_module /modules/virtio_scsi.ko: Exec format error
+M4_LIVE_MEDIA_ARG=auto
+[    1.579227] Can't find a SQUASHFS superblock on vda
+[    1.596694] loop0: detected capacity change from 0 to 135328
+m4-live-init: loop /dev/loop0 -> /media/live/rootfs.squashfs (squashfs)
+m4-live-init: ISO9660 /dev/vda, squashfs /media/live/rootfs.squashfs
+M4_LIVE_MEDIA=/dev/vda
+M4_LIVE_SQUASHFS=/media/live/rootfs.squashfs
+[    1.632028] overlayfs: "xino" feature enabled using 2 upper inode bits.
+M4_LIVE_OVERLAY=yes
+M4_LIVE_ROOT_READY
+M4_LIVE_INIT_OK
+M4_LIVE_BOOT_OK
+M4_LIVE_HOSTNAME=m4-live
+M4_LIVE_UNAME=Linux (none) 6.8.12 #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 loongarch64 loongarch64 loongarch64 GNU/Linux
+M4_LIVE_CMDLINE=console=ttyS0 rdinit=/init panic=-1 m4.live.media=auto 
+M4_LIVE_MEDIA=/dev/vda
+M4_LIVE_SQUASHFS=/media/live/rootfs.squashfs
+M4_LIVE_OSREL=PRETTY_NAME="Ubuntu 24.04 LTS"
+M4_LIVE_OSREL=NAME="Ubuntu"
+M4_LIVE_OSREL=VERSION_ID="24.04"
+M4_LIVE_OSREL=VERSION="24.04 LTS (Noble Numbat)"
+M4_LIVE_OSREL=VERSION_CODENAME=noble
+M4_LIVE_OSREL=ID=ubuntu
+M4_LIVE_OSREL=ID_LIKE=debian
+M4_LIVE_OSREL=HOME_URL="https://www.ubuntu.com/"
+M4_LIVE_OSREL=SUPPORT_URL="https://help.ubuntu.com/"
+M4_LIVE_OSREL=BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+M4_LIVE_OSREL=PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+M4_LIVE_OSREL=UBUNTU_CODENAME=noble
+M4_LIVE_OSREL=LOGO=ubuntu-logo
+M4_LIVE_RWROOT=yes
+M4_LIVE_INSTALLER_PRESENT=yes
+M4_LIVE_SHELL_READY
+/bin/sh: 0: can't access tty; job control turned off
+# qemu-system-loongarch64: terminating on signal 15 from pid 2666496 (bash)

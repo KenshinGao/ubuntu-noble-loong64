@@ -1,0 +1,10 @@
+[Unit]
+Description=Ubuntu Server release verification
+After=chrony.service multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/ubuntu-verify/verify-service.sh
+TimeoutStartSec=0
+StandardOutput=append:/dev/console
+StandardError=append:/dev/console

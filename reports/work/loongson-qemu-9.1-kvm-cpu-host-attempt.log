@@ -1,0 +1,4 @@
+qemu-system-loongarch64: unable to find CPU model 'host'
+KVM_EXIT=1
+qemu-system-loongarch64: unable to find CPU model 'host'
+TIMEOUT_RC=1

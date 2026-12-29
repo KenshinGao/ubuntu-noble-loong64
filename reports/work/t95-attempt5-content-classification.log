@@ -1,0 +1,6 @@
+# T95 attempt5 content scan classification (T93 methodology)
+rootfs_raw=181 upstream_udev_hwdb=177 upstream_dpkg_DEP17_M4=3 installer_error_message_full_systemd=1 project_labels=0
+initrd_raw=181 upstream_udev_hwdb=177 upstream_dpkg_DEP17_M4=3 installer_error_message_full_systemd=1 project_labels=0
+target_raw=180 upstream_udev_hwdb=177 upstream_dpkg_DEP17_M4=3 installer_error_message_full_systemd=0 project_labels=0
+classification=all raw hits are upstream udev hwdb strings, dpkg DEP17 M4 comments, or the installer error phrase "full systemd rootfs"; no M1-M4/Txx/m2-systemd/m4-live/m4-grub project labels remain
+verify_paths_and_content=0; internal_paths=0 for rootfs/initrd/ISO/target

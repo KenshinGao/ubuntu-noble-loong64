@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -41,6 +41,7 @@
+ 
+ CONFFLAGS = \
+ 	-Dstatic-libsystemd=true \
++	-Db_pie=true \
+ 	-Dmode=release \
+ 	-Duser-path=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+ 	-Dversion-tag="$(VERSION_TAG)" \

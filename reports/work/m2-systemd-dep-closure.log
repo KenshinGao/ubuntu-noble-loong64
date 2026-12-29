@@ -1,0 +1,52 @@
+=== M2 T46 kmod/dbus/systemd dependency closure audit ===
+built .deb pool used as provider set: 260
+new packages audited: 31
+
+resolved dependency alternatives: 109
+
+== unresolved dependency names (not found as Package or Provides in built .deb pool) ==
+libc6: required by dbus, dbus-bin, dbus-daemon, dbus-x11, kmod, libdbus-1-3, libkmod2, libnss-myhostname, libnss-mymachines, libnss-resolve, libnss-systemd, libpam-systemd, libsystemd-shared, libsystemd0, libudev1, systemd, systemd-oomd, systemd-resolved, systemd-standalone-sysusers, systemd-standalone-tmpfiles, systemd-timesyncd, udev
+pkgconf: required by libdbus-1-dev
+systemd-container: required by libnss-mymachines
+xml-core: required by libdbus-1-dev
+
+== note ==
+libc6/libgcc-s1/base-files/adduser/pam runtime etc are base or cross-runtime inputs
+provided outside the W3/M2 built .deb pool; dev-only dependencies (pkgconf, xml-core)
+are build/sysroot metadata, not intended for the minimal target rootfs.
+
+== new packages by directory ==
+data/processed/w3-build/kmod:
+  kmod 31+20240202-2ubuntu7.2 loong64
+  libkmod-dev 31+20240202-2ubuntu7.2 loong64
+  libkmod2 31+20240202-2ubuntu7.2 loong64
+data/processed/w3-build/dbus:
+  dbus-bin 1.14.10-4ubuntu4.2 loong64
+  dbus-daemon 1.14.10-4ubuntu4.2 loong64
+  dbus-session-bus-common 1.14.10-4ubuntu4.2 all
+  dbus-system-bus-common 1.14.10-4ubuntu4.2 all
+  dbus-user-session 1.14.10-4ubuntu4.2 loong64
+  dbus-x11 1.14.10-4ubuntu4.2 loong64
+  dbus 1.14.10-4ubuntu4.2 loong64
+  libdbus-1-3 1.14.10-4ubuntu4.2 loong64
+  libdbus-1-dev 1.14.10-4ubuntu4.2 loong64
+data/processed/w3-build/systemd:
+  libnss-myhostname 255.4-1ubuntu8.19 loong64
+  libnss-mymachines 255.4-1ubuntu8.19 loong64
+  libnss-resolve 255.4-1ubuntu8.19 loong64
+  libnss-systemd 255.4-1ubuntu8.19 loong64
+  libpam-systemd 255.4-1ubuntu8.19 loong64
+  libsystemd-dev 255.4-1ubuntu8.19 loong64
+  libsystemd-shared 255.4-1ubuntu8.19 loong64
+  libsystemd0 255.4-1ubuntu8.19 loong64
+  libudev-dev 255.4-1ubuntu8.19 loong64
+  libudev1 255.4-1ubuntu8.19 loong64
+  systemd-dev 255.4-1ubuntu8.19 all
+  systemd-oomd 255.4-1ubuntu8.19 loong64
+  systemd-resolved 255.4-1ubuntu8.19 loong64
+  systemd-standalone-sysusers 255.4-1ubuntu8.19 loong64
+  systemd-standalone-tmpfiles 255.4-1ubuntu8.19 loong64
+  systemd-sysv 255.4-1ubuntu8.19 loong64
+  systemd-timesyncd 255.4-1ubuntu8.19 loong64
+  systemd 255.4-1ubuntu8.19 loong64
+  udev 255.4-1ubuntu8.19 loong64

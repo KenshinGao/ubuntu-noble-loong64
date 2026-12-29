@@ -1,0 +1,26 @@
+Description: only pass -e for tc modules that were actually built
+ The second dh_shlibdeps call excludes the optional tc modules (m_xt,
+ q_atm, m_ipt) from the ipmods Recommends calculation.  Those modules
+ are only built when the corresponding target dev packages exist; in
+ this bootstrap cross build libxtables-dev/libatm1-dev are not in the
+ sysroot, so dpkg-shlibdeps aborts on the missing -e paths.  Pass -e
+ only for files that exist.
+Forwarded: not-needed
+Author: Noble Loong64 project (m2-chrony-runtime)
+
+--- a/debian/rules
++++ b/debian/rules
+@@ -33,7 +33,12 @@
+ 
+ override_dh_shlibdeps:
+ 	dh_shlibdeps -a -Xq_atm.so -Xm_xt.so -Xm_ipt.so
+-	dh_shlibdeps -a -- -pipmods -dRecommends -e debian/iproute2/usr/lib/$(DEB_HOST_MULTIARCH)/tc/m_xt.so -e debian/iproute2/usr/lib/$(DEB_HOST_MULTIARCH)/tc/q_atm.so -xlibc6
++	@set -e; args=; \
++	for m in m_xt.so q_atm.so m_ipt.so; do \
++		f=debian/iproute2/usr/lib/$(DEB_HOST_MULTIARCH)/tc/$$m; \
++		if [ -e "$$f" ]; then args="$$args -e $$f"; fi; \
++	done; \
++	dh_shlibdeps -a -- -pipmods -dRecommends $$args -xlibc6
+ 
+ override_dh_auto_test:
+ 	# upstream test suite needs root and leaves machine unclean, skip it

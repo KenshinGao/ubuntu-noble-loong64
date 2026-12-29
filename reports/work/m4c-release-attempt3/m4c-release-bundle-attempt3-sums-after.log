@@ -1,0 +1,13 @@
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.initrd: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/test/ubuntu-autoinstall-flag.img: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub.cfg: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub-installed.preview.cfg: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/status: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/apt/sources.list.d/ubuntu.sources: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/InRelease: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/main/binary-loong64/Packages.gz: OK

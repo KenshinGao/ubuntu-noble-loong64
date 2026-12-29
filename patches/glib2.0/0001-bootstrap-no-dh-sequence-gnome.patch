@@ -1,0 +1,10 @@
+--- a/debian/control
++++ b/debian/control
+@@ -6,7 +6,6 @@
+ Uploaders: Jeremy Bícha <jbicha@ubuntu.com>, Marco Trevisan (Treviño) <marco@ubuntu.com>, Simon McVittie <smcv@debian.org>
+ Build-Depends: dbus-daemon <!nocheck> <!noinsttest>,
+                debhelper-compat (= 13),
+-               dh-sequence-gnome,
+                dh-sequence-python3,
+                docbook-xml,
+                docbook-xsl,

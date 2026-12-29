@@ -1,0 +1,16 @@
+#!/bin/sh
+# M1 cross-build workaround: target cross libc lives in /usr/loongarch64-linux-gnu/lib,
+# which is not in dpkg-shlibdeps' default multiarch search path. Also include the
+# optional TARGET_SYSROOT library dir (built target libs such as gmp/mpfr/mpc/isl/zlib).
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -n "${TARGET_SYSROOT:-}" ]; then
+  libdir_extra=""
+  if [ -d "$TARGET_SYSROOT/lib/loongarch64-linux-gnu" ]; then
+    libdir_extra="-l$TARGET_SYSROOT/lib/loongarch64-linux-gnu"
+  fi
+  exec /usr/bin/dh_shlibdeps \
+    -l"$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu" \
+    $libdir_extra \
+    -l/usr/loongarch64-linux-gnu/lib "$@"
+fi
+exec /usr/bin/dh_shlibdeps -l/usr/loongarch64-linux-gnu/lib "$@"

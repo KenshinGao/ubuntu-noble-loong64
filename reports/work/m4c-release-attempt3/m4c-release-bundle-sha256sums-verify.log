@@ -1,0 +1,9 @@
+../ubuntu-24.04-live-server-loong64.iso: OK
+../ubuntu-24.04-live-server-loong64.esp.img: OK
+../ubuntu-24.04-live-server-loong64.initrd: OK
+../ubuntu-24.04-live-server-loong64-target-esp.img: OK
+ubuntu-24.04-live-server-loong64-source-repo.tar.zst: OK
+SIGNING-NOTICE.txt: OK
+release-keyring.gpg: OK
+release-keyring.asc: OK
+release-keyring.fingerprint: OK

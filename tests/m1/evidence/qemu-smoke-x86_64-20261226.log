@@ -1,0 +1,27 @@
+qemu-smoke.sh version 2026-12-26.1
+UTC: 20261226T134250Z
+repo: /data/dsh/ubuntu-loongarch64
+log dir: /tmp/qa-final-qemu
+host: Linux homeserver 6.8.0-124-generic #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+host arch: x86_64
+NOTE: QEMU user-mode only; NOT a real-hardware compatibility result.
+PASS  Q1-qemu-present  path=/data/dsh/ubuntu-loongarch64/data/processed/tools/qemu/usr/bin/qemu-loongarch64-static static=yes
+PASS  Q2-qemu-version  qemu-loongarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1)
+PASS  Q3-qemu-help-L  --help lists -L / QEMU_LD_PREFIX
+PASS  Q4-static-hello-fixture  bundled libc-free static fixture ran
+PASS  Q5-exit-code  fixture exited 42 (qemu propagated status)
+cross gcc: /usr/bin/loongarch64-linux-gnu-gcc-13
+PASS  Q6-libc-static-hello  static libc hello: argv/env/output ok
+PASS  Q7-libc-dynamic-hello  -L /usr/loongarch64-linux-gnu; argv/env/output ok
+SKIP  Q8-rootfs-present  no --rootfs given
+SKIP  Q9-rootfs-elf-arch  no --rootfs given
+SKIP  Q10-rootfs-dpkg-status-arch  no --rootfs given
+SKIP  Q11-rootfs-dpkg-exec  no --rootfs given
+SKIP  Q12-chroot-basic-commands  not requested (--chroot); requires root + binfmt_misc
+SKIP  Q13-chroot-dpkg-arch  not requested (--chroot); requires root + binfmt_misc
+SKIP  Q14-chroot-deb-install-remove  not requested (--chroot); requires root + binfmt_misc + --test-deb
+
+SUMMARY pass=7 fail=0 skip=7 total=14
+results: /tmp/qa-final-qemu/results.tsv
+artifacts: /tmp/qa-final-qemu
+NOTE: QEMU user-mode smoke test only. Real-machine compatibility is NOT verified.

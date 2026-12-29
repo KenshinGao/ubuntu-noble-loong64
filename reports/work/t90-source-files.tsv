@@ -1,0 +1,7 @@
+source	version	pocket	component	url	file	sha256	size	verified	source_index
+natsort	8.0.2-2	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/n/natsort/natsort_8.0.2-2.debian.tar.xz	natsort_8.0.2-2.debian.tar.xz	1052ecff8e71ea8b7748920d73d9a29b9a53785e8bf21b09376e4eb576299628	4676	yes	noble/universe/Sources.gz
+natsort	8.0.2-2	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/n/natsort/natsort_8.0.2-2.dsc	natsort_8.0.2-2.dsc	c367ea9a816ecf534e470ce66941033a8b03853121c4a353fe1d664337c53a23	2318	yes	noble/universe/Sources.gz
+natsort	8.0.2-2	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/n/natsort/natsort_8.0.2.orig.tar.xz	natsort_8.0.2.orig.tar.xz	4634dc832308af2d91253b484502b0a30947a932ae2c9e03a2478a18396f6b04	119640	yes	noble/universe/Sources.gz
+polib	1.1.1-1	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/p/polib/polib_1.1.1-1.debian.tar.xz	polib_1.1.1-1.debian.tar.xz	030c365488e3d55c85844660aaf9caf62e5b058d8b6e2d11853a3db8275b966d	4592	yes	noble/universe/Sources.gz
+polib	1.1.1-1	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/p/polib/polib_1.1.1-1.dsc	polib_1.1.1-1.dsc	b5ff941e16dc8595a21931c5d44329a6d0e4d8e29dffabe39efbf3b49ad4d91a	2049	yes	noble/universe/Sources.gz
+polib	1.1.1-1	noble	universe	https://archive.ubuntu.com/ubuntu/pool/universe/p/polib/polib_1.1.1.orig.tar.gz	polib_1.1.1.orig.tar.gz	e02c355ae5e054912e3b0d16febc56510eff7e49d60bf22aecb463bd2f2a2dfa	154644	yes	noble/universe/Sources.gz

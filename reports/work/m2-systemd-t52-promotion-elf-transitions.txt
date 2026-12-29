@@ -1,0 +1,165 @@
+# T54 old (T46) vs new (T52 PIE) ELF statistics
+old_total_elf=112 new_total_elf=112
+old_total_textrel=49 new_total_textrel=0
+old_types={'EXEC': 102, 'DYN': 10}
+new_types={'DYN': 112}
+old_exec_to_new_dyn_changed_files=102
+only_old=[]
+only_new=[]
+
+# Changed ELF headers (old_type,old_textrel)->(new_type,new_textrel) path
+EXEC,1 -> DYN,0  usr/bin/busctl
+EXEC,1 -> DYN,0  usr/bin/hostnamectl
+EXEC,1 -> DYN,0  usr/bin/journalctl
+EXEC,0 -> DYN,0  usr/bin/kernel-install
+EXEC,1 -> DYN,0  usr/bin/localectl
+EXEC,1 -> DYN,0  usr/bin/loginctl
+EXEC,1 -> DYN,0  usr/bin/networkctl
+EXEC,1 -> DYN,0  usr/bin/oomctl
+EXEC,1 -> DYN,0  usr/bin/resolvectl
+EXEC,1 -> DYN,0  usr/bin/systemctl
+EXEC,0 -> DYN,0  usr/bin/systemd-ac-power
+EXEC,1 -> DYN,0  usr/bin/systemd-analyze
+EXEC,0 -> DYN,0  usr/bin/systemd-ask-password
+EXEC,0 -> DYN,0  usr/bin/systemd-cat
+EXEC,0 -> DYN,0  usr/bin/systemd-cgls
+EXEC,1 -> DYN,0  usr/bin/systemd-cgtop
+EXEC,0 -> DYN,0  usr/bin/systemd-creds
+EXEC,0 -> DYN,0  usr/bin/systemd-delta
+EXEC,0 -> DYN,0  usr/bin/systemd-detect-virt
+EXEC,0 -> DYN,0  usr/bin/systemd-escape
+EXEC,1 -> DYN,0  usr/bin/systemd-firstboot
+EXEC,1 -> DYN,0  usr/bin/systemd-hwdb
+EXEC,0 -> DYN,0  usr/bin/systemd-id128
+EXEC,1 -> DYN,0  usr/bin/systemd-inhibit
+EXEC,0 -> DYN,0  usr/bin/systemd-machine-id-setup
+EXEC,1 -> DYN,0  usr/bin/systemd-mount
+EXEC,0 -> DYN,0  usr/bin/systemd-notify
+EXEC,0 -> DYN,0  usr/bin/systemd-path
+EXEC,0 -> DYN,0  usr/bin/systemd-repart
+EXEC,1 -> DYN,0  usr/bin/systemd-run
+EXEC,0 -> DYN,0  usr/bin/systemd-socket-activate
+EXEC,1 -> DYN,0  usr/bin/systemd-stdio-bridge
+EXEC,1 -> DYN,0  usr/bin/systemd-sysext
+EXEC,1 -> DYN,0  usr/bin/systemd-sysusers
+EXEC,1 -> DYN,0  usr/bin/systemd-tmpfiles
+EXEC,1 -> DYN,0  usr/bin/systemd-tty-ask-password-agent
+EXEC,1 -> DYN,0  usr/bin/timedatectl
+EXEC,1 -> DYN,0  usr/bin/udevadm
+EXEC,1 -> DYN,0  usr/bin/varlinkctl
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-debug-generator
+EXEC,1 -> DYN,0  usr/lib/systemd/system-generators/systemd-fstab-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-getty-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-gpt-auto-generator
+EXEC,1 -> DYN,0  usr/lib/systemd/system-generators/systemd-hibernate-resume-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-rc-local-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-run-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-system-update-generator
+EXEC,0 -> DYN,0  usr/lib/systemd/system-generators/systemd-sysv-generator
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-backlight
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-battery-check
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-binfmt
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-boot-check-no-failures
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-cgroups-agent
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-executor
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-fsck
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-fsckd
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-growfs
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-hibernate-resume
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-hostnamed
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-initctl
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-journald
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-localed
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-logind
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-makefs
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-modules-load
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-network-generator
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-networkd
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-networkd-wait-online
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-oomd
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-pstore
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-quotacheck
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-random-seed
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-remount-fs
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-reply-password
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-resolved
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-rfkill
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-shutdown
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-sleep
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-socket-proxyd
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-storagetm
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-sulogin-shell
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-sysctl
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-time-wait-sync
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-timedated
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-timesyncd
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-update-done
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-update-utmp
+EXEC,1 -> DYN,0  usr/lib/systemd/systemd-user-runtime-dir
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-user-sessions
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-volatile-root
+EXEC,0 -> DYN,0  usr/lib/systemd/systemd-xdg-autostart-condition
+EXEC,0 -> DYN,0  usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator
+EXEC,1 -> DYN,0  usr/lib/systemd/user-generators/systemd-xdg-autostart-generator
+EXEC,0 -> DYN,0  usr/lib/udev/ata_id
+EXEC,0 -> DYN,0  usr/lib/udev/cdrom_id
+EXEC,0 -> DYN,0  usr/lib/udev/dmi_memory_id
+EXEC,1 -> DYN,0  usr/lib/udev/fido_id
+EXEC,1 -> DYN,0  usr/lib/udev/iocost
+EXEC,0 -> DYN,0  usr/lib/udev/mtd_probe
+EXEC,0 -> DYN,0  usr/lib/udev/scsi_id
+EXEC,0 -> DYN,0  usr/lib/udev/v4l_id
+
+# Old TEXTREL files
+systemd-oomd:usr/bin/oomctl
+systemd-oomd:usr/lib/systemd/systemd-oomd
+systemd-resolved:usr/bin/resolvectl
+systemd-resolved:usr/lib/systemd/systemd-resolved
+systemd-standalone-sysusers:usr/bin/systemd-sysusers
+systemd-standalone-tmpfiles:usr/bin/systemd-tmpfiles
+systemd-timesyncd:usr/lib/systemd/systemd-timesyncd
+systemd:usr/bin/busctl
+systemd:usr/bin/hostnamectl
+systemd:usr/bin/journalctl
+systemd:usr/bin/localectl
+systemd:usr/bin/loginctl
+systemd:usr/bin/networkctl
+systemd:usr/bin/systemctl
+systemd:usr/bin/systemd-analyze
+systemd:usr/bin/systemd-cgtop
+systemd:usr/bin/systemd-firstboot
+systemd:usr/bin/systemd-inhibit
+systemd:usr/bin/systemd-mount
+systemd:usr/bin/systemd-run
+systemd:usr/bin/systemd-stdio-bridge
+systemd:usr/bin/systemd-sysext
+systemd:usr/bin/systemd-sysusers
+systemd:usr/bin/systemd-tmpfiles
+systemd:usr/bin/systemd-tty-ask-password-agent
+systemd:usr/bin/timedatectl
+systemd:usr/bin/varlinkctl
+systemd:usr/lib/systemd/system-generators/systemd-fstab-generator
+systemd:usr/lib/systemd/system-generators/systemd-hibernate-resume-generator
+systemd:usr/lib/systemd/systemd
+systemd:usr/lib/systemd/systemd-boot-check-no-failures
+systemd:usr/lib/systemd/systemd-fsck
+systemd:usr/lib/systemd/systemd-hibernate-resume
+systemd:usr/lib/systemd/systemd-hostnamed
+systemd:usr/lib/systemd/systemd-initctl
+systemd:usr/lib/systemd/systemd-journald
+systemd:usr/lib/systemd/systemd-localed
+systemd:usr/lib/systemd/systemd-logind
+systemd:usr/lib/systemd/systemd-networkd
+systemd:usr/lib/systemd/systemd-pstore
+systemd:usr/lib/systemd/systemd-sleep
+systemd:usr/lib/systemd/systemd-sulogin-shell
+systemd:usr/lib/systemd/systemd-sysctl
+systemd:usr/lib/systemd/systemd-timedated
+systemd:usr/lib/systemd/systemd-update-utmp
+systemd:usr/lib/systemd/systemd-user-runtime-dir
+systemd:usr/lib/systemd/user-generators/systemd-xdg-autostart-generator
+udev:usr/bin/systemd-hwdb
+udev:usr/bin/udevadm
+udev:usr/lib/udev/fido_id
+udev:usr/lib/udev/iocost

@@ -1,0 +1,77 @@
+=== M2 T46 systemd UEFI/full-profile blocker audit (2026-12-27T19:16:53+08:00) ===
+UEFI phase requires: patches 0002 (loong64 arch lists for python3-pyelftools/systemd-boot/systemd-boot-efi; install/manpages) + 0003 (EFI SIMD flags), non-stage1/profile full build so systemd-boot packages (<!stage1>) are included.
+Current T20/T46 build profiles: nocheck nodoc stage1 noinsttest -> systemd-boot* excluded, bootloader disabled.
+
+== target-sysroot dev packages required by non-stage1 systemd Build-Depends ==
+PRESENT libcap-dev (libcap.pc, sys/capability.h)
+PRESENT libcrypt-dev (libcrypt.pc, crypt.h)
+PRESENT libpam0g-dev (pam.pc, security/pam_appl.h)
+MISSING libapparmor-dev (pc=no, header=no)
+PRESENT libidn2-dev (libidn2.pc, idn2.h)
+MISSING libiptc-dev (pc=no, header=no)
+PRESENT libaudit-dev (audit.pc, libaudit.h)
+PRESENT libdbus-1-dev (dbus-1.pc, dbus-1.0/dbus/dbus.h)
+MISSING libcryptsetup-dev (pc=no, header=no)
+PRESENT libselinux1-dev (libselinux.pc, selinux/selinux.h)
+PRESENT libacl1-dev (libacl.pc, sys/acl.h)
+PRESENT liblzma-dev (liblzma.pc, lzma.h)
+PRESENT liblz4-dev (liblz4.pc, lz4.h)
+PRESENT libbz2-dev (header bzlib.h + libbz2.so/.so.1.0; no bzip2.pc; systemd falls back to cc.find_library('bz2'))
+PRESENT zlib1g-dev (zlib.pc, zlib.h)
+MISSING libcurl4-openssl-dev (pc=no, header=no)
+MISSING libmicrohttpd-dev (pc=no, header=no)
+PRESENT libpcre2-dev (libpcre2-8.pc, pcre2.h)
+PRESENT libgcrypt20-dev (libgcrypt.pc, gcrypt.h)
+PRESENT libkmod-dev (libkmod.pc, libkmod.h)
+PRESENT libblkid-dev (blkid.pc, blkid/blkid.h)
+PRESENT libmount-dev (mount.pc, libmount/libmount.h)
+PRESENT libfdisk-dev (fdisk.pc, libfdisk/libfdisk.h)
+PRESENT libseccomp-dev (libseccomp.pc, seccomp.h)
+MISSING libdw-dev (pc=no, header=no)
+MISSING libpolkit-gobject-1-dev (pc=no, header=no)
+PRESENT libzstd-dev (libzstd.pc, zstd.h)
+MISSING libtss2-dev (pc=no, header=no)
+MISSING libfido2-dev (pc=no, header=no)
+PRESENT libp11-kit-dev (p11-kit-1.pc, p11-kit-1/p11-kit/p11-kit.h)
+PRESENT libssl-dev (openssl.pc, openssl/ssl.h)
+MISSING libqrencode-dev (pc=no, header=no)
+
+== host/native tools ==
+python3-pyelftools     NOT INSTALLED
+python3-pefile         NOT INSTALLED
+python3-lxml           NOT INSTALLED
+xsltproc               NOT INSTALLED
+docbook-xsl            NOT INSTALLED
+gtk-doc-tools          NOT INSTALLED
+autoconf-archive       unknown ok not-installed
+
+== current config.h from T20/T46 build (for comparison) ==
+260:#define HAVE_APPARMOR 0
+262:#define HAVE_AUDIT 0
+302:#define HAVE_DBUS 1
+308:#define HAVE_ELFUTILS 0
+346:#define HAVE_KMOD 1
+350:#define HAVE_LIBCRYPTSETUP 0
+358:#define HAVE_LIBFIDO2 0
+362:#define HAVE_LIBIDN2 0
+382:#define HAVE_MICROHTTPD 0
+390:#define HAVE_OPENSSL 0
+396:#define HAVE_P11KIT 0
+402:#define HAVE_PCRE2 0
+412:#define HAVE_QRENCODE 0
+422:#define HAVE_SECCOMP 1
+454:#define HAVE_TPM2 0
+
+== UEFI code/arch state in source (0002/0003 not applied) ==
+70:               python3-pyelftools [amd64 i386 arm64 armhf riscv64] <!stage1>,
+91:          systemd-boot,
+486:Package: systemd-boot
+491:         systemd-boot-efi (= ${binary:Version}),
+497: systemd-boot (short: sd-boot) is a simple UEFI boot manager. It provides a
+501: Installing systemd-boot will configure and install it in the ESP.
+504: systemd-boot.
+506:Package: systemd-boot-efi
+515: systemd-boot (short: sd-boot) is a simple UEFI boot manager. It provides a
+(no -mno-lsx/-mno-lasx guard; 0003 not applied)
+
+Conclusion: UEFI/full phase is BLOCKED on missing target dev packages above and missing host python3-pyelftools (and patch 0002/0003 not applied; systemd-boot* requires non-stage1). Not attempted to avoid a non-stage1 build with known-missing Build-Depends.

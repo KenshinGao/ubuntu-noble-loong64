@@ -1,0 +1,21 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -12,15 +12,15 @@
+ CONFIGURE_ARGS = -- --disable-dependency-tracking		\
+ 	--disable-symbol-hiding --enable-versioned-symbols	\
+ 	--enable-threaded-resolver --with-lber-lib=lber		\
+-	--with-gssapi=/usr --with-nghttp2	\
++	--without-gssapi --without-nghttp2 --without-ldap --without-brotli --without-libpsl --without-librtmp \
+ 	--includedir=/usr/include/$(DEB_HOST_MULTIARCH)		\
+ 	--with-zsh-functions-dir=/usr/share/zsh/vendor-completions
+ 
+ # disable libssh2 on Ubuntu (see #888449)
+ ifeq ($(shell dpkg-vendor --derives-from Ubuntu && echo yes),yes)
+-	CONFIGURE_ARGS += --with-libssh --without-libssh2
++	CONFIGURE_ARGS += --without-libssh --without-libssh2
+ else
+-	CONFIGURE_ARGS += --without-libssh --with-libssh2
++	CONFIGURE_ARGS += --without-libssh --without-libssh2
+ endif
+ 
+ 

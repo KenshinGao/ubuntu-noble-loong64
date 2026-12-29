@@ -1,0 +1,15 @@
+# W3/M1-vm dpkg runtime NEEDED scan
+date: 2026-12-27T15:22:11.581667+08:00
+method: dpkg-deb -c file lists of manifest packages + readelf -d NEEDED; a soname is covered if
+        any file basename in the selected package set matches it (glibc loader included).
+selected_packages: 38
+selected_component_files: 1934
+selected_elf_files_scanned: 494
+distinct_needed_sonames: 23
+needed_sonames_not_covered_by_selected_files: 0
+
+Notes:
+- Rootfs still contains non-selected preloaded files from dpkg-deb -x (for example libisl/libmpfr/libmpc,
+  libstdc++, libgcc_s, libz, libssl) and W2 target libs; they are not dpkg-managed in this test.
+- No selected package ELF requires a soname outside the selected package file set.
+result: PASS

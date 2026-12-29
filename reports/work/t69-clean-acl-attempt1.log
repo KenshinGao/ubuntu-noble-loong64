@@ -1,0 +1,28 @@
+# T69 clean build acl (no -d)
+date: 2026-12-28T02:17:39+08:00
+dsc: data/raw/w3/acl/acl_2.3.2-1build1.1.dsc
+admindir: /tmp/t69-adm-o_xdp102
+command: dpkg-buildpackage --admindir=/tmp/t69-adm-o_xdp102 -a loong64 -P nocheck,nodoc -b -uc -us -j2
+
+== dpkg-source -x ==
+gpgv: Signature made Thu 03 Oct 2024 12:47:28 PM CST
+gpgv:                using RSA key 568BF22A66337CBFC9A6B9B72C83DBC8E9BD0E37
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/acl/acl_2.3.2-1build1.1.dsc: no acceptable signature found
+dpkg-source: info: extracting acl in /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/acl/src
+dpkg-source: info: unpacking acl_2.3.2.orig.tar.xz
+dpkg-source: info: unpacking acl_2.3.2-1build1.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying getfacl-fix-uninitialized-variable.patch
+rc=0
+
+== build-dep check (merged host+target status) ==
+check_rc=0
+
+== build ==
+dpkg-buildpackage: error: unknown option or argument nocheck,nodoc
+
+Use --help for program usage information.
+build_rc=2
+
+== outputs ==

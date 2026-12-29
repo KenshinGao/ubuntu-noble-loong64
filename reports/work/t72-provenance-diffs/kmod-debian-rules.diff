@@ -1,0 +1,33 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -18,11 +18,11 @@
+ CONFFLAGS_deb  = $(CONFFLAGS) \
+   $(shell DEB_BUILD_MAINT_OPTIONS="hardening=+bindnow" \
+     dpkg-buildflags --export=configure || true) \
+-  --enable-gtk-doc \
+   --with-openssl \
+   --with-xz \
+   --with-zstd \
+   --disable-test-modules \
++  --disable-manpages \
+   --enable-debug
+ CONFFLAGS_udeb = $(CONFFLAGS) \
+   $(subst -O2,-Os -fomit-frame-pointer,$(shell DEB_BUILD_MAINT_OPTIONS="hardening=-all" \
+@@ -46,10 +46,8 @@
+ 	rm -rf build-*deb
+ 	dh_clean $$(find m4/ build-aux/ libkmod/ -type l)
+ 
+-libkmod/docs/gtk-doc.make:
+-	gtkdocize --docdir libkmod/docs
+-
+-override_dh_autoreconf: libkmod/docs/gtk-doc.make
++override_dh_autoreconf:
++	touch libkmod/docs/gtk-doc.make
+ 	dh_autoreconf
+ 
+ build-deb/config.status: configure
+@@ -116,4 +114,3 @@
+ 
+ override_dh_shlibdeps:
+ 	dh_shlibdeps -- --warnings=7
+-

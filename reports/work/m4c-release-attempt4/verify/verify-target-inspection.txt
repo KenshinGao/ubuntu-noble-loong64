@@ -1,0 +1,82 @@
+# T70 target disk inspection
+TARGET_IMAGE=data/processed/release-t70-test/verify-target.img
+TARGET_IMAGE_BYTES=2147483648
+DPKG_PACKAGE_COUNT=140
+DPKG_INSTALLED_STATUS_COUNT=140
+DPKG_OTHER_STATUS_COUNT=0
+DPKG_STATUS_SHA256=9306c58e177c6b915b71a161a45dd1114010ebd0ffe274c0c1b7de780533f342
+RELEASE_STATUS_SHA256=9306c58e177c6b915b71a161a45dd1114010ebd0ffe274c0c1b7de780533f342
+DPKG_STATUS_MATCHES_RELEASE=yes
+FSTAB_ROOT_LINE=yes
+FSTAB_ESP_PRESENT=no
+GRUB_MENU_UBUNTU_SERVER=yes
+GRUB_ROOT_PARTUUID=yes
+GRUB_INITRD_PRESENT=no
+CHRONY_DROPIN_DIR_PRESENT=absent
+VERIFY_SERVICE_PRESENT=present
+VERIFY_TIMER_PRESENT=present
+VERIFY_SERVICE_WANT_PRESENT=absent
+VERIFY_TIMER_WANT_PRESENT=present
+VERIFY_PAYLOAD_PRESENT=present
+INSTALLER_PAYLOAD_PRESENT=absent
+INSTALLER_UNIT_PRESENT=absent
+INSTALLER_WANT_PRESENT=absent
+
+## /etc/fstab
+# /etc/fstab: static file system information.
+UUID=b0f3ca52-b7b5-47a1-8847-1880572f8872 / ext4 defaults 0 1
+
+## /boot/grub/grub.cfg
+set timeout=5
+set default=0
+set pager=0
+menuentry 'Ubuntu Server' --id ubuntu-server {
+  search --no-floppy --file --set=root /boot/vmlinuz-6.8.0-163-generic
+  linux /boot/vmlinuz-6.8.0-163-generic root=PARTUUID=6e8a7179-9cf6-4850-a3a1-ea02418fef31 ro console=tty0 console=ttyS0
+  boot
+}
+
+## /var/lib/dpkg/status (counts above; full file not copied to report)
+package_count=140 installed_status_count=140 other_status_count=0
+
+## /var/lib/dpkg/updates
+debugfs 1.47.0 (5-Feb-2023)
+   7474   40755 (2)      0      0    4096 28-Dec-2026 02:45 .
+   7458   40755 (2)      0      0    4096 28-Dec-2026 02:45 ..
+
+
+## key path states
+absent /etc/systemd/system/chrony.service.d
+present /etc/systemd/system/ubuntu-release-verify.service
+present /etc/systemd/system/ubuntu-release-verify.timer
+present /etc/systemd/system/timers.target.wants/ubuntu-release-verify.timer
+absent /etc/systemd/system/multi-user.target.wants/ubuntu-release-verify.service
+present /usr/lib/ubuntu-verify
+absent /usr/lib/ubuntu-installer
+absent /usr/lib/systemd/system/ubuntu-installer.service
+absent /etc/systemd/system/multi-user.target.wants/ubuntu-installer.service
+TARGET_BASE_FILES_VERSION=13ubuntu10
+TARGET_BASE_FILES_STATUS=install ok installed
+TARGET_BASE_FILES_DEPENDS=libc6 (>= 2.39), libcrypt1 (>= 1:4.4.10-10ubuntu3)
+TARGET_BASE_FILES_INSTALLED_SIZE=423
+TARGET_LOCALE_CHECK_SHA256=37fab5452a998298332e47d701608dd24a688e9e9b225aaf79be472ef1ff555b
+TARGET_LOCALE_CHECK_MACHINE=258
+TARGET_LOCALE_CHECK_ELF_CLASS_DATA=2:1
+TARGET_LOCALE_CHECK_LOONGARCH=yes
+TARGET_LOCALE_CHECK_MATCHES_RELEASE=yes
+TARGET_REPO_PACKAGES_BASE_FILES_SHA256=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+TARGET_REPO_PACKAGES_BASE_FILES_SIZE=102286
+TARGET_REPO_BASE_FILES_POOL_SHA256=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+TARGET_REPO_BASE_FILES_POOL_MATCHES_CLEAN=yes
+TARGET_REPO_BASE_FILES_PACKAGES_MATCHES_CLEAN=yes
+TARGET_REPO_PACKAGES_MATCHES_RELEASE=yes
+TARGET_REPO_INRELEASE_MATCHES_RELEASE=yes
+TARGET_REPO_INRELEASE_SIGNATURE=good
+# gpgv: gpgv: Signature made Mon 28 Dec 2026 02:40:33 AM CST
+# gpgv: gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+# gpgv: gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+TARGET_RDUMP_OK=yes
+TARGET_REGULAR_FILES=6223
+TARGET_ELF_FILES=902
+TARGET_ELF_MACHINE_COUNTS=258:902
+TARGET_FOREIGN_ELF_COUNT=0

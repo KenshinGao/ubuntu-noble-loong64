@@ -1,0 +1,2 @@
+source	source_version	profiles	governed_options_manifest	governed_options_sha256	check_rc	check_arch_only_rc	build_rc	build_result	python_bindings_configured_no	python_packages_present	clean_debs	clean_ddebs	t62_closure_matches	byte_identical_debs	byte_identical_ddebs	elf_files	foreign_elf	clean_candidate_sources	clean_candidate_debs	t62_matches	arch_only_clean
+libcap-ng	0.8.4-2build2	nopython nocheck nodoc	patches/libcap-ng-t97/build-options.tsv	e32eb8c08fbd08971e743c81917abe374d837f1e211dbf3c1f4277344406912f	0	0	0	SUCCESS	yes	none	3	2	1	2	1	14	0	53 / 81	153	66 / 140	53/53

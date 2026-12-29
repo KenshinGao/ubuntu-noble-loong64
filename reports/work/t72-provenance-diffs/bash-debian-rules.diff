@@ -1,0 +1,38 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -90,7 +90,7 @@
+ 	--enable-static-link \
+ 
+ #build: bash-build static-build check
+-build: before-build bash-build static-build check
++build: before-build bash-build check
+ build-arch: build
+ build-indep: build
+ 
+@@ -230,6 +230,7 @@
+ 	$(ID) -D debian/shells.d/bash $(d)/usr/share/debianutils/shells.d/bash
+ 
+ 	: # files for the bash-doc package
++ifeq (,$(filter nodoc,$(DEB_BUILD_OPTIONS)))
+ 
+ 	dh_installexamples -p$(p_doc) examples/*
+ 	rm -rf $(d_doc)/usr/share/doc/$(p)/examples/loadables
+@@ -242,6 +243,7 @@
+ 
+ 	cd $(d_doc)/usr/share/doc/$(p)/examples && chmod 644 \
+ 		scripts/shprompt
++endif
+ 
+ 	: # files for the bash-builtins package
+ 	mv $(d)/usr/include $(d_bins)/usr/.
+@@ -356,8 +358,8 @@
+ 	dh_builddeb -p$(p_stat)
+ 
+ binary-indep: binary-doc
+-binary-arch: binary-bash binary-builtins binary-static
+-binary:	binary-indep binary-arch
++binary-arch: binary-bash binary-builtins
++binary:	binary-arch
+ 
+ # ---------------------------------------------------------------------------
+ # common rules for all bash build variations

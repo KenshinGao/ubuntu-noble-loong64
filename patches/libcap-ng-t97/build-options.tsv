@@ -1,0 +1,21 @@
+key	value
+source	libcap-ng
+version	0.8.4-2build2
+build_option	DEB_BUILD_PROFILES="nopython nocheck nodoc"
+profile_tokens	nopython,nocheck,nodoc
+source_honest	yes
+source_basis	libcap-ng debian/control marks python build dependencies and python3-cap-ng with <!nopython>; debian/rules selects PY3VERS=dummy and CONFIGURE_FLAGS=--without-python3 when nopython is in DEB_BUILD_PROFILES
+rules_series	patches/libcap-ng/series
+rules_series_sha256	7af265c1527cc4a5bb96991920c3a9b17c5a2932917364293393e706cf1f04e1
+rules_patch	patches/libcap-ng/0001-bootstrap-nopython-install.patch
+rules_patch_sha256	a9b68fe2daa5896b302e086cf6bb5ad206de2709ae8adaf25fd4b7273fef3973
+patched_rules_sha256	92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb
+t62_rules_sha256	92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb
+t62_control_sha256	a2b6eb825233076b0837f379d2a4e28e9050ba8675769096a1f7606881ae711f
+t62_configure_log_sha256	2d872dcb50446fadf89627bc02631239fb5e07767b04d469a95f078a4fbcec05
+t62_changes_sha256	72e8eefe761b2d7305f177f8aef10b2a00354fbebbf45b8365cfc86131ba1acf
+t62_changes_binary	libcap-ng-dev libcap-ng-utils libcap-ng0
+t62_python_package	absent from T62 build outputs, T62 repo closure (140 packages), and T69 target status (221 packages)
+no_python_guard	build must produce no python3-cap-ng or python3-libcap-ng deb and config.log must report python3 bindings result no
+new_source_patch	none (source-provided nopython profile; existing T87 patch unchanged)
+governance_note	T97 records the explicit option and SHA evidence; T62/T67b/T70/T59/T52/T53/T58 and T69-T96 outputs are not modified

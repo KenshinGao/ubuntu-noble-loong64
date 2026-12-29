@@ -1,0 +1,55 @@
+T91 libnsl/libtirpc/krb5 chain — selected commands (build-host only; no host installs)
+Workspace: /data/dsh/ubuntu-loongarch64
+
+# Source acquisition/verification (keyutils, libverto, docbook-to-man, e2fsprogs)
+python3 scripts/test/m3-fetch-t91-chain.py
+
+# Source provenance combined table (adds T86 krb5 and T88 libtirpc/libnsl)
+# generated from t91/t86/t88 source manifests -> reports/work/t91-chain-source-provenance.tsv
+
+# Leaf target builds (T91 temp admin: host + T69 target + T83 + T86 + T88 + prior T91 debs)
+bash scripts/test/m3-builddeps-t91.sh keyutils 'data/raw/t91-sources/keyutils/1.6.3-3build1/keyutils_1.6.3-3build1.dsc' data/processed/m3-t91-builddeps -B
+bash scripts/test/m3-builddeps-t91.sh libverto 'data/raw/t91-sources/libverto/0.3.1-1.2ubuntu3/libverto_0.3.1-1.2ubuntu3.dsc' data/processed/m3-t91-builddeps -B
+bash scripts/test/m3-builddeps-t91.sh docbook-to-man 'data/raw/t91-sources/docbook-to-man/1:2.0.0-46/docbook-to-man_2.0.0-46.dsc' data/processed/m3-t91-builddeps -B
+
+# e2fsprogs: no-fuse2fs profile; plain target pkg-config paths (no target-sysroot prefix)
+SYSROOT=$PWD/data/processed/w3-build/target-sysroot
+env PKG_CONFIG=/usr/bin/pkg-config \
+  PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/loongarch64-linux-gnu/pkgconfig:$SYSROOT/usr/lib/pkgconfig:$SYSROOT/usr/share/pkgconfig" \
+  PKG_CONFIG_SYSROOT_DIR=/ \
+  bash scripts/test/m3-builddeps-t91.sh e2fsprogs \
+  'data/raw/t91-sources/e2fsprogs/1.47.0-2.4~exp1ubuntu4.1/e2fsprogs_1.47.0-2.4~exp1ubuntu4.1.dsc' \
+  data/processed/m3-t91-builddeps -B pkg.e2fsprogs.no-fuse2fs
+
+# Host docbook-to-man tool (from the same official source; not installed)
+dpkg-source --no-check -x 'data/raw/t91-sources/docbook-to-man/1:2.0.0-46/docbook-to-man_2.0.0-46.dsc' data/processed/m3-t91-host-tools/docbook-to-man/src
+(cd data/processed/m3-t91-host-tools/docbook-to-man/src && dpkg-buildpackage -B -uc -us -j2)
+# official docbook DTD helper extracted (not installed); see t91-host-tools.tsv
+
+# T91 staging overlay for headers/libs; krb5 t91-pkg-config wrapper
+# the helpers are in data/processed/m3-t91-host-tools/bin and use T91 staging
+
+# krb5: stage1 profile (skips libldap2-dev and libsasl2-dev), cross cache + wrapper env
+PATH="$PWD/data/processed/m3-t91-host-tools/bin:$PATH" \
+PKG_CONFIG="$PWD/data/processed/m3-t91-host-tools/bin/t91-pkg-config" \
+krb5_cv_attr_constructor_destructor=yes,yes ac_cv_func_regcomp=yes ac_cv_printf_positional=yes \
+bash scripts/test/m3-builddeps-t91.sh krb5 \
+  'data/raw/t86-sources/krb5/1.20.1-6ubuntu2.13/krb5_1.20.1-6ubuntu2.13.dsc' \
+  data/processed/m3-t91-builddeps -B stage1
+
+# Build libtirpc against libkrb5-dev, then libnsl against libtirpc-dev
+PATH="$PWD/data/processed/m3-t91-host-tools/bin:$PATH" \
+PKG_CONFIG="$PWD/data/processed/m3-t91-host-tools/bin/t91-pkg-config" \
+bash scripts/test/m3-builddeps-t91.sh libtirpc \
+  'data/raw/t88-sources/libtirpc/1.3.4+ds-1.1build1/libtirpc_1.3.4+ds-1.1build1.dsc' \
+  data/processed/m3-t91-builddeps -B
+# after extracting T91 outputs into data/processed/m3-t91-staging and refreshing t91-shlibs.local:
+PATH="$PWD/data/processed/m3-t91-host-tools/bin:$PATH" \
+PKG_CONFIG="$PWD/data/processed/m3-t91-host-tools/bin/t91-pkg-config" \
+bash scripts/test/m3-builddeps-t91.sh libnsl \
+  'data/raw/t88-sources/libnsl/1.3.0-3build3/libnsl_1.3.0-3build3.dsc' \
+  data/processed/m3-t91-builddeps -B
+
+# Verification
+python3 scripts/test/m3-verify-t91-chain.py
+python3 scripts/test/m3-check-t91-downstream.py

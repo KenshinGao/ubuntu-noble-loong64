@@ -1,0 +1,3 @@
+# T85 governed local overlay for zlib 1:1.3.dfsg-3.1ubuntu2.3
+# Exact-context patch against fresh dsc; reconstructs T72 zlib rules_diff.
+0001-bootstrap-cross-minizip.patch

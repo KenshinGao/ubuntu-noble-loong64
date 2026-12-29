@@ -1,0 +1,508 @@
+# T72 patched clean build (no -d)
+date: 2026-12-28T03:21:06+08:00
+source: zlib
+source_version: 1:1.3.dfsg-3.1ubuntu2.3
+dsc: data/raw/w2/target-libs/zlib_1.3.dfsg-3.1ubuntu2.3.dsc
+dsc_sha256: 01d8c26d0549eacbbd65bc4b51c076c407e9e429d081e4d472a13ec499ec2a3a
+patch: patches/zlib/0001-bootstrap-cross-minizip.patch
+patch_sha256: 3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting zlib in /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src
+dpkg-source: info: unpacking zlib_1.3.dfsg.orig.tar.xz
+dpkg-source: info: unpacking zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying CVE-2014-9485-miniunzip.patch
+dpkg-source: info: applying CVE-2023-45853-minizip.patch
+dpkg-source: info: applying power/indirect-func-macros.patch
+dpkg-source: info: applying power/add-optimized-crc32.patch
+dpkg-source: info: applying power/fix-clang7-builtins.patch
+dpkg-source: info: applying s390x/add-vectorized-crc32.patch
+dpkg-source: info: applying s390x/add-accel-deflate.patch
+dpkg-source: info: applying CVE-2026-27171.patch
+dpkg-source: info: applying CVE-2026-85091.patch
+
+== apply explicit local patch (only in isolated source tree) ==
+patching file debian/rules
+patch_rc=0
+
+== dpkg-checkbuilddeps (no -d; target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package zlib
+dpkg-buildpackage: info: source version 1:1.3.dfsg-3.1ubuntu2.3
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Shafayat Hossain Majumder <shafayat.majumder@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh_testdir
+dh_testroot
+if [ -f contrib/minizip/Makefile ]; then /usr/bin/make -C contrib/minizip clean; fi
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+/bin/rm -f *.o *~ minizip miniunz test.*
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+cd contrib/minizip && rm -f compile config.* configure depcomp install-sh libtool Makefile Makefile.in aclocal.m4 ltmain.sh missing minizip.pc minizip miniunzip
+/usr/bin/make distclean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+make -f Makefile.in distclean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+cd contrib/minizip && { make clean ; cd ../.. ; }
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+make[3]: *** No rule to make target 'clean'.  Stop.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+rm -f *.o *.lo *~ \
+   crc32_test example minigzip crc32_testsh examplesh minigzipsh \
+   crc32_test64 example64 minigzip64 \
+   infcover \
+   libz.* foo.gz so_locations \
+   _match.s maketree contrib/infback9/*.o
+rm -rf objs
+rm -f *.gcda *.gcno *.gcov
+rm -f contrib/infback9/*.gcda contrib/infback9/*.gcno contrib/infback9/*.gcov
+cp -p zconf.h.in zconf.h
+rm -f Makefile zlib.pc configure.log
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+rm -f build-stamp configure-stamp foo.gz 
+rm -rf debian/64 build64-stamp configure64-stamp
+rm -rf debian/32 build32-stamp configure32-stamp
+rm -rf debian/n32 buildn32-stamp configuren32-stamp
+rm -rf debian/x32 buildx32-stamp configurex32-stamp
+mv Makefile.stash Makefile
+mv: cannot stat 'Makefile.stash': No such file or directory
+make: [debian/rules:192: clean] Error 1 (ignored)
+mv zlibdefs.h.stash zlibdefs.h
+mv: cannot stat 'zlibdefs.h.stash': No such file or directory
+make: [debian/rules:193: clean] Error 1 (ignored)
+dh_clean 
+ debian/rules build
+dh_testdir
+if [ ! -f Makefile.stash ]; then cp Makefile Makefile.stash ; fi
+AR=loongarch64-linux-gnu-ar CC="loongarch64-linux-gnu-gcc" CFLAGS="`dpkg-buildflags --get CFLAGS` `dpkg-buildflags --get CPPFLAGS` -Wall -D_REENTRANT -O3" LDFLAGS="`dpkg-buildflags --get LDFLAGS`" uname=GNU ./configure --shared --prefix=/usr --libdir=\${prefix}/lib/loongarch64-linux-gnu
+Checking for shared library support...
+Building shared library libz.so.1.3 with loongarch64-linux-gnu-gcc.
+Checking for size_t... Yes.
+Checking for off64_t... Yes.
+Checking for fseeko... Yes.
+Checking for strerror... Yes.
+Checking for unistd.h... Yes.
+Checking for stdarg.h... Yes.
+Checking whether to use vs[n]printf() or s[n]printf()... using vs[n]printf().
+Checking for vsnprintf() in stdio.h... Yes.
+Checking for return value of vsnprintf()... Yes.
+Checking for attribute(visibility) support... Yes.
+Checking for sys/sdt.h ... No.
+Checking for attribute(ifunc) support... Yes.
+Checking for Power optimizations support... No.
+Checking for s390 vector extensions... No.
+cd contrib/minizip && autoreconf -fis && CC="loongarch64-linux-gnu-gcc" CFLAGS="`dpkg-buildflags --get CFLAGS` `dpkg-buildflags --get CPPFLAGS` -Wall -D_REENTRANT -O3" LDFLAGS="`dpkg-buildflags --get LDFLAGS` -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src" uname=GNU ./configure --host=loongarch64-linux-gnu --build=x86_64-linux-gnu --prefix=/usr --libdir=\${prefix}/lib/loongarch64-linux-gnu
+libtoolize: putting auxiliary files in '.'.
+libtoolize: linking file './ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+configure.ac:10: warning: The macro `AC_HELP_STRING' is obsolete.
+configure.ac:10: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+configure.ac:10: the top level
+configure.ac:7: installing './compile'
+configure.ac:7: installing './config.guess'
+configure.ac:7: installing './config.sub'
+configure.ac:6: installing './install-sh'
+configure.ac:6: installing './missing'
+Makefile.am: installing './depcomp'
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking how to print strings... printf
+checking whether make supports the include directive... yes (GNU style)
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking dependency style of loongarch64-linux-gnu-gcc... gcc3
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking whether to build example programs... no
+checking for unistd.h... (cached) yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating minizip.pc
+config.status: executing depfiles commands
+config.status: executing libtool commands
+touch configure-stamp
+dh_testdir
+/usr/bin/make
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -c -o crc32_test.o test/crc32_test.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o adler32.o adler32.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o crc32.o crc32.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o deflate.o deflate.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o infback.o infback.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o inffast.o inffast.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o inflate.o inflate.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o inftrees.o inftrees.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o trees.o trees.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o zutil.o zutil.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o compress.o compress.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o uncompr.o uncompr.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o gzclose.o gzclose.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o gzlib.o gzlib.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o gzread.o gzread.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -c -o gzwrite.o gzwrite.c
+loongarch64-linux-gnu-ar rc libz.a adler32.o crc32.o deflate.o infback.o inffast.o inflate.o inftrees.o trees.o zutil.o compress.o uncompr.o gzclose.o gzlib.o gzread.o gzwrite.o 
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o crc32_test crc32_test.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -c -o example.o test/example.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o example example.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -c -o minigzip.o test/minigzip.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o minigzip minigzip.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/adler32.o adler32.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/crc32.o crc32.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/deflate.o deflate.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/infback.o infback.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/inffast.o inffast.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/inflate.o inflate.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/inftrees.o inftrees.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/trees.o trees.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/zutil.o zutil.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/compress.o compress.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/uncompr.o uncompr.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/gzclose.o gzclose.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/gzlib.o gzlib.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/gzread.o gzread.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC  -DPIC -c -o objs/gzwrite.o gzwrite.c
+loongarch64-linux-gnu-gcc -shared -Wl,-soname,libz.so.1,--version-script,zlib.map -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -fPIC -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o libz.so.1.3 adler32.lo crc32.lo deflate.lo infback.lo inffast.lo inflate.lo inftrees.lo trees.lo zutil.lo compress.lo uncompr.lo gzclose.lo gzlib.lo gzread.lo gzwrite.lo  -lc -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu
+rm -f libz.so libz.so.1
+ln -s libz.so.1.3 libz.so
+ln -s libz.so.1.3 libz.so.1
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o crc32_testsh crc32_test.o -L. libz.so.1.3
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o examplesh example.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.so.1.3
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o minigzipsh minigzip.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.so.1.3
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -D_FILE_OFFSET_BITS=64 -c -o crc32_test64.o test/crc32_test.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o crc32_test64 crc32_test64.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -D_FILE_OFFSET_BITS=64 -c -o example64.o test/example.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o example64 example64.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -I. -D_FILE_OFFSET_BITS=64 -c -o minigzip64.o test/minigzip.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src=/usr/src/zlib-1:1.3.dfsg-3.1ubuntu2.3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -D_LARGEFILE64_SOURCE=1 -DHAVE_HIDDEN -DHAVE_IFUNC -o minigzip64 minigzip64.o -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L. libz.a
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+/usr/bin/make -C contrib/minizip minizip miniunzip
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT minizip.o -MD -MP -MF .deps/minizip.Tpo -c -o minizip.o minizip.c
+mv -f .deps/minizip.Tpo .deps/minizip.Po
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT ioapi.lo -MD -MP -MF .deps/ioapi.Tpo -c -o ioapi.lo ioapi.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT ioapi.lo -MD -MP -MF .deps/ioapi.Tpo -c ioapi.c  -fPIC -DPIC -o .libs/ioapi.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT ioapi.lo -MD -MP -MF .deps/ioapi.Tpo -c ioapi.c -o ioapi.o >/dev/null 2>&1
+mv -f .deps/ioapi.Tpo .deps/ioapi.Plo
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT mztools.lo -MD -MP -MF .deps/mztools.Tpo -c -o mztools.lo mztools.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT mztools.lo -MD -MP -MF .deps/mztools.Tpo -c mztools.c  -fPIC -DPIC -o .libs/mztools.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT mztools.lo -MD -MP -MF .deps/mztools.Tpo -c mztools.c -o mztools.o >/dev/null 2>&1
+mv -f .deps/mztools.Tpo .deps/mztools.Plo
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT unzip.lo -MD -MP -MF .deps/unzip.Tpo -c -o unzip.lo unzip.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT unzip.lo -MD -MP -MF .deps/unzip.Tpo -c unzip.c  -fPIC -DPIC -o .libs/unzip.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT unzip.lo -MD -MP -MF .deps/unzip.Tpo -c unzip.c -o unzip.o >/dev/null 2>&1
+mv -f .deps/unzip.Tpo .deps/unzip.Plo
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT zip.lo -MD -MP -MF .deps/zip.Tpo -c -o zip.lo zip.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT zip.lo -MD -MP -MF .deps/zip.Tpo -c zip.c  -fPIC -DPIC -o .libs/zip.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" "-DPACKAGE_STRING=\"minizip 1.3.0\"" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I. -I./../.. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT zip.lo -MD -MP -MF .deps/zip.Tpo -c zip.c -o zip.o >/dev/null 2>&1
+mv -f .deps/zip.Tpo .deps/zip.Plo
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -L./../.. -version-info 1:0:0 -lz -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src -o libminizip.la -rpath /usr/lib/loongarch64-linux-gnu ioapi.lo mztools.lo unzip.lo zip.lo   
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/ioapi.o .libs/mztools.o .libs/unzip.o .libs/zip.o   -L./../.. -lz -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -O3 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src   -Wl,-soname -Wl,libminizip.so.1 -o .libs/libminizip.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libminizip.so.1" && ln -s "libminizip.so.1.0.0" "libminizip.so.1")
+libtool: link: (cd ".libs" && rm -f "libminizip.so" && ln -s "libminizip.so.1.0.0" "libminizip.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libminizip.a  ioapi.o mztools.o unzip.o zip.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libminizip.a
+libtool: link: ( cd ".libs" && rm -f "libminizip.la" && ln -s "../libminizip.la" "libminizip.la" )
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -L./../.. -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src -o minizip minizip.o libminizip.la -lz 
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src -o .libs/minizip minizip.o  -L./../.. -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libminizip.so -lz -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"minizip\" -DPACKAGE_TARNAME=\"minizip\" -DPACKAGE_VERSION=\"1.3.0\" -DPACKAGE_STRING=\"minizip\ 1.3.0\" -DPACKAGE_BUGREPORT=\"bugzilla.redhat.com\" -DPACKAGE_URL=\"\" -DPACKAGE=\"minizip\" -DVERSION=\"1.3.0\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DSTDC_HEADERS=1 -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -I.  -I./../..   -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -MT miniunz.o -MD -MP -MF .deps/miniunz.Tpo -c -o miniunz.o miniunz.c
+mv -f .deps/miniunz.Tpo .deps/miniunz.Po
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -L./../.. -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src -o miniunzip miniunz.o libminizip.la 
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -D_REENTRANT -O3 -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src -o .libs/miniunzip miniunz.o  -L./../.. -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libminizip.so -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+/usr/bin/make test
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+hello world
+zlib version 1.3 = 0x1300, compile flags = 0xa9
+uncompress(): hello, hello!
+gzread(): hello, hello!
+gzgets() after gzseek:  hello!
+inflate(): hello, hello!
+large_inflate(): OK
+after inflateSync(): hello, hello!
+inflate with dictionary: hello, hello!
+		*** zlib test OK ***
+hello world
+zlib version 1.3 = 0x1300, compile flags = 0xa9
+uncompress(): hello, hello!
+gzread(): hello, hello!
+gzgets() after gzseek:  hello!
+inflate(): hello, hello!
+large_inflate(): OK
+after inflateSync(): hello, hello!
+inflate with dictionary: hello, hello!
+		*** zlib shared test OK ***
+hello world
+zlib version 1.3 = 0x1300, compile flags = 0xa9
+uncompress(): hello, hello!
+gzread(): hello, hello!
+gzgets() after gzseek:  hello!
+inflate(): hello, hello!
+large_inflate(): OK
+after inflateSync(): hello, hello!
+inflate with dictionary: hello, hello!
+		*** zlib 64-bit test OK ***
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+touch build-stamp
+ debian/rules binary
+dh_testdir
+dh_testroot
+dh_prep
+dh_installdirs
+/usr/bin/make prefix=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libz.a
+cp libz.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu
+chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libz.a
+cp libz.so.1.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu
+chmod 755 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libz.so.1.3
+rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/share/man/man3/zlib.3
+cp zlib.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/share/man/man3
+chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/share/man/man3/zlib.3
+rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig/zlib.pc
+cp zlib.pc /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig
+chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig/zlib.pc
+rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/zlib.h /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/zconf.h
+cp zlib.h zconf.h /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include
+chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/zlib.h /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/zconf.h
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src'
+/usr/bin/make -C contrib/minizip prefix=/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ./libtool   --mode=install /usr/bin/install -c   libminizip.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libminizip.so.1.0.0 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libminizip.so.1.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libminizip.so.1.0.0 libminizip.so.1 || { rm -f libminizip.so.1 && ln -s libminizip.so.1.0.0 libminizip.so.1; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libminizip.so.1.0.0 libminizip.so || { rm -f libminizip.so && ln -s libminizip.so.1.0.0 libminizip.so; }; })
+libtool: install: /usr/bin/install -c .libs/libminizip.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libminizip.la
+libtool: install: /usr/bin/install -c .libs/libminizip.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libminizip.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libminizip.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libminizip.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/minizip'
+ /usr/bin/install -c -m 644 crypt.h ioapi.h mztools.h unzip.h zip.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/include/minizip'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 minizip.pc '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/src/contrib/minizip'
+find contrib/minizip
+contrib/minizip
+contrib/minizip/ioapi.lo
+contrib/minizip/MiniZip64_Changes.txt
+contrib/minizip/MiniZip64_info.txt
+contrib/minizip/zip.c
+contrib/minizip/zip.lo
+contrib/minizip/config.sub
+contrib/minizip/ioapi.h
+contrib/minizip/Makefile
+contrib/minizip/unzip.c
+contrib/minizip/mztools.o
+contrib/minizip/Makefile.in
+contrib/minizip/make_vms.com
+contrib/minizip/libtool
+contrib/minizip/aclocal.m4
+contrib/minizip/ioapi.o
+contrib/minizip/Makefile.am
+contrib/minizip/miniunzip.1
+contrib/minizip/minizip.1
+contrib/minizip/minizip.o
+contrib/minizip/config.log
+contrib/minizip/autom4te.cache
+contrib/minizip/autom4te.cache/output.0
+contrib/minizip/autom4te.cache/traces.2
+contrib/minizip/autom4te.cache/output.1
+contrib/minizip/autom4te.cache/requests
+contrib/minizip/autom4te.cache/traces.0
+contrib/minizip/autom4te.cache/output.2
+contrib/minizip/autom4te.cache/traces.1
+contrib/minizip/zip.o
+contrib/minizip/libminizip.la
+contrib/minizip/miniunzip
+contrib/minizip/.libs
+contrib/minizip/.libs/libminizip.lai
+contrib/minizip/.libs/mztools.o
+contrib/minizip/.libs/ioapi.o
+contrib/minizip/.libs/libminizip.a
+contrib/minizip/.libs/zip.o
+contrib/minizip/.libs/libminizip.la
+contrib/minizip/.libs/miniunzip
+contrib/minizip/.libs/libminizip.so
+contrib/minizip/.libs/libminizip.so.1
+contrib/minizip/.libs/unzip.o
+contrib/minizip/.libs/minizip
+contrib/minizip/.libs/libminizip.so.1.0.0
+contrib/minizip/zip.h
+contrib/minizip/missing
+contrib/minizip/miniunz.c
+contrib/minizip/unzip.lo
+contrib/minizip/config.status
+contrib/minizip/config.guess
+contrib/minizip/unzip.o
+contrib/minizip/mztools.c
+contrib/minizip/crypt.h
+contrib/minizip/install-sh
+contrib/minizip/minizip.c
+contrib/minizip/configure
+contrib/minizip/miniunz.o
+contrib/minizip/depcomp
+contrib/minizip/mztools.h
+contrib/minizip/iowin32.h
+contrib/minizip/minizip
+contrib/minizip/unzip.h
+contrib/minizip/compile
+contrib/minizip/ltmain.sh
+contrib/minizip/iowin32.c
+contrib/minizip/ioapi.c
+contrib/minizip/minizip.pc
+contrib/minizip/minizip.pc.in
+contrib/minizip/configure.ac
+contrib/minizip/.deps
+contrib/minizip/.deps/unzip.Plo
+contrib/minizip/.deps/zip.Plo
+contrib/minizip/.deps/mztools.Plo
+contrib/minizip/.deps/iowin32.Plo
+contrib/minizip/.deps/miniunz.Po
+contrib/minizip/.deps/ioapi.Plo
+contrib/minizip/.deps/minizip.Po
+contrib/minizip/mztools.lo
+dh_testdir
+dh_testroot
+mkdir -p debian/tmp/usr/bin
+cp contrib/minizip/.libs/minizip debian/tmp/usr/bin
+cp contrib/minizip/.libs/miniunzip debian/tmp/usr/bin
+dh_installchangelogs -a ChangeLog
+dh_installdocs -a
+dh_installexamples -a
+dh_install -a --sourcedir=debian/tmp
+dh_installman -a
+dh_lintian -a
+dh_link -a
+dh_strip -a --dbgsym-migration="zlib1g-dbg (<< 1:1.2.11.dfsg-2~)"
+7bf5ce01c28dab5ada492805e9709286dfe75d84
+39b6b9dd8cb09f1261062d9b91293c4a2d7f0c18
+9e487ffe6f511ca832371f6f4a04dd56e961f894
+4ab44ae7b8fa03c9fdd5dc12a1e3413b642065f0
+dh_compress -a
+dh_fixperms -a
+dh_makeshlibs -plibminizip1t64 -V"libminizip1t64 (>> 1:1.2.13.dfsg-1)"
+dh_makeshlibs -pzlib1g -V"zlib1g (>= 1:1.2.3.3.dfsg-1)" --add-udeb=zlib1g-udeb
+dh_installdeb -a
+dh_shlibdeps -a
+dh_gencontrol -a
+dh_md5sums -a
+dh_builddeb -a
+dpkg-deb: building package 'zlib1g' in '../zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+dpkg-deb: building package 'minizip-dbgsym' in 'debian/.debhelper/scratch-space/build-minizip/minizip-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+	Renaming minizip-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb to minizip-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.ddeb
+dpkg-deb: building package 'libminizip1t64' in '../libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+dpkg-deb: building package 'zlib1g-dbgsym' in 'debian/.debhelper/scratch-space/build-zlib1g/zlib1g-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+dpkg-deb: building package 'libminizip1t64-dbgsym' in 'debian/.debhelper/scratch-space/build-libminizip1t64/libminizip1t64-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+	Renaming zlib1g-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb to zlib1g-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.ddeb
+dpkg-deb: building package 'zlib1g-dev' in '../zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+	Renaming libminizip1t64-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.deb to libminizip1t64-dbgsym_1.3.dfsg-3.1ubuntu2.3_loong64.ddeb
+dpkg-deb: building package 'libminizip-dev' in '../libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+dpkg-deb: building package 'minizip' in '../minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t72-clean-admin.Vu7mAj -O../zlib_1.3.dfsg-3.1ubuntu2.3_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../zlib_1.3.dfsg-3.1ubuntu2.3_loong64.changes
+dpkg-genchanges: warning: package zlib1g-udeb in control file but not in files list
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  56936 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+-rw-r--r-- 1 root root  98696 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+-rw-r--r-- 1 root root  44056 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+-rw-r--r-- 1 root root   8640 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/zlib_1.3.dfsg-3.1ubuntu2.3_loong64.buildinfo
+-rw-r--r-- 1 root root   3974 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/zlib_1.3.dfsg-3.1ubuntu2.3_loong64.changes
+-rw-r--r-- 1 root root  88972 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+-rw-r--r-- 1 root root 191722 Dec 28 03:21 /data/dsh/ubuntu-loongarch64/data/processed/m3-t72-clean/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+
+T72_CLEAN_BUILD source=zlib dsc_version=1:1.3.dfsg-3.1ubuntu2.3 patch=patches/zlib/0001-bootstrap-cross-minizip.patch patch_rc=0 check_rc=0 build_rc=0

@@ -1,0 +1,5 @@
+WOL_SEND_IFACE enp6s0
+WOL_SENT 00:26:f8:90:23:fd
+WOL_SENT 00:26:f8:90:23:fe
+WOL_SENT 48:72:65:65:6e:01
+ssh: connect to host 192.0.2.133 port 9999: No route to host

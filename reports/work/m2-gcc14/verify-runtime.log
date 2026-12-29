@@ -1,0 +1,208 @@
+# gcc-14 runtime verification
+date: 2026-12-27T18:18:17+08:00
+build_dir: /data/dsh/ubuntu-loongarch64/data/processed/w2-build/gcc-14
+verify_dir: /data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/verify
+
+artifact tsv: /data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/artifacts.tsv (42 rows)
+artifact sha256: /data/dsh/ubuntu-loongarch64/reports/work/m2-gcc14/artifacts.sha256
+
+=== libgcc-s1: libgcc-s1_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: 5baece28959a21fb1346b9f2e78857a24607af696f1dc753a526823ca17370c3
+    Package: libgcc-s1
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Depends: gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.39)
+    Provides: libgcc1 (= 1:14.2.0-4ubuntu2~24.04.2)
+    Replaces: libgcc1 (<< 1:10)
+    Section: libs
+    Priority: optional
+PASS: libgcc-s1: gcc-14-base (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-s1: libc6 (ge 2.39) satisfied by built 2.39-0ubuntu8.14
+PASS: libgcc-s1 14.2.0-4ubuntu2~24.04.2 satisfies apt's libgcc-s1 (>= 3.3.1)
+
+=== libstdc++6: libstdc++6_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: 53fede71521bb24fca1f48ec631e3d750a63495025462e1cba29277590ef4d1d
+    Package: libstdc++6
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Depends: gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.39), libgcc-s1 (>= 3.3.1)
+    Breaks: gcc-4.3 (<< 4.3.6-1), gcc-4.4 (<< 4.4.6-4), gcc-4.5 (<< 4.5.3-2)
+    Replaces: libstdc++6-14-dbg (<< 4.9.0-3)
+    Conflicts: scim (<< 1.4.2-1)
+    Section: libs
+    Priority: optional
+PASS: libstdc++6: gcc-14-base (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libstdc++6: libc6 (ge 2.39) satisfied by built 2.39-0ubuntu8.14
+PASS: libstdc++6: libgcc-s1 (ge 3.3.1) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libstdc++6 14.2.0-4ubuntu2~24.04.2 satisfies apt's libstdc++6 (>= 13.1)
+
+=== gcc-14-base: gcc-14-base_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: cd63108d67e337c787c519abe05a08569d00ba8c2c60e010043f75620cc7be33
+    Package: gcc-14-base
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Breaks: gnat (<< 7)
+    Section: libs
+    Priority: optional
+PASS: gcc-14-base 14.2.0-4ubuntu2~24.04.2 present
+
+=== libcc1-0: libcc1-0_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: 7d1c17943b4e841e05bc19dd6f90cb8cb5da29fdc0fb7b6cdbb77ea201d23c10
+    Package: libcc1-0
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Depends: gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.39), libgcc-s1 (>= 3.3.1), libstdc++6 (>= 13.1)
+    Section: libs
+    Priority: optional
+PASS: libcc1-0: gcc-14-base (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libcc1-0: libc6 (ge 2.39) satisfied by built 2.39-0ubuntu8.14
+PASS: libcc1-0: libgcc-s1 (ge 3.3.1) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libcc1-0: libstdc++6 (ge 13.1) satisfied by built 14.2.0-4ubuntu2~24.04.2
+
+=== libgcc-14-dev: libgcc-14-dev_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: 8855cdb59999361d7ee6daa296a19be44f6bdf75c4cdd624b20442bcbd1a1520
+    Package: libgcc-14-dev
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Depends: gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libgcc-s1 (>= 14.2.0-4ubuntu2~24.04.2), libgomp1 (>= 14.2.0-4ubuntu2~24.04.2), libitm1 (>= 14.2.0-4ubuntu2~24.04.2), libatomic1 (>= 14.2.0-4ubuntu2~24.04.2), libasan8 (>= 14.2.0-4ubuntu2~24.04.2), liblsan0 (>= 14.2.0-4ubuntu2~24.04.2), libtsan2 (>= 14.2.0-4ubuntu2~24.04.2), libubsan1 (>= 14.2.0-4ubuntu2~24.04.2)
+    Breaks: libtsan2 (<< 12-20211113-2~)
+    Replaces: libtsan2 (<< 12-20211113-2~)
+    Section: libdevel
+    Priority: optional
+PASS: libgcc-14-dev: gcc-14-base (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libgcc-s1 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libgomp1 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libitm1 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libatomic1 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libasan8 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: liblsan0 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libtsan2 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libgcc-14-dev: libubsan1 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+
+=== libstdc++-14-dev: libstdc++-14-dev_14.2.0-4ubuntu2~24.04.2_loong64.deb
+    sha256: bf00365848d7ed37cd5c64508cdd5b482615a82728c6545b4526e7f570c4fb53
+    Package: libstdc++-14-dev
+    Version: 14.2.0-4ubuntu2~24.04.2
+    Architecture: loong64
+    Multi-Arch: same
+    Depends: gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libgcc-14-dev (= 14.2.0-4ubuntu2~24.04.2), libstdc++6 (>= 14.2.0-4ubuntu2~24.04.2), libc6-dev (>= 2.13-0ubuntu6)
+    Provides: libstdc++-dev
+    Section: libdevel
+    Priority: optional
+PASS: libstdc++-14-dev: gcc-14-base (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libstdc++-14-dev: libgcc-14-dev (eq 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libstdc++-14-dev: libstdc++6 (ge 14.2.0-4ubuntu2~24.04.2) satisfied by built 14.2.0-4ubuntu2~24.04.2
+PASS: libstdc++-14-dev: libc6-dev (ge 2.13-0ubuntu6) satisfied by built 2.39-0ubuntu8.14
+
+=== Ubuntu-amd64-index metadata comparison (informational)
+    libgcc-s1      Ubuntu amd64: Depends gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.35)
+    libstdc++6     Ubuntu amd64: Depends gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.38), libgcc-s1 (>= 4.3)
+    libcc1-0       Ubuntu amd64: Depends gcc-14-base (= 14.2.0-4ubuntu2~24.04.2), libc6 (>= 2.15), libgcc-s1 (>= 3.0), libstdc++6 (>= 5.2)
+NOTE: built libgcc-s1/libstdc++6/libcc1-0 use libc6 (>= 2.39) because W2 target-shlibs.local sets libc 6 to libc6 (>= 2.39); stricter than the amd64 index and satisfied by built libc6 2.39-0ubuntu8.14
+NOTE: built libstdc++6/libcc1-0 use libgcc-s1 (>= 3.3.1), weaker than the amd64 index (>= 4.3); the built libstdc++.so.6 has GNU version-needs on libgcc_s up to GCC_4.5.0 and gcc-14 debian/libgcc-s.symbols lacks a loong64 qualifier for GCC_4.5.0. Installed here libgcc-s1 is 14.2.0, so runtime/apt works; review before publishing a repo.
+
+=== ELF / SONAME verification
+--- libgcc-s1 contents
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/
+-rw-r--r-- root/root    362936 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/libgcc_s.so.1
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/lintian/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/lintian/overrides/
+-rw-r--r-- root/root        45 2026-12-09 22:00 ./usr/share/lintian/overrides/libgcc-s1
+lrwxrwxrwx root/root         0 2026-12-09 22:00 ./usr/share/doc/libgcc-s1 -> gcc-14-base
+ELF: /usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 :: ELF 64-bit LSB shared object, LoongArch, version 1 (SYSV), dynamically linked, BuildID[sha1]=3b8c28942099301b4356648fb0ecd06520c7f665, stripped
+     Machine: LoongArch
+     SONAME: libgcc_s.so.1
+     NEEDED: libc.so.6 
+PASS: libgcc-s1 contains 1 LoongArch ELF file(s)
+--- libgcc-s1 symlinks
+usr/share/doc/libgcc-s1 -> gcc-14-base
+
+--- libstdc++6 contents
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/
+-rw-r--r-- root/root   2670464 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gcc/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gcc/python/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/
+-rw-r--r-- root/root         1 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/__init__.py
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/v6/
+-rw-r--r-- root/root      1149 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/v6/__init__.py
+-rw-r--r-- root/root    111614 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/v6/printers.py
+-rw-r--r-- root/root     28943 2026-12-09 22:00 ./usr/share/gcc/python/libstdcxx/v6/xmethods.py
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gdb/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gdb/auto-load/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gdb/auto-load/usr/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gdb/auto-load/usr/lib/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/
+-rw-r--r-- root/root      2392 2026-12-09 22:00 ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33-gdb.py
+lrwxrwxrwx root/root         0 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/libstdc++.so.6 -> libstdc++.so.6.0.33
+lrwxrwxrwx root/root         0 2026-12-09 22:00 ./usr/share/doc/libstdc++6 -> gcc-14-base
+ELF: /usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33 :: ELF 64-bit LSB shared object, LoongArch, version 1 (GNU/Linux), dynamically linked, BuildID[sha1]=af1130766d8ec6c79c08a031a06b42c066167199, stripped
+     Machine: LoongArch
+     SONAME: libstdc++.so.6
+     NEEDED: libm.so.6 libc.so.6 ld-linux-loongarch-lp64d.so.1 libgcc_s.so.1 
+PASS: libstdc++6 contains 1 LoongArch ELF file(s)
+--- libstdc++6 symlinks
+usr/lib/loongarch64-linux-gnu/libstdc++.so.6 -> libstdc++.so.6.0.33
+usr/share/doc/libstdc++6 -> gcc-14-base
+
+--- libcc1-0 contents
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/
+-rw-r--r-- root/root    135832 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/libcc1.so.0.0.0
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-09 22:00 ./usr/share/doc/
+lrwxrwxrwx root/root         0 2026-12-09 22:00 ./usr/lib/loongarch64-linux-gnu/libcc1.so.0 -> libcc1.so.0.0.0
+lrwxrwxrwx root/root         0 2026-12-09 22:00 ./usr/share/doc/libcc1-0 -> gcc-14-base
+ELF: /usr/lib/loongarch64-linux-gnu/libcc1.so.0.0.0 :: ELF 64-bit LSB shared object, LoongArch, version 1 (SYSV), dynamically linked, BuildID[sha1]=7aca162b427e0b9ccc430c3b33546f5381a9bbb2, stripped
+     Machine: LoongArch
+     SONAME: libcc1.so.0
+     NEEDED: libstdc++.so.6 libc.so.6 ld-linux-loongarch-lp64d.so.1 libgcc_s.so.1 
+PASS: libcc1-0 contains 1 LoongArch ELF file(s)
+--- libcc1-0 symlinks
+usr/lib/loongarch64-linux-gnu/libcc1.so.0 -> libcc1.so.0.0.0
+usr/share/doc/libcc1-0 -> gcc-14-base
+
+PASS: libgcc-s1 provides /usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 with SONAME libgcc_s.so.1
+PASS: libstdc++6 provides libstdc++.so.6.0.33 with SONAME libstdc++.so.6
+
+=== apt dependency-name check
+PASS: target package named libgcc-s1 (loong64) exists for apt Depends
+PASS: target package named libstdc++6 (loong64) exists for apt Depends
+
+=== symbol-version evidence (libgcc_s.needs)
+--- libgcc-s1/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1
+  000000: Version: 1  File: libc.so.6  Cnt: 1
+  0x0010:   Name: GLIBC_2.36  Flags: none  Version: 17
+--- libstdc++6/usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33
+  000000: Version: 1  File: libm.so.6  Cnt: 1
+  0x0010:   Name: GLIBC_2.36  Flags: none  Version: 58
+  0x0020: Version: 1  File: ld-linux-loongarch-lp64d.so.1  Cnt: 1
+  0x0030:   Name: GLIBC_2.36  Flags: none  Version: 57
+  0x0040: Version: 1  File: libgcc_s.so.1  Cnt: 4
+  0x0050:   Name: GCC_4.2.0  Flags: none  Version: 60
+  0x0060:   Name: GCC_3.3  Flags: none  Version: 59
+  0x0070:   Name: GCC_3.0  Flags: none  Version: 56
+  0x0080:   Name: GCC_4.5.0  Flags: none  Version: 55
+  0x0090: Version: 1  File: libc.so.6  Cnt: 2
+  0x00a0:   Name: GLIBC_2.38  Flags: none  Version: 61
+  0x00b0:   Name: GLIBC_2.36  Flags: none  Version: 54
+
+SUMMARY: pass-fail=0 informational-notes=2
+RESULT: ALL CHECKS PASSED

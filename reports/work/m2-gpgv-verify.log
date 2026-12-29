@@ -1,0 +1,51 @@
+# gpgv package verification (2026-12-27, loong64)
+deb: data/processed/w3-build/gnupg2/gpgv_2.4.4-2ubuntu17.7_loong64.deb
+
+## dpkg-deb -f
+Package: gpgv
+Version: 2.4.4-2ubuntu17.7
+Architecture: loong64
+Depends: libassuan0 (>= 2.5.6), libbz2-1.0 (>= 1.0.8), libc6 (>= 2.39), libgcrypt20 (>= 1.10.3), libgpg-error0 (>= 1.47), libnpth0t64 (>= 1.6), zlib1g (>= 1:1.2.3.3.dfsg-1)
+Breaks: python-debian (<< 0.1.29)
+Suggests: gnupg
+Multi-Arch: foreign
+
+## control archive names
+./
+./control
+./md5sums
+
+## package contents
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./usr/
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./usr/bin/
+-rwxr-xr-x root/root    547776 2026-11-06 12:52 ./usr/bin/gpgv
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./usr/share/
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-11-06 12:52 ./usr/share/doc/gpgv/
+-rw-r--r-- root/root       725 2026-11-06 12:52 ./usr/share/doc/gpgv/NEWS.Debian.gz
+-rw-r--r-- root/root      7132 2026-11-06 12:52 ./usr/share/doc/gpgv/changelog.Debian.gz
+-rw-r--r-- root/root     12624 2026-11-06 12:52 ./usr/share/doc/gpgv/copyright
+
+## NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libbz2.so.1.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgcrypt.so.20]
+ 0x0000000000000001 (NEEDED)             Shared library: [libassuan.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libnpth.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libgpg-error.so.0]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-loongarch-lp64d.so.1]
+
+## file
+/tmp/m2-gpgv-x/usr/bin/gpgv: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=6755b5adf22c8693c8e23629a2dac446f3915d28, for GNU/Linux 5.19.0, stripped
+
+## qemu-user gpgv --version
+cmd: qemu-loongarch64-static /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/ld-linux-loongarch-lp64d.so.1 --library-path /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu /tmp/m2-gpgv-x/usr/bin/gpgv --version
+gpgv (GnuPG) 2.4.4
+libgcrypt 1.10.3
+Copyright (C) 2024 g10 Code GmbH
+License GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+rc=0

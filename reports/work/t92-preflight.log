@@ -1,0 +1,22 @@
+T92 Build-Depends preflight (actual admin: host + T69 target + T83 + T86 + T88 + T91 successful debs)
+profiles: nocheck,nodoc; no -d; no host installs
+== bluez
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev python3-docutils
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev python3-docutils
+
+== libical3
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen
+
+== alsa-lib
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native doxygen graphviz
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native
+
+== python-docutils
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-roman
+-A: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-roman
+
+== python-roman
+full: rc=0 (satisfied)
+-A: rc=0 (satisfied)
+

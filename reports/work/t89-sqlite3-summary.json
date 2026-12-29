@@ -1,0 +1,31 @@
+{
+  "byte_identical": 0,
+  "clean_debs": 6,
+  "elf_files": 10,
+  "extras": 6,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 0,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t89-clean/sqlite3/lemon_3.45.1-1ubuntu2.12_loong64.deb",
+        "data/processed/m3-t89-clean/sqlite3/libsqlite3-0_3.45.1-1ubuntu2.12_loong64.deb",
+        "data/processed/m3-t89-clean/sqlite3/libsqlite3-dev_3.45.1-1ubuntu2.12_loong64.deb",
+        "data/processed/m3-t89-clean/sqlite3/libsqlite3-tcl_3.45.1-1ubuntu2.12_loong64.deb",
+        "data/processed/m3-t89-clean/sqlite3/sqlite3-tools_3.45.1-1ubuntu2.12_loong64.deb",
+        "data/processed/m3-t89-clean/sqlite3/sqlite3_3.45.1-1ubuntu2.12_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "none",
+      "source": "sqlite3"
+    }
+  ],
+  "sources_needing_include_fallback": [],
+  "t62_closure_total": 140
+}

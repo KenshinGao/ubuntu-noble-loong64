@@ -1,0 +1,253 @@
+# First-batch core source packages for the Noble Loong64 M0 audit.
+# difficulty: low / medium / high / blocked (preliminary, based on source/patch/build metadata only)
+packages:
+  - source: binutils
+    binaries: [binutils, binutils-loongarch64-linux-gnu]
+    category: toolchain
+    difficulty: low
+    notes: "Ubuntu Noble 源码的 debian/control 已定义 loong64 原生 binutils 包；noble-updates 另有 amd64 宿主用的 binutils-loongarch64-linux-gnu 交叉二进制。"
+  - source: gcc-13
+    binaries: [gcc-13, g++-13, libstdc++-13-dev]
+    category: toolchain
+    difficulty: medium
+    notes: "源码控制文件含 Architecture: loong64 的原生 gcc-13/g++-13 包定义，rules.conf 的 any_archs 含 loong64；noble-updates 提供 gcc-13-loongarch64-linux-gnu 交叉编译器。难点在自举顺序与 gcc-14-base 依赖。"
+  - source: gcc-14
+    binaries: [gcc-14-base]
+    category: toolchain
+    difficulty: low
+    notes: "gcc-13 的 Build-Depends 含 gcc-14-base；需先构建或由交叉/宿主提供 gcc-14-base。"
+  - source: glibc
+    binaries: [libc6, libc6-dev, libc-bin]
+    category: toolchain
+    difficulty: medium
+    notes: "源码包含 debian/sysdeps/loong64.mk；Debian 同版本补丁与 Ubuntu 基本一致。需要按 stage1/stage2 构建配置打破自举环。"
+  - source: linux
+    binaries: [linux-libc-dev, linux-image-*]
+    category: toolchain
+    difficulty: high
+    notes: "Noble linux 源码 Architecture 字段显式列出 amd64/arm64/armhf/ppc64el/riscv64/s390x/i386，不含 loong64；debian.master/config/annotations 也没有 loongarch64 配置。Linux 6.8 上游含 LoongArch/LA464/LA664 基础支持，但需要新增内核配置、打包和真机验证。"
+  - source: dpkg
+    binaries: [dpkg, dpkg-dev]
+    category: package-management
+    difficulty: low
+    notes: "dpkg changelog 记录 loong64 架构支持已恢复（1.21.21 起）；Ubuntu Noble 的 dpkg 1.22.6 源码无需额外 LoongArch 补丁。"
+  - source: apt
+    binaries: [apt]
+    category: package-management
+    difficulty: low
+    notes: "源码无 loong64 专用补丁；Build-Depends 的 libseccomp-dev 架构列表排除 loong64，因此 seccomp 沙箱默认不会启用。"
+  - source: debhelper
+    binaries: [debhelper]
+    category: package-management
+    difficulty: low
+    notes: "在已有 dpkg/perl 的宿主上构建简单；Build-Depends 含 po4a 等，完整依赖闭包很大，M1 建议用阶段 A 宿主工具先提供。"
+  - source: make-dfsg
+    binaries: [make]
+    category: package-management
+    difficulty: low
+    notes: "常规 C 构建，无 loong64 架构排除。"
+  - source: cmake
+    binaries: [cmake]
+    category: package-management
+    difficulty: low
+    notes: "常规 C++ 构建；仅有 kfreebsd 架构限定依赖，不影响 loong64。"
+  - source: pkgconf
+    binaries: [pkg-config, pkgconf]
+    category: package-management
+    difficulty: low
+    notes: "轻量 C 包，作为 pkg-config 提供者。"
+  - source: debootstrap
+    binaries: [debootstrap]
+    category: build-tooling
+    difficulty: low
+    notes: "Architecture: all；但脚本中的架构表/镜像源需要验证是否识别 loong64（待验证）。"
+  - source: sbuild
+    binaries: [sbuild]
+    category: build-tooling
+    difficulty: low
+    notes: "Architecture: all；构建隔离依赖 schroot/unshare 等，需在 LoongArch 宿主验证。"
+  - source: autopkgtest
+    binaries: [autopkgtest]
+    category: build-tooling
+    difficulty: low
+    notes: "Architecture: all；用于安装/运行测试。"
+  - source: reprepro
+    binaries: [reprepro]
+    category: build-tooling
+    difficulty: low
+    notes: "APT 仓库管理，C 实现；需验证 GPG 签名流程。"
+  - source: aptly
+    binaries: [aptly]
+    category: build-tooling
+    difficulty: medium
+    notes: "Go 实现，需要 Go loong64 工具链及较多依赖；M3 再评估。"
+  - source: libseccomp
+    binaries: [libseccomp2, libseccomp-dev]
+    category: system-library
+    difficulty: medium
+    notes: "Ubuntu Noble 2.5.5-1ubuntu3 的补丁集中没有 loong64 支持；Debian 2.5.5-2 通过回移植 2.6.0 补丁加入 loongarch64。systemd/apt/chrony 的 Build-Depends 显式排除了 loong64 上的 libseccomp-dev。"
+  - source: grub2
+    binaries: [grub-efi-amd64, grub-common]
+    category: boot
+    difficulty: medium
+    notes: "GRUB 2.12 上游源码含 loongarch64 EFI 平台代码，但 Ubuntu Noble 的 debian/rules 和 control 没有 grub-efi-loong64 平台包。"
+  - source: shim
+    binaries: [shim-signed]
+    category: boot
+    difficulty: high
+    notes: "shim 源码 Architecture 仅 amd64/arm64，无 loong64；LoongArch 固件启动是否需要 shim/Secure Boot 链尚未确认。"
+  - source: casper
+    binaries: [casper]
+    category: installer
+    difficulty: medium
+    notes: "live-boot 相关脚本；需检查架构相关逻辑。Ubuntu Server 的 Subiquity/Curtin 以 snap 形式提供，不在 Noble 源码索引中。"
+  - source: livecd-rootfs
+    binaries: [livecd-rootfs]
+    category: installer
+    difficulty: medium
+    notes: "镜像构建脚本；需新增/验证 loong64 配置。M0 不制作 ISO。"
+  - source: bash
+    binaries: [bash]
+    category: base
+    difficulty: low
+    notes: "常规 C 构建；Build-Depends 含 texinfo 等，可在宿主工具齐备后构建。"
+  - source: coreutils
+    binaries: [coreutils]
+    category: base
+    difficulty: low
+    notes: "常规 C 构建。"
+  - source: systemd
+    binaries: [systemd, udev]
+    category: base
+    difficulty: medium
+    notes: "debian/*.install 已列出 loong64；Build-Depends 中 libseccomp-dev 排除 loong64，systemd-boot/systemd-boot-efi 的 Architecture 也不含 loong64。需要 libseccomp 回移植和 UEFI 启动链评估。"
+  - source: util-linux
+    binaries: [util-linux, mount, bsdutils]
+    category: base
+    difficulty: low
+    notes: "Build-Depends 使用 stage1 等 build profile 打破自举环；无 loong64 排除。"
+  - source: procps
+    binaries: [procps]
+    category: base
+    difficulty: low
+    notes: "libnuma-dev 的架构列表不含 loong64（可选特性）。"
+  - source: iproute2
+    binaries: [iproute2]
+    category: base
+    difficulty: low
+    notes: "常规 C 构建；Build-Depends 含 linux-libc-dev。"
+  - source: net-tools
+    binaries: [net-tools]
+    category: base
+    difficulty: low
+    notes: "常规 C 构建。"
+  - source: kmod
+    binaries: [kmod]
+    category: base
+    difficulty: low
+    notes: "常规 C 构建；依赖 zlib/xz 等。"
+  - source: initramfs-tools
+    binaries: [initramfs-tools]
+    category: base
+    difficulty: low
+    notes: "Shell/脚本为主；需验证 LoongArch 内核模块与固件收集逻辑。"
+  - source: openssh
+    binaries: [openssh-server, openssh-client]
+    category: server
+    difficulty: low
+    notes: "Architecture: any all；无已知 loong64 补丁，需运行测试。"
+  - source: openssl
+    binaries: [openssl, libssl3t64]
+    category: server
+    difficulty: low
+    notes: "Architecture: any all；依赖 perl 等构建工具。"
+  - source: ca-certificates
+    binaries: [ca-certificates]
+    category: server
+    difficulty: low
+    notes: "Architecture: all；依赖 openssl/python3 构建工具。"
+  - source: curl
+    binaries: [curl, libcurl4t64]
+    category: server
+    difficulty: low
+    notes: "无 loong64 排除；需运行测试。"
+  - source: wget
+    binaries: [wget]
+    category: server
+    difficulty: low
+    notes: "常规 C 构建。"
+  - source: chrony
+    binaries: [chrony]
+    category: server
+    difficulty: low
+    notes: "Build-Depends 中 libseccomp-dev 排除 loong64；无 seccomp 时功能可用性需验证。"
+  - source: rsyslog
+    binaries: [rsyslog]
+    category: server
+    difficulty: medium
+    notes: "构建依赖较多（含数据库客户端开发包）；无 loong64 显式排除，但需验证测试依赖。"
+  - source: sudo
+    binaries: [sudo]
+    category: server
+    difficulty: low
+    notes: "常规 C 构建；依赖 systemd 等。"
+  - source: python3-defaults
+    binaries: [python3, python3-minimal]
+    category: runtime
+    difficulty: low
+    notes: "Architecture: any all；元包/默认版本切换。"
+  - source: python3.12
+    binaries: [python3.12, libpython3.12]
+    category: runtime
+    difficulty: medium
+    notes: "Architecture: any all；测试集较大，自举需要 python3 本身。"
+  - source: perl
+    binaries: [perl, perl-base]
+    category: runtime
+    difficulty: medium
+    notes: "perl-base 是 Essential；完整 perl 的构建工具链需先就绪。"
+  - source: nginx
+    binaries: [nginx]
+    category: application
+    difficulty: low
+    notes: "Architecture: any all；常规 C 构建。"
+  - source: postgresql-16
+    binaries: [postgresql-16]
+    category: application
+    difficulty: medium
+    notes: "Architecture: any all；需数据库回归、并发与恢复测试。"
+  - source: mariadb
+    binaries: [mariadb-server]
+    category: application
+    difficulty: medium
+    notes: "Build-Depends 中 libpmem-dev 排除 loong64（可选持久内存特性）；测试量大。"
+  - source: redis
+    binaries: [redis-server]
+    category: application
+    difficulty: low
+    notes: "Architecture: any all；需运行与持久化测试。"
+  - source: openjdk-21
+    binaries: [openjdk-21-jre-headless]
+    category: application
+    difficulty: high
+    notes: "源码 Architecture 列表含 loong64；需确认 LoongArch 端口补丁与引导 JDK，构建时间长。"
+  - source: docker.io-app
+    binaries: [docker.io]
+    category: container
+    difficulty: medium
+    notes: "Go 实现；需 Go loong64 工具链、seccomp/cgroup 支持及容器运行测试。"
+  - source: containerd-app
+    binaries: [containerd]
+    category: container
+    difficulty: medium
+    notes: "Go 实现；需 Go loong64 工具链和 runc 集成测试。"
+  - source: runc-app
+    binaries: [runc]
+    category: container
+    difficulty: medium
+    notes: "Go 实现；依赖 libseccomp 和内核命名空间/cgroup 支持。"
+  - source: qemu
+    binaries: [qemu-user-static, qemu-system-misc]
+    category: emulation
+    difficulty: medium
+    notes: "Noble qemu-user-static 含 qemu-loongarch64-static，qemu-system-misc 含 qemu-system-loongarch64；可作为交叉验证/构建工具，不能替代真机测试。"

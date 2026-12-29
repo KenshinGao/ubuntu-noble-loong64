@@ -1,0 +1,32 @@
+# Full-systemd release rootfs preparation
+source_rootfs=/data/dsh/ubuntu-loongarch64/data/processed/release-t70-src-rootfs/ubuntu-24.04-live-server-loong64/rootfs
+release_rootfs=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs
+release_name=ubuntu-24.04-live-server-loong64
+t62_repo=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-t70
+
+## APT source
+apt_source_uri=file:///var/lib/ubuntu-apt/repo
+apt_signed_by=/usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg
+RELEASE_APT_SOURCE_OK
+kernel_in_rootfs=vmlinuz-6.8.0-163-generic
+## target ESP
+target_esp=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img
+target_esp_bytes=67108864
+target_esp_sha256=923a42f680d9d80e7b4872f031f5747a1dc9400034d3a71c1319b3d801bbfef7
+target_esp_fat_label=UBUNTU
+RELEASE_TARGET_ESP_OK
+## installer tools
+installer_tool_files=21
+test_flag_image=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/test/ubuntu-autoinstall-flag.img
+
+## branding validation
+ROOTFS_INTERNAL_TOKEN_CHECK=clean
+ROOTFS_TASK_ID_CHECK=clean
+ROOTFS_FILENAME_CHECK=clean
+ROOTFS_HOSTNAME=ubuntu-server
+ROOTFS_HOSTS=ok
+ROOTFS_OS_RELEASE=ok
+ROOTFS_MACHINE_ID=empty
+RELEASE_BRANDING_CHECK_OK
+release_dpkg_packages=140
+RELEASE_FULL_ROOTFS_READY=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs

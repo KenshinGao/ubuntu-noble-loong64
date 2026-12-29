@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Workspace-local wrapper around /usr/bin/dpkg-shlibdeps for loong64 cross builds.
+#
+# Why this wrapper exists:
+#   1. It adds -l search directories for target libraries: the W2/W3 target
+#      sysroot (when TARGET_SYSROOT is set) and the cross runtime dir.
+#   2. It supplies shlibs information for target libraries built in W2/W3 that
+#      are not installed in the host dpkg database, via target-shlibs.local.
+#
+# Multiple -L options
+# -------------------
+# Ubuntu dpkg-dev 1.22.6's dpkg-shlibdeps supports only one -L<file>: its
+# argument parser does `$shlibslocal = $1` for every -L, so the last one wins.
+# But debhelper's dh_shlibdeps forwards the caller's -L parameters, e.g.
+# e2fsprogs' debian/rules runs
+#     dh_shlibdeps ... -- -Ldebian/e2fsprogs.shlibs.local
+# which used to replace our target-shlibs.local and then failed to resolve
+# libc.so.6 ("no dependency information found", exit code 25).
+#
+# This wrapper therefore parses every attached `-L<file>` option (the only
+# form dpkg-shlibdeps accepts; a bare `-L` with a separate next argument is
+# not valid there and is rejected here instead of being misread), removes the
+# original -L options from the arguments, concatenates those files in order
+# into one temporary shlibs file, and passes exactly one `-L<merged>` to the
+# real tool. Caller files come first; target-shlibs.local is appended last as
+# a fallback. This matches dpkg-shlibdeps' shlibs lookup rules: an untyped
+# entry is only a first-match default (`$dep //= ...`), whereas a later typed
+# `deb:` entry overrides it and ends the scan. So caller entries win over our
+# fallback, while typed `deb:` lines still override as before in any file.
+#
+# Real dpkg-shlibdeps defaults its local override file to ./debian/shlibs.local
+# when no -L is given. Since this wrapper always passes one merged -L, it
+# emulates that default itself: if the caller supplied no -L and
+# ./debian/shlibs.local exists, that file is used as the first entry in the
+# merged file. An explicit -L replaces the default exactly as upstream does.
+#
+# Only -L<attached> options are consumed; every other argument is passed
+# through unchanged and in order. A file argument that does not match -L* is
+# never interpreted as an option. The real tool's exit status is returned
+# unchanged, and the merged temporary file is removed on exit.
+
+set -u
+
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+real=/usr/bin/dpkg-shlibdeps
+fallback="$here/target-shlibs.local"
+
+die() {
+  printf 'dpkg-shlibdeps wrapper: %s\n' "$*" >&2
+  exit 2
+}
+
+caller_shlibs=()
+pass_args=()
+
+for arg in "$@"; do
+  case $arg in
+    -L)
+      # dpkg-shlibdeps only supports the attached -L<file> form. Do not
+      # consume the next argument (it may be an executable file name).
+      die "option -L requires an attached file name (-L<file>)"
+      ;;
+    -L*)
+      caller_shlibs+=("${arg#-L}")
+      ;;
+    *)
+      pass_args+=("$arg")
+      ;;
+  esac
+done
+
+# Emulate dpkg-shlibdeps' default local shlibs file when the caller gave no
+# explicit -L. (When any -L is present, upstream would ignore the default, so
+# do not add it then.)
+if [ "${#caller_shlibs[@]}" -eq 0 ] && [ -e debian/shlibs.local ]; then
+  caller_shlibs+=("debian/shlibs.local")
+fi
+
+# Validate every shlibs file up front: a missing or unreadable -L file must be
+# a hard error, never silently ignored. Our fallback must be readable too.
+validate_shlibs_file() {
+  local file=$1
+  if [ ! -e "$file" ]; then
+    die "shlibs file does not exist: $file"
+  elif [ ! -f "$file" ]; then
+    die "shlibs file is not a regular file: $file"
+  elif [ ! -r "$file" ]; then
+    die "shlibs file is not readable: $file"
+  fi
+}
+
+for f in "${caller_shlibs[@]}"; do
+  validate_shlibs_file "$f"
+done
+validate_shlibs_file "$fallback"
+
+tmp=""
+cleanup() {
+  if [ -n "$tmp" ]; then
+    rm -f -- "$tmp"
+  fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
+
+tmp=$(mktemp "${TMPDIR:-/tmp}/dpkg-shlibdeps-merged.XXXXXX") ||
+  die "failed to create temporary merged shlibs file"
+
+append_shlibs() {
+  local file=$1
+  cat -- "$file" >>"$tmp" || die "failed to read shlibs file: $file"
+  # Do not glue the next file onto an unterminated last line.
+  if [ -s "$file" ] && [ -n "$(tail -c 1 -- "$file")" ]; then
+    printf '\n' >>"$tmp" || die "failed to write temporary shlibs file"
+  fi
+}
+
+for f in "${caller_shlibs[@]}"; do
+  append_shlibs "$f"
+done
+append_shlibs "$fallback"
+
+real_args=()
+if [ -n "${TARGET_SYSROOT:-}" ]; then
+  real_args+=("-l$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu")
+  if [ -d "$TARGET_SYSROOT/lib/loongarch64-linux-gnu" ]; then
+    real_args+=("-l$TARGET_SYSROOT/lib/loongarch64-linux-gnu")
+  fi
+fi
+real_args+=("-l/usr/loongarch64-linux-gnu/lib")
+real_args+=("-L$tmp")
+real_args+=("${pass_args[@]}")
+
+"$real" "${real_args[@]}"
+rc=$?
+exit "$rc"

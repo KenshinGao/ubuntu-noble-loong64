@@ -1,0 +1,14 @@
+43419b500fe231facf93139edf5d5438daaf1e4d136d4bc18ccd6cd6bddc10f9  data/processed/m4-live/m4-live.iso
+b361236a74cb7420a61e23ab84d1e41905636bc50f25786a0fd4e32b7cb14a8b  data/processed/m4-live/m4-live-auto.iso
+9fc9a49e5551bd761b2279bda8c1093665f972547a5f995aadd3beb36e832a4b  data/processed/m4-live/m4-live-isoauto.iso
+758026e49ed842300d3de2f9cbe766596241749149739c19b41dd4f648e0b326  data/processed/m4-live/m4-live-qemu-boot.img
+5e659dddc4fac6ed447a454a2376bd248a8ed584035b516cf7372d7c08c19c03  data/processed/m4-live/m4-live-qemu-boot-auto.img
+051ab937bc5e94835b3dc8345899ec9429c55644458f0f0bffff72ee91fbe945  data/processed/m4-live/m4-live-qemu-boot-isoauto.img
+6b64bcc3cbf3488d1d65b88896a13b8dc8ef963264cf7082df7db35652cf03a2  data/processed/m4-live/efi-boot.img
+df283735d8bca38aaa48628a5c52e97488de316a1a4ab7d6ec03d9de5fa4006c  data/processed/m4-live/esp-live.img
+a149a15f81d1d461379d641d49030c863d0e69f1f5fbe99806a6b87115464967  data/processed/m4-live/esp-live-auto.img
+4747e0eef7784084d1cc3d6d53ef0f8de87f3c4504e4e5388194f653b2003297  data/processed/m4-live/esp-live-isoauto.img
+f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41  data/processed/m4-live/rootfs.squashfs
+d5079e8451fb68859456eb9bb185c7727d17c86602231f06f6c1037ead33a4ea  data/processed/m4-live/target-esp.img
+3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff  data/processed/m4-live/m4-live-initramfs.cpio.gz
+e25f1cafc23fb31e4ecdce9addc85c4bfa093b8a5f74454a1092c68206452895  data/processed/m4-live/BOOTLOONGARCH64.EFI

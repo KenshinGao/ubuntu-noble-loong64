@@ -1,0 +1,32 @@
+rootfs Release:
+1:Architectures: loong64
+2:Codename: noble
+3:Components: main
+5:Description: Ubuntu 24.04 LTS loong64 local APT archive
+6:Label: Ubuntu 24.04 LTS loong64
+7:Origin: Ubuntu
+8:Suite: noble
+rootfs InRelease:
+4:Architectures: loong64
+5:Codename: noble
+6:Components: main
+8:Description: Ubuntu 24.04 LTS loong64 local APT archive
+9:Label: Ubuntu 24.04 LTS loong64
+10:Origin: Ubuntu
+11:Suite: noble
+source asset Release:
+Architectures: loong64
+Codename: noble
+Components: main
+Description: Ubuntu 24.04 LTS loong64 APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+source asset InRelease:
+Architectures: loong64
+Codename: noble
+Components: main
+Description: Ubuntu 24.04 LTS loong64 APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble

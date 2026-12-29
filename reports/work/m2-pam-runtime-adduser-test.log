@@ -1,0 +1,10 @@
++ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export LC_ALL=C DEBIAN_FRONTEND=noninteractive
++ adduser --system --group --quiet --comment Chrony daemon --home /var/lib/chrony --no-create-home _chrony
++ rc=0
++ echo adduser_rc=0
+adduser_rc=0
++ grep -E _chrony /etc/passwd /etc/group /etc/shadow
+/etc/passwd:_chrony:x:100:101:Chrony daemon,,,:/var/lib/chrony:/usr/sbin/nologin
+/etc/group:_chrony:x:101:
+/etc/shadow:_chrony:!:20814::::::

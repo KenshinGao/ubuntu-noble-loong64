@@ -1,0 +1,19 @@
+loongarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+qemu-loongarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
+== static ==
+/tmp/tmp.ZkPA5AWutQ/hello-static: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=942dccbe003607d135894da296b6fede348bff26, for GNU/Linux 5.19.0, not stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           LoongArch
+  Flags:                             0x43, DOUBLE-FLOAT, OBJ-v1
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
+== dynamic ==
+/tmp/tmp.ZkPA5AWutQ/hello-dynamic: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=e4ad7e12dc051da8145e8f63a15be3f27289e3d0, for GNU/Linux 5.19.0, not stripped
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Machine:                           LoongArch
+  Flags:                             0x43, DOUBLE-FLOAT, OBJ-v1
+      [Requesting program interpreter: /lib64/ld-linux-loongarch-lp64d.so.1]
+  LOAD           0x0000000000000000 0x0000000120000000 0x0000000120000000
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
+RESULT: PASS

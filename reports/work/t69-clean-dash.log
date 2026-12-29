@@ -1,0 +1,285 @@
+# T69 clean build dash (no -d)
+date: 2026-12-28T02:18:35+08:00
+dsc: data/raw/w3/dash/dash_0.5.12-6ubuntu5.dsc
+admindir: /tmp/t69-adm-o_xdp102
+profiles: DEB_BUILD_PROFILES='nocheck nodoc'
+extra flags: DEB_CFLAGS_APPEND=-fPIE; DEB_LDFLAGS_APPEND=... -pie
+
+== dpkg-source -x ==
+gpgv: Signature made Sun 31 Mar 2024 04:47:27 PM CST
+gpgv:                using RSA key AC483F68DE728F43F2202FCA568D30F321B2133D
+gpgv:                issuer "steve.langasek@ubuntu.com"
+gpgv: Note: signatures using the SHA1 algorithm are rejected
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/dash/dash_0.5.12-6ubuntu5.dsc: no acceptable signature found
+dpkg-source: info: extracting dash in /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src
+dpkg-source: info: unpacking dash_0.5.12.orig.tar.gz
+dpkg-source: info: unpacking dash_0.5.12-6ubuntu5.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0004-SHELL-Disable-sh-c-command-sh-c-exec-command-optimiza.diff
+dpkg-source: info: applying 0007-Don-t-execute-binary-files-if-execve-returned-ENOEXE.diff
+dpkg-source: info: applying 0008-Support-e-in-echo-and-printf-builtins.diff
+dpkg-source: info: applying 0009-dash-Fix-stack-overflow-from-infinite-recursion-in-s.patch
+dpkg-source: info: applying 0010-exec-Check-executable-bit-when-searching-path.patch
+dpkg-source: info: applying 0012-enable-large-file-support-when-available.patch
+dpkg-source: info: applying 0013-enable-hardening-for-helpers.patch
+dpkg-source: info: applying 0017-histedit-Fix-infinite-loop-when-using-fc--s.patch
+dpkg-source: info: applying 0018-builtin-Don-t-early-exit-when-first-hash-r-is-found.patch
+dpkg-source: info: applying 0019-builtin-Actually-accept-ulimit-r.patch
+dpkg-source: info: applying 0020-Update-manpages.patch
+dpkg-source: info: applying 9001-Add-privmode-Part-1.diff
+dpkg-source: info: applying 9002-Add-privmode-Part-2.diff
+extract_rc=0
+
+== dpkg-checkbuilddeps ==
+check_rc=0
+
+== dpkg-buildpackage (no -d) ==
+dpkg-buildpackage: info: source package dash
+dpkg-buildpackage: info: source version 0.5.12-6ubuntu5
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules build
+dh build
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+dh_auto_configure -- \
+	--disable-fnmatch \
+	--disable-lineno \
+	--disable-glob
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --disable-fnmatch --disable-lineno --disable-glob
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for build system compiler... cc
+checking for __attribute__((__alias__()))... yes
+checking for alloca.h... yes
+checking for paths.h... yes
+checking for loongarch64-linux-gnu-gcc options needed to detect all undeclared functions... none needed
+checking whether _PATH_BSHELL is declared... yes
+checking whether _PATH_DEVNULL is declared... yes
+checking whether _PATH_TTY is declared... yes
+checking whether isblank is declared... yes
+checking size of intmax_t... 8
+checking size of long long int... 8
+checking whether PRIdMAX is declared... yes
+checking for bsearch... yes
+checking for faccessat... yes
+checking for getpwnam... yes
+checking for getrlimit... yes
+checking for isalpha... yes
+checking for killpg... yes
+checking for mempcpy... yes
+checking for sigsetmask... yes
+checking for stpcpy... yes
+checking for strchrnul... yes
+checking for strsignal... yes
+checking for strtod... yes
+checking for strtoimax... yes
+checking for strtoumax... yes
+checking for sysconf... yes
+checking for signal... yes
+checking whether stat64 is declared... yes
+checking for stat64... yes
+checking for glob64... yes
+checking for open64... yes
+checking for stat::st_mtim... yes
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+   dh_auto_build
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make  all-recursive
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+Making all in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -E -x c -o builtins.def builtins.def.in
+cc -I. -I.. -DBSD=1 -DSHELL  -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -pie -g -O2 -Wall  -g -O2  -o mknodes mknodes.c
+/bin/sh mktokens
+/bin/sh mktokens
+/bin/sh mkbuiltins builtins.def
+cc -I. -I.. -DBSD=1 -DSHELL  -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -pie -g -O2 -Wall  -g -O2  -o mksyntax mksyntax.c
+/usr/bin/ld/usr/bin/ld: skipping incompatible : skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for  when searching for libgcc_s.so.1libgcc_s.so.1
+
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+./mknodes nodetypes nodes.c.pat
+./mksyntax
+make  all-am
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o alias.o alias.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o arith_yacc.o arith_yacc.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o arith_yylex.o arith_yylex.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o cd.o cd.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o error.o error.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o eval.o eval.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o exec.o exec.c
+exec.c: In function ‘file_is_binary’:
+exec.c:171:28: warning: suggest parentheses around ‘&&’ within ‘||’ [-Wparentheses]
+  171 |                 if (c >= 0 && c <= 8 ||
+      |                     ~~~~~~~^~~~~~~~~
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o expand.o expand.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o histedit.o histedit.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o input.o input.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o jobs.o jobs.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o mail.o mail.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o main.o main.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o memalloc.o memalloc.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o miscbltin.o miscbltin.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o mystring.o mystring.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o options.o options.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o parser.o parser.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o priv.o priv.c
+priv.c: In function ‘setprivileged’:
+priv.c:22:17: warning: ignoring return value of ‘setuid’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   22 |                 setuid(uid);
+      |                 ^~~~~~~~~~~
+priv.c:23:17: warning: ignoring return value of ‘setgid’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   23 |                 setgid(gid);
+      |                 ^~~~~~~~~~~
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o redir.o redir.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o show.o show.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o trap.o trap.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o output.o output.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o system.o system.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o bltin/test.o bltin/test.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o bltin/times.o bltin/times.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o var.o var.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o builtins.o builtins.c
+cc -I. -I.. -DBSD=1 -DSHELL  -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -pie -g -O2 -Wall  -g -O2  -o mkinit mkinit.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o nodes.o nodes.c
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+cc -I. -I.. -DBSD=1 -DSHELL  -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -pie -g -O2 -Wall  -g -O2  -o mksignames mksignames.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o syntax.o syntax.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o bltin/printf.o bltin/printf.c
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+./mkinit alias.c arith_yacc.c arith_yylex.c cd.c error.c eval.c exec.c expand.c histedit.c input.c jobs.c mail.c main.c memalloc.c miscbltin.c mystring.c options.c parser.c priv.c redir.c show.c trap.c output.c bltin/printf.c system.c bltin/test.c bltin/times.c var.c
+./mksignames
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o init.o init.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -include ../config.h -DBSD=1 -DSHELL -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE -c -o signames.o signames.c
+loongarch64-linux-gnu-gcc -Wall -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src=/usr/src/dash-0.5.12-6ubuntu5 -fPIE  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -pie -o dash alias.o arith_yacc.o arith_yylex.o cd.o error.o eval.o exec.o expand.o histedit.o input.o jobs.o mail.o main.o memalloc.o miscbltin.o mystring.o options.o parser.o priv.o redir.o show.o trap.o output.o bltin/printf.o system.o bltin/test.o bltin/times.o var.o builtins.o init.o nodes.o signames.o syntax.o 
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+   dh_auto_test
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary
+dh binary
+   dh_testroot
+   dh_prep
+   dh_auto_install
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+Making install in src
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make  install-am
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/debian/tmp/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/debian/tmp/usr/share/man/man1'
+  /usr/bin/install -c dash '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/debian/tmp/usr/bin'
+ /usr/bin/install -c -m 644 dash.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/debian/tmp/usr/share/man/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src/src'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/src'
+   dh_install
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_installmenu
+   dh_lintian
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz
+   dh_strip
+c596651522aa5425a59c9a977a244fd710fd48de
+   dh_makeshlibs
+   dh_shlibdeps
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'dash' in '../dash_0.5.12-6ubuntu5_loong64.deb'.
+dpkg-deb: building package 'ash' in '../ash_0.5.12-6ubuntu5_all.deb'.
+dpkg-deb: building package 'dash-dbgsym' in 'debian/.debhelper/scratch-space/build-dash/dash-dbgsym_0.5.12-6ubuntu5_loong64.deb'.
+	Renaming dash-dbgsym_0.5.12-6ubuntu5_loong64.deb to dash-dbgsym_0.5.12-6ubuntu5_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t69-adm-o_xdp102 -O../dash_0.5.12-6ubuntu5_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../dash_0.5.12-6ubuntu5_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  6086 Dec 28 02:18 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/ash_0.5.12-6ubuntu5_all.deb
+-rw-r--r-- 1 root root  1748 Dec 28 02:18 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/dash_0.5.12-6ubuntu5_loong64.changes
+-rw-r--r-- 1 root root 88608 Dec 28 02:18 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/dash/dash_0.5.12-6ubuntu5_loong64.deb

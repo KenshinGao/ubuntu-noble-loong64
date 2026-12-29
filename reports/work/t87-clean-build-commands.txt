@@ -1,0 +1,57 @@
+T87 clean-build commands for cryptsetup, dpkg, libcap-ng
+=======================================================
+Build host only. No host package installs; no host /etc or /usr edits; no
+SSH/BMC/kexec; no host QEMU; no git/docs edits; no candidate/repo/rootfs/ISO
+changes. T53/T58 target sysroot and canonical target-sysroot/shlibs were
+read-only. T69-T86 outputs were not modified.
+
+Governed provenance:
+  cryptsetup: existing patch preserved; new patches/cryptsetup/series + manifest.
+    patch SHA 3f3ca895ab27ce15922e3cef7dd53f8579df297c04f56ec52f85a8cd5d9c2fb8
+    patch applies exact to fresh dsc; resulting debian/control SHA
+    b99a28561f040e2f922e65febe1b2cd48cf94e7b8b56216ef98af4a5b947679c
+  dpkg: no local rules/debian patch; fresh dsc unchanged; series=none.
+    T72 build-tree-only source file change build-aux/ltmain.sh is
+    autotools-generated and was not reused or patched.
+  libcap-ng: existing patch preserved; new patches/libcap-ng/series + manifest.
+    patch SHA a9b68fe2daa5896b302e086cf6bb5ad206de2709ae8adaf25fd4b7273fef3973
+    fresh dsc apply rc0 (fuzz 1, offset 5); resulting debian/rules SHA
+    92a9e236b1d52c0bac9b77d6ab7969231b6843de679c1a4b5c9e3a70a7d8f5cb
+    (matches T62 build-tree rules).
+
+Builds:
+  bash scripts/test/m3-clean-build-t87-series.sh \
+    cryptsetup data/processed/m3-t87-clean patches/cryptsetup/series
+  bash scripts/test/m3-clean-build-t87-series.sh \
+    dpkg data/processed/m3-t87-clean none
+  bash scripts/test/m3-clean-build-t87-series.sh \
+    libcap-ng data/processed/m3-t87-clean patches/libcap-ng/series
+
+Environment:
+  temp admin = host + T69 target + T83 deps + all T86 debs;
+  workspace-native pkgconf at
+    data/processed/m3-t86-builddeps/host-tools/pkgconf/bin on PATH;
+  explicit target CC=loongarch64-linux-gnu-gcc,
+             CXX=loongarch64-linux-gnu-g++;
+  target -isystem headers and -L/-Wl,-rpath-link;
+  DEB_BUILD_PROFILES="nocheck nodoc", DEB_BUILD_OPTIONS="nocheck nodoc";
+  dpkg-buildpackage -a loong64 -B -uc -us -j2; no -d, no -nc.
+
+Outcomes:
+  cryptsetup: check_rc=0, check_arch_only_rc=0, build_rc=0; 6 debs.
+  dpkg: check_rc=0, check_arch_only_rc=0, build_rc=0; 3 debs; series=none.
+  libcap-ng: check_rc=0, check_arch_only_rc=0, build_rc=2; 0 debs.
+    configure failed: "checking for python3-config... no";
+    "Python3 bindings were selected but python3-config was not found."
+    Target python3.12 runtime/dev is still absent; T86 python3-defaults only
+    supplied meta packages. No nopython/-d fallback was used.
+
+Verification:
+  python3 scripts/test/m3-verify-t87-clean-builds.py
+  -> reports/work/t87-clean-builds-manifest.tsv
+     reports/work/t87-clean-build-results.tsv
+     reports/work/t87-clean-build-summary.json
+  Result: 9 clean debs, 2 T62 matches, 7 extras, 1 byte-identical,
+  19 ELF all LoongArch, 0 foreign; libcap-ng FAILED_BUILD.
+
+No deb adoption; no full M3 claim; host attempt4 remains pending.

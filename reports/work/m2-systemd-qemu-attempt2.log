@@ -1,0 +1,855 @@
+# M2 T49 systemd QEMU TCG smoke
+date: 2026-12-27T19:48:23+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel: /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+mem: 2G smp: 1 timeout: 420s
+QEMU emulator version 9.1.0
+
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=si/ntpnc- ytm.ntmliue.agtssedso_tts1ssedlglvlif
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x3c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000003f20000-0x0000000007f20000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03988000-0x0398bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000efffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/sbin/init panic=-1 systemd.unit=multi-user.target systemd.show_status=1 systemd.log_level=info 
+[    0.000000] Dentry cache hash table entries: 262144 (order: 7, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130560
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1907216K/2097152K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 189936K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000073] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000153] Constant clock source device register
+[    0.003289] Console: colour dummy device 80x25
+[    0.007351] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.008124] pid_max: default: 32768 minimum: 301
+[    0.008960] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.009177] Yama: becoming mindful.
+[    0.010472] VFS: Disk quotas dquot_6.6.0
+[    0.010614] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.010866] Mount-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.010899] Mountpoint-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.027307] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.027375] Invalid BIOS PPTT
+[    0.035049] rcu: Hierarchical SRCU implementation.
+[    0.035099] rcu: 	Max phase no-delay instances is 1000.
+[    0.036718] smp: Bringing up secondary CPUs ...
+[    0.037285] smp: Brought up 1 node, 1 CPU
+[    0.047263] devtmpfs: initialized
+[    0.056216] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.056326] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.058088] pinctrl core: initialized pinctrl subsystem
+[    0.062876] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.065509] audit: initializing netlink subsys (disabled)
+[    0.066815] audit: type=2000 audit(0.064:1): state=initialized audit_enabled=0 res=1
+[    0.069580] thermal_sys: Registered thermal governor 'step_wise'
+[    0.070569] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.078917] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.078952] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.176128] raid6: lasx     gen()  3821 MB/s
+[    0.244339] raid6: lsx      gen()  3292 MB/s
+[    0.312559] raid6: int64x8  gen()   979 MB/s
+[    0.380820] raid6: int64x4  gen()  2402 MB/s
+[    0.449059] raid6: int64x2  gen()  2544 MB/s
+[    0.517277] raid6: int64x1  gen()  2030 MB/s
+[    0.517315] raid6: using algorithm lasx gen() 3821 MB/s
+[    0.585542] raid6: .... xor() 2329 MB/s, rmw enabled
+[    0.585614] raid6: using lasx recovery algorithm
+[    0.587013] ACPI: Interpreter disabled.
+[    0.587189] iommu: Default domain type: Translated
+[    0.587217] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.588161] SCSI subsystem initialized
+[    0.589706] usbcore: registered new interface driver usbfs
+[    0.589940] usbcore: registered new interface driver hub
+[    0.590047] usbcore: registered new device driver usb
+[    0.590521] pps_core: LinuxPPS API ver. 1 registered
+[    0.590534] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.590592] PTP clock support registered
+[    0.592730] Advanced Linux Sound Architecture Driver Initialized.
+[    0.603130] vgaarb: loaded
+[    0.604263] clocksource: Switched to clocksource Constant
+[    0.607048] netfs: FS-Cache loaded
+[    0.607645] pnp: PnP ACPI: disabled
+[    0.620365] NET: Registered PF_INET protocol family
+[    0.621331] IP idents hash table entries: 32768 (order: 4, 262144 bytes, linear)
+[    0.626409] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.626474] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.626517] TCP established hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.626703] TCP bind hash table entries: 16384 (order: 5, 524288 bytes, linear)
+[    0.627002] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.628344] MPTCP token hash table entries: 2048 (order: 2, 49152 bytes, linear)
+[    0.628561] UDP hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.628733] UDP-Lite hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.629765] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.631481] RPC: Registered named UNIX socket transport module.
+[    0.631519] RPC: Registered udp transport module.
+[    0.631526] RPC: Registered tcp transport module.
+[    0.631533] RPC: Registered tcp-with-tls transport module.
+[    0.631539] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.631589] NET: Registered PF_XDP protocol family
+[    0.631750] PCI: CLS 0 bytes, default 64
+[    0.634765] Trying to unpack rootfs image as initramfs...
+[    0.638331] Initialise system trusted keyrings
+[    0.639627] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    0.639769] zbud: loaded
+[    0.645600] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.646685] NFS: Registering the id_resolver key type
+[    0.646994] Key type id_resolver registered
+[    0.647022] Key type id_legacy registered
+[    0.647236] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.647431] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.653855] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.655322] 9p: Installing v9fs 9p2000 file system support
+[    0.660829] xor: measuring software checksum speed
+[    0.661958]    8regs           :  3120 MB/sec
+[    0.663117]    8regs_prefetch  :  2875 MB/sec
+[    0.668212]    32regs          :  3076 MB/sec
+[    0.669404]    32regs_prefetch :  2840 MB/sec
+[    0.670338]    lsx             :  3574 MB/sec
+[    0.671567]    lasx            :  2707 MB/sec
+[    0.671593] xor: using function: lsx (3574 MB/sec)
+[    0.671632] Key type asymmetric registered
+[    0.671663] Asymmetric key parser 'x509' registered
+[    2.399981] Freeing initrd memory: 55664K
+[    2.542591] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    2.543128] io scheduler mq-deadline registered
+[    2.543171] io scheduler kyber registered
+[    2.543295] io scheduler bfq registered
+[    2.553077] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    2.553695] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    2.554312] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    2.554627] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    2.555323] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    2.556691] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    2.556843] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    2.556909] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    2.556941] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    2.558074] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.561434] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    2.561635] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    2.561655] pci 0000:00:01.0: BAR 0 [io  size 0x0020]
+[    2.561719] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.561758] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.561816] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    2.563221] pci 0000:00:01.0: ROM [mem 0x40000000-0x4003ffff pref]: assigned
+[    2.563400] pci 0000:00:01.0: BAR 4 [mem 0x40040000-0x40043fff 64bit pref]: assigned
+[    2.563513] pci 0000:00:01.0: BAR 1 [mem 0x40044000-0x40044fff]: assigned
+[    2.563536] pci 0000:00:01.0: BAR 0 [io  0x4000-0x401f]: assigned
+[    2.567465] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    2.567944] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    2.574522] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    2.587256] printk: legacy console [ttyS0] disabled
+[    2.590530] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    2.591773] printk: legacy console [ttyS0] enabled
+[    2.638922] brd: module loaded
+[    2.649499] loop: module loaded
+[    2.650774] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    2.651186] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    2.651481] megasas: 07.727.03.00-rc1
+[    2.651802] mpt3sas version 43.100.00.00 loaded
+[    2.658288] e1000: Intel(R) PRO/1000 Network Driver
+[    2.658481] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.658709] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.658850] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.659076] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.659232] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.659441] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    2.659609] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    2.662580] i8042: PNP: No PS/2 controller found.
+[    2.662782] i8042: Probing ports directly.
+[    2.663851] i8042: No controller found
+[    2.664818] mousedev: PS/2 mouse device common for all mice
+[    2.669492] loongson-rtc 100d0100.rtc: registered as rtc0
+[    2.669762] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    2.670109] i2c_dev: i2c /dev entries driver
+[    2.671171] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    2.671752] hid: raw HID events driver (C) Jiri Kosina
+[    2.672319] usbcore: registered new interface driver usbhid
+[    2.672492] usbhid: USB HID core driver
+[    2.674723] Initializing XFRM netlink socket
+[    2.675220] NET: Registered PF_INET6 protocol family
+[    2.681020] Segment Routing with IPv6
+[    2.681317] In-situ OAM (IOAM) with IPv6
+[    2.682130] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.684213] NET: Registered PF_PACKET protocol family
+[    2.684466] NET: Registered PF_KEY protocol family
+[    2.685873] NET: Registered PF_RDS protocol family
+[    2.686441] 9pnet: Installing 9P2000 support
+[    2.686756] Key type dns_resolver registered
+[    2.701256] registered taskstats version 1
+[    2.702206] Loading compiled-in X.509 certificates
+[    2.900359] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    2.913996] Btrfs loaded, zoned=yes, fsverity=no
+[    3.122124] clk: Disabling unused clocks
+[    3.122451] ALSA device list:
+[    3.122565]   No soundcards found.
+[    3.151107] Freeing unused kernel image (initmem) memory: 576K
+[    3.151429] This architecture does not have kernel memory protection.
+[    3.151720] Run /sbin/init as init process
+[    3.233258] systemd[1]: System time before build time, advancing clock.
+[    3.344794] systemd[1]: systemd 255.4-1ubuntu8.19 running in system mode (+PAM -AUDIT +SELINUX -APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS -OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 -IDN -IPTC +KMOD -LIBCRYPTSETUP +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE -TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    3.345780] systemd[1]: Detected architecture loongarch64.
+
+Welcome to [1mUbuntu 24.04 LTS[0m!
+
+[    3.357189] systemd[1]: Hostname set to <loong64-m2-systemd>.
+[    4.149743] systemd[1]: /etc/systemd/system/systemd-udevd.service.d/t49-console.conf:2: Failed to parse output specifier, ignoring: console
+[    4.150221] systemd[1]: /etc/systemd/system/systemd-udevd.service.d/t49-console.conf:3: Failed to parse output specifier, ignoring: console
+[    4.375089] systemd[1]: /etc/systemd/system/systemd-journald.service.d/t49-console.conf:2: Failed to parse output specifier, ignoring: console
+[    4.375505] systemd[1]: /etc/systemd/system/systemd-journald.service.d/t49-console.conf:3: Failed to parse output specifier, ignoring: console
+[    4.592791] systemd[1]: /etc/systemd/system/systemd-logind.service.d/t49-console.conf:2: Failed to parse output specifier, ignoring: console
+[    4.593203] systemd[1]: /etc/systemd/system/systemd-logind.service.d/t49-console.conf:3: Failed to parse output specifier, ignoring: console
+[    4.628252] systemd[1]: /etc/systemd/system/m2-systemd-smoke.service:9: Failed to parse output specifier, ignoring: console
+[    4.628619] systemd[1]: /etc/systemd/system/m2-systemd-smoke.service:10: Failed to parse output specifier, ignoring: console
+[    4.708235] systemd[1]: Queued start job for default target multi-user.target.
+[    4.792519] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    4.800552] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[    4.805707] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    4.809055] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[    4.810675] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[    4.816424] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[[0;32m  OK  [0m] Set up automount [0;1;39mproc-sys-fs-binfm…[0mormats File System Automount Point.
+[    4.818293] systemd[1]: Expecting device dev-ttyS0.device - /dev/ttyS0...
+         Expecting device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0...
+[    4.819927] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[    4.821239] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    4.822228] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    4.826002] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[    4.831757] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    4.834248] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[    4.837399] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[    4.840666] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[    4.877794] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[    4.904779] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+[    4.952870] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[    4.961399] systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[    5.102654] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    5.116684] systemd[1]: kmod-static-nodes.service - Create List of Static Device Nodes was skipped because of an unmet condition check (ConditionFileNotEmpty=/lib/modules/6.8.12/modules.devname).
+[    5.181266] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[    5.253395] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
+[    5.329386] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[    5.430610] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse...
+[    5.521518] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+         Starting [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop...
+[    5.637943] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules...
+[    5.737244] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting [0;1;39msystemd-remount-fs.servic…[0munt Root and Kernel File Systems...
+[    5.951335] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0m Device Nodes in /dev gracefully...
+[    6.117256] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices...
+[    6.203775] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-hugepages.mount[0m - Huge Pages File System.
+[    6.245986] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System.
+[    6.269718] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System.
+[    6.293884] systemd[1]: systemd-journald.service: Main process exited, code=exited, status=127/n/a
+[    6.325570] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[    6.386977] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[    6.441564] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    6.462928] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs.
+[    6.494294] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[    6.523696] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod.
+[    6.531481] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    6.541603] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[    6.547066] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    6.559309] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@fuse.service[0m - Load Kernel Module fuse.
+[    6.571060] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[    6.581564] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@loop.service[0m - Load Kernel Module loop.
+[    6.597128] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-modules-load.service[0m - Load Kernel Modules.
+[    6.620313] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[    6.621872] systemd[1]: sys-fs-fuse-connections.mount - FUSE Control File System was skipped because of an unmet condition check (ConditionPathExists=/sys/fs/fuse/connections).
+[    6.684732] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Mounting [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System...
+[    6.841363] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    6.860726] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[    6.933144] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+         Starting [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables...
+[    6.984546] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-remount-fs.servic…[0mmount Root and Kernel File Systems.
+[    7.016899] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mic Device Nodes in /dev gracefully.
+[    7.129222] systemd[1]: Starting systemd-hwdb-update.service - Rebuild Hardware Database...
+         Starting [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database...
+[    7.237197] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Starting [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed...
+[    7.409390] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+         Starting [0;1;39msystemd-sysusers.service[0m - Create System Users...
+[    7.744889] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysctl.service[0m - Apply Kernel Variables.
+[    7.759818] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[[0;32m  OK  [0m] Mounted [0;1;39msys-kernel-config.mount[0m - Kernel Configuration File System.
+[    7.968438] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-udev-trigger.service[0m - Coldplug All udev Devices.
+[    8.165368] systemd[1]: systemd-journald.service: Main process exited, code=exited, status=127/n/a
+[    8.166644] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[    8.179848] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[    8.190892] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 2.
+[    8.297071] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    8.369246] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-sysusers.service[0m - Create System Users.
+[    8.431356] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+         Starting [0;1;39msystemd-tmpfiles-setup-de…[0meate Static Device Nodes in /dev...
+[    9.089106] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup-de…[0mCreate Static Device Nodes in /dev.
+[    9.094240] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs-pre.target[0m…Preparation for Local File Systems.
+[    9.095407] systemd[1]: Reached target local-fs.target - Local File Systems.
+[[0;32m  OK  [0m] Reached target [0;1;39mlocal-fs.target[0m - Local File Systems.
+[    9.132353] random: crng init done
+[    9.173224] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management (Varlink).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-sysext.socket[0m…tension Image Management (Varlink).
+[    9.176517] systemd[1]: Reached target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[    9.221304] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+[    9.228924] systemd[1]: systemd-binfmt.service - Set Up Additional Binary Formats was skipped because no trigger condition checks were met.
+[    9.255771] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-random-seed.service[0m - Load/Save OS Random Seed.
+[    9.269875] systemd[1]: systemd-journald.service: Main process exited, code=exited, status=127/n/a
+[    9.271079] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[    9.285514] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[    9.300824] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 3.
+[    9.365078] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[    9.708426] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[    9.898105] systemd[1]: systemd-journald.service: Main process exited, code=exited, status=127/n/a
+[    9.899337] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[    9.905567] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[    9.913899] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 4.
+[    9.961173] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting [0;1;39msystemd-journald.service[0m - Journal Service...
+[   10.349735] systemd[1]: systemd-journald.service: Main process exited, code=exited, status=127/n/a
+[   10.350967] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[   10.360961] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[   10.363888] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 5.
+[   10.369726] systemd[1]: systemd-journald.service: Start request repeated too quickly.
+[   10.370129] systemd[1]: systemd-journald.service: Failed with result 'exit-code'.
+[   10.370883] systemd[1]: Failed to start systemd-journald.service - Journal Service.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journald.service[0m - Journal Service.
+See 'systemctl status systemd-journald.service' for details.
+[   10.377166] systemd[1]: systemd-journald-dev-log.socket: Failed with result 'service-start-limit-hit'.
+[   10.378486] systemd[1]: systemd-journald.socket: Failed with result 'service-start-limit-hit'.
+[   10.421255] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+         Starting [0;1;39msystemd-journal-flush.ser…[0msh Journal to Persistent Storage...
+[   10.534822] (urnalctl)[122]: systemd-journal-flush.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   10.661703] systemd[1]: systemd-journal-flush.service: Main process exited, code=exited, status=1/FAILURE
+[   10.662946] systemd[1]: systemd-journal-flush.service: Failed with result 'exit-code'.
+[   10.668749] systemd[1]: Failed to start systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-journal-fl…[0mlush Journal to Persistent Storage.
+See 'systemctl status systemd-journal-flush.service' for details.
+[   10.709234] systemd[1]: Starting systemd-tmpfiles-setup.service - Create Volatile Files and Directories...
+         Starting [0;1;39msystemd-tmpfiles-setup.se…[0me Volatile Files and Directories...
+[   10.822628] (tmpfiles)[123]: systemd-tmpfiles-setup.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   11.071281] systemd[1]: Finished systemd-tmpfiles-setup.service - Create Volatile Files and Directories.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mate Volatile Files and Directories.
+[   11.077372] systemd[1]: systemd-firstboot.service - First Boot Wizard was skipped because of an unmet condition check (ConditionFirstBoot=yes).
+[   11.077874] systemd[1]: first-boot-complete.target - First Boot Complete was skipped because of an unmet condition check (ConditionFirstBoot=yes).
+[   11.117251] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[   11.118411] systemd[1]: systemd-machine-id-commit.service - Commit a transient machine-id on disk was skipped because of an unmet condition check (ConditionPathIsMountPoint=/etc/machine-id).
+[   11.165168] systemd[1]: Starting systemd-update-utmp.service - Record System Boot/Shutdown in UTMP...
+         Starting [0;1;39msystemd-update-utmp.servi…[0mord System Boot/Shutdown in UTMP...
+[   11.346670] (urnalctl)[125]: systemd-journal-catalog-update.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   11.390375] (ate-utmp)[126]: systemd-update-utmp.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   11.676323] systemd[1]: Finished systemd-update-utmp.service - Record System Boot/Shutdown in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp.servi…[0mecord System Boot/Shutdown in UTMP.
+[   11.768445] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[   13.260423] systemd[1]: Finished systemd-hwdb-update.service - Rebuild Hardware Database.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-hwdb-update.service[0m - Rebuild Hardware Database.
+[   13.285827] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[   13.317375] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[   13.426672] (ate-done)[128]: systemd-update-done.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   13.474337] (md-udevd)[127]: systemd-udevd.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   13.547184] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[   13.650497] systemd[1]: systemd-udevd.service: Main process exited, code=exited, status=127/n/a
+[   13.652299] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   13.654586] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   13.657856] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 1.
+[   13.681742] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[   13.779263] (md-udevd)[129]: systemd-udevd.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   13.903602] systemd[1]: systemd-udevd.service: Main process exited, code=exited, status=127/n/a
+[   13.905754] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   13.907658] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   13.910907] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 2.
+[   13.933412] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[   14.031230] (md-udevd)[131]: systemd-udevd.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   14.154218] systemd[1]: systemd-udevd.service: Main process exited, code=exited, status=127/n/a
+[   14.155556] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   14.157906] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   14.161153] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 3.
+[   14.185380] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[   14.279758] (md-udevd)[132]: systemd-udevd.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   14.405538] systemd[1]: systemd-udevd.service: Main process exited, code=exited, status=127/n/a
+[   14.406913] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   14.409011] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   14.411805] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 4.
+[   14.437449] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+         Starting [0;1;39msystemd-udevd.service[0m - R…ager for Device Events and Files...
+[   14.531265] (md-udevd)[133]: systemd-udevd.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   14.650224] systemd[1]: systemd-udevd.service: Main process exited, code=exited, status=127/n/a
+[   14.651581] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   14.653747] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   14.657023] systemd[1]: systemd-udevd.service: Scheduled restart job, restart counter is at 5.
+[   14.657417] systemd[1]: systemd-udevd.service: Start request repeated too quickly.
+[   14.657618] systemd[1]: systemd-udevd.service: Failed with result 'exit-code'.
+[   14.658214] systemd[1]: Failed to start systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-udevd.serv…[0manager for Device Events and Files.
+See 'systemctl status systemd-udevd.service' for details.
+[   14.659907] systemd[1]: systemd-udevd-control.socket: Failed with result 'service-start-limit-hit'.
+[   14.662061] systemd[1]: systemd-udevd-kernel.socket: Failed with result 'service-start-limit-hit'.
+[   14.663378] systemd[1]: Reached target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[   14.665396] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[   14.666664] systemd[1]: Reached target basic.target - Basic System.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[   14.669742] systemd[1]: System is tainted: var-run-bad
+[   14.670138] systemd[1]: Reached target timers.target - Timer Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[   14.673177] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[   14.697184] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[   14.698263] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available was skipped because of an unmet condition check (ConditionPathExists=!/usr/bin/dbus-daemon).
+[   14.749289] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   14.789360] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[   14.809208] (s-daemon)[134]: dbus.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   15.014638] systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[   15.038639] (sessions)[136]: systemd-user-sessions.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   15.153280] systemd[1]: Started m2-systemd-smoke.service - M2 T49 systemd QEMU smoke markers.
+[[0;32m  OK  [0m] Started [0;1;39mm2-systemd-smoke.service[0m - M2 T49 systemd QEMU smoke markers.
+[   15.192500] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[0;1;38;5;185msystemd-logind.service: Failed to connect stdout to the journal socket, ignoring: Connection refused[0m
+[   15.299693] (smoke.sh)[137]: m2-systemd-smoke.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+M2_SYSTEMD_QEMU_SMOKE_START
+M2_SYSTEMD_PID1_COMM=systemd
+M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+[   15.745856] systemd[1]: systemd-logind.service: Main process exited, code=exited, status=127/n/a
+[   15.747370] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   15.753910] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   15.784971] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 1.
+M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+[   15.829313] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   15.954689] (modprobe)[146]: modprobe@drm.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   16.004764] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.006438] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   16.041368] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[0;1;38;5;185msystemd-logind.service: Failed to connect stdout to the journal socket, ignoring: Connection refused[0m
+[   16.355805] systemd[1]: systemd-logind.service: Main process exited, code=exited, status=127/n/a
+[   16.357497] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   16.359212] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   16.374137] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 2.
+[   16.401355] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   16.455017] (modprobe)[151]: modprobe@drm.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   16.491736] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   16.493838] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   16.525349] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[0;1;38;5;185msystemd-logind.service: Failed to connect stdout to the journal socket, ignoring: Connection refused[0m
+[   16.867832] systemd[1]: systemd-logind.service: Main process exited, code=exited, status=127/n/a
+[   16.869548] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   16.871293] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   16.885727] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 3.
+[   16.909372] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   16.967341] (modprobe)[155]: modprobe@drm.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   17.027171] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   17.033272] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   17.085359] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[0;1;38;5;185msystemd-logind.service: Failed to connect stdout to the journal socket, ignoring: Connection refused[0m
+[   17.439603] systemd[1]: systemd-logind.service: Main process exited, code=exited, status=127/n/a
+[   17.441345] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   17.443069] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   17.457547] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 4.
+[   17.481458] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   17.543429] (modprobe)[161]: modprobe@drm.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   17.579249] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   17.581108] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   17.613967] systemd[1]: Starting systemd-logind.service - User Login Management...
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[0;1;38;5;185msystemd-logind.service: Failed to connect stdout to the journal socket, ignoring: Connection refused[0m
+[   17.927486] systemd[1]: systemd-logind.service: Main process exited, code=exited, status=127/n/a
+[   17.929225] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   17.930931] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[   17.946044] systemd[1]: systemd-logind.service: Scheduled restart job, restart counter is at 5.
+[   17.969464] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm...
+[   18.027325] (modprobe)[165]: modprobe@drm.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   18.061722] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   18.068254] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[[0;32m  OK  [0m] Finished [0;1;39mmodprobe@drm.service[0m - Load Kernel Module drm.
+[   18.069652] systemd[1]: systemd-logind.service: Start request repeated too quickly.
+[   18.069904] systemd[1]: systemd-logind.service: Failed with result 'exit-code'.
+[   18.070516] systemd[1]: Failed to start systemd-logind.service - User Login Management.
+[[0;1;31mFAILED[0m] Failed to start [0;1;39msystemd-logind.service[0m - User Login Management.
+See 'systemctl status systemd-logind.service' for details.
+[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (15s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (16s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (16s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (17s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (17s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (17s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (18s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (18s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (19s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (19s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (20s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (20s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (21s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (21s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (22s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (22s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (23s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (23s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (24s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (24s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (24s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (25s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (25s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (26s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (26s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (27s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (27s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (28s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (28s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (29s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (29s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (29s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (30s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (30s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (31s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (31s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (32s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (32s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (33s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (33s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (34s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (34s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (35s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (35s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (36s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (36s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (37s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (37s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (38s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (38s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (39s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (39s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (40s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (40s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (41s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (41s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (41s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (42s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (42s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (43s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (43s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (44s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (44s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (45s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (45s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (46s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (46s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (47s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (47s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (47s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (48s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (48s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (49s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (49s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (50s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (50s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (51s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (51s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (52s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (52s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (53s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (53s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (53s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (54s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (55s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (55s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (56s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (56s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (57s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (57s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (58s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (58s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (59s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (59s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (59s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 1s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (1min 1s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 2s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 2s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 3s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 3s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 4s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 4s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (1min 4s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 5s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 5s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 6s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 6s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 7s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 7s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (1min 8s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 8s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 9s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 9s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 10s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 10s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 11s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (1min 11s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 11s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 12s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 12s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 13s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 13s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 14s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (1min 14s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 15s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 15s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 16s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 16s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 16s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 17s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (1min 17s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 18s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 18s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 19s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 19s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 20s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 20s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (1min 21s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 21s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 22s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 22s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 22s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 23s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 23s / 1min 30s)
+M[K[     [0;31m*[0m] Job dev-ttyS0.device/start running (1min 24s / 1min 30s)
+M[K[    [0;31m*[0;1;31m*[0m] Job dev-ttyS0.device/start running (1min 24s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 25s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 25s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 26s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 26s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 27s / 1min 30s)
+M[K[[0m[0;31m*     [0m] Job dev-ttyS0.device/start running (1min 27s / 1min 30s)
+M[K[[0;1;31m*[0m[0;31m*    [0m] Job dev-ttyS0.device/start running (1min 27s / 1min 30s)
+M[K[[0;31m*[0;1;31m*[0m[0;31m*   [0m] Job dev-ttyS0.device/start running (1min 28s / 1min 30s)
+M[K[ [0;31m*[0;1;31m*[0m[0;31m*  [0m] Job dev-ttyS0.device/start running (1min 28s / 1min 30s)
+M[K[  [0;31m*[0;1;31m*[0m[0;31m* [0m] Job dev-ttyS0.device/start running (1min 29s / 1min 30s)
+M[K[   [0;31m*[0;1;31m*[0m[0;31m*[0m] Job dev-ttyS0.device/start running (1min 29s / 1min 30s)
+[   94.999757] systemd[1]: dev-ttyS0.device: Job dev-ttyS0.device/start timed out.
+[   95.000651] systemd[1]: Timed out waiting for device dev-ttyS0.device - /dev/ttyS0.
+M[K[[0;1;31m TIME [0m] Timed out waiting for device [0;1;39mdev-ttyS0.device[0m - /dev/ttyS0.
+[K[   95.002292] systemd[1]: Dependency failed for serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[[0;1;38;5;185mDEPEND[0m] Dependency failed for [0;1;39mserial-getty…S0.service[0m - Serial Getty on ttyS0.
+[   95.003355] systemd[1]: serial-getty@ttyS0.service: Job serial-getty@ttyS0.service/start failed with result 'dependency'.
+[   95.003854] systemd[1]: dev-ttyS0.device: Job dev-ttyS0.device/start failed with result 'timeout'.
+[   95.005438] systemd[1]: Reached target getty.target - Login Prompts.
+[[0;32m  OK  [0m] Reached target [0;1;39mgetty.target[0m - Login Prompts.
+[   95.006463] systemd[1]: Reached target multi-user.target - Multi-User System.
+[[0;32m  OK  [0m] Reached target [0;1;39mmulti-user.target[0m - Multi-User System.
+[   95.029372] systemd[1]: Starting systemd-update-utmp-runlevel.service - Record Runlevel Change in UTMP...
+         Starting [0;1;39msystemd-update-utmp-runle…[0m- Record Runlevel Change in UTMP...
+[   95.087296] (ate-utmp)[308]: systemd-update-utmp-runlevel.service: Failed to connect stdout to the journal socket, ignoring: Connection refused
+[   95.172911] systemd[1]: systemd-update-utmp-runlevel.service: Deactivated successfully.
+[   95.180309] systemd[1]: Finished systemd-update-utmp-runlevel.service - Record Runlevel Change in UTMP.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-utmp-runle…e[0m - Record Runlevel Change in UTMP.
+[   95.188790] systemd[1]: Startup finished in 3.183s (kernel) + 1min 32.001s (userspace) = 1min 35.184s.
+M2_SYSTEMD_IS_SYSTEM_RUNNING=degraded
+M2_SYSTEMD_DBUS_SOCKET=yes
+M2_SYSTEMD_DBUS_SERVICE_STATE=active
+M2_SYSTEMD_DBUS_SOCKET_STATE=active
+M2_SYSTEMD_UDEV_STATE=failed
+M2_SYSTEMD_MODULES_LOAD_STATE=active
+M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+M2_SYSTEMD_JOURNALD_STATE=failed
+M2_SYSTEMD_SYSUSERS_STATE=active
+M2_SYSTEMD_TMPFILES_STATE=active
+M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+M2_SYSTEMD_KMOD_BINARY=yes
+M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+M2_SYSTEMD_KMOD_VERSION=kmod version 31
+M2_SYSTEMD_MESSAGEBUS_USER=yes
+M2_SYSTEMD_DBUS_PING_OK=yes
+M2_SYSTEMD_DBUS_ID=8db8d66139676d456f9296ca6ad0f81f
+M2_SYSTEMD_FAILED_UNITS_BEGIN
+systemd-journal-flush.service loaded failed failed Flush Journal to Persistent …
+systemd-journald.service      loaded failed failed Journal Service
+systemd-logind.service        loaded failed failed User Login Management
+systemd-udevd.service         loaded failed failed Rule-based Manager for Devic…
+systemd-journald-dev-log.soc… loaded failed failed Journal Socket (/dev/log)
+systemd-journald.socket       loaded failed failed Journal Socket
+systemd-udevd-control.socket  loaded failed failed udev Control Socket
+systemd-udevd-kernel.socket   loaded failed failed udev Kernel Socket
+M2_SYSTEMD_FAILED_UNITS_END
+M2_SYSTEMD_QEMU_DONE
+[   96.742986] systemd[1]: m2-systemd-smoke.service: Deactivated successfully.
+[   96.745144] systemd[1]: m2-systemd-smoke.service: Consumed 6.403s CPU time.
+qemu-system-loongarch64: terminating on signal 15 from pid 3166998 (bash)
+qemu_rc=0
+kernel_panic=no
+M2_SYSTEMD_PID1_COMM=systemd
+M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+M2_SYSTEMD_IS_SYSTEM_RUNNING=degraded
+M2_SYSTEMD_DBUS_SOCKET=yes
+M2_SYSTEMD_DBUS_SERVICE_STATE=active
+M2_SYSTEMD_DBUS_SOCKET_STATE=active
+M2_SYSTEMD_UDEV_STATE=failed
+M2_SYSTEMD_MODULES_LOAD_STATE=active
+M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+M2_SYSTEMD_JOURNALD_STATE=failed
+M2_SYSTEMD_SYSUSERS_STATE=active
+M2_SYSTEMD_TMPFILES_STATE=active
+M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+M2_SYSTEMD_KMOD_BINARY=yes
+M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+M2_SYSTEMD_KMOD_VERSION=kmod version 31
+M2_SYSTEMD_MESSAGEBUS_USER=yes
+M2_SYSTEMD_DBUS_PING_OK=yes
+M2_SYSTEMD_DBUS_ID=8db8d66139676d456f9296ca6ad0f81f
+failed_units_summary:
+systemd-journal-flush.service loaded failed failed Flush Journal to Persistent …
+systemd-journald.service      loaded failed failed Journal Service
+systemd-logind.service        loaded failed failed User Login Management
+systemd-udevd.service         loaded failed failed Rule-based Manager for Devic…
+systemd-journald-dev-log.soc… loaded failed failed Journal Socket (/dev/log)
+systemd-journald.socket       loaded failed failed Journal Socket
+systemd-udevd-control.socket  loaded failed failed udev Control Socket
+systemd-udevd-kernel.socket   loaded failed failed udev Kernel Socket
+M2_SYSTEMD_QEMU_SMOKE_START_FOUND=yes
+M2_SYSTEMD_QEMU_DONE_FOUND=yes
+core_markers_ok=1
+dbus_markers_ok=1
+kmod_markers_ok=1
+M2_SYSTEMD_QEMU_OK

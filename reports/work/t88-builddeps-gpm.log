@@ -1,0 +1,1131 @@
+# T88 dependency clean build
+date: 2026-12-28T05:32:41+08:00
+source: gpm
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/gpm/1.20.7-11/gpm_1.20.7-11.dsc
+dsc_sha256: bf525d4e3aacaa375b29f2a1888c7d23c912e9133f6b0b016ea1a98cedb0ae71
+outdir: data/processed/m3-t88-builddeps/gpm
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting gpm in data/processed/m3-t88-builddeps/gpm/src
+dpkg-source: info: unpacking gpm_1.20.7.orig.tar.gz
+dpkg-source: info: unpacking gpm_1.20.7-11.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 001_missing_V_option.patch
+dpkg-source: info: applying 002_force_repeat_000
+dpkg-source: info: applying 005_types_000
+dpkg-source: info: applying 007_doc_fix_000
+dpkg-source: info: applying 007_doc_fix_001
+dpkg-source: info: applying 007_doc_fix_FAQ
+dpkg-source: info: applying 010_ps2_rework.patch
+dpkg-source: info: applying 013_xterm_mouse_support_000
+dpkg-source: info: applying 014_has_mouse_control.patch
+dpkg-source: info: applying 031_max_consoles.patch
+dpkg-source: info: applying 050_dont_link_libcurses
+dpkg-source: info: applying 060_no_blocking_on_mouse_device_under_x
+dpkg-source: info: applying 070_struct_ucred
+dpkg-source: info: applying 080_cross-compile.patch
+dpkg-source: info: applying 090_linux3_versions
+dpkg-source: info: applying 091_glibc_2.17_types
+dpkg-source: info: applying 092_fix-format-not-a-string-literal-and-no-format-arguments.patch
+dpkg-source: info: applying 093_fix-typos.patch
+dpkg-source: info: applying 094_gpm-1.20.7-glibc-2.26-1.patch
+dpkg-source: info: applying 095_fix-compilation-with-gcc-10.patch
+dpkg-source: info: applying 096_fix-compilation-against-musl-libc.patch
+dpkg-source: info: applying 097-implicit
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package gpm
+dpkg-buildpackage: info: source version 1.20.7-11
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Samuel Thibault <sthibault@debian.org>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+# for gpm_has_mouse_control
+if [ -d contrib/control ]; then dh_auto_clean -Dcontrib/control; fi
+	cd contrib/control && make -j2 clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib/control'
+rm -f gpm_has_mouse_control
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib/control'
+# Needs to be removed before dh_auto_clean is called, so
+# adding to debian/clean does not suffice.
+rm -f Makefile
+dh_auto_clean
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   debian/rules override_dh_update_autotools_config
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+./autogen.sh
+rm -f config/config.guess
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'config'.
+libtoolize: linking file 'config/config.guess'
+rm -f config/config.sub
+libtoolize: linking file 'config/config.sub'
+rm -f config/install-sh
+libtoolize: linking file 'config/install-sh'
+rm -f config/ltmain.sh
+libtoolize: linking file 'config/ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'config'.
+libtoolize: copying file 'config/config.guess'
+libtoolize: copying file 'config/config.sub'
+libtoolize: copying file 'config/install-sh'
+libtoolize: copying file 'config/ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+configure.ac:14: warning: The macro `AC_CONFIG_HEADER' is obsolete.
+configure.ac:14: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.ac:14: the top level
+configure.ac:45: warning: The macro `AC_PROG_LIBTOOL' is obsolete.
+configure.ac:45: You should run autoupdate.
+aclocal.m4:114: AC_PROG_LIBTOOL is expanded from...
+configure.ac:45: the top level
+configure.ac:97: warning: The macro `AC_TRY_COMPILE' is obsolete.
+configure.ac:97: You should run autoupdate.
+./lib/autoconf/general.m4:2847: AC_TRY_COMPILE is expanded from...
+acinclude.m4:28: ITZ_CHECK_TYPE is expanded from...
+configure.ac:97: the top level
+configure.ac:102: warning: The macro `ac_cv_prog_gcc' is obsolete.
+configure.ac:102: You should run autoupdate.
+./lib/autoconf/c.m4:440: ac_cv_prog_gcc is expanded from...
+acinclude.m4:2: ITZ_SYS_ELF is expanded from...
+configure.ac:102: the top level
+configure.ac:103: warning: The macro `ac_cv_prog_gcc' is obsolete.
+configure.ac:103: You should run autoupdate.
+./lib/autoconf/c.m4:440: ac_cv_prog_gcc is expanded from...
+configure.ac:103: the top level
+configure.ac:156: warning: AC_OUTPUT should be used without arguments.
+configure.ac:156: You should run autoupdate.
+dh_update_autotools_config
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   dh_autoreconf -a
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'config'.
+libtoolize: copying file 'config/ltmain.sh'
+libtoolize: Consider adding 'AC_CONFIG_MACRO_DIRS([m4])' to configure.ac,
+libtoolize: and rerunning libtoolize and aclocal.
+libtoolize: Consider adding '-I m4' to ACLOCAL_AMFLAGS in Makefile.am.
+configure.ac:14: warning: The macro `AC_CONFIG_HEADER' is obsolete.
+configure.ac:14: You should run autoupdate.
+./lib/autoconf/status.m4:719: AC_CONFIG_HEADER is expanded from...
+configure.ac:14: the top level
+configure.ac:45: warning: The macro `AC_PROG_LIBTOOL' is obsolete.
+configure.ac:45: You should run autoupdate.
+aclocal.m4:114: AC_PROG_LIBTOOL is expanded from...
+configure.ac:45: the top level
+configure.ac:97: warning: The macro `AC_TRY_COMPILE' is obsolete.
+configure.ac:97: You should run autoupdate.
+./lib/autoconf/general.m4:2847: AC_TRY_COMPILE is expanded from...
+acinclude.m4:28: ITZ_CHECK_TYPE is expanded from...
+configure.ac:97: the top level
+configure.ac:102: warning: The macro `ac_cv_prog_gcc' is obsolete.
+configure.ac:102: You should run autoupdate.
+./lib/autoconf/c.m4:440: ac_cv_prog_gcc is expanded from...
+acinclude.m4:2: ITZ_SYS_ELF is expanded from...
+configure.ac:102: the top level
+configure.ac:103: warning: The macro `ac_cv_prog_gcc' is obsolete.
+configure.ac:103: You should run autoupdate.
+./lib/autoconf/c.m4:440: ac_cv_prog_gcc is expanded from...
+configure.ac:103: the top level
+configure.ac:156: warning: AC_OUTPUT should be used without arguments.
+configure.ac:156: You should run autoupdate.
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+dh_auto_configure -- --without-curses
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --without-curses
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking for gawk... gawk
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for a BSD-compatible install... /usr/bin/install -c
+checking for bison... bison -y
+checking whether ln -s works... yes
+checking for dvips... no
+checking for texi2html... no
+checking for tex... no
+checking for texindex... /usr/bin/texindex
+checking for makeinfo... /usr/bin/makeinfo
+checking for diff... /usr/bin/diff
+checking for sed... (cached) /usr/bin/sed
+checking for emacs... no
+checking for syslog.h... yes
+checking for linux/input.h... yes
+checking for linux/joystick.h... yes
+checking for sys/sysmacros.h... yes
+checking for linux/major.h... yes
+checking for linux/tty.h... yes
+checking for sys/socket.h... yes
+checking for __u32... yes
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking whether system is ELF... yes
+checking for vsyslog... yes
+checking for syslog... yes
+checking for size_t... yes
+checking for working alloca.h... yes
+checking for alloca... yes
+configure: creating ./config.status
+config.status: creating Makefile.include
+config.status: creating Makefile
+config.status: creating doc/Makefile
+config.status: creating src/Makefile
+config.status: creating contrib/Makefile
+config.status: creating doc/doc.gpm
+config.status: creating src/headers/config.h
+config.status: executing libtool commands
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+# for gpm_has_mouse_control
+dh_auto_build -Dcontrib/control
+	cd contrib/control && make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib/control'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o gpm_has_mouse_control -Wall gpm_has_mouse_control.c
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib/control'
+dh_auto_build
+	make -j2
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+touch src/.depend # to prevent unecessary warnings
+make -C src dep
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src'
+bison -y  /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y && mv y.tab.c prog/gpm-root.c
+# make links in srcdir
+make[3]: [Makefile:92: .depend] Error 1 (ignored)
+# create dependencies
+for DEPS in `echo *.c */*.c`; do \
+loongarch64-linux-gnu-gcc -I. -I /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -M -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu $DEPS | \
+/usr/bin/sed 's/^\(.*\)\.o\([ :]+\)/\1.o \1.lo\2/g' >> .depend ; done
+prog/display-buttons.c:40:10: fatal error: gpm.h: No such file or directory
+   40 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+prog/display-coords.c:41:10: fatal error: gpm.h: No such file or directory
+   41 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+prog/get-versions.c:25:10: fatal error: gpm.h: No such file or directory
+   25 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+# make links in srcdir
+make[3]: [Makefile:92: dep] Error 1 (ignored)
+# create dependencies
+for DEPS in `echo *.c */*.c`; do \
+loongarch64-linux-gnu-gcc -I. -I /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -M -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu $DEPS | \
+/usr/bin/sed 's/^\(.*\)\.o\([ :]+\)/\1.o \1.lo\2/g' >> .depend ; done
+prog/display-buttons.c:40:10: fatal error: gpm.h: No such file or directory
+   40 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+prog/display-coords.c:41:10: fatal error: gpm.h: No such file or directory
+   41 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+prog/get-versions.c:25:10: fatal error: gpm.h: No such file or directory
+   25 | #include <gpm.h>              /* gpm information      */
+      |          ^~~~~~~
+compilation terminated.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src'
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o mice.o mice.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o twiddler.o twiddler.c
+twiddler.c: In function ‘twiddler_key’:
+twiddler.c:253:10: warning: variable ‘val’ set but not used [-Wunused-but-set-variable]
+  253 |    char *val;
+      |          ^~~
+twiddler.c: In function ‘twiddler_rest_to_value’:
+twiddler.c:432:14: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+  432 |       return (char *)twiddler_escape_sequence(ptr+1, &len /* unused */);
+      |              ^
+mice.c: In function ‘option_modem_lines’:
+mice.c:189:37: warning: pointer targets in initialization of ‘int *’ from ‘unsigned int *’ differ in signedness [-Wpointer-sign]
+  189 |       {"dtr",  ARGV_BOOL, u: {iptr: &lines}, value: TIOCM_DTR},
+      |                                     ^
+mice.c:189:37: note: (near initialization for ‘optioninfo[0].u.iptr’)
+mice.c:190:37: warning: pointer targets in initialization of ‘int *’ from ‘unsigned int *’ differ in signedness [-Wpointer-sign]
+  190 |       {"rts",  ARGV_BOOL, u: {iptr: &lines}, value: TIOCM_RTS},
+      |                                     ^
+mice.c:190:37: note: (near initialization for ‘optioninfo[1].u.iptr’)
+mice.c:191:37: warning: pointer targets in initialization of ‘int *’ from ‘unsigned int *’ differ in signedness [-Wpointer-sign]
+  191 |       {"both", ARGV_BOOL, u: {iptr: &lines}, value: TIOCM_DTR | TIOCM_RTS},
+      |                                     ^
+mice.c:191:37: note: (near initialization for ‘optioninfo[2].u.iptr’)
+twiddler.c: In function ‘twiddler_exec’:
+twiddler.c:179:10: warning: ignoring return value of ‘dup’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  179 |          dup(1);
+      |          ^~~~~~
+mice.c: In function ‘M_summa’:
+mice.c:347:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  347 |    if (y<0) y=0; if (y>summamaxy) y=summamaxy;
+      |    ^~
+mice.c:347:18: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  347 |    if (y<0) y=0; if (y>summamaxy) y=summamaxy;
+      |                  ^~
+mice.c: In function ‘R_msc’:
+mice.c:539:12: warning: variable ‘dy’ set but not used [-Wunused-but-set-variable]
+  539 |    int dx, dy;
+      |            ^~
+mice.c:539:8: warning: variable ‘dx’ set but not used [-Wunused-but-set-variable]
+  539 |    int dx, dy;
+      |        ^~
+mice.c: In function ‘M_wacom’:
+mice.c:896:7: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  896 |       if (x>wmaxx) x=wmaxx; if (x<0) x=0;
+      |       ^~
+mice.c:896:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  896 |       if (x>wmaxx) x=wmaxx; if (x<0) x=0;
+      |                             ^~
+mice.c:897:7: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  897 |       if (y>wmaxy) y=wmaxy; if (y<0) y=0;
+      |       ^~
+mice.c:897:29: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  897 |       if (y>wmaxy) y=wmaxy; if (y<0) y=0;
+      |                             ^~
+mice.c:906:7: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  906 |       if( abs(x-ox)>(wmaxx/wcmodell[WacomModell].treshold)
+      |       ^~
+mice.c:907:68: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  907 |        || abs(y-oy)>(wmaxy/wcmodell[WacomModell].treshold) ) ox=x; oy=y;
+      |                                                                    ^~
+mice.c: In function ‘M_gunze’:
+mice.c:1340:18: warning: pointer targets in passing argument 1 of ‘sscanf’ differ in signedness [-Wpointer-sign]
+ 1340 |    if(sscanf(data+1, "%d,%d", &x, &y)!= 2) {
+      |              ~~~~^~
+      |                  |
+      |                  unsigned char *
+In file included from mice.c:46:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/stdio.h:430:43: note: expected ‘const char * restrict’ but argument is of type ‘unsigned char *’
+  430 | extern int sscanf (const char *__restrict __s,
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~^~~
+mice.c:1355:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1355 |    if (x<0) x = 0; if (x > REALPOS_MAX) x = REALPOS_MAX;
+      |    ^~
+mice.c:1355:20: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1355 |    if (x<0) x = 0; if (x > REALPOS_MAX) x = REALPOS_MAX;
+      |                    ^~
+mice.c:1356:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1356 |    if (y<0) y = 0; if (y > REALPOS_MAX) y = REALPOS_MAX;
+      |    ^~
+mice.c:1356:20: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1356 |    if (y<0) y = 0; if (y > REALPOS_MAX) y = REALPOS_MAX;
+      |                    ^~
+mice.c: In function ‘M_etouch’:
+mice.c:1451:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1451 |   if (x<0) x = 0; if (x > REALPOS_MAX) x = REALPOS_MAX;
+      |   ^~
+mice.c:1451:19: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1451 |   if (x<0) x = 0; if (x > REALPOS_MAX) x = REALPOS_MAX;
+      |                   ^~
+mice.c:1452:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+ 1452 |   if (y<0) y = 0; if (y > REALPOS_MAX) y = REALPOS_MAX;
+      |   ^~
+mice.c:1452:19: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+ 1452 |   if (y<0) y = 0; if (y > REALPOS_MAX) y = REALPOS_MAX;
+      |                   ^~
+mice.c: In function ‘I_wp’:
+mice.c:2380:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2380 |    write(fd, ":S", 2);
+      |    ^~~~~~~~~~~~~~~~~~
+mice.c:2384:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2384 |    write(fd, "T", 1);
+      |    ^~~~~~~~~~~~~~~~~
+mice.c:2413:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2413 |    write(fd, "O", 1);
+      |    ^~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_wacom’:
+mice.c:1871:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1871 |    write(fd,UD_SENDCOORDS,4);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_wacom_reset_wacom’:
+mice.c:1765:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1765 |    write(fd, UD_RESETBAUD, strlen(UD_RESETBAUD));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:1768:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1768 |    write(fd, UD_RESET,     strlen(UD_RESET));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:1773:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1773 |    write(fd, UD_RESET, strlen(UD_RESET));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:1775:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1775 |    write(fd, UD_STOP, strlen(UD_STOP));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘setspeed’:
+mice.c:1618:21: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1618 |    if (needtowrite) write(fd, c, 2);
+      |                     ^~~~~~~~~~~~~~~
+mice.c: In function ‘I_wacom_RequestData’:
+mice.c:1804:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1804 |    if (cmd) write(fd,cmd,strlen(cmd));
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_netmouse’:
+mice.c:745:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  745 |       write( fd, magic+i, 1 );
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+mice.c:746:7: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  746 |       read( fd, &c, 1 );
+      |       ^~~~~~~~~~~~~~~~~
+mice.c:754:7: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  754 |       read( fd, rep, 1 );
+      |       ^~~~~~~~~~~~~~~~~~
+mice.c:755:7: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  755 |       read( fd, rep+1, 1 );
+      |       ^~~~~~~~~~~~~~~~~~~~
+mice.c:756:7: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  756 |       read( fd, rep+2, 1 );
+      |       ^~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_mtouch’:
+mice.c:2240:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2240 |    write(fd,"\001MS\r\n\001FT\r\n",10);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_logi’:
+mice.c:1740:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1740 |    write(fd, "S", 1);
+      |    ^~~~~~~~~~~~~~~~~
+mice.c:1746:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1746 |    write(fd,sampletab[i].code,1);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_gunze’:
+mice.c:2285:7: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2285 |       fgets(s, 80, f); /* discard the comment */
+      |       ^~~~~~~~~~~~~~~
+mice.c: In function ‘read_mouse_id’:
+mice.c:1916:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1916 |    write(fd, &c, 1);
+      |    ^~~~~~~~~~~~~~~~
+mice.c:1917:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1917 |    read(fd, &c, 1);
+      |    ^~~~~~~~~~~~~~~
+mice.c:1921:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1921 |    read(fd, &id, 1);
+      |    ^~~~~~~~~~~~~~~~
+mice.c: In function ‘I_etouch’:
+mice.c:2337:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2337 |         fgets(s, 80, f); /* discard the comment */
+      |         ^~~~~~~~~~~~~~~
+mice.c: In function ‘I_summa’:
+mice.c:2171:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2171 |    write(fd, SS_PROMPT_MODE, strlen(SS_PROMPT_MODE));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2177:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2177 |       write(fd, SS_FIRMID, strlen(SS_FIRMID));
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2181:10: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2181 |          read(fd, buffer, 255); /* Read Firm-ID */
+      |          ^~~~~~~~~~~~~~~~~~~~~
+mice.c:2187:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2187 |       write(fd,GEN_MMSERIES,1);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2188:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2188 |       write(fd,&GEN_MODELL,1); /* Read modell */
+      |       ^~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2195:16: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2195 |                read(fd,&config,1);
+      |                ^~~~~~~~~~~~~~~~~~
+mice.c:2205:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2205 |       write(fd, SS_BINARY_FMT SS_PROMPT_MODE, 3);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2210:34: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2210 |    if (!((err == -1) || (!err))) read(fd,buffer,sizeof(buffer));
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2211:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2211 |    write(fd,SS_READCONFIG,1);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2212:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2212 |    read(fd,&config,5);
+      |    ^~~~~~~~~~~~~~~~~~
+mice.c:2216:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2216 |    write(fd,SS_ABSOLUTE SS_STREAM_MODE SS_UPPER_ORIGIN,3);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:2217:19: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2217 |    if (summaid<0) write(fd,SS_500LPI SS_TABID0 SS_BINARY_FMT,4);
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_summa_reset_summa’:
+mice.c:2132:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2132 |    write(fd,0,1); /* Reset */
+      |    ^~~~~~~~~~~~~
+mice.c: In function ‘I_serial’:
+mice.c:1659:30: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1659 |    if (type->fun==M_logimsc) write(fd, "QU", 2 );
+      |                              ^~~~~~~~~~~~~~~~~~~
+mice.c:1681:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1681 |       write(fd, "*X", 2);
+      |       ^~~~~~~~~~~~~~~~~~
+mice.c:1689:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1689 |       write(fd, ":" ,1);
+      |       ^~~~~~~~~~~~~~~~~
+mice.c:1690:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1690 |       write(fd, "E" ,1); /* setup tablet. relative mode, resolution... */
+      |       ^~~~~~~~~~~~~~~~~
+mice.c:1691:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1691 |       write(fd, "@" ,1); /* setup tablet. relative mode, resolution... */
+      |       ^~~~~~~~~~~~~~~~~
+mice.c:1707:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1707 |       write(fd, "R", 1); /* initialize a mouse; without getting an "R" */
+      |       ^~~~~~~~~~~~~~~~~
+mice.c: In function ‘I_summa_reset_summa’:
+mice.c:2132:4: warning: argument 2 is null but the corresponding size argument 3 value is 1 [-Wnonnull]
+ 2132 |    write(fd,0,1); /* Reset */
+      |    ^~~~~~~~~~~~~
+In file included from mice.c:53:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/unistd.h:378:16: note: in a call to function ‘write’ declared with attribute ‘access (read_only, 2, 3)’
+  378 | extern ssize_t write (int __fd, const void *__buf, size_t __n) __wur
+      |                ^~~~~
+mice.c: In function ‘I_wacom’:
+mice.c:1842:10: warning: ‘p’ is used uninitialized [-Wuninitialized]
+ 1842 |    while(I_wacom_RequestData(NULL, fd, buffer, BUFFER_SIZE, p)) ;
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+mice.c:1819:31: note: ‘p’ was declared here
+ 1819 |    char buffer[BUFFER_SIZE], *p;
+      |                               ^
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o synaptics.o synaptics.c
+synaptics.c: In function ‘tp_hextoint’:
+synaptics.c:2253:11: warning: pointer targets in passing argument 1 of ‘sscanf’ differ in signedness [-Wpointer-sign]
+ 2253 |   sscanf (bytes, "%x", &result);
+      |           ^~~~~
+      |           |
+      |           unsigned char *
+In file included from synaptics.c:213:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/stdio.h:430:43: note: expected ‘const char * restrict’ but argument is of type ‘unsigned char *’
+  430 | extern int sscanf (const char *__restrict __s,
+      |                    ~~~~~~~~~~~~~~~~~~~~~~~^~~
+synaptics.c: In function ‘tp_serial_send_cmd’:
+synaptics.c:2320:27: warning: pointer targets in passing argument 1 of ‘strlen’ differ in signedness [-Wpointer-sign]
+ 2320 |   write (fd, cmd, strlen (cmd));
+      |                           ^~~
+      |                           |
+      |                           unsigned char *
+In file included from synaptics.c:216:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/string.h:407:35: note: expected ‘const char *’ but argument is of type ‘unsigned char *’
+  407 | extern size_t strlen (const char *__s)
+      |                       ~~~~~~~~~~~~^~~
+synaptics.c:2321:37: warning: pointer targets in passing argument 1 of ‘strlen’ differ in signedness [-Wpointer-sign]
+ 2321 |   tp_serial_read (fd, junk, strlen (cmd));
+      |                                     ^~~
+      |                                     |
+      |                                     unsigned char *
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/string.h:407:35: note: expected ‘const char *’ but argument is of type ‘unsigned char *’
+  407 | extern size_t strlen (const char *__s)
+      |                       ~~~~~~~~~~~~^~~
+synaptics.c: In function ‘syn_serial_set_mode’:
+synaptics.c:2334:12: warning: pointer targets in passing argument 1 of ‘sprintf’ differ in signedness [-Wpointer-sign]
+ 2334 |   sprintf (bytes, "%%C3B%02X5555", mode);
+      |            ^~~~~
+      |            |
+      |            unsigned char *
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/features.h:502,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/libc-header-start.h:33,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/math.h:27,
+                 from synaptics.c:212:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/stdio2.h:28:1: note: expected ‘char * restrict’ but argument is of type ‘unsigned char *’
+   28 | __NTH (sprintf (char *__restrict __s, const char *__restrict __fmt, ...))
+      | ^~~~~
+synaptics.c: In function ‘syn_serial_read_ident’:
+synaptics.c:2347:27: warning: pointer targets in passing argument 2 of ‘tp_serial_send_cmd’ differ in signedness [-Wpointer-sign]
+ 2347 |   tp_serial_send_cmd (fd, "%A");
+      |                           ^~~~
+      |                           |
+      |                           char *
+synaptics.c:2315:47: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+ 2315 |                                unsigned char *cmd)
+      |                                ~~~~~~~~~~~~~~~^~~
+synaptics.c: In function ‘syn_serial_read_model_id’:
+synaptics.c:2388:29: warning: pointer targets in passing argument 2 of ‘tp_serial_send_cmd’ differ in signedness [-Wpointer-sign]
+ 2388 |     tp_serial_send_cmd (fd, "%D");
+      |                             ^~~~
+      |                             |
+      |                             char *
+synaptics.c:2315:47: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+ 2315 |                                unsigned char *cmd)
+      |                                ~~~~~~~~~~~~~~~^~~
+synaptics.c: In function ‘syn_serial_read_cap’:
+synaptics.c:2416:27: warning: pointer targets in passing argument 2 of ‘tp_serial_send_cmd’ differ in signedness [-Wpointer-sign]
+ 2416 |   tp_serial_send_cmd (fd, "%B");
+      |                           ^~~~
+      |                           |
+      |                           char *
+synaptics.c:2315:47: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+ 2315 |                                unsigned char *cmd)
+      |                                ~~~~~~~~~~~~~~~^~~
+synaptics.c: In function ‘tp_ps2_putbyte’:
+synaptics.c:2532:3: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2532 |   write(fd, &b, 1);
+      |   ^~~~~~~~~~~~~~~~
+synaptics.c:2533:3: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2533 |   read(fd, &ack, 1);
+      |   ^~~~~~~~~~~~~~~~~
+synaptics.c:2536:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2536 |     write(fd, &b, 1);
+      |     ^~~~~~~~~~~~~~~~
+synaptics.c:2537:5: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2537 |     read(fd, &ack, 1);
+      |     ^~~~~~~~~~~~~~~~~
+synaptics.c: In function ‘tp_ps2_getbyte’:
+synaptics.c:2512:3: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2512 |   read(fd, &b, 1);
+      |   ^~~~~~~~~~~~~~~
+synaptics.c: In function ‘tp_serial_send_cmd’:
+synaptics.c:2320:3: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2320 |   write (fd, cmd, strlen (cmd));
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+synaptics.c: In function ‘tp_serial_flush_input’:
+synaptics.c:2274:5: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2274 |     read (fd, &junk, 1);
+      |     ^~~~~~~~~~~~~~~~~~~
+synaptics.c: In function ‘tp_ps2_disable_data’:
+synaptics.c:2799:3: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2799 |   write(fd,&cmd,1);
+      |   ^~~~~~~~~~~~~~~~
+synaptics.c:2804:5: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2804 |     read (fd, &status, 1);
+      |     ^~~~~~~~~~~~~~~~~~~~~
+synaptics.c: In function ‘syn_ps2_send_reset’:
+synaptics.c:2851:5: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 2851 |     write(fd,&reset_cmd,1);
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/add_mouse.o daemon/add_mouse.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/init_mice.o daemon/init_mice.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/reset_mice.o daemon/reset_mice.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/build_argv.o daemon/build_argv.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/disable_paste.o daemon/disable_paste.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/do_client.o daemon/do_client.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/do_selection.o daemon/do_selection.c
+daemon/do_client.c: In function ‘do_client’:
+daemon/do_client.c:51:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   51 |    write(fd,event, sizeof(Gpm_Event));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/get_console_size.o daemon/get_console_size.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/get_data.o daemon/get_data.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/getmousedata.o daemon/getmousedata.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/gpm.o daemon/gpm.c
+daemon/getmousedata.c: In function ‘getMouseData’:
+daemon/getmousedata.c:39:16: warning: pointer targets in initialization of ‘char *’ from ‘unsigned char *’ differ in signedness [-Wpointer-sign]
+   39 |    char *edata=data+type->packetlen;
+      |                ^~~~
+daemon/getmousedata.c:58:17: warning: pointer targets in returning ‘unsigned char *’ from a function with return type ‘char *’ differ in signedness [-Wpointer-sign]
+   58 |          return data;
+      |                 ^~~~
+daemon/getmousedata.c:90:11: warning: pointer targets in returning ‘unsigned char *’ from a function with return type ‘char *’ differ in signedness [-Wpointer-sign]
+   90 |    return data;
+      |           ^~~~
+daemon/getmousedata.c:52:7: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   52 |       write(fifofd, data, howmany);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+daemon/getmousedata.c:76:13: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   76 |             write(fifofd, edata-i, j);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/gpm-killed.o daemon/gpm-killed.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/header.o daemon/header.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/main.o daemon/main.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/old_main.o daemon/old_main.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/open_console.o daemon/open_console.c
+daemon/open_console.c: In function ‘open_console’:
+daemon/open_console.c:53:21: warning: ‘si.line’ may be used uninitialized [-Wmaybe-uninitialized]
+   53 |               if (si.line > 0) {
+      |                   ~~^~~~~
+daemon/open_console.c:44:25: note: ‘si’ declared here
+   44 |    struct serial_struct si;
+      |                         ^~
+daemon/old_main.c: In function ‘old_main’:
+daemon/old_main.c:208:16: warning: value computed is not used [-Wunused-value]
+  208 |                ||  do_selection(&event);
+      |                ^~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/check_kill.o daemon/check_kill.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/gpm_exited.o daemon/gpm_exited.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o generic/isodigit.o generic/isodigit.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o generic/getsym.o generic/getsym.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/processspecial.o daemon/processspecial.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/processconn.o daemon/processconn.c
+daemon/processconn.c:23: warning: "_GNU_SOURCE" redefined
+   23 | #define _GNU_SOURCE  /* needed for struct ucred */
+      |
+<command-line>: note: this is the location of the previous definition
+daemon/processspecial.c: In function ‘processSpecial’:
+daemon/processspecial.c:158:7: warning: ignoring return value of ‘dup’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  158 |       dup(1);                     /* stderr */
+      |       ^~~~~~
+daemon/processconn.c: In function ‘processConn’:
+daemon/processconn.c:118:7: warning: ‘__builtin___strncpy_chk’ specified bound depends on the length of the source argument [-Wstringop-truncation]
+  118 |       strncpy(tty, option.consolename, strlen(option.consolename) - 1);
+      |       ^
+daemon/processconn.c:118:40: note: length computed here
+  118 |       strncpy(tty, option.consolename, strlen(option.consolename) - 1);
+      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/processmouse.o daemon/processmouse.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/processrequest.o daemon/processrequest.c
+daemon/processmouse.c: In function ‘processMouse’:
+daemon/processmouse.c:83:57: warning: pointer targets in passing argument 2 of ‘which_mouse->m_type->fun’ differ in signedness [-Wpointer-sign]
+   83 |             || ((*((which_mouse->m_type)->fun))(&nEvent,data)==-1) ) {
+      |                                                         ^~~~
+      |                                                         |
+      |                                                         char *
+daemon/processmouse.c:83:57: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+daemon/processrequest.c: In function ‘processRequest’:
+daemon/processrequest.c:102:10: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  102 |          write(ci->fd,&event,sizeof(Gpm_Event));
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/selection_copy.o daemon/selection_copy.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/selection_paste.o daemon/selection_paste.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/cmdline.o daemon/cmdline.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/loadlut.o daemon/loadlut.c
+daemon/cmdline.c: In function ‘cmdline’:
+daemon/cmdline.c:46:20: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   46 |                    if (optarg)
+      |                    ^~
+daemon/cmdline.c:47:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   47 |                      opt_age_limit = atoi(optarg);       break;
+      |                                                          ^~~~~
+daemon/cmdline.c:75:13: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+   75 |             else (which_mouse->opt_scale)=100/(which_mouse->opt_scale);                break;
+      |             ^~~~
+daemon/cmdline.c:75:88: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+   75 |             else (which_mouse->opt_scale)=100/(which_mouse->opt_scale);                break;
+      |                                                                                        ^~~~~
+daemon/cmdline.c:79:13: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+   79 |             else        option.repeater_type = "msc";    break;
+      |             ^~~~
+daemon/cmdline.c:79:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+   79 |             else        option.repeater_type = "msc";    break;
+      |                                                          ^~~~~
+daemon/cmdline.c:82:20: warning: this ‘else’ clause does not guard... [-Wmisleading-indentation]
+   82 |                    else opt_special="";                  break;
+      |                    ^~~~
+daemon/cmdline.c:82:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘else’
+   82 |                    else opt_special="";                  break;
+      |                                                          ^~~~~
+daemon/loadlut.c: In function ‘loadlut’:
+daemon/loadlut.c:53:26: warning: pointer targets in passing argument 1 of ‘getsym’ differ in signedness [-Wpointer-sign]
+   53 |       i += getsym(charset+i, &this);
+      |                   ~~~~~~~^~
+      |                          |
+      |                          char *
+In file included from daemon/loadlut.c:30:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/headers/daemon.h:197:35: note: expected ‘const unsigned char *’ but argument is of type ‘char *’
+  197 | int   getsym(const unsigned char *p0, unsigned char *res);
+      |              ~~~~~~~~~~~~~~~~~~~~~^~
+daemon/loadlut.c:55:31: warning: pointer targets in passing argument 1 of ‘getsym’ differ in signedness [-Wpointer-sign]
+   55 |          i += getsym(charset+i+1, &next) + 1;
+      |                      ~~~~~~~~~^~
+      |                               |
+      |                               char *
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/headers/daemon.h:197:35: note: expected ‘const unsigned char *’ but argument is of type ‘char *’
+  197 | int   getsym(const unsigned char *p0, unsigned char *res);
+      |              ~~~~~~~~~~~~~~~~~~~~~^~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/find_mouse_by_name.o daemon/find_mouse_by_name.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/usage.o daemon/usage.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/check_uniqueness.o daemon/check_uniqueness.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/startup.o daemon/startup.c
+daemon/check_uniqueness.c: In function ‘check_uniqueness’:
+daemon/check_uniqueness.c:38:7: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   38 |       fscanf(fp, "%d", &old_pid);
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~
+daemon/startup.c: In function ‘startup’:
+daemon/startup.c:38:14: warning: unused variable ‘opt’ [-Wunused-variable]
+   38 |    int i, j, opt;
+      |              ^~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o daemon/wait_text.o daemon/wait_text.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o report.o report.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o tools.o tools.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/liblow.lo lib/liblow.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libhigh.lo lib/libhigh.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libxtra.lo lib/libxtra.c
+lib/libxtra.c: In function ‘Gpm_GetServerVersion’:
+lib/libxtra.c:64:7: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   64 |       fgets(line, 128, f);
+      |       ^~~~~~~~~~~~~~~~~~~
+lib/libxtra.c: In function ‘Gpm_GetSnapshot’:
+lib/libxtra.c:126:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  126 |    write(gpm_fd, &conn, sizeof(Gpm_Connect));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/report-lib.lo lib/report-lib.c
+lib/report-lib.c: In function ‘gpm_report’:
+lib/report-lib.c:50:23: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+   50 |    syslog(log_level, "%s", string);
+      |                       ^~
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/syslog.h:207,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/syslog.h:1,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/headers/message.h:235,
+                 from lib/report-lib.c:25:
+In function ‘syslog’,
+    inlined from ‘gpm_report’ at lib/report-lib.c:50:4:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/syslog.h:37:3: warning: ‘log_level’ may be used uninitialized [-Wmaybe-uninitialized]
+   37 |   __syslog_chk (__pri, __USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+lib/report-lib.c: In function ‘gpm_report’:
+lib/report-lib.c:30:8: note: ‘log_level’ was declared here
+   30 |    int log_level;
+      |        ^~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o tools.lo tools.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPIC -fPIC -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libcurses.lo lib/libcurses.c
+lib/libcurses.c: In function ‘Gpm_Wgetch’:
+lib/libcurses.c:154:25: warning: pointer targets in passing argument 1 of ‘gpm_convert_event’ differ in signedness [-Wpointer-sign]
+  154 |       gpm_convert_event(mdata,&ev);
+      |                         ^~~~~
+      |                         |
+      |                         unsigned char *
+lib/libcurses.c:104:40: note: expected ‘char *’ but argument is of type ‘unsigned char *’
+  104 |     extern int gpm_convert_event(char *data, Gpm_Event *event);
+      |                                  ~~~~~~^~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/liblow.o lib/liblow.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libhigh.o lib/libhigh.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libxtra.o lib/libxtra.c
+lib/libxtra.c: In function ‘Gpm_GetServerVersion’:
+lib/libxtra.c:64:7: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   64 |       fgets(line, 128, f);
+      |       ^~~~~~~~~~~~~~~~~~~
+lib/libxtra.c: In function ‘Gpm_GetSnapshot’:
+lib/libxtra.c:126:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  126 |    write(gpm_fd, &conn, sizeof(Gpm_Connect));
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/report-lib.o lib/report-lib.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o lib/libcurses.o lib/libcurses.c
+lib/report-lib.c: In function ‘gpm_report’:
+lib/report-lib.c:50:23: warning: ‘%s’ directive argument is null [-Wformat-overflow=]
+   50 |    syslog(log_level, "%s", string);
+      |                       ^~
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/syslog.h:207,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/syslog.h:1,
+                 from /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/headers/message.h:235,
+                 from lib/report-lib.c:25:
+In function ‘syslog’,
+    inlined from ‘gpm_report’ at lib/report-lib.c:50:4:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/syslog.h:37:3: warning: ‘log_level’ may be used uninitialized [-Wmaybe-uninitialized]
+   37 |   __syslog_chk (__pri, __USE_FORTIFY_LEVEL - 1, __fmt, __va_arg_pack ());
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+lib/report-lib.c: In function ‘gpm_report’:
+lib/report-lib.c:30:8: note: ‘log_level’ was declared here
+   30 |    int log_level;
+      |        ^~~~~~~~~
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/mev.o prog/mev.c
+lib/libcurses.c: In function ‘Gpm_Wgetch’:
+lib/libcurses.c:154:25: warning: pointer targets in passing argument 1 of ‘gpm_convert_event’ differ in signedness [-Wpointer-sign]
+  154 |       gpm_convert_event(mdata,&ev);
+      |                         ^~~~~
+      |                         |
+      |                         unsigned char *
+lib/libcurses.c:104:40: note: expected ‘char *’ but argument is of type ‘unsigned char *’
+  104 |     extern int gpm_convert_event(char *data, Gpm_Event *event);
+      |                                  ~~~~~~^~~~
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/hltest.o prog/hltest.c
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/mouse-test.o prog/mouse-test.c
+prog/mouse-test.c: In function ‘main’:
+prog/mouse-test.c:536:52: warning: pointer targets in passing argument 2 of ‘cur->this->fun’ differ in signedness [-Wpointer-sign]
+  536 |                  if ((*(cur->this->fun))(&event,buf+i)==-1) {
+      |                                                 ~~~^~
+      |                                                    |
+      |                                                    char *
+prog/mouse-test.c:536:52: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+prog/mouse-test.c:205:40: warning: value computed is not used [-Wunused-value]
+  205 | #define CHECKFAIL(count)   ((count)==0 && noneofthem())
+      |                                        ^~
+prog/mouse-test.c:569:4: note: in expansion of macro ‘CHECKFAIL’
+  569 |    CHECKFAIL(typecount);
+      |    ^~~~~~~~~
+prog/mouse-test.c:610:50: warning: pointer targets in passing argument 2 of ‘cur->this->fun’ differ in signedness [-Wpointer-sign]
+  610 |                if ((*(cur->this->fun))(&event,buf+i)==-1) continue;
+      |                                               ~~~^~
+      |                                                  |
+      |                                                  char *
+prog/mouse-test.c:610:50: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+prog/mouse-test.c:205:40: warning: value computed is not used [-Wunused-value]
+  205 | #define CHECKFAIL(count)   ((count)==0 && noneofthem())
+      |                                        ^~
+prog/mouse-test.c:622:4: note: in expansion of macro ‘CHECKFAIL’
+  622 |    CHECKFAIL(typecount);
+      |    ^~~~~~~~~
+prog/mouse-test.c:652:50: warning: pointer targets in passing argument 2 of ‘cur->this->fun’ differ in signedness [-Wpointer-sign]
+  652 |                if ((*(cur->this->fun))(&event,buf+i)==-1) continue;
+      |                                               ~~~^~
+      |                                                  |
+      |                                                  char *
+prog/mouse-test.c:652:50: note: expected ‘unsigned char *’ but argument is of type ‘char *’
+prog/mouse-test.c:205:40: warning: value computed is not used [-Wunused-value]
+  205 | #define CHECKFAIL(count)   ((count)==0 && noneofthem())
+      |                                        ^~
+prog/mouse-test.c:671:4: note: in expansion of macro ‘CHECKFAIL’
+  671 |    CHECKFAIL(typecount);
+      |    ^~~~~~~~~
+prog/mouse-test.c: In function ‘eventlist’:
+prog/mouse-test.c:269:15: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  269 |          else read(fd,buff,buflen);
+      |               ^~~~~~~~~~~~~~~~~~~~
+prog/mouse-test.c: In function ‘main’:
+prog/mouse-test.c:402:18: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  402 |                  read(cur->fd,buf,80); /* flush */
+      |                  ^~~~~~~~~~~~~~~~~~~~
+prog/mouse-test.c:472:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  472 |    read(mousefd,buf,BUFLEN); /* flush */
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/open_console.o prog/open_console.c
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/disable-paste.o prog/disable-paste.c
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/display-buttons.o prog/display-buttons.c
+prog/display-buttons.c: In function ‘display_data’:
+prog/display-buttons.c:53:14: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘time_t’ {aka ‘long int’} [-Wformat=]
+   53 |    printf("[%d] delta: %ds",now,delta);
+      |             ~^              ~~~
+      |              |              |
+      |              int            time_t {aka long int}
+      |             %ld
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/display-coords.o prog/display-coords.c
+prog/display-coords.c: In function ‘display_data’:
+prog/display-coords.c:54:14: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘time_t’ {aka ‘long int’} [-Wformat=]
+   54 |    printf("[%d] delta: %ds",now,delta);
+      |             ~^              ~~~
+      |              |              |
+      |              int            time_t {aka long int}
+      |             %ld
+loongarch64-linux-gnu-gcc -Iheaders -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/get-versions.o prog/get-versions.c
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o gpm mice.o twiddler.o synaptics.o daemon/add_mouse.o daemon/init_mice.o daemon/reset_mice.o daemon/build_argv.o daemon/disable_paste.o daemon/do_client.o daemon/do_selection.o daemon/get_console_size.o daemon/get_data.o daemon/getmousedata.o daemon/gpm.o daemon/gpm-killed.o daemon/header.o daemon/main.o daemon/old_main.o daemon/open_console.o daemon/check_kill.o daemon/gpm_exited.o generic/isodigit.o generic/getsym.o daemon/processspecial.o daemon/processconn.o daemon/processmouse.o daemon/processrequest.o daemon/selection_copy.o daemon/selection_paste.o daemon/cmdline.o daemon/loadlut.o daemon/find_mouse_by_name.o daemon/usage.o daemon/check_uniqueness.o daemon/startup.o daemon/wait_text.o report.o tools.o   -lm
+loongarch64-linux-gnu-gcc -fPIC -shared -Wl,-soname,libgpm.so.2 \
+-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o lib/libgpm.so.2.1.0 lib/liblow.lo lib/libhigh.lo lib/libxtra.lo lib/report-lib.lo tools.lo lib/libcurses.lo
+ar rc lib/libgpm.a lib/liblow.o lib/libhigh.o lib/libxtra.o lib/report-lib.o tools.o lib/libcurses.o
+loongarch64-linux-gnu-ranlib lib/libgpm.a
+ln -s -f libgpm.so.2.1.0 lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/mev prog/mev.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/hltest prog/hltest.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/mouse-test prog/mouse-test.o mice.o twiddler.o synaptics.o prog/open_console.o lib/libgpm.so.2   -lm
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/disable-paste prog/disable-paste.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/display-buttons prog/display-buttons.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/display-coords prog/display-coords.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/get-versions prog/get-versions.o lib/libgpm.so.2
+loongarch64-linux-gnu-gcc -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -DHAVE_CONFIG_H -include headers/config.h -Wall -DSYSCONFDIR="\"/etc\"" -DSBINDIR="\"/usr/sbin\"" -D_GNU_SOURCE -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src=/usr/src/gpm-1.20.7-11 -c -o prog/gpm-root.o prog/gpm-root.c
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘postmenu’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1030:32: warning: pointer targets in assignment from ‘char *’ to ‘unsigned char *’ differ in signedness [-Wpointer-sign]
+ 1030 | #define PUTS(s,f,b)   for(curr2=s;*curr2;PUTC(*(curr2++),f,b))
+      |                                ^
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1045:10: note: in expansion of macro ‘PUTS’
+ 1045 |          PUTS(draw->title,draw->head,draw->back);
+      |          ^~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1030:32: warning: pointer targets in assignment from ‘char *’ to ‘unsigned char *’ differ in signedness [-Wpointer-sign]
+ 1030 | #define PUTS(s,f,b)   for(curr2=s;*curr2;PUTC(*(curr2++),f,b))
+      |                                ^
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1053:10: note: in expansion of macro ‘PUTS’
+ 1053 |          PUTS(item->name,draw->fore,draw->back); i+=strlen(item->name);
+      |          ^~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘f_bgcmd’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:529:21: warning: ignoring return value of ‘dup’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  529 |                     dup(1);                     /* stderr */
+      |                     ^~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘f_load’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:661:10: warning: ignoring return value of ‘fscanf’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  661 |          fscanf(f,"%lf %lf %lf",&l1,&l2,&l3);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘f_free’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:689:10: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  689 |          fgets(s,80,f);
+      |          ^~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:690:10: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  690 |          fgets(s,80,f); sscanf(s,"%*s %*s %*s %li",&l1);
+      |          ^~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:691:10: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  691 |          fgets(s,80,f); sscanf(s,"%*s %*s %*s %li",&l2);
+      |          ^~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘scr_dump’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:957:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  957 |    read(dumpfd,buffer,4);
+      |    ^~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:958:4: warning: ignoring return value of ‘read’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  958 |    read(dumpfd,buffer+4,2*buffer[0]*buffer[1]);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘scr_restore’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:977:4: warning: ignoring return value of ‘write’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  977 |    write(dumpfd,buffer,4+2*buffer[0]*buffer[1]);
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y: In function ‘main’:
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1150:4: warning: ignoring return value of ‘setuid’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1150 |    setuid(0); /* if we're setuid, force it */
+      |    ^~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src/prog/gpm-root.y:1233:4: warning: ignoring return value of ‘chdir’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1233 |    chdir("/");
+      |    ^~~~~~~~~~
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o prog/gpm-root prog/gpm-root.o   lib/libgpm.so.2
+rm prog/mev.o prog/disable-paste.o prog/display-buttons.o prog/hltest.o prog/get-versions.o prog/display-coords.o
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc'
+awk -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/manpager doc.gpm
+/usr/bin/sed -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/infofilter /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/doc.gpm > /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/gpm.texinfo
+awk: /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/manpager:49: warning: escape sequence `\{' treated as plain `{'
+awk: /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/manpager:50: warning: escape sequence `\}' treated as plain `}'
+awk: /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/manpager:85: (FILENAME=doc.gpm FNR=196) warning: regexp escape sequence `\%' is not a known regexp operator
+chmod 400 /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/gpm.texinfo
+if [ "/usr/bin/makeinfo" != "no" ]; then /usr/bin/makeinfo --no-split /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/gpm.texinfo -o /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/gpm.info; fi
+for i in gpm-root.1 gpm-types.7 gpm.8 mev.1 gpm-mouse-test.8; do \
+	expand $i | sed s/^'[ ]*'//g > $i.new; \
+	mv $i.new $i; \
+done;
+touch gpm.man
+gpm.texinfo:32: warning: undefined flag: version
+gpm.texinfo:84: warning: multiple @setchapternewpage
+gpm.texinfo:89: warning: @subtitle missing argument
+gpm.texinfo:94: warning: multiple @setchapternewpage
+rm /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc/gpm.texinfo
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/doc'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src/contrib'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+dh: command-omitted: The call to "dh_auto_test -a" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   dh_installdirs -a
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+mkdir -p debian/libgpm2/usr/lib/loongarch64-linux-gnu
+mkdir -p debian/libgpm-dev/usr/lib/loongarch64-linux-gnu
+ln -s libgpm.so.2 debian/libgpm-dev/usr/lib/loongarch64-linux-gnu/libgpm.so
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   dh_install -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_installexamples -a
+   dh_installman -a
+   dh_installdebconf -a
+   dh_installinfo -a
+   debian/rules override_dh_installinit
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+# Restart or not is handled via debconf in postinst
+dh_installinit --no-stop-on-upgrade
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   debian/rules override_dh_installsystemd
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+# Restart or not is handled via debconf in postinst
+dh_installsystemd --no-restart-on-upgrade
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/gpm/src'
+   dh_lintian -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/gpm/usr/bin/mev: Unknown DWARF DW_FORM_0x1f21
+a3e769ae7f45112f8f5da00d2f3a5e87b484f30f
+debugedit: debian/gpm/usr/lib/gpm/gpm_has_mouse_control: Unknown DWARF DW_FORM_0x1f21
+fd4bdf51346ef4e7183b2db2aef5f101a262b08b
+debugedit: debian/gpm/usr/sbin/gpm: Unknown DWARF DW_FORM_0x1f20
+10d2374bac61c03ecf0ebbd928e4ace64655ee76
+debugedit: debian/gpm/usr/sbin/gpm-mouse-test: Unknown DWARF DW_FORM_0x1f20
+f3f744d7c2fabfbc1607aaac817aa6f96f9d8348
+40a3b2a011711ac3c9f191cd9c62915362fdf482
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'gpm' in '../gpm_1.20.7-11_loong64.deb'.
+dpkg-deb: building package 'libgpm2-dbgsym' in 'debian/.debhelper/scratch-space/build-libgpm2/libgpm2-dbgsym_1.20.7-11_loong64.deb'.
+	Renaming libgpm2-dbgsym_1.20.7-11_loong64.deb to libgpm2-dbgsym_1.20.7-11_loong64.ddeb
+dpkg-deb: building package 'libgpm-dev' in '../libgpm-dev_1.20.7-11_loong64.deb'.
+dpkg-deb: building package 'gpm-dbgsym' in 'debian/.debhelper/scratch-space/build-gpm/gpm-dbgsym_1.20.7-11_loong64.deb'.
+	Renaming gpm-dbgsym_1.20.7-11_loong64.deb to gpm-dbgsym_1.20.7-11_loong64.ddeb
+dpkg-deb: building package 'libgpm2' in '../libgpm2_1.20.7-11_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.XovZgl -O../gpm_1.20.7-11_loong64.buildinfo
+ dpkg-genchanges --build=any -O../gpm_1.20.7-11_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   7810 Dec 28 05:32 data/processed/m3-t88-builddeps/gpm/gpm_1.20.7-11_loong64.buildinfo
+-rw-r--r-- 1 root root   2323 Dec 28 05:32 data/processed/m3-t88-builddeps/gpm/gpm_1.20.7-11_loong64.changes
+-rw-r--r-- 1 root root 109338 Dec 28 05:32 data/processed/m3-t88-builddeps/gpm/gpm_1.20.7-11_loong64.deb
+-rw-r--r-- 1 root root  14462 Dec 28 05:32 data/processed/m3-t88-builddeps/gpm/libgpm2_1.20.7-11_loong64.deb
+-rw-r--r-- 1 root root  26690 Dec 28 05:32 data/processed/m3-t88-builddeps/gpm/libgpm-dev_1.20.7-11_loong64.deb
+
+T88_BUILD_DEP source=gpm build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

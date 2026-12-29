@@ -1,0 +1,17 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -129,7 +129,13 @@
+ 	dh_install -plibmpfr6
+ 	dh_install -plibmpfr-dev
+ 
+-binary-indep: build build-doc install
++ifneq (,$(findstring nodoc,$(DEB_BUILD_OPTIONS)))
++DOC_DEP =
++else
++DOC_DEP = build-doc
++endif
++
++binary-indep: build $(DOC_DEP) install
+ 	dh_testdir
+ 	dh_testroot
+ 	dh_installchangelogs -i ChangeLog

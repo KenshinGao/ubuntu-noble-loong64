@@ -1,0 +1,12 @@
+# M4 QEMU run tag=live timeout=180s
+# date: 2026-12-27T17:30:31+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live.iso\,format=raw\,if=virtio\,readonly=on
+# M4 QEMU run tag=live timeout=180s
+# date: 2026-12-27T17:52:17+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live.iso\,format=raw\,if=virtio\,readonly=on
+# M4 QEMU run tag=live timeout=300s
+# date: 2026-12-27T18:12:14+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -kernel /data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163 -initrd /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz -append console=ttyS0\ rdinit=/init\ panic=-1\ m4.live.media=auto -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live.iso\,format=raw\,if=virtio\,readonly=on

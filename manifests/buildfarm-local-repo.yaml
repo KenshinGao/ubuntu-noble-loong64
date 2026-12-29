@@ -1,0 +1,21 @@
+# Configuration for the M1 temporary local APT repository.
+# This repository is for local install tests only (unsigned, trusted=yes).
+# M3 will replace it with the formal signed project repository.
+schema: buildfarm-local-repo/v1
+metadata:
+  snapshot: "2026-12-26"
+  scope: "M1 local test repository; not for production or public distribution"
+suite: noble-loong64-local
+component: main
+architecture: loong64
+origin: "Noble Loong64 (local test)"
+label: "Noble Loong64 Local"
+description: "Temporary local APT repository for M1 bootstrap testing"
+pool_dir: pool
+signing:
+  # Skeleton only.  The M3 production repository will use a reviewed signing
+  # key and an offline/controlled signing workflow.
+  enabled: false
+  key_id: ""
+  passphrase_file: ""
+apt_source_example: "deb [trusted=yes] file:///srv/local-repo noble-loong64-local main"

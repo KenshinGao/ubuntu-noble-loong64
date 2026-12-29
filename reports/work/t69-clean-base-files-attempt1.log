@@ -1,0 +1,15 @@
+# T69 clean build (no -d)
+date: 2026-12-28T02:22:46+08:00
+source: base-files
+source_version: 13ubuntu10
+dsc: data/raw/w3/base-files/base-files_13ubuntu10.dsc
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+
+== fresh source extraction ==
+dpkg-source: error: cannot create directory /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src: No such file or directory
+dpkg-source: info: extracting base-files in /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src
+dpkg-source: info: unpacking base-files_13ubuntu10.tar.xz

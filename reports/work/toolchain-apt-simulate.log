@@ -1,0 +1,85 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  libintl-perl libintl-xs-perl libmodule-find-perl libmodule-scandeps-perl
+  libproc-processtable-perl libsort-naturally-perl libterm-readkey-perl
+Use 'apt autoremove' to remove them.
+The following additional packages will be installed:
+  cpp-13-loongarch64-linux-gnu cpp-14-loongarch64-linux-gnu
+  gcc-13-cross-base-ports gcc-13-loongarch64-linux-gnu-base
+  gcc-14-cross-base-ports gcc-14-loongarch64-linux-gnu-base
+  libasan8-loong64-cross libatomic1-loong64-cross libc6-loong64-cross
+  libgcc-13-dev-loong64-cross libgcc-14-dev-loong64-cross
+  libgcc-s1-loong64-cross libgomp1-loong64-cross libitm1-loong64-cross
+  liblsan0-loong64-cross libstdc++-13-dev-loong64-cross
+  libstdc++6-loong64-cross libtsan2-loong64-cross libubsan1-loong64-cross
+  linux-libc-dev-loong64-cross
+Suggested packages:
+  binutils-doc gcc-13-locales cpp-13-doc gcc-14-locales cpp-14-doc gcc-13-doc
+  gcc-14-doc
+The following NEW packages will be installed:
+  binutils-loongarch64-linux-gnu cpp-13-loongarch64-linux-gnu
+  cpp-14-loongarch64-linux-gnu g++-13-loongarch64-linux-gnu
+  gcc-13-cross-base-ports gcc-13-loongarch64-linux-gnu
+  gcc-13-loongarch64-linux-gnu-base gcc-14-cross-base-ports
+  gcc-14-loongarch64-linux-gnu gcc-14-loongarch64-linux-gnu-base
+  libasan8-loong64-cross libatomic1-loong64-cross libc6-dev-loong64-cross
+  libc6-loong64-cross libgcc-13-dev-loong64-cross libgcc-14-dev-loong64-cross
+  libgcc-s1-loong64-cross libgomp1-loong64-cross libitm1-loong64-cross
+  liblsan0-loong64-cross libstdc++-13-dev-loong64-cross
+  libstdc++6-loong64-cross libtsan2-loong64-cross libubsan1-loong64-cross
+  linux-libc-dev-loong64-cross qemu-user-static
+0 upgraded, 26 newly installed, 0 to remove and 108 not upgraded.
+Inst binutils-loongarch64-linux-gnu (2.42-4ubuntu2.12 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst gcc-13-loongarch64-linux-gnu-base (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst cpp-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst gcc-14-loongarch64-linux-gnu-base (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst cpp-14-loongarch64-linux-gnu (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst gcc-13-cross-base-ports (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst gcc-14-cross-base-ports (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libc6-loong64-cross (2.39-0ubuntu8.2cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libgcc-s1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libgomp1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libitm1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libatomic1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libgcc-13-dev-loong64-cross (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst gcc-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libstdc++6-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst linux-libc-dev-loong64-cross (6.8.0-39.39cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libc6-dev-loong64-cross (2.39-0ubuntu8.2cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libstdc++-13-dev-loong64-cross (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst g++-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst libasan8-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst liblsan0-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libtsan2-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libubsan1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst libgcc-14-dev-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Inst gcc-14-loongarch64-linux-gnu (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Inst qemu-user-static (1:8.2.2+ds-0ubuntu1.20 Ubuntu:24.04/noble-updates [amd64])
+Conf binutils-loongarch64-linux-gnu (2.42-4ubuntu2.12 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf gcc-13-loongarch64-linux-gnu-base (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf cpp-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf gcc-14-loongarch64-linux-gnu-base (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf cpp-14-loongarch64-linux-gnu (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf gcc-13-cross-base-ports (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf gcc-14-cross-base-ports (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libc6-loong64-cross (2.39-0ubuntu8.2cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libgcc-s1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libgomp1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libitm1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libatomic1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libgcc-13-dev-loong64-cross (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf gcc-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libstdc++6-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf linux-libc-dev-loong64-cross (6.8.0-39.39cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libc6-dev-loong64-cross (2.39-0ubuntu8.2cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libstdc++-13-dev-loong64-cross (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf g++-13-loongarch64-linux-gnu (13.3.0-6ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf libasan8-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf liblsan0-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libtsan2-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libubsan1-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf libgcc-14-dev-loong64-cross (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [all])
+Conf gcc-14-loongarch64-linux-gnu (14.2.0-4ubuntu2~24.04cross1 Ubuntu:24.04/noble-updates, Ubuntu:24.04/noble-security [amd64])
+Conf qemu-user-static (1:8.2.2+ds-0ubuntu1.20 Ubuntu:24.04/noble-updates [amd64])

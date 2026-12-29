@@ -1,0 +1,10 @@
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeab, arg 0xffebef9e28
+kvm_vcpu_ioctl cpu_index 0, type 0xaece, arg (nil)
+kvm_vcpu_ioctl cpu_index 0, type 0x4108ae82, arg 0xffebef9c90
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffebef9da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996416 to KVM: Invalid argument
+kvm_failed_put_cpucfg Failed to put cpucfg into KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffebef9da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996424 to KVM: Invalid argument
+kvm_failed_put_cpucfg Failed to put cpucfg into KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4018aee3, arg 0xffebef9e30

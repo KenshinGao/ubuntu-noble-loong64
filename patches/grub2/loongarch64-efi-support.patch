@@ -1,0 +1,53 @@
+From: Noble Loong64 project <noble-loong64@localhost>
+Date: Sat, 26 Dec 2026 00:00:00 +0800
+Subject: [PATCH] loongarch64: complete EFI platform support in Ubuntu grub2
+
+Upstream GRUB 2.12 already supports loongarch64-efi.  Ubuntu's packaging
+patches, however, left two downstream gaps:
+
+1. ubuntu-install-signed.patch derives efi_suffix/efi_suffix_upper for all
+   EFI platforms but omits GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI, so removable
+   media installation aborts with "You've found a bug".
+2. secure-boot/efi-use-peimage-shim.patch enables the peimage PE loader for
+   x86/arm/riscv only and does not list GRUB_PE32_MACHINE_LOONGARCH64, although
+   GRUB 2.12 already defines the machine constant.
+
+This mirrors the corresponding loong64 changes in Debian's grub2 2.12
+(2.12-9+deb13u4) packaging.
+
+Draft status: not built or tested on Loongson hardware.
+---
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -1319,6 +1319,10 @@
+ 	  efi_suffix = "aa64";
+ 	  efi_suffix_upper = "AA64";
+ 	  break;
++	case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
++	  efi_suffix = "loongarch64";
++	  efi_suffix_upper = "LOONGARCH64";
++	  break;
+ 	case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
+ 	  efi_suffix = "riscv32";
+ 	  efi_suffix_upper = "RISCV32";
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1884,6 +1884,7 @@
+   enable = x86_64_efi;
+   enable = riscv32_efi;
+   enable = riscv64_efi;
++  enable = loongarch64_efi;
+ };
+ 
+ 
+--- a/grub-core/loader/efi/peimage.c
++++ b/grub-core/loader/efi/peimage.c
+@@ -62,6 +62,8 @@
+   GRUB_PE32_MACHINE_RISCV32,
+ #elif defined(__riscv) && __riscv_xlen == 64
+   GRUB_PE32_MACHINE_RISCV64,
++#elif defined(__loongarch__) && __loongarch_grlen == 64
++  GRUB_PE32_MACHINE_LOONGARCH64,
+ #endif
+ };
+ 

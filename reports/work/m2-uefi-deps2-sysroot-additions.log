@@ -1,0 +1,728 @@
+=== add-w3-sysroot-debs 2026-12-27T22:19:48+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/glib2.0/libgirepository-2.0-0_2.80.0-6ubuntu3.10_loong64.deb
+  package: libgirepository-2.0-0 2.80.0-6ubuntu3.10 (loong64)
+  sha256: 58fbd3639ad17a89e0ae43b33f28b0ac73978c30e4fdc522309630a63a61666f
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-2.0.so.0.8000.0
+    + ./usr/share/doc/libgirepository-2.0-0/changelog.Debian.gz
+    + ./usr/share/doc/libgirepository-2.0-0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-2.0.so.0
+deb: data/processed/w3-build/glib2.0/libgirepository-2.0-dev_2.80.0-6ubuntu3.10_loong64.deb
+  package: libgirepository-2.0-dev 2.80.0-6ubuntu3.10 (loong64)
+  sha256: 3be1721f468c443d573488a3803f6138d0b33f348080a4c0d6f10ec7f09c4f14
+  new_files: 31 conflicts: 0
+    + ./usr/include/glib-2.0/girepository/gi-visibility.h
+    + ./usr/include/glib-2.0/girepository/giarginfo.h
+    + ./usr/include/glib-2.0/girepository/gibaseinfo.h
+    + ./usr/include/glib-2.0/girepository/gicallableinfo.h
+    + ./usr/include/glib-2.0/girepository/gicallbackinfo.h
+    + ./usr/include/glib-2.0/girepository/giconstantinfo.h
+    + ./usr/include/glib-2.0/girepository/gienuminfo.h
+    + ./usr/include/glib-2.0/girepository/gifieldinfo.h
+    + ./usr/include/glib-2.0/girepository/giflagsinfo.h
+    + ./usr/include/glib-2.0/girepository/gifunctioninfo.h
+    + ./usr/include/glib-2.0/girepository/giinterfaceinfo.h
+    + ./usr/include/glib-2.0/girepository/giobjectinfo.h
+    + ./usr/include/glib-2.0/girepository/gipropertyinfo.h
+    + ./usr/include/glib-2.0/girepository/giregisteredtypeinfo.h
+    + ./usr/include/glib-2.0/girepository/girepository-autocleanups.h
+    + ./usr/include/glib-2.0/girepository/girepository.h
+    + ./usr/include/glib-2.0/girepository/girffi.h
+    + ./usr/include/glib-2.0/girepository/gisignalinfo.h
+    + ./usr/include/glib-2.0/girepository/gistructinfo.h
+    + ./usr/include/glib-2.0/girepository/gitypeinfo.h
+    + ./usr/include/glib-2.0/girepository/gitypelib.h
+    + ./usr/include/glib-2.0/girepository/gitypes.h
+    + ./usr/include/glib-2.0/girepository/giunioninfo.h
+    + ./usr/include/glib-2.0/girepository/giunresolvedinfo.h
+    + ./usr/include/glib-2.0/girepository/givalueinfo.h
+    + ./usr/include/glib-2.0/girepository/givfuncinfo.h
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/girepository-2.0.pc
+    + ./usr/share/doc/libgirepository-2.0-dev/changelog.Debian.gz
+    + ./usr/share/doc/libgirepository-2.0-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-2.0.so
+deb: data/processed/w3-build/glib2.0/libglib2.0-0t64_2.80.0-6ubuntu3.10_loong64.deb
+  package: libglib2.0-0t64 2.80.0-6ubuntu3.10 (loong64)
+  sha256: 64938d4f611218d071839572feba3d88b44e9db65e685f3e51cf50a808edc0ad
+  new_files: 17 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/gio-launch-desktop
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/gio-querymodules
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/glib-compile-schemas
+    + ./usr/lib/loongarch64-linux-gnu/libgio-2.0.so.0.8000.0
+    + ./usr/lib/loongarch64-linux-gnu/libglib-2.0.so.0.8000.0
+    + ./usr/lib/loongarch64-linux-gnu/libgmodule-2.0.so.0.8000.0
+    + ./usr/lib/loongarch64-linux-gnu/libgobject-2.0.so.0.8000.0
+    + ./usr/lib/loongarch64-linux-gnu/libgthread-2.0.so.0.8000.0
+    + ./usr/share/doc/libglib2.0-0t64/README.Debian
+    + ./usr/share/doc/libglib2.0-0t64/changelog.Debian.gz
+    + ./usr/share/doc/libglib2.0-0t64/copyright
+    + ./usr/share/lintian/overrides/libglib2.0-0t64
+    + ./usr/lib/loongarch64-linux-gnu/libgio-2.0.so.0
+    + ./usr/lib/loongarch64-linux-gnu/libglib-2.0.so.0
+    + ./usr/lib/loongarch64-linux-gnu/libgmodule-2.0.so.0
+    + ./usr/lib/loongarch64-linux-gnu/libgobject-2.0.so.0
+    + ./usr/lib/loongarch64-linux-gnu/libgthread-2.0.so.0
+deb: data/processed/w3-build/glib2.0/libglib2.0-bin_2.80.0-6ubuntu3.10_loong64.deb
+  package: libglib2.0-bin 2.80.0-6ubuntu3.10 (loong64)
+  sha256: f289728a609fa17584861e697861f104222b21911164e26bf5eed11401b80818
+  new_files: 15 conflicts: 0
+    + ./usr/bin/gapplication
+    + ./usr/bin/gdbus
+    + ./usr/bin/gio
+    + ./usr/bin/gresource
+    + ./usr/bin/gsettings
+    + ./usr/share/bash-completion/completions/gapplication
+    + ./usr/share/bash-completion/completions/gdbus
+    + ./usr/share/bash-completion/completions/gio
+    + ./usr/share/bash-completion/completions/gresource
+    + ./usr/share/bash-completion/completions/gsettings
+    + ./usr/share/doc/libglib2.0-bin/changelog.Debian.gz
+    + ./usr/share/doc/libglib2.0-bin/copyright
+    + ./usr/share/lintian/overrides/libglib2.0-bin
+    + ./usr/bin/gio-querymodules
+    + ./usr/bin/glib-compile-schemas
+deb: data/processed/w3-build/glib2.0/libglib2.0-dev_2.80.0-6ubuntu3.10_loong64.deb
+  package: libglib2.0-dev 2.80.0-6ubuntu3.10 (loong64)
+  sha256: bd54b2239da387ccfd91f9b97f1f1476e7a85184033835334f95fb7d3dce80c8
+  new_files: 317 conflicts: 0
+    + ./usr/bin/loongarch64-linux-gnu-gi-compile-repository
+    + ./usr/bin/loongarch64-linux-gnu-gi-decompile-typelib
+    + ./usr/bin/loongarch64-linux-gnu-gi-inspect-typelib
+    + ./usr/include/gio-unix-2.0/gio/gdesktopappinfo.h
+    + ./usr/include/gio-unix-2.0/gio/gfiledescriptorbased.h
+    + ./usr/include/gio-unix-2.0/gio/gunixfdmessage.h
+    + ./usr/include/gio-unix-2.0/gio/gunixinputstream.h
+    + ./usr/include/gio-unix-2.0/gio/gunixmounts.h
+    + ./usr/include/gio-unix-2.0/gio/gunixoutputstream.h
+    + ./usr/include/glib-2.0/gio/gaction.h
+    + ./usr/include/glib-2.0/gio/gactiongroup.h
+    + ./usr/include/glib-2.0/gio/gactiongroupexporter.h
+    + ./usr/include/glib-2.0/gio/gactionmap.h
+    + ./usr/include/glib-2.0/gio/gappinfo.h
+    + ./usr/include/glib-2.0/gio/gapplication.h
+    + ./usr/include/glib-2.0/gio/gapplicationcommandline.h
+    + ./usr/include/glib-2.0/gio/gasyncinitable.h
+    + ./usr/include/glib-2.0/gio/gasyncresult.h
+    + ./usr/include/glib-2.0/gio/gbufferedinputstream.h
+    + ./usr/include/glib-2.0/gio/gbufferedoutputstream.h
+    + ./usr/include/glib-2.0/gio/gbytesicon.h
+    + ./usr/include/glib-2.0/gio/gcancellable.h
+    + ./usr/include/glib-2.0/gio/gcharsetconverter.h
+    + ./usr/include/glib-2.0/gio/gcontenttype.h
+    + ./usr/include/glib-2.0/gio/gconverter.h
+    + ./usr/include/glib-2.0/gio/gconverterinputstream.h
+    + ./usr/include/glib-2.0/gio/gconverteroutputstream.h
+    + ./usr/include/glib-2.0/gio/gcredentials.h
+    + ./usr/include/glib-2.0/gio/gdatagrambased.h
+    + ./usr/include/glib-2.0/gio/gdatainputstream.h
+    + ./usr/include/glib-2.0/gio/gdataoutputstream.h
+    + ./usr/include/glib-2.0/gio/gdbusactiongroup.h
+    + ./usr/include/glib-2.0/gio/gdbusaddress.h
+    + ./usr/include/glib-2.0/gio/gdbusauthobserver.h
+    + ./usr/include/glib-2.0/gio/gdbusconnection.h
+    + ./usr/include/glib-2.0/gio/gdbuserror.h
+    + ./usr/include/glib-2.0/gio/gdbusinterface.h
+    + ./usr/include/glib-2.0/gio/gdbusinterfaceskeleton.h
+    + ./usr/include/glib-2.0/gio/gdbusintrospection.h
+    + ./usr/include/glib-2.0/gio/gdbusmenumodel.h
+    + ./usr/include/glib-2.0/gio/gdbusmessage.h
+    + ./usr/include/glib-2.0/gio/gdbusmethodinvocation.h
+    + ./usr/include/glib-2.0/gio/gdbusnameowning.h
+    + ./usr/include/glib-2.0/gio/gdbusnamewatching.h
+    + ./usr/include/glib-2.0/gio/gdbusobject.h
+    + ./usr/include/glib-2.0/gio/gdbusobjectmanager.h
+    + ./usr/include/glib-2.0/gio/gdbusobjectmanagerclient.h
+    + ./usr/include/glib-2.0/gio/gdbusobjectmanagerserver.h
+    + ./usr/include/glib-2.0/gio/gdbusobjectproxy.h
+    + ./usr/include/glib-2.0/gio/gdbusobjectskeleton.h
+    + ./usr/include/glib-2.0/gio/gdbusproxy.h
+    + ./usr/include/glib-2.0/gio/gdbusserver.h
+    + ./usr/include/glib-2.0/gio/gdbusutils.h
+    + ./usr/include/glib-2.0/gio/gdebugcontroller.h
+    + ./usr/include/glib-2.0/gio/gdebugcontrollerdbus.h
+    + ./usr/include/glib-2.0/gio/gdrive.h
+    + ./usr/include/glib-2.0/gio/gdtlsclientconnection.h
+    + ./usr/include/glib-2.0/gio/gdtlsconnection.h
+    + ./usr/include/glib-2.0/gio/gdtlsserverconnection.h
+    + ./usr/include/glib-2.0/gio/gemblem.h
+    + ./usr/include/glib-2.0/gio/gemblemedicon.h
+    + ./usr/include/glib-2.0/gio/gfile.h
+    + ./usr/include/glib-2.0/gio/gfileattribute.h
+    + ./usr/include/glib-2.0/gio/gfileenumerator.h
+    + ./usr/include/glib-2.0/gio/gfileicon.h
+    + ./usr/include/glib-2.0/gio/gfileinfo.h
+    + ./usr/include/glib-2.0/gio/gfileinputstream.h
+    + ./usr/include/glib-2.0/gio/gfileiostream.h
+    + ./usr/include/glib-2.0/gio/gfilemonitor.h
+    + ./usr/include/glib-2.0/gio/gfilenamecompleter.h
+    + ./usr/include/glib-2.0/gio/gfileoutputstream.h
+    + ./usr/include/glib-2.0/gio/gfilterinputstream.h
+    + ./usr/include/glib-2.0/gio/gfilteroutputstream.h
+    + ./usr/include/glib-2.0/gio/gicon.h
+    + ./usr/include/glib-2.0/gio/ginetaddress.h
+    + ./usr/include/glib-2.0/gio/ginetaddressmask.h
+    + ./usr/include/glib-2.0/gio/ginetsocketaddress.h
+    + ./usr/include/glib-2.0/gio/ginitable.h
+    + ./usr/include/glib-2.0/gio/ginputstream.h
+    + ./usr/include/glib-2.0/gio/gio-autocleanups.h
+    + ./usr/include/glib-2.0/gio/gio-visibility.h
+    + ./usr/include/glib-2.0/gio/gio.h
+    + ./usr/include/glib-2.0/gio/gioenums.h
+    + ./usr/include/glib-2.0/gio/gioenumtypes.h
+    + ./usr/include/glib-2.0/gio/gioerror.h
+    + ./usr/include/glib-2.0/gio/giomodule.h
+    + ./usr/include/glib-2.0/gio/gioscheduler.h
+    + ./usr/include/glib-2.0/gio/giostream.h
+    + ./usr/include/glib-2.0/gio/giotypes.h
+    + ./usr/include/glib-2.0/gio/glistmodel.h
+    + ./usr/include/glib-2.0/gio/gliststore.h
+    + ./usr/include/glib-2.0/gio/gloadableicon.h
+    + ./usr/include/glib-2.0/gio/gmemoryinputstream.h
+    + ./usr/include/glib-2.0/gio/gmemorymonitor.h
+    + ./usr/include/glib-2.0/gio/gmemoryoutputstream.h
+    + ./usr/include/glib-2.0/gio/gmenu.h
+    + ./usr/include/glib-2.0/gio/gmenuexporter.h
+    + ./usr/include/glib-2.0/gio/gmenumodel.h
+    + ./usr/include/glib-2.0/gio/gmount.h
+    + ./usr/include/glib-2.0/gio/gmountoperation.h
+    + ./usr/include/glib-2.0/gio/gnativesocketaddress.h
+    + ./usr/include/glib-2.0/gio/gnativevolumemonitor.h
+    + ./usr/include/glib-2.0/gio/gnetworkaddress.h
+    + ./usr/include/glib-2.0/gio/gnetworking.h
+    + ./usr/include/glib-2.0/gio/gnetworkmonitor.h
+    + ./usr/include/glib-2.0/gio/gnetworkservice.h
+    + ./usr/include/glib-2.0/gio/gnotification.h
+    + ./usr/include/glib-2.0/gio/goutputstream.h
+    + ./usr/include/glib-2.0/gio/gpermission.h
+    + ./usr/include/glib-2.0/gio/gpollableinputstream.h
+    + ./usr/include/glib-2.0/gio/gpollableoutputstream.h
+    + ./usr/include/glib-2.0/gio/gpollableutils.h
+    + ./usr/include/glib-2.0/gio/gpowerprofilemonitor.h
+    + ./usr/include/glib-2.0/gio/gpropertyaction.h
+    + ./usr/include/glib-2.0/gio/gproxy.h
+    + ./usr/include/glib-2.0/gio/gproxyaddress.h
+    + ./usr/include/glib-2.0/gio/gproxyaddressenumerator.h
+    + ./usr/include/glib-2.0/gio/gproxyresolver.h
+    + ./usr/include/glib-2.0/gio/gremoteactiongroup.h
+    + ./usr/include/glib-2.0/gio/gresolver.h
+    + ./usr/include/glib-2.0/gio/gresource.h
+    + ./usr/include/glib-2.0/gio/gseekable.h
+    + ./usr/include/glib-2.0/gio/gsettings.h
+    + ./usr/include/glib-2.0/gio/gsettingsbackend.h
+    + ./usr/include/glib-2.0/gio/gsettingsschema.h
+    + ./usr/include/glib-2.0/gio/gsimpleaction.h
+    + ./usr/include/glib-2.0/gio/gsimpleactiongroup.h
+    + ./usr/include/glib-2.0/gio/gsimpleasyncresult.h
+    + ./usr/include/glib-2.0/gio/gsimpleiostream.h
+    + ./usr/include/glib-2.0/gio/gsimplepermission.h
+    + ./usr/include/glib-2.0/gio/gsimpleproxyresolver.h
+    + ./usr/include/glib-2.0/gio/gsocket.h
+    + ./usr/include/glib-2.0/gio/gsocketaddress.h
+    + ./usr/include/glib-2.0/gio/gsocketaddressenumerator.h
+    + ./usr/include/glib-2.0/gio/gsocketclient.h
+    + ./usr/include/glib-2.0/gio/gsocketconnectable.h
+    + ./usr/include/glib-2.0/gio/gsocketconnection.h
+    + ./usr/include/glib-2.0/gio/gsocketcontrolmessage.h
+    + ./usr/include/glib-2.0/gio/gsocketlistener.h
+    + ./usr/include/glib-2.0/gio/gsocketservice.h
+    + ./usr/include/glib-2.0/gio/gsrvtarget.h
+    + ./usr/include/glib-2.0/gio/gsubprocess.h
+    + ./usr/include/glib-2.0/gio/gsubprocesslauncher.h
+    + ./usr/include/glib-2.0/gio/gtask.h
+    + ./usr/include/glib-2.0/gio/gtcpconnection.h
+    + ./usr/include/glib-2.0/gio/gtcpwrapperconnection.h
+    + ./usr/include/glib-2.0/gio/gtestdbus.h
+    + ./usr/include/glib-2.0/gio/gthemedicon.h
+    + ./usr/include/glib-2.0/gio/gthreadedsocketservice.h
+    + ./usr/include/glib-2.0/gio/gtlsbackend.h
+    + ./usr/include/glib-2.0/gio/gtlscertificate.h
+    + ./usr/include/glib-2.0/gio/gtlsclientconnection.h
+    + ./usr/include/glib-2.0/gio/gtlsconnection.h
+    + ./usr/include/glib-2.0/gio/gtlsdatabase.h
+    + ./usr/include/glib-2.0/gio/gtlsfiledatabase.h
+    + ./usr/include/glib-2.0/gio/gtlsinteraction.h
+    + ./usr/include/glib-2.0/gio/gtlspassword.h
+    + ./usr/include/glib-2.0/gio/gtlsserverconnection.h
+    + ./usr/include/glib-2.0/gio/gunixconnection.h
+    + ./usr/include/glib-2.0/gio/gunixcredentialsmessage.h
+    + ./usr/include/glib-2.0/gio/gunixfdlist.h
+    + ./usr/include/glib-2.0/gio/gunixsocketaddress.h
+    + ./usr/include/glib-2.0/gio/gvfs.h
+    + ./usr/include/glib-2.0/gio/gvolume.h
+    + ./usr/include/glib-2.0/gio/gvolumemonitor.h
+    + ./usr/include/glib-2.0/gio/gzlibcompressor.h
+    + ./usr/include/glib-2.0/gio/gzlibdecompressor.h
+    + ./usr/include/glib-2.0/glib/deprecated/gallocator.h
+    + ./usr/include/glib-2.0/glib/deprecated/gcache.h
+    + ./usr/include/glib-2.0/glib/deprecated/gcompletion.h
+    + ./usr/include/glib-2.0/glib/deprecated/gmain.h
+    + ./usr/include/glib-2.0/glib/deprecated/grel.h
+    + ./usr/include/glib-2.0/glib/deprecated/gthread.h
+    + ./usr/include/glib-2.0/glib/galloca.h
+    + ./usr/include/glib-2.0/glib/garray.h
+    + ./usr/include/glib-2.0/glib/gasyncqueue.h
+    + ./usr/include/glib-2.0/glib/gatomic.h
+    + ./usr/include/glib-2.0/glib/gbacktrace.h
+    + ./usr/include/glib-2.0/glib/gbase64.h
+    + ./usr/include/glib-2.0/glib/gbitlock.h
+    + ./usr/include/glib-2.0/glib/gbookmarkfile.h
+    + ./usr/include/glib-2.0/glib/gbytes.h
+    + ./usr/include/glib-2.0/glib/gcharset.h
+    + ./usr/include/glib-2.0/glib/gchecksum.h
+    + ./usr/include/glib-2.0/glib/gconvert.h
+    + ./usr/include/glib-2.0/glib/gdataset.h
+    + ./usr/include/glib-2.0/glib/gdate.h
+    + ./usr/include/glib-2.0/glib/gdatetime.h
+    + ./usr/include/glib-2.0/glib/gdir.h
+    + ./usr/include/glib-2.0/glib/genviron.h
+    + ./usr/include/glib-2.0/glib/gerror.h
+    + ./usr/include/glib-2.0/glib/gfileutils.h
+    + ./usr/include/glib-2.0/glib/ggettext.h
+    + ./usr/include/glib-2.0/glib/ghash.h
+    + ./usr/include/glib-2.0/glib/ghmac.h
+    + ./usr/include/glib-2.0/glib/ghook.h
+    + ./usr/include/glib-2.0/glib/ghostutils.h
+    + ./usr/include/glib-2.0/glib/gi18n-lib.h
+    + ./usr/include/glib-2.0/glib/gi18n.h
+    + ./usr/include/glib-2.0/glib/giochannel.h
+    + ./usr/include/glib-2.0/glib/gkeyfile.h
+    + ./usr/include/glib-2.0/glib/glib-autocleanups.h
+    + ./usr/include/glib-2.0/glib/glib-typeof.h
+    + ./usr/include/glib-2.0/glib/glib-visibility.h
+    + ./usr/include/glib-2.0/glib/glist.h
+    + ./usr/include/glib-2.0/glib/gmacros.h
+    + ./usr/include/glib-2.0/glib/gmain.h
+    + ./usr/include/glib-2.0/glib/gmappedfile.h
+    + ./usr/include/glib-2.0/glib/gmarkup.h
+    + ./usr/include/glib-2.0/glib/gmem.h
+    + ./usr/include/glib-2.0/glib/gmessages.h
+    + ./usr/include/glib-2.0/glib/gnode.h
+    + ./usr/include/glib-2.0/glib/goption.h
+    + ./usr/include/glib-2.0/glib/gpathbuf.h
+    + ./usr/include/glib-2.0/glib/gpattern.h
+    + ./usr/include/glib-2.0/glib/gpoll.h
+    + ./usr/include/glib-2.0/glib/gprimes.h
+    + ./usr/include/glib-2.0/glib/gprintf.h
+    + ./usr/include/glib-2.0/glib/gqsort.h
+    + ./usr/include/glib-2.0/glib/gquark.h
+    + ./usr/include/glib-2.0/glib/gqueue.h
+    + ./usr/include/glib-2.0/glib/grand.h
+    + ./usr/include/glib-2.0/glib/grcbox.h
+    + ./usr/include/glib-2.0/glib/grefcount.h
+    + ./usr/include/glib-2.0/glib/grefstring.h
+    + ./usr/include/glib-2.0/glib/gregex.h
+    + ./usr/include/glib-2.0/glib/gscanner.h
+    + ./usr/include/glib-2.0/glib/gsequence.h
+    + ./usr/include/glib-2.0/glib/gshell.h
+    + ./usr/include/glib-2.0/glib/gslice.h
+    + ./usr/include/glib-2.0/glib/gslist.h
+    + ./usr/include/glib-2.0/glib/gspawn.h
+    + ./usr/include/glib-2.0/glib/gstdio.h
+    + ./usr/include/glib-2.0/glib/gstrfuncs.h
+    + ./usr/include/glib-2.0/glib/gstring.h
+    + ./usr/include/glib-2.0/glib/gstringchunk.h
+    + ./usr/include/glib-2.0/glib/gstrvbuilder.h
+    + ./usr/include/glib-2.0/glib/gtestutils.h
+    + ./usr/include/glib-2.0/glib/gthread.h
+    + ./usr/include/glib-2.0/glib/gthreadpool.h
+    + ./usr/include/glib-2.0/glib/gtimer.h
+    + ./usr/include/glib-2.0/glib/gtimezone.h
+    + ./usr/include/glib-2.0/glib/gtrashstack.h
+    + ./usr/include/glib-2.0/glib/gtree.h
+    + ./usr/include/glib-2.0/glib/gtypes.h
+    + ./usr/include/glib-2.0/glib/gunicode.h
+    + ./usr/include/glib-2.0/glib/guri.h
+    + ./usr/include/glib-2.0/glib/gutils.h
+    + ./usr/include/glib-2.0/glib/guuid.h
+    + ./usr/include/glib-2.0/glib/gvariant.h
+    + ./usr/include/glib-2.0/glib/gvarianttype.h
+    + ./usr/include/glib-2.0/glib/gversion.h
+    + ./usr/include/glib-2.0/glib/gversionmacros.h
+    + ./usr/include/glib-2.0/glib-object.h
+    + ./usr/include/glib-2.0/glib-unix.h
+    + ./usr/include/glib-2.0/glib.h
+    + ./usr/include/glib-2.0/gmodule/gmodule-visibility.h
+    + ./usr/include/glib-2.0/gmodule.h
+    + ./usr/include/glib-2.0/gobject/gbinding.h
+    + ./usr/include/glib-2.0/gobject/gbindinggroup.h
+    + ./usr/include/glib-2.0/gobject/gboxed.h
+    + ./usr/include/glib-2.0/gobject/gclosure.h
+    + ./usr/include/glib-2.0/gobject/genums.h
+    + ./usr/include/glib-2.0/gobject/glib-enumtypes.h
+    + ./usr/include/glib-2.0/gobject/glib-types.h
+    + ./usr/include/glib-2.0/gobject/gmarshal.h
+    + ./usr/include/glib-2.0/gobject/gobject-autocleanups.h
+    + ./usr/include/glib-2.0/gobject/gobject-visibility.h
+    + ./usr/include/glib-2.0/gobject/gobject.h
+    + ./usr/include/glib-2.0/gobject/gobjectnotifyqueue.c
+    + ./usr/include/glib-2.0/gobject/gparam.h
+    + ./usr/include/glib-2.0/gobject/gparamspecs.h
+    + ./usr/include/glib-2.0/gobject/gsignal.h
+    + ./usr/include/glib-2.0/gobject/gsignalgroup.h
+    + ./usr/include/glib-2.0/gobject/gsourceclosure.h
+    + ./usr/include/glib-2.0/gobject/gtype.h
+    + ./usr/include/glib-2.0/gobject/gtypemodule.h
+    + ./usr/include/glib-2.0/gobject/gtypeplugin.h
+    + ./usr/include/glib-2.0/gobject/gvalue.h
+    + ./usr/include/glib-2.0/gobject/gvaluearray.h
+    + ./usr/include/glib-2.0/gobject/gvaluecollector.h
+    + ./usr/include/glib-2.0/gobject/gvaluetypes.h
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/deb-can-run
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/gi-compile-repository
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/gi-decompile-typelib
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/gi-inspect-typelib
+    + ./usr/lib/loongarch64-linux-gnu/glib-2.0/include/glibconfig.h
+    + ./usr/lib/loongarch64-linux-gnu/libgio-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/libglib-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/libgmodule-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/libgobject-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/libgthread-2.0.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gio-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gio-unix-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/glib-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gmodule-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gmodule-export-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gmodule-no-export-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gobject-2.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gthread-2.0.pc
+    + ./usr/share/doc/libglib2.0-dev/README.Debian
+    + ./usr/share/doc/libglib2.0-dev/changelog.Debian.gz
+    + ./usr/share/doc/libglib2.0-dev/copyright
+    + ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/libglib-2.0.so.0.8000.0-gdb.py
+    + ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/libgobject-2.0.so.0.8000.0-gdb.py
+    + ./usr/share/gettext/its/gschema.its
+    + ./usr/share/gettext/its/gschema.loc
+    + ./usr/share/glib-2.0/dtds/gresource.dtd
+    + ./usr/share/glib-2.0/gdb/glib_gdb.py
+    + ./usr/share/glib-2.0/gdb/gobject_gdb.py
+    + ./usr/share/glib-2.0/schemas/gschema.dtd
+    + ./usr/share/glib-2.0/valgrind/glib.supp
+    + ./usr/lib/loongarch64-linux-gnu/libgio-2.0.so
+    + ./usr/lib/loongarch64-linux-gnu/libglib-2.0.so
+    + ./usr/lib/loongarch64-linux-gnu/libgmodule-2.0.so
+    + ./usr/lib/loongarch64-linux-gnu/libgobject-2.0.so
+    + ./usr/lib/loongarch64-linux-gnu/libgthread-2.0.so
+deb: data/processed/w3-build/glib2.0/libglib2.0-dev-bin_2.80.0-6ubuntu3.10_loong64.deb
+  package: libglib2.0-dev-bin 2.80.0-6ubuntu3.10 (loong64)
+  sha256: 3b6520b308c40b90e26dd34f1d66bb76a7e4aadb7d1b7c46202065862b439c9d
+  new_files: 28 conflicts: 0
+    + ./usr/bin/gdbus-codegen
+    + ./usr/bin/glib-compile-resources
+    + ./usr/bin/glib-genmarshal
+    + ./usr/bin/glib-gettextize
+    + ./usr/bin/glib-mkenums
+    + ./usr/bin/gobject-query
+    + ./usr/bin/gtester
+    + ./usr/bin/gtester-report
+    + ./usr/share/aclocal/glib-2.0.m4
+    + ./usr/share/aclocal/glib-gettext.m4
+    + ./usr/share/aclocal/gsettings.m4
+    + ./usr/share/doc/libglib2.0-dev-bin/changelog.Debian.gz
+    + ./usr/share/doc/libglib2.0-dev-bin/copyright
+    + ./usr/share/glib-2.0/codegen/__init__.py
+    + ./usr/share/glib-2.0/codegen/codegen.py
+    + ./usr/share/glib-2.0/codegen/codegen_docbook.py
+    + ./usr/share/glib-2.0/codegen/codegen_main.py
+    + ./usr/share/glib-2.0/codegen/codegen_md.py
+    + ./usr/share/glib-2.0/codegen/codegen_rst.py
+    + ./usr/share/glib-2.0/codegen/config.py
+    + ./usr/share/glib-2.0/codegen/dbustypes.py
+    + ./usr/share/glib-2.0/codegen/parser.py
+    + ./usr/share/glib-2.0/codegen/utils.py
+    + ./usr/share/glib-2.0/gettext/po/Makefile.in.in
+    + ./usr/share/python3/runtime.d/libglib2.0-dev-bin.rtupdate
+    + ./usr/bin/gi-compile-repository
+    + ./usr/bin/gi-decompile-typelib
+    + ./usr/bin/gi-inspect-typelib
+=== summary ===
+added_packages: 6
+added_files: 412
+conflict_files: 0
+added: libgirepository-2.0-0 2.80.0-6ubuntu3.10 loong64
+added: libgirepository-2.0-dev 2.80.0-6ubuntu3.10 loong64
+added: libglib2.0-0t64 2.80.0-6ubuntu3.10 loong64
+added: libglib2.0-bin 2.80.0-6ubuntu3.10 loong64
+added: libglib2.0-dev 2.80.0-6ubuntu3.10 loong64
+added: libglib2.0-dev-bin 2.80.0-6ubuntu3.10 loong64
+=== add-w3-sysroot-debs 2026-12-27T22:24:46+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/gobject-introspection/gobject-introspection_1.80.1-1_loong64.deb
+  package: gobject-introspection 1.80.1-1 (loong64)
+  sha256: ea8324b75fcb012daa90df2f6a3a288dcbf08b9c9a67862a527387824a668fec
+  new_files: 23 conflicts: 0
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-annotation-tool
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-compiler
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-doc-tool
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-generate
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-inspect
+    + ./usr/bin/loongarch64-linux-gnu-g-ir-scanner
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/deb-can-run-loong64
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/g-ir-compiler
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/g-ir-generate
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/g-ir-inspect
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gobject-introspection-1.0.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gobject-introspection-no-export-1.0.pc
+    + ./usr/share/doc/gobject-introspection/README.Debian.gz
+    + ./usr/share/doc/gobject-introspection/changelog.Debian.gz
+    + ./usr/share/doc/gobject-introspection/copyright
+    + ./usr/share/lintian/overrides/gobject-introspection
+    + ./usr/share/meson/cross/loongarch64-linux-gnu-gobject-introspection.ini
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-1.0.so
+    + ./usr/share/man/man1/loongarch64-linux-gnu-g-ir-compiler.1.gz
+    + ./usr/share/man/man1/loongarch64-linux-gnu-g-ir-doc-tool.1.gz
+    + ./usr/share/man/man1/loongarch64-linux-gnu-g-ir-generate.1.gz
+    + ./usr/share/man/man1/loongarch64-linux-gnu-g-ir-inspect.1.gz
+    + ./usr/share/man/man1/loongarch64-linux-gnu-g-ir-scanner.1.gz
+deb: data/processed/w3-build/gobject-introspection/gobject-introspection-bin_1.80.1-1_loong64.deb
+  package: gobject-introspection-bin 1.80.1-1 (loong64)
+  sha256: e82ad4f7635398a2267762b5f88e9c1f78fd64239e88858211b3adea568217e5
+  new_files: 114 conflicts: 0
+    + ./usr/bin/dh_girepository
+    + ./usr/bin/g-ir-annotation-tool
+    + ./usr/bin/g-ir-doc-tool
+    + ./usr/bin/g-ir-scanner
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/__init__.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/_giscanner.cpython-312-x86_64-linux-gnu.so
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/_version.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/annotationmain.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/annotationparser.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/ast.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/cachestore.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/ccompiler.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/codegen.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/docmain.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_doc.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_index.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_method.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_methods.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_properties.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_signals.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_staticmethods.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/_vfuncs.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/base.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/callback.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/class.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/default.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/enum.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/function.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/interface.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/method.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/Gjs/namespace.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/devdocs/meson.build
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/callback.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/class.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/constructor.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/default.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/enum.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/field.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/function.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/interface.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/method.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/namespace.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/property.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/record.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/signal.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/C/vfunc.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/callback.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/class.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/constructor.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/default.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/enum.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/field.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/function.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/interface.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/method.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/namespace.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/property.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/record.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/signal.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Gjs/vfunc.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/callback.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/class.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/constructor.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/default.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/enum.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/field.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/function.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/interface.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/method.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/namespace.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/property.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/record.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/signal.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/Python/vfunc.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/base.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/class.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/meson.build
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/doctemplates/mallard/namespace.tmpl
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/docwriter.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/dumper.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/gdumpparser.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/girparser.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/girwriter.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/introspectablepass.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/maintransformer.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/mdextensions.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/message.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/msvccompiler.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/pkgconfig.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/scannermain.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/sectionparser.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/shlibs.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/sourcescanner.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/testcodegen.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/transformer.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/utils.py
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/xmlwriter.py
+    + ./usr/libexec/gobject-introspection-bin/deb-elf-get-needed
+    + ./usr/share/aclocal/introspection.m4
+    + ./usr/share/doc/gobject-introspection-bin/changelog.Debian.gz
+    + ./usr/share/doc/gobject-introspection-bin/copyright
+    + ./usr/share/gir-1.0/gir-1.2.rnc
+    + ./usr/share/gobject-introspection-1.0/Makefile.introspection
+    + ./usr/share/gobject-introspection-1.0/gdump.c
+    + ./usr/share/man/man1/g-ir-compiler.1.gz
+    + ./usr/share/man/man1/g-ir-doc-tool.1.gz
+    + ./usr/share/man/man1/g-ir-generate.1.gz
+    + ./usr/share/man/man1/g-ir-scanner.1.gz
+    + ./usr/share/perl5/Debian/Debhelper/Sequence/gir.pm
+    + ./usr/share/python3/runtime.d/gobject-introspection-bin.rtupdate
+    + ./usr/bin/g-ir-compiler
+    + ./usr/bin/g-ir-generate
+    + ./usr/bin/g-ir-inspect
+    + ./usr/lib/loongarch64-linux-gnu/gobject-introspection/giscanner/_giscanner.cpython-312-loongarch64-linux-gnu.so
+deb: data/processed/w3-build/gobject-introspection/libgirepository-1.0-1_1.80.1-1_loong64.deb
+  package: libgirepository-1.0-1 1.80.1-1 (loong64)
+  sha256: deff1652412a12e324f5555b3fd3f989fe50a91846d778783de1be5640d490b7
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-1.0.so.1.0.0
+    + ./usr/share/doc/libgirepository-1.0-1/changelog.Debian.gz
+    + ./usr/share/doc/libgirepository-1.0-1/copyright
+    + ./usr/share/lintian/overrides/libgirepository-1.0-1
+    + ./usr/lib/loongarch64-linux-gnu/libgirepository-1.0.so.1
+deb: data/processed/w3-build/gobject-introspection/libgirepository-1.0-dev_1.80.1-1_loong64.deb
+  package: libgirepository-1.0-dev 1.80.1-1 (loong64)
+  sha256: 505a08b8a3b157e83d4086bbcaeacd5fee7e10c9d8ac9c2f7d941c2c6837838c
+  new_files: 24 conflicts: 0
+    + ./usr/include/gobject-introspection-1.0/giarginfo.h
+    + ./usr/include/gobject-introspection-1.0/gibaseinfo.h
+    + ./usr/include/gobject-introspection-1.0/gicallableinfo.h
+    + ./usr/include/gobject-introspection-1.0/giconstantinfo.h
+    + ./usr/include/gobject-introspection-1.0/gienuminfo.h
+    + ./usr/include/gobject-introspection-1.0/gifieldinfo.h
+    + ./usr/include/gobject-introspection-1.0/gifunctioninfo.h
+    + ./usr/include/gobject-introspection-1.0/giinterfaceinfo.h
+    + ./usr/include/gobject-introspection-1.0/giobjectinfo.h
+    + ./usr/include/gobject-introspection-1.0/gipropertyinfo.h
+    + ./usr/include/gobject-introspection-1.0/giregisteredtypeinfo.h
+    + ./usr/include/gobject-introspection-1.0/girepository.h
+    + ./usr/include/gobject-introspection-1.0/girffi.h
+    + ./usr/include/gobject-introspection-1.0/gisignalinfo.h
+    + ./usr/include/gobject-introspection-1.0/gistructinfo.h
+    + ./usr/include/gobject-introspection-1.0/gitypeinfo.h
+    + ./usr/include/gobject-introspection-1.0/gitypelib.h
+    + ./usr/include/gobject-introspection-1.0/gitypes.h
+    + ./usr/include/gobject-introspection-1.0/giunioninfo.h
+    + ./usr/include/gobject-introspection-1.0/giversion.h
+    + ./usr/include/gobject-introspection-1.0/giversionmacros.h
+    + ./usr/include/gobject-introspection-1.0/givfuncinfo.h
+    + ./usr/share/doc/libgirepository-1.0-dev/changelog.Debian.gz
+    + ./usr/share/doc/libgirepository-1.0-dev/copyright
+=== summary ===
+added_packages: 4
+added_files: 166
+conflict_files: 0
+added: gobject-introspection 1.80.1-1 loong64
+added: gobject-introspection-bin 1.80.1-1 loong64
+added: libgirepository-1.0-1 1.80.1-1 loong64
+added: libgirepository-1.0-dev 1.80.1-1 loong64
+=== add-w3-sysroot-debs 2026-12-27T22:25:38+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/duktape/libduktape207_2.7.0+tests-0ubuntu3_loong64.deb
+  package: libduktape207 2.7.0+tests-0ubuntu3 (loong64)
+  sha256: c40442abbf2ab0ba8c84f29476b9016327a37ffa9d09f96af7100c5b106a4374
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libduktape.so.207
+    + ./usr/share/doc/libduktape207/changelog.Debian.gz
+    + ./usr/share/doc/libduktape207/copyright
+deb: data/processed/w3-build/duktape/duktape-dev_2.7.0+tests-0ubuntu3_loong64.deb
+  package: duktape-dev 2.7.0+tests-0ubuntu3 (loong64)
+  sha256: 1cccebb263bd2c1feb02fe9251b3051db3b19d51d774050fb74b40670582835f
+  new_files: 10 conflicts: 0
+    + ./usr/include/duk_config.h
+    + ./usr/include/duktape.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/duktape.pc
+    + ./usr/share/doc/duktape-dev/changelog.Debian.gz
+    + ./usr/share/doc/duktape-dev/copyright
+    + ./usr/share/duktape/duk_config.h
+    + ./usr/share/duktape/duk_source_meta.json
+    + ./usr/share/duktape/duktape.c
+    + ./usr/share/duktape/duktape.h
+    + ./usr/lib/loongarch64-linux-gnu/libduktape.so
+=== summary ===
+added_packages: 2
+added_files: 13
+conflict_files: 0
+added: libduktape207 2.7.0+tests-0ubuntu3 loong64
+added: duktape-dev 2.7.0+tests-0ubuntu3 loong64
+=== add-w3-sysroot-debs 2026-12-27T22:31:21+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/policykit-1/libpolkit-gobject-1-0_124-2ubuntu1.24.04.4_loong64.deb
+  package: libpolkit-gobject-1-0 124-2ubuntu1.24.04.4 (loong64)
+  sha256: d16cce5d7fba04bd49bcc78f0fddf5e3b36d9fa2d608a740752fe45853ec0d4a
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libpolkit-gobject-1.so.0.0.0
+    + ./usr/share/doc/libpolkit-gobject-1-0/NEWS.Debian.gz
+    + ./usr/share/doc/libpolkit-gobject-1-0/changelog.Debian.gz
+    + ./usr/share/doc/libpolkit-gobject-1-0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libpolkit-gobject-1.so.0
+deb: data/processed/w3-build/policykit-1/libpolkit-gobject-1-dev_124-2ubuntu1.24.04.4_loong64.deb
+  package: libpolkit-gobject-1-dev 124-2ubuntu1.24.04.4 (loong64)
+  sha256: 325b2939d7b3180f7cfaa9ceab50cfa8c6fee37728b685a779c609daf44eaadf
+  new_files: 29 conflicts: 0
+    + ./usr/include/polkit-1/polkit/polkit.h
+    + ./usr/include/polkit-1/polkit/polkitactiondescription.h
+    + ./usr/include/polkit-1/polkit/polkitauthority.h
+    + ./usr/include/polkit-1/polkit/polkitauthorityfeatures.h
+    + ./usr/include/polkit-1/polkit/polkitauthorizationresult.h
+    + ./usr/include/polkit-1/polkit/polkitcheckauthorizationflags.h
+    + ./usr/include/polkit-1/polkit/polkitdetails.h
+    + ./usr/include/polkit-1/polkit/polkitenumtypes.h
+    + ./usr/include/polkit-1/polkit/polkiterror.h
+    + ./usr/include/polkit-1/polkit/polkitidentity.h
+    + ./usr/include/polkit-1/polkit/polkitimplicitauthorization.h
+    + ./usr/include/polkit-1/polkit/polkitpermission.h
+    + ./usr/include/polkit-1/polkit/polkitprivate.h
+    + ./usr/include/polkit-1/polkit/polkitsubject.h
+    + ./usr/include/polkit-1/polkit/polkitsystembusname.h
+    + ./usr/include/polkit-1/polkit/polkittemporaryauthorization.h
+    + ./usr/include/polkit-1/polkit/polkittypes.h
+    + ./usr/include/polkit-1/polkit/polkitunixgroup.h
+    + ./usr/include/polkit-1/polkit/polkitunixnetgroup.h
+    + ./usr/include/polkit-1/polkit/polkitunixprocess.h
+    + ./usr/include/polkit-1/polkit/polkitunixsession.h
+    + ./usr/include/polkit-1/polkit/polkitunixuser.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/polkit-gobject-1.pc
+    + ./usr/share/doc/libpolkit-gobject-1-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libpolkit-gobject-1-dev/changelog.Debian.gz
+    + ./usr/share/doc/libpolkit-gobject-1-dev/copyright
+    + ./usr/share/gettext/its/polkit.its
+    + ./usr/share/gettext/its/polkit.loc
+    + ./usr/lib/loongarch64-linux-gnu/libpolkit-gobject-1.so
+=== summary ===
+added_packages: 2
+added_files: 34
+conflict_files: 0
+added: libpolkit-gobject-1-0 124-2ubuntu1.24.04.4 loong64
+added: libpolkit-gobject-1-dev 124-2ubuntu1.24.04.4 loong64
+=== T58 append-only repair: GI manpage g-ir-inspect.1.gz 2026-12-27T22:33:23+08:00 ===
+reason: built gobject-introspection with nodoc; dh_installman skipped rst2man-generated g-ir-inspect.1.gz, leaving dangling symlink/usr/share/man/man1/loongarch64-linux-gnu-g-ir-inspect.1.gz -> g-ir-inspect.1.gz
+source: debian/g-ir-inspect.rst from gobject-introspection 1.80.1-1; generated with workspace python3-docutils rst2man (downstream docs only; no ABI/build change)
+newly added file (append-only):
+    + ./usr/share/man/man1/g-ir-inspect.1.gz

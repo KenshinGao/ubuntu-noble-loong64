@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -170,9 +170,7 @@
+ 
+ ifeq (linux,$(DEB_HOST_ARCH_OS))
+ override_dh_installsystemd:
+-	dh_installsystemd -putil-linux fstrim.timer
+-	dh_installsystemd -putil-linux fstrim.service
+-	dh_installsystemd --remaining-packages
++	: # M1 bootstrap: systemd units are disabled
+ endif
+ 
+ override_dh_auto_test:

@@ -1,0 +1,64 @@
+# T67b source-enabled release repo verification
+date: 2026-12-28T01:54:42+08:00
+outroot: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release
+repo_dir: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo
+temp_apt_root: /tmp/tmp.Ga4UgGSYAX
+
+== T62 original preservation (sha256sum -c of T62 SHA256SUMS) ==
+./ubuntu-noble-loong64-unrelated-key-fingerprint.txt: OK
+./ubuntu-noble-loong64-unrelated-keyring.asc: OK
+./ubuntu-noble-loong64-unrelated-keyring.gpg: OK
+T62_SHA256SUMS_VERIFY_OK entries=152
+
+== new-repo outer manifest (sha256sum -c SHA256SUMS) ==
+./ubuntu-noble-loong64-unrelated-key-fingerprint.txt: OK
+./ubuntu-noble-loong64-unrelated-keyring.asc: OK
+./ubuntu-noble-loong64-unrelated-keyring.gpg: OK
+NEW_REPO_SHA256SUMS_VERIFY_OK entries=411
+
+== gpgv result recorded by builder ==
+GPGV_GOOD_SIGNATURES=2 (/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/signature-verify.log)
+
+== independent dpkg-scansources parse of source pool ==
+dpkg_scansources_stanzas=81
+expected=81
+--- stderr ---
+
+== temporary apt update (file: repo, temp state, signed-by copied keyring) ==
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble InRelease [2892 B]
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble InRelease [2892 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main Sources [75.0 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main loong64 Packages [60.6 kB]
+Reading package lists...
+APT_UPDATE_OK
+
+== apt-cache showsrc (normal, signed-dsc, epoch, parenthesized Source cases) ==
+APT_SHOWSRC_OK (acl, db5.3, gmp, lvm2, util-linux, zlib)
+
+== apt-get source --download-only (multiple source cases, temp cwd) ==
+APT_SOURCE_DOWNLOAD_OK acl
+APT_SOURCE_DOWNLOAD_OK db5.3
+APT_SOURCE_DOWNLOAD_OK gmp
+APT_SOURCE_DOWNLOAD_OK lvm2
+APT_SOURCE_DOWNLOAD_OK util-linux
+
+== apt-get source full extraction (acl, temp cwd; no host install) ==
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (tar) [372 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (asc) [833 B]
+Get:4 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (diff) [23.5 kB]
+dpkg-source: info: extracting acl in acl-2.3.2
+dpkg-source: info: unpacking acl_2.3.2.orig.tar.xz
+dpkg-source: info: unpacking acl_2.3.2-1build1.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying getfacl-fix-uninitialized-variable.patch
+APT_SOURCE_EXTRACT_OK acl-2.3.2
+
+T67B_SOURCES_REPO_VERIFY_OK
+verify_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-verify.log
+apt_update_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-apt-update.log
+apt_showsrc_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-apt-showsrc.log
+apt_source_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-apt-source.log
+apt_source_extract_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-apt-source-extract.log
+t62_preserved_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-t62-preserved.log
+manifest_verify_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-manifest-verify.log
+dpkg_scansources_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-dpkg-scansources.log

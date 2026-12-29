@@ -1,0 +1,47 @@
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -1429,7 +1429,7 @@
+                      required : get_option('dbus'))
+ conf.set10('HAVE_DBUS', libdbus.found())
+ 
+-dbusdatadir = libdbus.get_variable(pkgconfig: 'datadir', default_value: datadir) / 'dbus-1'
++dbusdatadir = datadir / 'dbus-1'
+ 
+ dbuspolicydir = get_option('dbuspolicydir')
+ if dbuspolicydir == ''
+@@ -1438,22 +1438,17 @@
+ 
+ dbussessionservicedir = get_option('dbussessionservicedir')
+ if dbussessionservicedir == ''
+-        dbussessionservicedir = libdbus.get_variable(pkgconfig: 'session_bus_services_dir', default_value: dbusdatadir / 'services')
++        dbussessionservicedir = dbusdatadir / 'services'
+ endif
+ 
+ dbussystemservicedir = get_option('dbussystemservicedir')
+ if dbussystemservicedir == ''
+-        dbussystemservicedir = libdbus.get_variable(pkgconfig: 'system_bus_services_dir', default_value: dbusdatadir / 'system-services')
++        dbussystemservicedir = dbusdatadir / 'system-services'
+ endif
+ 
+ dbus_interfaces_dir = get_option('dbus-interfaces-dir')
+ if dbus_interfaces_dir == '' or dbus_interfaces_dir == 'yes'
+-        if meson.is_cross_build() and dbus_interfaces_dir != 'yes'
+-                dbus_interfaces_dir = 'no'
+-                warning('Exporting D-Bus interface XML files is disabled during cross build. Pass path or "yes" to force enable.')
+-        else
+-                dbus_interfaces_dir = libdbus.get_variable(pkgconfig: 'interfaces_dir', default_value: dbusdatadir / 'interfaces')
+-        endif
++        dbus_interfaces_dir = dbusdatadir / 'interfaces'
+ endif
+ 
+ dmi_arches = ['x86', 'x86_64', 'aarch64', 'arm', 'ia64', 'loongarch64', 'mips']
+@@ -2661,7 +2656,7 @@
+ alias_target('update-dbus-docs', update_dbus_docs)
+ alias_target('update-man-rules', update_man_rules)
+ 
+-if not meson.is_cross_build()
++if dbus_interfaces_dir != 'no'
+         custom_target(
+                 'export-dbus-interfaces',
+                 output : fs.name(dbus_interfaces_dir),

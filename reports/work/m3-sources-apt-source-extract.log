@@ -1,0 +1,16 @@
+Reading package lists...
+NOTICE: 'acl' packaging is maintained in the 'Git' version control system at:
+https://git.hadrons.org/git/debian/pkgs/acl.git
+Please use:
+git clone https://git.hadrons.org/git/debian/pkgs/acl.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/399 kB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (dsc) [2616 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (tar) [372 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (asc) [833 B]
+Get:4 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (diff) [23.5 kB]
+dpkg-source: info: extracting acl in acl-2.3.2
+dpkg-source: info: unpacking acl_2.3.2.orig.tar.xz
+dpkg-source: info: unpacking acl_2.3.2-1build1.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying getfacl-fix-uninitialized-variable.patch

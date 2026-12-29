@@ -1,0 +1,38 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -17,8 +17,9 @@
+ 
+ ifneq ($(filter stage1,$(DEB_BUILD_PROFILES)),)
+ 	CONFOPTS += --without-systemd --without-udev --without-audit
++	CONFOPTS += --disable-su --disable-runuser
+ else
+-	CONFOPTS += --with-systemd --with-udev --with-audit
++	CONFOPTS += --without-systemd --without-udev --with-audit
+ endif
+ 
+ ifneq ($(filter pkg.util-linux.noverity,$(DEB_BUILD_PROFILES)),)
+@@ -63,11 +64,8 @@
+ # hardening
+ export DEB_BUILD_MAINT_OPTIONS = hardening=+bindnow
+ 
+-ifeq ($(filter stage1,$(DEB_BUILD_PROFILES))-$(DEB_HOST_ARCH_OS),-linux)
+-export deb_systemdsystemunitdir = $(shell pkg-config --variable=systemdsystemunitdir systemd | sed s,^/,,)
+-else
+-export deb_systemdsystemunitdir = debhelper needs this variable even when it doesn't need it
+-endif
++# M1 bootstrap: target systemd pkg-config is not available yet.
++export deb_systemdsystemunitdir = lib/systemd/system
+ 
+ %:
+ 	dh $@
+@@ -172,9 +170,7 @@
+ 
+ ifeq (linux,$(DEB_HOST_ARCH_OS))
+ override_dh_installsystemd:
+-	dh_installsystemd -putil-linux fstrim.timer
+-	dh_installsystemd -putil-linux fstrim.service
+-	dh_installsystemd --remaining-packages
++	: # M1 bootstrap: systemd units are disabled
+ endif
+ 
+ override_dh_auto_test:

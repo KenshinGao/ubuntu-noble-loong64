@@ -1,0 +1,3 @@
+# T73 governed local overlay for gnupg2 2.4.4-2ubuntu17.7 (gpgv-only bootstrap).
+0001-gpgv-minimal-rules.patch
+0002-gpgv-minimal-control.patch

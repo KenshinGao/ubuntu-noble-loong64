@@ -1,0 +1,25 @@
+M4_QEMU_MODE=uefi-install
+M4_QEMU_ARTIFACT vmlinux_sha256=60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163
+M4_QEMU_ARTIFACT vmlinuz_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinuz-6.8.0-163-generic
+M4_QEMU_ARTIFACT initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz
+M4_QEMU_ARTIFACT squashfs_sha256=f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs
+M4_QEMU_ARTIFACT iso_sha256=b361236a74cb7420a61e23ab84d1e41905636bc50f25786a0fd4e32b7cb14a8b path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-auto.iso
+M4_QEMU_ARTIFACT bootdisk_sha256=5e659dddc4fac6ed447a454a2376bd248a8ed584035b516cf7372d7c08c19c03 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-auto.img
+M4_QEMU_ARTIFACT firmware_sha256=572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd path=/data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd
+target_image: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img size=2147483648
+run tag=install marker=M4_INSTALL_OK|M4_INSTALL_FAILED|M4_LIVE_AUTOINSTALL_FAILED|BdsDxe: failed found=1 elapsed=113s log=/data/dsh/ubuntu-loongarch64/reports/work/m4-qemu-uefi-install-install.log
+check OK: M4_GRUB_LIVE_MENU_START (m4-qemu-uefi-install-install.log)
+check OK: M4_INSTALL_START (m4-qemu-uefi-install-install.log)
+check OK: M4_TARGET_DPKG_OK (m4-qemu-uefi-install-install.log)
+check OK: M4_TARGET_DPKG_INSTALLED_COUNT=38 (m4-qemu-uefi-install-install.log)
+check OK: M4_INSTALL_OK (m4-qemu-uefi-install-install.log)
+install_root_uuid=829ca486-01de-11f2-b7ad-27bc581f77ef install_root_partuuid=d24f0dd5-bdb5-4088-9b1d-87dee5c81356
+run tag=target marker=M4_TARGET_INIT_DONE|BdsDxe: failed found=1 elapsed=8s log=/data/dsh/ubuntu-loongarch64/reports/work/m4-qemu-uefi-install-target.log
+check OK: M4_TARGET_GRUB_LINUX_START (m4-qemu-uefi-install-target.log)
+check OK: M4_TARGET_GRUB_LINUX_OK (m4-qemu-uefi-install-target.log)
+check OK: M4_TARGET_INIT_START (m4-qemu-uefi-install-target.log)
+check OK: M4_TARGET_BOOT_OK (m4-qemu-uefi-install-target.log)
+check OK: M4_TARGET_SH_OK (m4-qemu-uefi-install-target.log)
+check OK: M4_TARGET_INIT_DONE (m4-qemu-uefi-install-target.log)
+check OK: target=/dev/vdb (m4-qemu-uefi-install-target.log)
+M4_QEMU_uefi-install_OK

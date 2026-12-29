@@ -1,0 +1,11 @@
+# 经 x86 完整 make check 与原生 loong64 test 29 验证的最小测试集
+# （Ubuntu 现有 2 个 Python 补丁 + 新增 5 个；省略文档补丁与 test 29 稳健性补丁）。
+# 说明：test 38/55 需要 6.12 表补丁；test 06 需要 fstatfs 补丁；test 29 在本集下通过。
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+# --- 追加 ---
+syscalls_update_to_Linux_v6.0.patch
+tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+arch_Add_64-bit_LoongArch_support.patch
+tests_Add_64-bit_LoongArch_support.patch
+syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch

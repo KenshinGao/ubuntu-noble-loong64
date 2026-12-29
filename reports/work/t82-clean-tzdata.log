@@ -1,0 +1,67 @@
+# T82 arch-only clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:42:13+08:00
+source: tzdata
+source_version: 2026f-0ubuntu0.24.04.1
+dsc: data/raw/w3/tzdata/tzdata_2026f-0ubuntu0.24.04.1.dsc
+dsc_sha256: c35cb877198b7f9af1e225ff158dfda2af1e3b52b188c468126ebc73008d40da
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+CROSS_COMPILE_env=<unset>
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -B -uc -us -j2 (no -d; arch-only)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting tzdata in /data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src
+dpkg-source: info: unpacking tzdata_2026f.orig.tar.gz
+dpkg-source: info: unpacking tzdata_2026f-0ubuntu0.24.04.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying Correct-timezone-symlinks-when-using-BACKWARD-backward-PA.patch
+dpkg-source: info: applying Revert-Fix-POSIX-conformance-of-old-SysV-names.patch
+dpkg-source: info: applying Move-UNIX-System-V-zones-back-from-backzone-to-backwards.patch
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3 (>= 3.9) python3-natsort python3-polib
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, arch-only binary -B) ==
+dpkg-buildpackage: info: source package tzdata
+dpkg-buildpackage: info: source version 2026f-0ubuntu0.24.04.1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Finn Rayk Gartner <finn.gartner@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src'
+rm -rf /data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src/tzgen *.res le/ be/
+dh_auto_clean
+	make -j2 clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src'
+rm -fr *.ckd *.dir
+rm -f *.ck *.core *.o *.out *.t core core.* \
+	  date tzdir.h tzselect version.h zdump zic libtz.a
+rm -fr tzdb-*/
+rm -f *.zi to2050new.tzs
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/tzdata/src'
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t82-clean-admin.j4qgLB -O../tzdata_2026f-0ubuntu0.24.04.1_loong64.buildinfo
+dpkg-genbuildinfo: error: binary build with no binary artifacts found; .buildinfo is meaningless
+dpkg-buildpackage: error: dpkg-genbuildinfo --build=any --admindir=/tmp/t82-clean-admin.j4qgLB -O../tzdata_2026f-0ubuntu0.24.04.1_loong64.buildinfo subprocess returned exit status 25
+build_rc=2
+
+== outputs ==
+
+T82_CLEAN_BUILD source=tzdata dsc_version=2026f-0ubuntu0.24.04.1 check_rc=1 check_arch_only_rc=0 build_rc=2 include_style=isystem

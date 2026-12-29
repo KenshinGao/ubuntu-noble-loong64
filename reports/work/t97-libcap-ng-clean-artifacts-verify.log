@@ -1,0 +1,11 @@
+data/processed/m3-t97-clean/libcap-ng/libcap-ng0_0.8.4-2build2_loong64.deb: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng-dev_0.8.4-2build2_loong64.deb: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils_0.8.4-2build2_loong64.deb: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng0-dbgsym_0.8.4-2build2_loong64.ddeb: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng-utils-dbgsym_0.8.4-2build2_loong64.ddeb: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.changes: OK
+data/processed/m3-t97-clean/libcap-ng/libcap-ng_0.8.4-2build2_loong64.buildinfo: OK
+data/processed/m3-t97-clean/libcap-ng/t97-build-status.txt: OK
+data/processed/m3-t97-clean/libcap-ng/src/debian/rules: OK
+data/processed/m3-t97-clean/libcap-ng/src/debian/control: OK
+data/processed/m3-t97-clean/libcap-ng/src/build-pydummy/config.log: OK

@@ -1,0 +1,36 @@
+# M2 apt/gpgv verification initramfs build
+date: 2026-12-27T19:30:59+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-rootfs
+init_src: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-init.c
+init_bin: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init
+verify_script: /data/dsh/ubuntu-loongarch64/scripts/test/m2-apt-chrony-verify.sh
+output: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-initramfs.cpio.gz
+
+rootfs_package_lines: 100
+rootfs_status_bytes: 97365
+rootfs_size: 140M
+
+## compile static init
+/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=f7db569aac31dfa18589ebb49352c2a9ece20fe5, for GNU/Linux 5.19.0, not stripped
+init_bin_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+init_bin_bytes: 606040
+
+## install verifier and init into the installed rootfs
+verify_sha256: 4893563791da1fe042a43c2309575c4a3dfae5dd70392b0a5cc4f8d82c1d37c6
+
+## pack initramfs
+257215 blocks
+
+## verify archive contents
+archive_entries: 6289
+archive_root_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+expected_init_sha256: 215e91f199c6ff301fbd44520f08c60fbdbfaf23631d0827b8166698360360f8
+
+-rw-r--r-- 1 root root 48M Dec 27 19:31 /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-initramfs.cpio.gz
+initramfs_bytes: 49975151
+initramfs_sha256: 88d1840d672f76382581bdb66d282287fa63b78ebdb4c10722e02ff916fc000b
+M2_APT_INITRAMFS=/data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-initramfs.cpio.gz
+M2_APT_INITRAMFS_SHA256=88d1840d672f76382581bdb66d282287fa63b78ebdb4c10722e02ff916fc000b
+M2_APT_INITRAMFS_BYTES=49975151
+M2_APT_INITRAMFS_BUILT=yes
+DONE

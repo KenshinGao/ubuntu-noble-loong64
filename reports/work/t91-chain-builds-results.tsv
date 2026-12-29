@@ -1,0 +1,8 @@
+source	build_flag	check_rc	mode_check_rc	build_rc	include_style	deb_count	elf_files	foreign_elf	status
+docbook-to-man	-B	0	0	0	isystem	1	1	0	SUCCESS
+e2fsprogs	-B	0	0	0	isystem	9	22	0	SUCCESS
+keyutils	-B	0	0	0	isystem	3	4	0	SUCCESS
+krb5	-B	1	0	0	isystem	21	43	0	SUCCESS
+libnsl	-B	0	0	0	isystem	2	1	0	SUCCESS
+libtirpc	-B	0	0	0	isystem	2	1	0	SUCCESS
+libverto	-B	0	0	0	isystem	4	3	0	SUCCESS

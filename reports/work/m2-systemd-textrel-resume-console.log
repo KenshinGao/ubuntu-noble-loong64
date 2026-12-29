@@ -1,0 +1,36 @@
+=== T52 resume started 2026-12-27T20:12:23+08:00 ===
+T52_RESUME_DPKG_RC=0
+== verify Meson PIE option ==
+  b_lto                          false                            [true, false]                    Use link time optimization                                   
+  b_pie                          true                             [true, false]                    Build executables as position independent                    
+== verify candidate debs contain no DT_TEXTREL ==
+deb_count=19
+  libnss-myhostname_255.4-1ubuntu8.19_loong64.deb
+  libnss-mymachines_255.4-1ubuntu8.19_loong64.deb
+  libnss-resolve_255.4-1ubuntu8.19_loong64.deb
+  libnss-systemd_255.4-1ubuntu8.19_loong64.deb
+  libpam-systemd_255.4-1ubuntu8.19_loong64.deb
+  libsystemd-dev_255.4-1ubuntu8.19_loong64.deb
+  libsystemd-shared_255.4-1ubuntu8.19_loong64.deb
+  libsystemd0_255.4-1ubuntu8.19_loong64.deb
+  libudev-dev_255.4-1ubuntu8.19_loong64.deb
+  libudev1_255.4-1ubuntu8.19_loong64.deb
+  systemd-dev_255.4-1ubuntu8.19_all.deb
+  systemd-oomd_255.4-1ubuntu8.19_loong64.deb
+  systemd-resolved_255.4-1ubuntu8.19_loong64.deb
+  systemd-standalone-sysusers_255.4-1ubuntu8.19_loong64.deb
+  systemd-standalone-tmpfiles_255.4-1ubuntu8.19_loong64.deb
+  systemd-sysv_255.4-1ubuntu8.19_loong64.deb
+  systemd-timesyncd_255.4-1ubuntu8.19_loong64.deb
+  systemd_255.4-1ubuntu8.19_loong64.deb
+  udev_255.4-1ubuntu8.19_loong64.deb
+ELF_TYPE usr/lib/systemd/systemd: Type:                              DYN (Position-Independent Executable file)
+ELF_TYPE usr/lib/systemd/systemd-journald: Type:                              DYN (Position-Independent Executable file)
+ELF_TYPE usr/lib/systemd/systemd-logind: Type:                              DYN (Position-Independent Executable file)
+ELF_TYPE usr/bin/udevadm: Type:                              DYN (Position-Independent Executable file)
+ELF_TYPE usr/lib/systemd/systemd-resolved: Type:                              DYN (Position-Independent Executable file)
+ELF_TYPE usr/bin/systemd-analyze: Type:                              DYN (Position-Independent Executable file)
+elf_files_checked=112
+textrel_count=0
+M2_SYSTEMD_T52_TEXTREL_CHECK=OK
+M2_SYSTEMD_T52_BUILD_OK

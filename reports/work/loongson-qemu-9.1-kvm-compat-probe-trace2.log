@@ -1,0 +1,46 @@
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeab, arg 0xffeed05e28
+kvm_vcpu_ioctl cpu_index 0, type 0xaece, arg (nil)
+kvm_vcpu_ioctl cpu_index 0, type 0x4108ae82, arg 0xffeed05c90
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996416 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996424 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4018aee3, arg 0xffeed05e30
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996432 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996440 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996448 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996456 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996464 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996472 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996480 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996488 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996496 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996504 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996512 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996520 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996528 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996536 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996544 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996552 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996560 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996568 to KVM: Invalid argument
+kvm_vcpu_ioctl cpu_index 0, type 0x4010aeac, arg 0xffeed05da8
+kvm_failed_reg_set Warning: Unable to set ONEREG 10389804340343996576 to KVM: Invalid argument

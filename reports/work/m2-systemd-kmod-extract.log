@@ -1,0 +1,10 @@
+gpgv: Signature made Thu 30 Apr 2026 08:43:22 PM CST
+gpgv:                using RSA key 50C4A0DDCF31E452CEB19B516569D855A744BE93
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/kmod/kmod_31+20240202-2ubuntu7.2.dsc: no acceptable signature found
+dpkg-source: info: extracting kmod in data/processed/w3-build/kmod/src
+dpkg-source: info: unpacking kmod_31+20240202.orig.tar.xz
+dpkg-source: info: unpacking kmod_31+20240202-2ubuntu7.2.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0006-libkmod-support-large-compressed-modules.patch
+dpkg-source: info: applying time64.diff

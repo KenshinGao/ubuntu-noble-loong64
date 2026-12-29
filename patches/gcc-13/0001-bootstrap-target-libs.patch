@@ -1,0 +1,33 @@
+--- a/debian/rules2
++++ b/debian/rules2
+@@ -280,6 +280,20 @@
+   CONFARGS += --program-prefix=$(cmd_prefix)
+ endif
+ 
++ifeq ($(build_type),cross-build-native)
++  # M1 bootstrap on amd64: use the loong64 target-arch GMP/MPFR/MPC built in
++  # target-sysroot; use bundled zlib and disable isl for the first pass.
++  CONFARGS += \
++	--with-gmp-include=$(TARGET_SYSROOT)/usr/include/loongarch64-linux-gnu \
++	--with-gmp-lib=$(TARGET_SYSROOT)/usr/lib/loongarch64-linux-gnu \
++	--with-mpfr-include=$(TARGET_SYSROOT)/usr/include \
++	--with-mpfr-lib=$(TARGET_SYSROOT)/usr/lib/loongarch64-linux-gnu \
++	--with-mpc-include=$(TARGET_SYSROOT)/usr/include \
++	--with-mpc-lib=$(TARGET_SYSROOT)/usr/lib/loongarch64-linux-gnu \
++	--without-isl \
++	--without-system-zlib
++endif
++
+ ifneq (,$(filter $(DEB_STAGE),stage1 stage2))
+   CONFARGS += \
+ 	--disable-decimal-float \
+@@ -416,7 +430,9 @@
+ 
+ endif # !DEB_STAGE
+ 
++ifneq ($(build_type),cross-build-native)
+ CONFARGS += --with-system-zlib
++endif
+ 
+ ifeq ($(with_phobos),yes)
+   CONFARGS += --enable-libphobos-checking=release

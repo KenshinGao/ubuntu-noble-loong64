@@ -1,0 +1,21 @@
+# T70 clean base-files install into copied T63 rootfs
+stage=data/processed/release-t70-src-rootfs/ubuntu-24.04-live-server-loong64/rootfs
+clean_deb_sha256=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+== before ==
+base-files 13ubuntu10 install ok installed
+== dpkg install ==
+(Reading database ... 6881 files and directories currently installed.)
+Preparing to unpack .../base-files_13ubuntu10_loong64.deb ...
+Unpacking base-files (13ubuntu10) over (13ubuntu10) ...
+Setting up base-files (13ubuntu10) ...
+/proc/ is not mounted. This is not a supported mode of operation. Please fix
+your invocation environment to mount /proc/ and /sys/ properly. Proceeding anyway.
+Your mileage may vary.
+Created symlink /etc/systemd/system/timers.target.wants/motd-news.timer → /usr/lib/systemd/system/motd-news.timer.
+install_rc=0
+== after ==
+base-files 13ubuntu10 install ok installed
+status_packages=140
+dpkg_audit_rc=0
+locale_check=data/processed/release-t70-src-rootfs/ubuntu-24.04-live-server-loong64/rootfs/usr/bin/locale-check: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=0e5782ef020522bade5ecb346763a08ebc94353f, for GNU/Linux 5.19.0, stripped
+locale_check_sha256=37fab5452a998298332e47d701608dd24a688e9e9b225aaf79be472ef1ff555b

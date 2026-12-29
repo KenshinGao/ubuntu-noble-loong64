@@ -1,0 +1,84 @@
+T81 commands (batch 9; arch-only-satisfied sources, `dpkg-buildpackage -B`)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74/T75/T76/T77/T78/T79/T80
+outputs were not modified.
+
+Selected from the 11 T69 arch-only-satisfied / not-full sources:
+  bzip2         1.0.8-5.1ubuntu0.1
+  gzip          1.12-1ubuntu3
+  libgpg-error  1.47-3build2.1
+  libassuan     2.5.6-1build1
+  npth          1.6-3.1build1
+
+All five have T72 rules_diff=no and no patches/<source>/ directory; no
+governed series were needed, and none were applied.
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  for s in bzip2 gzip libgpg-error libassuan npth; do
+    # full check expected to fail on Build-Depends-Indep:
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc debian/control)
+    # arch-only check:
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc -B debian/control)
+  done
+
+Observed:
+  bzip2: full_rc=1 missing docbook-xml docbook2x xsltproc; arch_rc=0
+  gzip: full_rc=1 missing mingw-w64; arch_rc=0
+  libgpg-error: full_rc=1 missing mingw-w64; arch_rc=0
+  libassuan: full_rc=1 missing libgpg-error-mingw-w64-dev mingw-w64; arch_rc=0
+  npth: full_rc=1 missing mingw-w64; arch_rc=0
+
+For each source (arch-only build; no -d):
+  bash scripts/test/m3-clean-build-t81-isystem.sh "$s"
+
+What the T81 script does:
+  - fresh dpkg-source --no-check -x <T67b/T62 dsc> \
+      data/processed/m3-t81-clean/<source>/src
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 packages); --admindir
+  - full check and arch-only -B check with -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc
+             CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -B -uc -us -j2
+      (arch-only -B; no -d, no -nc)
+  - no host packages; no canonical target sysroot/shlibs writes
+
+Result logs (all check_rc=1 for full Build-Depends-Indep, check_arch_only_rc=0,
+build_rc=0, include_style=isystem, no -I fallback):
+  reports/work/t81-clean-bzip2.log
+  reports/work/t81-clean-gzip.log
+  reports/work/t81-clean-libgpg-error.log
+  reports/work/t81-clean-libassuan.log
+  reports/work/t81-clean-npth.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t81-clean-builds.py
+  -> reports/work/t81-clean-build-verify.log
+     reports/work/t81-clean-build-results.tsv
+     reports/work/t81-clean-builds-manifest.tsv
+     reports/work/t81-clean-build-summary.json
+
+Remaining arch-only manifest:
+  reports/work/t81-remaining-arch-only.tsv
+  (6 arch-only-satisfied-but-not-full remaining; 33 arch-only Build-Depends-blocked)
+
+Outputs under data/processed/m3-t81-clean/<source>/:
+  bzip2:         bzip2, libbz2-1.0, libbz2-dev (3)
+  gzip:          gzip (1)
+  libgpg-error:  libgpg-error0, libgpg-error-dev, gpgrt-tools (3)
+  libassuan:     libassuan0, libassuan-dev (2)
+  npth:          libnpth0t64, libnpth0-dev (2)
+  = 11 clean debs; 6 T62 matches; 5 extras; 3 byte-identical; no adoption.

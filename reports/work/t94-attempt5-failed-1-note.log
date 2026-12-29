@@ -1,0 +1,7 @@
+# T94 attempt5 failed build 1 (incomplete tree removed)
+date=2026-12-28T07:15:04+08:00
+cause=cp -a T70-fixed repo nested inside existing source rootfs repo
+top_level_description=Description: Ubuntu 24.04 LTS loong64 local APT archive
+nested_fixed_description=Description: Ubuntu 24.04 LTS loong64 APT archive
+fix=prepare-release-full.sh now removes R/var/lib/ubuntu-apt/repo before copy
+preserved_attempt4=/data/dsh/ubuntu-loongarch64/data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64

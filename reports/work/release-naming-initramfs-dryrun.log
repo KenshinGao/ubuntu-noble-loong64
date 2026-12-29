@@ -1,0 +1,5 @@
+release_rootfs=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/rootfs
+release_initrd=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.initrd
+cpio: find . -print0 | cpio --null -o -H newc --owner=0:0 | gzip -n -9
+initrd_exists=no
+RELEASE_INITRAMFS_DRY_RUN_OK

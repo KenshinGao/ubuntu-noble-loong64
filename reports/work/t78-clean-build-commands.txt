@@ -1,0 +1,72 @@
+T78 commands (batch 6; clean no-`-d` rebuilds with -isystem)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74/T75/T76/T77 outputs were not
+modified.
+
+Selected sources (all T69 merged -B and full satisfied; no T72
+debian/rules or patches/<source> local change):
+  debianutils         5.17build1
+  init-system-helpers 1.66ubuntu1
+  sensible-utils      0.0.22
+  ucf                 3.0043+nmu1
+  xxhash              0.8.2-2build1
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  for s in debianutils init-system-helpers sensible-utils ucf xxhash; do
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc debian/control)
+  done
+  # all five rc=0
+
+For each source:
+  bash scripts/test/m3-clean-build-t78-isystem.sh "$s"
+
+What the script does:
+  - fresh dpkg-source --no-check -x <T67b/T62 dsc> \
+      data/processed/m3-t78-clean/<source>/src
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 T69 target packages)
+      passed with --admindir; no canonical sysroot/shlibs writes
+  - full dpkg-checkbuilddeps and arch-only -B checks with
+      -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc
+             CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - standardized target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc; -b full binary build)
+  - no host packages; no canonical target sysroot/shlibs writes
+
+No governed patch series were required or used for T78; the T78 runner is a
+copy of the T77 harness with its optional-series capability retained.
+
+Result logs (all check_rc=0, check_arch_only_rc=0, build_rc=0,
+include_style=isystem, no -I fallback):
+  reports/work/t78-clean-debianutils.log
+  reports/work/t78-clean-init-system-helpers.log
+  reports/work/t78-clean-sensible-utils.log
+  reports/work/t78-clean-ucf.log
+  reports/work/t78-clean-xxhash.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t78-clean-builds.py
+  -> reports/work/t78-clean-build-verify.log
+     reports/work/t78-clean-build-results.tsv
+     reports/work/t78-clean-builds-manifest.tsv
+     reports/work/t78-clean-build-summary.json
+
+Outputs under data/processed/m3-t78-clean/<source>/:
+  debianutils:         debianutils (1)
+  init-system-helpers: init, init-system-helpers (all) (2)
+  sensible-utils:      sensible-utils (all) (1)
+  ucf:                 ucf (all) (1)
+  xxhash:              libxxhash0, libxxhash-dev, xxhash (3)
+  = 8 clean debs; 5 T62 matches; 3 extras; 4 byte-identical; no adoption.

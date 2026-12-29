@@ -1,0 +1,423 @@
+dpkg-source: info: extracting sysvinit in /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src
+dpkg-source: info: unpacking sysvinit_3.08.orig.tar.gz
+dpkg-source: info: unpacking sysvinit_3.08-6ubuntu3.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-man-Makefile-fix-clean-recipe.patch
+dpkg-source: info: applying set-po4a-keep.patch
+dpkg-source: info: applying 11_run_nologin.patch
+dpkg-source: info: applying 0002-Fix-FTBFS-on-kfreebsd-any.patch
+dpkg-source: info: applying 0005-workaround-gcc-lintian.patch
+dpkg-source: info: applying fstab-decode.man.patch
+dpkg-source: info: applying fix-shutdown-time-docs.diff
+===== BUILD sysvinit 3.08-6ubuntu3 =====
+dpkg-buildpackage: info: source package sysvinit
+dpkg-buildpackage: info: source version 3.08-6ubuntu3
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean -Nsysvinit-core -Nsysv-rc -Ninitscripts -Nbootlogd
+   dh_auto_clean -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+	make -j2 distclean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+make VERSION=3.08 -C man distclean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+po4a --previous --srcdir po/ --destdir ./ --no-backups --stamp --package-name sysvinit --package-version 3.08 --keep 40 --msgid-bugs-address "Jesse <jsmith@resonatingmedia.com>" --rm-translations po/po4a.cfg
+ (515 entries)
+rm -f *.po sysvinit-man.pot
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+make VERSION=3.08 -C src distclean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+rm -f *.o *.bak
+rm -f  init halt shutdown runlevel killall5 fstab-decode logsave sulogin bootlogd last mesg readbootlog utmpdump wall
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   debian/rules override_dh_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh_clean
+/usr/bin/make -C src clobber
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+rm -f *.o *.bak
+rm -f  init halt shutdown runlevel killall5 fstab-decode logsave sulogin bootlogd last mesg readbootlog utmpdump wall
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+ debian/rules binary
+dh binary -Nsysvinit-core -Nsysv-rc -Ninitscripts -Nbootlogd
+   debian/rules install-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh build-arch -Nsysvinit-core -Nsysv-rc -Ninitscripts -Nbootlogd
+   dh_update_autotools_config -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_autoreconf -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_auto_configure -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   debian/rules override_dh_auto_build
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make CC=loongarch64-linux-gnu-gcc WITH_SELINUX="yes" DISTRO=Debian LIBDIR=/usr/lib/loongarch64-linux-gnu CFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" LDFLAGS="-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu"
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make VERSION=3.08 -C man all
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+sed --in-place=.orig --separate 's/\@VERSION\@/3.08/g' bootlogd.8 fstab-decode.8 halt.8 init.8 initctl.5 initscript.5 inittab.5 killall5.8 last.1 lastb.1 logsave.8 mesg.1 mountpoint.1 pidof.8 poweroff.8 readbootlog.1 reboot.8 runlevel.8 shutdown.8 sulogin.8 telinit.8 utmpdump.1 wall.1
+po4a --previous --srcdir po/ --destdir ./ --no-backups --stamp --package-name sysvinit --package-version 3.08 --keep 40 --msgid-bugs-address "Jesse <jsmith@resonatingmedia.com>" po/po4a.cfg
+ (515 entries)
+Discard es/initctl.5 (14 of 42 strings; only 33.33% translated; need 40%).
+Discard fi/init.8 (40 of 110 strings; only 36.36% translated; need 40%).
+Discard fi/initctl.5 (14 of 42 strings; only 33.33% translated; need 40%).
+Discard fi/inittab.5 (26 of 75 strings; only 34.66% translated; need 40%).
+Discard fi/sulogin.8 (11 of 30 strings; only 36.66% translated; need 40%).
+Discard fr/initctl.5 (14 of 42 strings; only 33.33% translated; need 40%).
+Discard fr/shutdown.8 (25 of 63 strings; only 39.68% translated; need 40%).
+Discard hu/init.8 (9 of 110 strings; only 8.18% translated; need 40%).
+Discard hu/initctl.5 (8 of 42 strings; only 19.04% translated; need 40%).
+Discard hu/initscript.5 (9 of 24 strings; only 37.5% translated; need 40%).
+Discard hu/last.1 (14 of 50 strings; only 28% translated; need 40%).
+Discard hu/logsave.8 (8 of 22 strings; only 36.36% translated; need 40%).
+Discard hu/mountpoint.1 (12 of 31 strings; only 38.7% translated; need 40%).
+Discard hu/pidof.8 (14 of 40 strings; only 35% translated; need 40%).
+Discard hu/runlevel.8 (7 of 19 strings; only 36.84% translated; need 40%).
+Discard hu/shutdown.8 (14 of 63 strings; only 22.22% translated; need 40%).
+Discard hu/sulogin.8 (6 of 30 strings; only 20% translated; need 40%).
+Discard hu/utmpdump.1 (10 of 28 strings; only 35.71% translated; need 40%).
+Discard id/init.8 (36 of 110 strings; only 32.72% translated; need 40%).
+Discard id/initctl.5 (14 of 42 strings; only 33.33% translated; need 40%).
+Discard id/inittab.5 (27 of 75 strings; only 36% translated; need 40%).
+Discard id/sulogin.8 (11 of 30 strings; only 36.66% translated; need 40%).
+Discard pl/initctl.5 (14 of 42 strings; only 33.33% translated; need 40%).
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+/usr/bin/make VERSION=3.08 -C src all
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF -DWITH_SELINUX  -c -o init.o init.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+init.c: In function ‘read_inittab’:
+init.c:1396:41: warning: ‘__builtin_strncpy’ output may be truncated copying 8 bytes from a string of length 31 [-Wstringop-truncation]
+ 1396 |                                         strncpy(id, dev, sizeof(id));
+      |                                         ^
+init.c:1394:41: warning: ‘__builtin_strncpy’ output may be truncated copying 8 bytes from a string of length 28 [-Wstringop-truncation]
+ 1394 |                                         strncpy(id, dev+3, sizeof(id));
+      |                                         ^
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF -DINIT_MAIN -c -o init_utmp.o utmp.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o runlevellog.o runlevellog.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  init.o init_utmp.o runlevellog.o  -lselinux  -o init
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o halt.o halt.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o ifdown.o ifdown.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o hddown.o hddown.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o utmp.o utmp.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  halt.o ifdown.o hddown.o utmp.o runlevellog.o   -o halt
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o shutdown.o shutdown.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o dowall.o dowall.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/string.h:548,
+                 from dowall.c:30:
+In function ‘strncat’,
+    inlined from ‘wall’ at dowall.c:227:4:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/string_fortified.h:138:10: warning: ‘__builtin___strncat_chk’ argument 2 declared attribute ‘nonstring’ [-Wstringop-overread]
+  138 |   return __builtin___strncat_chk (__dest, __src, __len,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  139 |                                   __glibc_objsize (__dest));
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/utmp.h:29,
+                 from dowall.c:34:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h: In function ‘wall’:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h:62:8: note: argument ‘ut_line’ declared here
+   62 |   char ut_line[UT_LINESIZE]
+      |        ^~~~~~~
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  shutdown.o dowall.o utmp.o   -o shutdown
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o runlevel.o runlevel.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  runlevel.o runlevellog.o   -o runlevel
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  killall5.c   -o killall5
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+killall5.c: In function ‘check4nfs’:
+killall5.c:442:12: warning: ‘__builtin_strncpy’ output may be truncated copying 4096 bytes from a string of length 4096 [-Wstringop-truncation]
+  442 |            strncpy(real, curr, PATH_MAX);
+      |            ^
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o fstab-decode.o fstab-decode.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  fstab-decode.o   -o fstab-decode
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o logsave.o logsave.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  logsave.o   -o logsave
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o bootlogd.o bootlogd.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  bootlogd.o  -lutil  -o bootlogd
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o last.o last.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/string.h:548,
+                 from last.c:39:
+In function ‘strncat’,
+    inlined from ‘list’ at last.c:381:2:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/string_fortified.h:138:10: warning: ‘__builtin___strncat_chk’ argument 2 declared attribute ‘nonstring’ [-Wstringop-overread]
+  138 |   return __builtin___strncat_chk (__dest, __src, __len,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  139 |                                   __glibc_objsize (__dest));
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/utmp.h:29,
+                 from last.c:35:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h: In function ‘list’:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h:62:8: note: argument ‘ut_line’ declared here
+   62 |   char ut_line[UT_LINESIZE]
+      |        ^~~~~~~
+In function ‘strncat’,
+    inlined from ‘list’ at last.c:467:3:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/string_fortified.h:138:10: warning: ‘__builtin___strncat_chk’ argument 2 declared attribute ‘nonstring’ [-Wstringop-overread]
+  138 |   return __builtin___strncat_chk (__dest, __src, __len,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  139 |                                   __glibc_objsize (__dest));
+      |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h: In function ‘list’:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/bits/utmp.h:68:8: note: argument ‘ut_host’ declared here
+   68 |   char ut_host[UT_HOSTSIZE]
+      |        ^~~~~~~
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  last.o   -o last
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o mesg.o mesg.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  mesg.o   -o mesg
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -ansi -fomit-frame-pointer -fstack-protector-strong -W -Wall -Wunreachable-code -Wformat -Werror=format-security -D_FORTIFY_SOURCE=2 -D_XOPEN_SOURCE -D_GNU_SOURCE -DVERSION=\"3.08\"  -DACCTON_OFF  -c -o readbootlog.o readbootlog.c
+<command-line>: warning: "_FORTIFY_SOURCE" redefined
+<command-line>: note: this is the location of the previous definition
+loongarch64-linux-gnu-gcc -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  readbootlog.o   -o readbootlog
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh: command-omitted: The call to "dh_auto_test -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+dh install-arch -Nsysvinit-core -Nsysv-rc -Ninitscripts -Nbootlogd
+   dh_prep -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_installdirs -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   debian/rules override_dh_auto_install-arch
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make -C src CC=loongarch64-linux-gnu-gcc ROOT=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp DISTRO=Debian install
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/bin/ /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/sbin/
+install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/bin/
+for i in ; do \
+		install -o root -g root -m 755 $i /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/bin/ ; \
+	done
+for i in init halt shutdown runlevel killall5 fstab-decode logsave bootlogd; do \
+		install -o root -g root -m 755 $i /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/sbin/ ; \
+	done
+for i in last mesg readbootlog; do \
+		install -o root -g root -m 755 $i /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/bin/ ; \
+	done
+# install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/etc/
+install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/etc/inittab.d
+# install -o root -g root -m 755 ../doc/initscript.sample /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/etc/
+ln -sf halt /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/sbin/reboot
+ln -sf halt /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/sbin/poweroff
+ln -sf init /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/sbin/telinit
+ln -sf ../sbin/killall5 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/bin/pidof
+if [ ! -f /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/bin/lastb ]; then \
+		ln -sf last /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/bin/lastb; \
+	fi
+install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/include/
+install -o root -g root -m 644 initreq.h /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/include/
+for man in last.1 lastb.1 mesg.1 readbootlog.1 initscript.5 inittab.5 initctl.5 halt.8 init.8 killall5.8 pidof.8 poweroff.8 reboot.8 runlevel.8 shutdown.8 telinit.8 fstab-decode.8 logsave.8 bootlogd.8 de/last.1 es/last.1 fi/last.1 fr/last.1 id/last.1 pl/last.1 pt/last.1  de/mesg.1 es/mesg.1 fi/mesg.1 fr/mesg.1 hu/mesg.1 id/mesg.1 pl/mesg.1 pt/mesg.1 de/readbootlog.1 es/readbootlog.1 fi/readbootlog.1 fr/readbootlog.1 hu/readbootlog.1 id/readbootlog.1 pl/readbootlog.1 pt/readbootlog.1 de/initscript.5 es/initscript.5 fi/initscript.5 fr/initscript.5 id/initscript.5 pl/initscript.5 pt/initscript.5 de/inittab.5 es/inittab.5 fr/inittab.5 hu/inittab.5 pl/inittab.5 pt/inittab.5 de/initctl.5 pt/initctl.5 de/halt.8 es/halt.8 fi/halt.8 fr/halt.8 hu/halt.8 id/halt.8 pl/halt.8 pt/halt.8 de/init.8 es/init.8 fr/init.8 pl/init.8 pt/init.8 de/killall5.8 es/killall5.8 fi/killall5.8 fr/killall5.8 hu/killall5.8 id/killall5.8 pl/killall5.8 pt/killall5.8 de/pidof.8 es/pidof.8 fi/pidof.8 fr/pidof.8 id/pidof.8 pl/pidof.8 pt/pidof.8   de/runlevel.8 es/runlevel.8 fi/runlevel.8 fr/runlevel.8 id/runlevel.8 pl/runlevel.8 pt/runlevel.8 de/shutdown.8 es/shutdown.8 fi/shutdown.8 id/shutdown.8 pl/shutdown.8 pt/shutdown.8  de/fstab-decode.8 es/fstab-decode.8 fi/fstab-decode.8 fr/fstab-decode.8 hu/fstab-decode.8 id/fstab-decode.8 pl/fstab-decode.8 pt/fstab-decode.8 de/logsave.8 es/logsave.8 fi/logsave.8 fr/logsave.8 id/logsave.8 pl/logsave.8 pt/logsave.8 de/bootlogd.8 es/bootlogd.8 fi/bootlogd.8 fr/bootlogd.8 hu/bootlogd.8 id/bootlogd.8 pl/bootlogd.8 pt/bootlogd.8 ; do \
+	    targetdir=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/tmp/usr/share/man/$(dirname $man)/man${man##*.}; \
+	    install -m 755 -d $targetdir; \
+	    install -o root -g root -m 644 ../man/$man $targetdir/$(basename $man); \
+	    sed -i "1{ ; }" $targetdir/$(basename $man); \
+	done
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   debian/rules override_dh_install-arch
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh_install
+# initscripts package may include /sys
+install -m 755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/sys
+cp -p debian/src/lsb-base/init-functions.d/50-ubuntu-logging \
+	debian/sysvinit-utils/usr/lib/lsb/init-functions.d/
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_installdocs -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   debian/rules override_dh_installchangelogs-arch
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh_installchangelogs -psysvinit-utils --exclude doc/Changelog
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_installman -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_installdebconf -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_installinit -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_lintian -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_perl -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_link -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_strip_nondeterminism -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_compress -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_fixperms -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_missing -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_dwz -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_strip -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+debugedit: debian/sysvinit-utils/usr/sbin/killall5: Unknown DWARF DW_FORM_0x1f20
+c214a2633a8013165ba697b31a6801bc2dc10c52
+debugedit: debian/sysvinit-utils/usr/sbin/fstab-decode: Unknown DWARF DW_FORM_0x1f20
+9f0bd90caa65264b8cde14d251a508f70b8f5c12
+   dh_makeshlibs -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_shlibdeps -a -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_update_autotools_config -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_update_autotools_config: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_autoreconf -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_autoreconf: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_auto_configure -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_auto_configure: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make CC=loongarch64-linux-gnu-gcc WITH_SELINUX="yes" DISTRO=Debian LIBDIR=/usr/lib/loongarch64-linux-gnu CFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src=/usr/src/sysvinit-3.08-6ubuntu3 -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" LDFLAGS="-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu"
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make VERSION=3.08 -C man all
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+sed --in-place=.orig --separate 's/\@VERSION\@/3.08/g' bootlogd.8 fstab-decode.8 halt.8 init.8 initctl.5 initscript.5 inittab.5 killall5.8 last.1 lastb.1 logsave.8 mesg.1 mountpoint.1 pidof.8 poweroff.8 readbootlog.1 reboot.8 runlevel.8 shutdown.8 sulogin.8 telinit.8 utmpdump.1 wall.1
+po4a --previous --srcdir po/ --destdir ./ --no-backups --stamp --package-name sysvinit --package-version 3.08 --keep 40 --msgid-bugs-address "Jesse <jsmith@resonatingmedia.com>" po/po4a.cfg
+ (515 entries)
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/man'
+/usr/bin/make VERSION=3.08 -C src all
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh: command-omitted: The call to "dh_auto_test -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_prep: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   debian/rules override_dh_auto_install-indep
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+/usr/bin/make -C debian/src/initscripts install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/src/initscripts'
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init/.
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/var/lib/initscripts/.
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/var/lib/urandom/.
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/var/log/fsck/.
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/doc/initscripts/.
+install -m644 doc/* /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/doc/initscripts
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/.
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default
+cp -afv etc/* /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc
+'etc/default/devpts' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default/devpts'
+'etc/default/halt' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default/halt'
+'etc/default/hwclock' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default/hwclock'
+'etc/default/rcS' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default/rcS'
+'etc/default/tmpfs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/default/tmpfs'
+'etc/init.d' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d'
+'etc/init.d/bootlogs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/bootlogs'
+'etc/init.d/bootmisc.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/bootmisc.sh'
+'etc/init.d/brightness' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/brightness'
+'etc/init.d/checkfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/checkfs.sh'
+'etc/init.d/checkroot-bootclean.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/checkroot-bootclean.sh'
+'etc/init.d/checkroot.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/checkroot.sh'
+'etc/init.d/halt' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/halt'
+'etc/init.d/hostname.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/hostname.sh'
+'etc/init.d/hwclock.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/hwclock.sh'
+'etc/init.d/killprocs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/killprocs'
+'etc/init.d/mount-configfs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mount-configfs'
+'etc/init.d/mountall-bootclean.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountall-bootclean.sh'
+'etc/init.d/mountall.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountall.sh'
+'etc/init.d/mountdevsubfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountdevsubfs.sh'
+'etc/init.d/mountkernfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountkernfs.sh'
+'etc/init.d/mountnfs-bootclean.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountnfs-bootclean.sh'
+'etc/init.d/mountnfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/mountnfs.sh'
+'etc/init.d/rc.local' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/rc.local'
+'etc/init.d/reboot' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/reboot'
+'etc/init.d/rmnologin' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/rmnologin'
+'etc/init.d/sendsigs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/sendsigs'
+'etc/init.d/single' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/single'
+'etc/init.d/udev' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/udev'
+'etc/init.d/umountfs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/umountfs'
+'etc/init.d/umountnfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/umountnfs.sh'
+'etc/init.d/umountroot' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/umountroot'
+'etc/init.d/urandom' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/urandom'
+'etc/network' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/network'
+'etc/network/if-up.d' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/network/if-up.d'
+'etc/network/if-up.d/mountnfs' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/network/if-up.d/mountnfs'
+'etc/rc.local' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/rc.local'
+'etc/rc.shutdown' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/rc.shutdown'
+find /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc -type d -name .svn -print0 |xargs -r0 rm -r
+cp -afv lib/init/* /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init
+'lib/init/bootclean.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init/bootclean.sh'
+'lib/init/mount-functions.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init/mount-functions.sh'
+'lib/init/tmpfs.sh' -> '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init/tmpfs.sh'
+find /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib -type d -name .svn  -print0 |xargs -r0 rm -r
+chmod 755 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/init.d/[a-z]*
+chmod 755 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/network/if-up.d/[a-z]*
+chmod 755 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/rc.local
+chmod 755 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/etc/rc.shutdown
+chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/init/*.sh
+chmod -R g-w /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/sbin/.
+install -m755 sbin/fsck.nfs /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/sbin/fsck.nfs
+install -m644 -Dt /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/udev/rules.d usr/lib/udev/rules.d/85-hwclock.rules
+install -m755 usr/lib/udev/hwclock-set /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/lib/udev/hwclock-set
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/man/man8
+install -m644 man/fsck.nfs.8 \
+	/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/man/man8/fsck.nfs.8
+install -m755 -d /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/man/man5
+install -m644 man/*.5 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/initscripts/usr/share/man/man5/.
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src/debian/src/initscripts'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_install -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_install: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_installdocs -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_installdocs: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   debian/rules override_dh_installchangelogs-indep
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh_installchangelogs
+dh_installchangelogs: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_installman -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_installman: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_installinit -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_installinit: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_lintian -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_lintian: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_perl -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_perl: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_link -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_link: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_strip_nondeterminism -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_strip_nondeterminism: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_compress -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_compress: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_fixperms -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_fixperms: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   dh_missing -Nsysvinit-core -Nsysvinit-utils -Nbootlogd -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dh_missing: warning: No packages to build. Possible architecture mismatch: loong64, want: all any
+   debian/rules override_dh_installdeb
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+dh_installdeb
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/sysvinit/src'
+   dh_gencontrol -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_md5sums -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+   dh_builddeb -O-Nsysvinit-core -O-Nsysv-rc -O-Ninitscripts -O-Nbootlogd
+dpkg-deb: building package 'sysvinit-utils' in '../sysvinit-utils_3.08-6ubuntu3_loong64.deb'.
+dpkg-deb: building package 'sysvinit-utils-dbgsym' in 'debian/.debhelper/scratch-space/build-sysvinit-utils/sysvinit-utils-dbgsym_3.08-6ubuntu3_loong64.deb'.
+	Renaming sysvinit-utils-dbgsym_3.08-6ubuntu3_loong64.deb to sysvinit-utils-dbgsym_3.08-6ubuntu3_loong64.ddeb
+ dpkg-genbuildinfo --build=binary -O../sysvinit_3.08-6ubuntu3_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../sysvinit_3.08-6ubuntu3_loong64.changes
+dpkg-genchanges: warning: package sysvinit-core in control file but not in files list
+dpkg-genchanges: warning: package sysv-rc in control file but not in files list
+dpkg-genchanges: warning: package initscripts in control file but not in files list
+dpkg-genchanges: warning: package bootlogd in control file but not in files list
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+===== EXIT sysvinit rc=0 =====

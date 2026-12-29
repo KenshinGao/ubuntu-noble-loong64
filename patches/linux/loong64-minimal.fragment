@@ -1,0 +1,40 @@
+# LoongArch 64-bit (loong64) minimal Ubuntu Noble kernel config overlay (M1)
+#
+# Target: Linux 6.8.0-163.163 (Ubuntu Noble) + upstream loongson3_defconfig.
+# Status: M1 draft per ADR 0002; NOT VALIDATED ON REAL LOONGSON HARDWARE.
+#         See docs/work/kernel-boot.md and docs/decisions/0002-*.
+#
+# Usage (from the prepared Linux source tree):
+#   scripts/kconfig/merge_config.sh -m -O <O> <O>/.config \
+#       patches/linux/loong64-minimal.fragment
+#   make ARCH=loongarch CROSS_COMPILE=loongarch64-linux-gnu- \
+#       CC=loongarch64-linux-gnu-gcc-13 O=<O> olddefconfig
+#
+# Rationale: keep the upstream Loongson-3 defconfig as the base (16 KiB pages,
+# ACPI, EFI stub + EFI zboot, KVM, NVMe/AHCI/r8169 etc.), then add the small
+# set of options that are needed for an Ubuntu-style server kernel and that
+# Debian's loong64 kernel also enables.  Do not treat this as a hardware-
+# validated configuration.
+# Per ADR 0002, M1 explicitly disables module signing and lockdown; see below.
+
+# CPU feature: Loongson Binary Translation extension. Debian's loong64
+# config enables this; required for LAT/userland that uses LBT.
+CONFIG_CPU_HAS_LBT=y
+
+# Ubuntu annotations require DEVTMPFS_SAFE=y on all existing arches.
+CONFIG_DEVTMPFS_SAFE=y
+
+# ADR 0002: M1 deliberately keeps module signing and lockdown disabled.
+# There is no project-managed signing key yet, and kernel auto-generated
+# certs/signing_key.pem would make the build non-reproducible.  M2/M4 will
+# enable these only after a project key management/signing process exists.
+# CONFIG_MODULE_SIG is not set
+# CONFIG_SECURITY_LOCKDOWN_LSM is not set
+# CONFIG_SECURITY_LOCKDOWN_LSM_EARLY is not set
+
+# Do not embed Canonical certificates into this community port, even after
+# module signing is re-enabled in M2/M4.  Ubuntu's annotations use
+# debian/canonical-certs.pem; those keys only cover official Ubuntu kernels and
+# must not be used to validate this port.
+CONFIG_SYSTEM_TRUSTED_KEYS=""
+CONFIG_SYSTEM_REVOCATION_KEYS=""

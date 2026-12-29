@@ -1,0 +1,12 @@
+# M2 chrony initramfs build
+date: 2026-12-27T17:35:18+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-chrony-initramfs.cpio.gz
+
+## compile static init
+/data/dsh/ubuntu-loongarch64/data/processed/m2-chrony-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=3acf124d97f76b7c125f17f72c74873f7f16654c, for GNU/Linux 5.19.0, not stripped
+
+## build initramfs
+-rw-r--r-- 1 root root 36M Dec 27 17:35 /data/dsh/ubuntu-loongarch64/data/processed/m2-chrony-initramfs.cpio.gz
+sha256: a0e3080ba313da1f89dc977d727dab020aca5abc7d3d726322a2b3894882f144
+DONE

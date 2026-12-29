@@ -1,0 +1,55 @@
+# Ordered bootstrap priorities. M0 only; actual build order must be adjusted after
+# a dry-run with dpkg-buildpackage/sbuild on the chosen host.
+metadata:
+  snapshot: "2026-12-26"
+  basis: "Ubuntu Noble sources; Build-Depends evaluated for loong64 with stage1/nocheck/nodoc where relevant"
+  warning: "Raw Build-Depends closure is cyclic (3,267 sources for the 50-package core set); this list is a staged plan, not a topological sort."
+
+stages:
+  - stage: 0
+    name: host
+    items:
+      - "Ubuntu Noble amd64 + cross toolchain (binutils/gcc-13/gcc-14/libc6-dev/linux-libc-dev cross) + qemu-user-static"
+      - "optional Debian sid loong64 validation host (never use its binaries in final repo)"
+  - stage: 1
+    name: cross-toolchain-and-libc
+    sources: [binutils, gcc-14, glibc, gcc-13]
+    reason: "Ubuntu sources already define loong64 native binutils/gcc packages and glibc has debian/sysdeps/loong64.mk; gcc-13 depends on gcc-14-base."
+    known_cycles: ["gcc-13 <-> gcc-14 via gcc-14-base", "gcc-13 self-dependency through binary package names", "glibc needs binutils/headers"]
+  - stage: 2
+    name: dpkg-core
+    sources: [dpkg, base-files, base-passwd, bash, coreutils, dash, diffutils, findutils, grep, gzip, tar, sed, debianutils, hostname, init-system-helpers, sensible-utils, sysvinit]
+    reason: "Essential runtime and dpkg must work before any package can be installed."
+  - stage: 3
+    name: minimal-libraries-and-shell
+    sources: [ncurses, zlib, bzip2, xz-utils, lz4, libzstd, libmd, libxcrypt, libselinux, libsepol, pcre2, libcap2, libcap-ng, libgcrypt20, libgpg-error, gmp, audit, pam, acl, attr, libsemanage, mawk, debconf, cdebconf, e2fsprogs, util-linux, shadow, procps, openssl, perl]
+    reason: "Runtime libraries for dpkg/apt and the essential utilities; many are already in the required closure."
+  - stage: 4
+    name: build-tools
+    sources: [make-dfsg, pkgconf, python3.12, python3-defaults, debhelper, libseccomp]
+    reason: "Build tools are needed for the remaining packages; debhelper/dpkg/perl form a 15-package SCC and must be broken with host tools or reduced Build-Depends."
+  - stage: 5
+    name: apt-and-systemd
+    sources: [systemd, apt, kmod, iproute2, net-tools, initramfs-tools]
+    reason: "apt needs libsystemd-dev (systemd source) and systemd needs util-linux/libseccomp; seccomp is optional until libseccomp is backported."
+  - stage: 6
+    name: base-server
+    sources: [openssh, ca-certificates, curl, wget, chrony, rsyslog, sudo]
+  - stage: 7
+    name: applications
+    sources: [nginx, postgresql-16, mariadb, redis, openjdk-21, docker.io-app, containerd-app, runc-app, qemu]
+  - stage: 8
+    name: boot-and-installer
+    sources: [linux, grub2, shim, casper, livecd-rootfs]
+    reason: "M4 scope; M0 only audits blockers. linux and shim fail the Architecture field; grub2 packaging lacks a loong64 platform."
+
+known_bootstrap_cycles:
+  - "debhelper <-> dpkg <-> perl <-> libselinux/libsepol/libxcrypt/ncurses/pkgconf/xz-utils/zlib (15-source SCC in the minimal set)"
+  - "gcc-13 <-> gcc-14 via gcc-14-base; gcc-13 also resolves a self-edge through binary package names"
+  - "glibc build-depends on binutils and linux-libc-dev; binutils build-depends on dpkg/python3/pkgconf/procps"
+  - "systemd/util-linux mutually depend on each other's development packages; stage1 build profile is used upstream"
+
+unresolved_in_closure:
+  - python3-distutils
+  - node-jupyterlab
+  - node-jupyterlab-rendermime-interfaces

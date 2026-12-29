@@ -1,0 +1,37 @@
+== T60 shared systemd patch-prep regression 2026-12-27T23:11:25+08:00 ==
+--- full-uefi first run ---
+systemd patch applying: 0001-debian-enable-loong64-seccomp.patch
+patching file debian/control
+systemd patch applying: 0002-debian-enable-loong64-uefi.patch
+patching file debian/control
+patching file debian/systemd.install
+patching file debian/systemd.manpages
+systemd patch applying: 0003-loongarch64-efi-simd-flags-conditional.patch
+patching file src/boot/efi/meson.build
+systemd patch applying: 0005-enable-cross-dbus-interfaces.patch
+patching file meson.build
+systemd patch applying: 0006-enable-pie-for-loong64-cross.patch
+patching file debian/rules
+systemd patches ready: 0001/0002/0003/0005/0006 (full/UEFI)
+--- full-uefi second run ---
+systemd patch already applied: 0001-debian-enable-loong64-seccomp.patch
+systemd patch already applied: 0002-debian-enable-loong64-uefi.patch
+systemd patch already applied: 0003-loongarch64-efi-simd-flags-conditional.patch
+systemd patch already applied: 0005-enable-cross-dbus-interfaces.patch
+systemd patch already applied: 0006-enable-pie-for-loong64-cross.patch
+systemd patches ready: 0001/0002/0003/0005/0006 (full/UEFI)
+--- full markers ---
+44:	-Db_pie=true \
+70:               python3-pyelftools [amd64 i386 arm64 armhf loong64 riscv64] <!stage1>,
+217:        'loongarch64' : cc.get_supported_arguments(['-mno-lsx', '-mno-lasx']),
+--- stage1 default run ---
+systemd patch applying: 0001-debian-enable-loong64-seccomp.patch
+patching file debian/control
+systemd patch applying: 0005-enable-cross-dbus-interfaces.patch
+patching file meson.build
+systemd patch applying: 0006-enable-pie-for-loong64-cross.patch
+patching file debian/rules
+systemd patches ready: 0001/0005/0006 (UEFI 0002/0003 not applied)
+STAGE1_0002_APPLIED=no
+STAGE1_0003_APPLIED=no
+T60_SHARED_PATCH_TEST=OK

@@ -1,0 +1,57 @@
+{
+  "byte_identical": 1,
+  "clean_debs": 9,
+  "elf_files": 19,
+  "extras": 7,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 2,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t87-clean/cryptsetup/cryptsetup-bin_2.7.0-1ubuntu4.2_loong64.deb",
+        "data/processed/m3-t87-clean/cryptsetup/cryptsetup-ssh_2.7.0-1ubuntu4.2_loong64.deb",
+        "data/processed/m3-t87-clean/cryptsetup/cryptsetup-suspend_2.7.0-1ubuntu4.2_loong64.deb",
+        "data/processed/m3-t87-clean/cryptsetup/cryptsetup_2.7.0-1ubuntu4.2_loong64.deb",
+        "data/processed/m3-t87-clean/cryptsetup/libcryptsetup-dev_2.7.0-1ubuntu4.2_loong64.deb",
+        "data/processed/m3-t87-clean/cryptsetup/libcryptsetup12_2.7.0-1ubuntu4.2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "patches/cryptsetup/series",
+      "source": "cryptsetup"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t87-clean/dpkg/dpkg_1.22.6ubuntu6.7_loong64.deb",
+        "data/processed/m3-t87-clean/dpkg/dselect_1.22.6ubuntu6.7_loong64.deb",
+        "data/processed/m3-t87-clean/dpkg/libdpkg-dev_1.22.6ubuntu6.7_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "none",
+      "source": "dpkg"
+    },
+    {
+      "build_rc": 2,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "FAILED_BUILD",
+      "series": "patches/libcap-ng/series",
+      "source": "libcap-ng"
+    }
+  ],
+  "sources_needing_include_fallback": [],
+  "t62_closure_total": 140
+}

@@ -1,0 +1,69 @@
+# T82 arch-only clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:37:07+08:00
+source: debconf
+source_version: 1.5.86ubuntu1
+dsc: data/raw/w3/debconf/debconf_1.5.86ubuntu1.dsc
+dsc_sha256: fc3475b7134c7780b34d21dde63bea3be2a225215a3e9f9c90e27df40189f1bc
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+CROSS_COMPILE_env=<unset>
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -B -uc -us -j2 (no -d; arch-only)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting debconf in /data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src
+dpkg-source: info: unpacking debconf_1.5.86ubuntu1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: perl python3
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, arch-only binary -B) ==
+dpkg-buildpackage: info: source package debconf
+dpkg-buildpackage: info: source version 1.5.86ubuntu1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Benjamin Drung <bdrung@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean --with python3
+   dh_auto_clean
+	make -j2 clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src'
+find . \( -name \*~ -o -name \*.pyc -o -name \*.pyo \) | xargs rm -f
+rm -rf __pycache__
+make -C doc clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src/doc'
+cd man && po4a --rm-translations po4a/po4a.cfg
+ (695 entries)
+rm -f man/po4a/po/*~
+rm -f hierarchy.txt
+rm -rf man/gen
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src/doc'
+make -C po clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src/po'
+rm -f ar.mo ast.mo bg.mo bn.mo bs.mo ca.mo cs.mo da.mo de.mo dz.mo el.mo eo.mo es.mo eu.mo fi.mo fr.mo gl.mo he.mo hu.mo id.mo it.mo ja.mo km.mo ko.mo ku.mo mr.mo nb.mo ne.mo nl.mo nn.mo oc.mo pa.mo pl.mo pt_BR.mo pt.mo ro.mo ru.mo ru_UA.mo sk.mo sl.mo sv.mo th.mo tl.mo tr.mo uk.mo vi.mo zh_CN.mo zh_TW.mo debconf.pot.new messages messages.mo
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src/po'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t82-clean/debconf/src'
+   dh_clean
+ debian/rules build-arch
+dh build-arch --with python3
+ debian/rules binary-arch
+dh binary-arch --with python3
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t82-clean-admin.TLZMjP -O../debconf_1.5.86ubuntu1_loong64.buildinfo
+dpkg-genbuildinfo: error: binary build with no binary artifacts found; .buildinfo is meaningless
+dpkg-buildpackage: error: dpkg-genbuildinfo --build=any --admindir=/tmp/t82-clean-admin.TLZMjP -O../debconf_1.5.86ubuntu1_loong64.buildinfo subprocess returned exit status 25
+build_rc=2
+
+== outputs ==
+
+T82_CLEAN_BUILD source=debconf dsc_version=1.5.86ubuntu1 check_rc=1 check_arch_only_rc=0 build_rc=2 include_style=isystem

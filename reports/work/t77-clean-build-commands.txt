@@ -1,0 +1,85 @@
+T77 commands (batch 5; p11-kit retry plus four patch-free sources)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74/T75/T76 outputs were not
+modified.
+
+Selected sources:
+  p11-kit       0.25.3-4ubuntu2.2  (retry; governed local packaging patch)
+  libunistring  1.1-2build1.1
+  libmicrohttpd 1.0.0-2.1ubuntu2
+  argon2        0~20190702+dfsg-4build1
+  hostname      3.23+nmu2ubuntu2
+
+All five passed T69 merged host+target Build-Depends (full and -B) and have
+no T72 debian/rules or patches/<source> local change (p11-kit new governed
+patch is added only for the T77 retry).
+
+p11-kit failure history and retry:
+  T76 initial failure (preserved): reports/work/t76-clean-p11-kit.log
+    target systemd.pc -> systemduserunitdir under target-sysroot; dh_missing
+    no deb, build_rc=2.
+  T77 attempt A command:
+    systemduserunitdir=/usr/lib/systemd/user \
+      bash scripts/test/m3-clean-build-t77-isystem.sh p11-kit
+    Result: env override fixed configure path to /usr/lib/systemd/user, but
+    debian/p11-kit.install did not list the two units, so dh_missing still
+    aborted; build_rc=2, no deb. Preserved at:
+      reports/work/t77-clean-p11-kit-systemdoverride-failed.log
+      data/processed/m3-t77-clean/p11-kit-systemdoverride-failed/
+
+  T77 governed patch:
+    patches/p11-kit/0001-install-systemd-user-units.patch
+      adds to debian/p11-kit.install:
+        usr/lib/systemd/user/p11-kit-server.service
+        usr/lib/systemd/user/p11-kit-server.socket
+    patches/p11-kit/series
+      contains: 0001-install-systemd-user-units.patch
+
+  T77 final p11-kit command (fresh dsc, no -d, env override + series):
+    systemduserunitdir=/usr/lib/systemd/user \
+      bash scripts/test/m3-clean-build-t77-isystem.sh p11-kit \
+        data/processed/m3-t77-clean patches/p11-kit/series
+    Result: build_rc=0; 4 debs (libp11-kit0, libp11-kit-dev, p11-kit,
+    p11-kit-modules).
+
+Additional source commands:
+  bash scripts/test/m3-clean-build-t77-isystem.sh libunistring
+  bash scripts/test/m3-clean-build-t77-isystem.sh libmicrohttpd
+  bash scripts/test/m3-clean-build-t77-isystem.sh argon2
+  bash scripts/test/m3-clean-build-t77-isystem.sh hostname
+
+Common T77 harness environment (all sources):
+  - fresh dpkg-source --no-check -x <dsc>
+  - temporary dpkg admin = host status shadowed by target names +
+    reports/work/t69-target-dpkg-status.txt (221 packages), --admindir
+  - check and arch-only check with -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc, CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"; DEB_BUILD_OPTIONS="nocheck nodoc"
+  - DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+      -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+  - DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+      -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc)
+  - T77 runner supports optional third arg series; internal patch apply uses
+    patch -p1 --batch --forward; p11-kit only.
+
+Verification and unit check:
+  python3 scripts/test/m3-verify-t77-clean-builds.py
+  dpkg-deb -c data/processed/m3-t77-clean/p11-kit/p11-kit_*_loong64.deb | \
+    grep 'usr/lib/systemd/user'
+  # observed:
+  # ./usr/lib/systemd/user/p11-kit-server.service
+  # ./usr/lib/systemd/user/p11-kit-server.socket
+
+Reports/logs:
+  reports/work/t77-clean-build-results.tsv
+  reports/work/t77-clean-builds-manifest.tsv
+  reports/work/t77-clean-build-summary.json
+  reports/work/t77-clean-build-verify.log
+  reports/work/t77-clean-{p11-kit,libunistring,libmicrohttpd,argon2,hostname}.log
+  reports/work/t77-clean-p11-kit-systemdoverride-failed.log
+
+No T77 deb was adopted; no candidate/target sysroot change occurred.

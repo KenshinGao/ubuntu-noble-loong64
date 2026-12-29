@@ -1,0 +1,73 @@
+=== add-w3-sysroot-debs 2026-12-27T17:17:21+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libassuan/libassuan0_2.5.6-1build1_loong64.deb
+  package: libassuan0 2.5.6-1build1 (loong64)
+  sha256: 452b66c5f7a2434b8ec71b092c4afa5c9999c496ec91fd4720ae3d38c8d4d7d9
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libassuan.so.0.8.6
+    + ./usr/share/doc/libassuan0/changelog.Debian.gz
+    + ./usr/share/doc/libassuan0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libassuan.so.0
+deb: data/processed/w3-build/libassuan/libassuan-dev_2.5.6-1build1_loong64.deb
+  package: libassuan-dev 2.5.6-1build1 (loong64)
+  sha256: 336a7b4aee270cb2b98045b47e8218b96866336c9e38cee73ab95ae754a28584
+  new_files: 10 conflicts: 0
+    + ./usr/bin/libassuan-config
+    + ./usr/include/assuan.h
+    + ./usr/lib/loongarch64-linux-gnu/libassuan.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libassuan.pc
+    + ./usr/share/aclocal/libassuan.m4
+    + ./usr/share/doc/libassuan-dev/changelog.Debian.gz
+    + ./usr/share/doc/libassuan-dev/copyright
+    + ./usr/share/info/assuan.info.gz
+    + ./usr/share/lintian/overrides/libassuan-dev
+    + ./usr/lib/loongarch64-linux-gnu/libassuan.so
+deb: data/processed/w3-build/npth/libnpth0t64_1.6-3.1build1_loong64.deb
+  package: libnpth0t64 1.6-3.1build1 (loong64)
+  sha256: 21fb91973239aaa358d72123b304b230c40e62eb15529ee780f53bdde2541d8d
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libnpth.so.0.1.2
+    + ./usr/share/doc/libnpth0t64/changelog.Debian.gz
+    + ./usr/share/doc/libnpth0t64/copyright
+    + ./usr/share/lintian/overrides/libnpth0t64
+    + ./usr/lib/loongarch64-linux-gnu/libnpth.so.0
+deb: data/processed/w3-build/npth/libnpth0-dev_1.6-3.1build1_loong64.deb
+  package: libnpth0-dev 1.6-3.1build1 (loong64)
+  sha256: 6dd97951fa9743235c869f0912e21f94206617e74f6247dc6e8220a6e8e0890f
+  new_files: 7 conflicts: 0
+    + ./usr/bin/npth-config
+    + ./usr/include/npth.h
+    + ./usr/lib/loongarch64-linux-gnu/libnpth.a
+    + ./usr/share/aclocal/npth.m4
+    + ./usr/share/doc/libnpth0-dev/changelog.Debian.gz
+    + ./usr/share/doc/libnpth0-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnpth.so
+deb: data/processed/w3-build/db5.3/libdb5.3t64_5.3.28+dfsg2-7_loong64.deb
+  package: libdb5.3t64 5.3.28+dfsg2-7 (loong64)
+  sha256: 3000ca983034a8ba30b934fade7a4bbbd93041a7459cc5f963355209b8773f3b
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libdb-5.3.so
+    + ./usr/share/doc/libdb5.3t64/changelog.Debian.gz
+    + ./usr/share/doc/libdb5.3t64/copyright
+    + ./usr/share/lintian/overrides/libdb5.3t64
+deb: data/processed/w3-build/db5.3/libdb5.3-dev_5.3.28+dfsg2-7_loong64.deb
+  package: libdb5.3-dev 5.3.28+dfsg2-7 (loong64)
+  sha256: c859ff6376cff9a77bd7ef93f4d2c79127b660622d39c78cb2fda55d6fa7ac25
+  new_files: 6 conflicts: 0
+    + ./usr/include/db.h
+    + ./usr/include/db_185.h
+    + ./usr/lib/loongarch64-linux-gnu/libdb-5.3.a
+    + ./usr/lib/loongarch64-linux-gnu/libdb.a
+    + ./usr/lib/loongarch64-linux-gnu/libdb.so
+    + ./usr/share/doc/libdb5.3-dev
+=== summary ===
+added_packages: 6
+added_files: 36
+conflict_files: 0
+added: libassuan0 2.5.6-1build1 loong64
+added: libassuan-dev 2.5.6-1build1 loong64
+added: libnpth0t64 1.6-3.1build1 loong64
+added: libnpth0-dev 1.6-3.1build1 loong64
+added: libdb5.3t64 5.3.28+dfsg2-7 loong64
+added: libdb5.3-dev 5.3.28+dfsg2-7 loong64

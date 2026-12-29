@@ -1,0 +1,26 @@
+T64 attempt-2 host QEMU run — interrupted by requested test-host shutdown
+Timestamp: 2026-12-28 00:58–00:59 +08:00 (Asia/Shanghai)
+Host: Loongson openEuler test host 192.0.2.133
+
+State:
+- Host bundle rebuilt: 336,726,825 bytes.
+- Host bundle manifest verification (from bundle root, fixed cwd): all 7 entries OK.
+- Host install phase started with attempt-2 ISO SHA
+  5a21673ac3c2a84d0c3b33cbadf006f04bc9dccd4d79025cc8c852240a2c36d3.
+- Per user request to pause and shut down the test host, QEMU and the remote
+  harness were terminated during the install phase. No target phase ran.
+- Host was shut down with `shutdown -h now`; SSH probe afterwards returned
+  `Connection refused`.
+- This is NOT a host acceptance result. Attempt-2 local QEMU install+target
+  passed (including running checks); see m4c-release-install-result.txt and
+  m4c-release-target-result.txt and reports/work/m4c-release-report.md.
+- Attempt-1 host evidence is preserved under
+  reports/work/m4c-release-attempt1/ (bundle excluded from git by .gitignore).
+- Next: after the test host is powered on again, run
+  scripts/test/m4c-release-qemu-host.sh and expect
+  M4C_RELEASE_QEMU_HOST_OK / M4C_RELEASE_TARGET_OK.
+
+The partial top-level reports/work/m4c-release-host.log contains this
+attempt-2 interrupted run (install phase only). The top-level
+m4c-release-host-logs.tar.gz is the preserved attempt-1 host logs fetch;
+attempt-1 copies are also under m4c-release-attempt1/.

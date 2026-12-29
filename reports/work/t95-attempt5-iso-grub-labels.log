@@ -1,0 +1,4 @@
+1:set timeout=5
+2:set default=0
+4:menuentry 'Try Ubuntu Server' --id ubuntu-server {
+10:menuentry 'Install Ubuntu Server (automated)' --id ubuntu-server-automated {

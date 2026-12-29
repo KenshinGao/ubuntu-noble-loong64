@@ -1,0 +1,44 @@
+{
+  "mode": "dry-run",
+  "build_id": "hello-1.0-1-20261226T150207Z",
+  "queue_entry": {
+    "id": "hello-1.0-1",
+    "source": "hello",
+    "version": "1.0-1",
+    "build_state": "pending",
+    "compatibility_level": "L0"
+  },
+  "build_mode": "cross",
+  "source_dir": "data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+  "dsc": "data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1/hello_1.0-1.dsc",
+  "cwd": "data/raw/work/buildfarm/dryrun/work/sources/hello_1.0-1",
+  "argv": [
+    "dpkg-buildpackage",
+    "-a",
+    "loong64",
+    "-us",
+    "-uc",
+    "-b"
+  ],
+  "env": {
+    "DEB_BUILD_OPTIONS": "nocheck nodoc",
+    "DEB_BUILD_PROFILES": "stage1 cross",
+    "DEB_HOST_ARCH": "loong64",
+    "DEB_HOST_GNU_TYPE": "loongarch64-linux-gnu",
+    "DEB_BUILD_GNU_TYPE": "x86_64-linux-gnu",
+    "LC_ALL": "C.UTF-8"
+  },
+  "tools": {
+    "required": "dpkg-buildpackage",
+    "required_path": "/usr/bin/dpkg-buildpackage",
+    "loongarch64-linux-gnu-gcc": null,
+    "qemu-loongarch64-static": "/usr/bin/qemu-loongarch64-static",
+    "sbuild": null
+  },
+  "artifact_dir": "data/raw/work/buildfarm/dryrun/work/sources",
+  "log_path": "data/raw/work/buildfarm/dryrun/work/logs/hello-1.0-1/20261226T150207Z.log",
+  "provenance_path": "data/raw/work/buildfarm/dryrun/work/provenance/hello-1.0-1-20261226T150207Z.json",
+  "pins_manifest": "data/raw/work/buildfarm/dryrun/pins.yaml",
+  "sbuild_config_template": "scripts/build/templates/sbuild-loong64-native.conf",
+  "note": "dry-run only: no command was executed, no host or queue state changed; execute path is untested in M0/M1-prep"
+}

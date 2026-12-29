@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -107,7 +107,8 @@
+ 	#chmod 750 debian/auditd/usr/sbin/audispd
+ 	chmod -R o-rwx debian/auditd/var/log/audit
+ 	chgrp adm debian/auditd/var/log/audit
+-	chmod -R o-rwx debian/auditd/etc/audit debian/audispd-plugins/etc/audit
++	chmod -R o-rwx debian/auditd/etc/audit
++	if [ -d debian/audispd-plugins/etc/audit ]; then chmod -R o-rwx debian/audispd-plugins/etc/audit; fi
+ 
+ override_dh_installdeb:
+ 	sed -e"s/#DEB_HOST_MULTIARCH#/$(DEB_HOST_MULTIARCH)/" \

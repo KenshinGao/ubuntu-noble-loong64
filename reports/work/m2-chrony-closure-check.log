@@ -1,0 +1,13 @@
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2
+staged_debs: 34
+staged_packages: adduser, chrony, init-system-helpers, iproute2, libbsd0, libbz2-1.0, libcap2, libcap2-bin, libdb5.3t64, libedit2, libevent-2.1-7t64, libffi8, libgmp10, libgnutls-dane0t64, libgnutls30t64, libhogweed6t64, libidn2-0, liblz4-1, liblzma5, libmd0, libmnl0, libnettle8t64, libp11-kit0, libseccomp2, libssl3t64, libtasn1-6, libunbound8, libunistring5, libxxhash0, libzstd1, tzdata, tzdata-legacy, ucf, zlib1g
+elf_files_checked: 52
+missing_elf_libs: 0 []
+missing_interpreter: 0 []
+package_dependency_gaps:
+  adduser: passwd
+  iproute2: debconf | debconf-2.0
+  tzdata: debconf | debconf-2.0
+  ucf: debconf | debconf-2.0; sensible-utils
+manifest: reports/work/m2-chrony-runtime-manifest.tsv
+CLOSURE_CHECK=INCOMPLETE

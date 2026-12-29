@@ -1,0 +1,7 @@
+01d35f15fe5adb8d1e8b4e4df75de3ec30f11a42e532d5c4d4ed35c08d8800b3  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.asc
+f854b8fd9e05412973e26b834b1f62edf4c5b08777562d194d9ad87b2eeb2a41  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.fingerprint
+ec94361dabfca9cd5629944cc6ac89d0dd13b5d756820c9b75e920fc807421d7  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.gpg
+661aab1c3cc594ad2d82c54d1de4a367efe3bc03db0da2a57911aa7b3fe9e949  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SHA256SUMS
+5a31bf76c4f64f2661d348f79cf233faf2ce16572b24066d569905fab3269eea  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SHA256SUMS.asc
+d68b6e61f53c3a0888fd121b223f11ece3f7d4243c3eb77df04d76cff9ae848c  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SIGNING-NOTICE.txt
+d89b071769d4983368b964bc9e809b148d4ffd9e6b8546c8fae9d15c1c2613e5  data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/ubuntu-24.04-live-server-loong64-source-repo.tar.zst

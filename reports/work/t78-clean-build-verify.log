@@ -1,0 +1,70 @@
+{
+  "byte_identical": 4,
+  "clean_debs": 8,
+  "elf_files": 5,
+  "extras": 3,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 5,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t78-clean/debianutils/debianutils_5.17build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "debianutils"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t78-clean/init-system-helpers/init-system-helpers_1.66ubuntu1_all.deb",
+        "data/processed/m3-t78-clean/init-system-helpers/init_1.66ubuntu1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "init-system-helpers"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t78-clean/sensible-utils/sensible-utils_0.0.22_all.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "sensible-utils"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t78-clean/ucf/ucf_3.0043+nmu1_all.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "ucf"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t78-clean/xxhash/libxxhash-dev_0.8.2-2build1_loong64.deb",
+        "data/processed/m3-t78-clean/xxhash/libxxhash0_0.8.2-2build1_loong64.deb",
+        "data/processed/m3-t78-clean/xxhash/xxhash_0.8.2-2build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "xxhash"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

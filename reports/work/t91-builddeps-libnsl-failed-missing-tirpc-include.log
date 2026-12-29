@@ -1,0 +1,238 @@
+# T91 dependency clean build
+date: 2026-12-28T06:38:23+08:00
+source: libnsl
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/libnsl/1.3.0-3build3/libnsl_1.3.0-3build3.dsc
+dsc_sha256: d076658414270f0afd73a72c7b47305dd8cfb0de26773c9723d63069e3e9bcba
+outdir: data/processed/m3-t91-builddeps/libnsl
+build_flag: -B
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+prior-T91-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting libnsl in data/processed/m3-t91-builddeps/libnsl/src
+dpkg-source: info: unpacking libnsl_1.3.0.orig.tar.xz
+dpkg-source: info: unpacking libnsl_1.3.0-3build3.debian.tar.xz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package libnsl
+dpkg-buildpackage: info: source version 1.3.0-3build3
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf -a
+autopoint: using AM_GNU_GETTEXT_REQUIRE_VERSION instead of AM_GNU_GETTEXT_VERSION
+Copying file config.rpath
+Copying file po/Makefile.in.in
+Copying file po/Makevars.template
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:5: warning: 'AM_CONFIG_HEADER': this macro is obsolete.
+configure.ac:5: You should use the 'AC_CONFIG_HEADERS' macro instead.
+./lib/autoconf/general.m4:2434: AC_DIAGNOSE is expanded from...
+aclocal.m4:1089: AM_CONFIG_HEADER is expanded from...
+configure.ac:5: the top level
+configure.ac:14: warning: The macro `AC_GNU_SOURCE' is obsolete.
+configure.ac:14: You should run autoupdate.
+./lib/autoconf/specific.m4:312: AC_GNU_SOURCE is expanded from...
+configure.ac:14: the top level
+configure.ac:20: warning: The macro `AC_ISC_POSIX' is obsolete.
+configure.ac:20: You should run autoupdate.
+./lib/autoconf/specific.m4:550: AC_ISC_POSIX is expanded from...
+configure.ac:20: the top level
+configure.ac:23: warning: The macro `AC_PROG_LIBTOOL' is obsolete.
+configure.ac:23: You should run autoupdate.
+m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+configure.ac:23: the top level
+configure.ac:40: warning: AC_OUTPUT should be used without arguments.
+configure.ac:40: You should run autoupdate.
+configure.ac:13: installing './compile'
+configure.ac:3: installing './missing'
+src/Makefile.am: installing './depcomp'
+   dh_auto_configure -a
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking for library containing strerror... none required
+checking whether make sets $(MAKE)... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking pkg-config is at least version 0.9.0... yes
+checking for libtirpc... yes
+checking whether NLS is requested... yes
+checking for msgfmt... /usr/bin/msgfmt
+checking for gmsgfmt... /usr/bin/msgfmt
+checking for xgettext... /usr/bin/xgettext
+checking for msgmerge... /usr/bin/msgmerge
+checking for ld... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for shared library run path origin... done
+checking 32-bit host C ABI... unknown
+checking for ELF binary format... yes
+checking for the common suffixes of directories in the library search path... lib,lib,lib64
+checking for CFPreferencesCopyAppValue... no
+checking for CFLocaleCopyPreferredLanguages... no
+checking for GNU gettext in libc... yes
+checking whether to use NLS... yes
+checking where the gettext function comes from... libc
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating libnsl.pc
+config.status: creating po/Makefile.in
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+config.status: executing po-directories commands
+config.status: creating po/POTFILES
+config.status: creating po/Makefile
+   dh_auto_build -a
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src'
+make  all-recursive
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src'
+Making all in po
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src/po'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src/po'
+Making all in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -I. -I/usr/include/tirpc  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wbad-function-cast -Wcast-align -Winline -Wnested-externs -Wshadow -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -D_REENTRANT=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=/usr/src/libnsl-1.3.0-3build3 -c -o yp_xdr.lo yp_xdr.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -I. -I/usr/include/tirpc  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wbad-function-cast -Wcast-align -Winline -Wnested-externs -Wshadow -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -D_REENTRANT=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=/usr/src/libnsl-1.3.0-3build3 -c -o do_ypcall.lo do_ypcall.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -I. -I/usr/include/tirpc -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wbad-function-cast -Wcast-align -Winline -Wnested-externs -Wshadow -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -D_REENTRANT=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=/usr/src/libnsl-1.3.0-3build3 -c yp_xdr.c  -fPIC -DPIC -o .libs/yp_xdr.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I.. -I. -I/usr/include/tirpc -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/et -isystem /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-staging/usr/include/loongarch64-linux-gnu -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -W -Wall -Wbad-function-cast -Wcast-align -Winline -Wnested-externs -Wshadow -Wmissing-declarations -Wmissing-prototypes -Wstrict-prototypes -Wundef -D_REENTRANT=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src=/usr/src/libnsl-1.3.0-3build3 -c do_ypcall.c  -fPIC -DPIC -o .libs/do_ypcall.o
+yp_xdr.c:38:10: fatal error: netconfig.h: No such file or directory
+   38 | #include <netconfig.h>
+      |          ^~~~~~~~~~~~~
+compilation terminated.
+make[3]: *** [Makefile:696: yp_xdr.lo] Error 1
+make[3]: *** Waiting for unfinished jobs....
+In file included from do_ypcall.c:28:
+./rpcsvc/yp_prot.h:10:10: fatal error: rpc/rpc.h: No such file or directory
+   10 | #include <rpc/rpc.h>
+      |          ^~~~~~~~~~~
+compilation terminated.
+make[3]: *** [Makefile:696: do_ypcall.lo] Error 1
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src/src'
+make[2]: *** [Makefile:491: all-recursive] Error 1
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src'
+make[1]: *** [Makefile:400: all] Error 2
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libnsl/src'
+dh_auto_build: error: make -j2 returned exit code 2
+make: *** [debian/rules:4: binary-arch] Error 255
+dpkg-buildpackage: error: debian/rules binary-arch subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T91_BUILD_DEP source=libnsl build_flag=-B check_rc=0 mode_check_rc=0 build_rc=2 include_style=isystem

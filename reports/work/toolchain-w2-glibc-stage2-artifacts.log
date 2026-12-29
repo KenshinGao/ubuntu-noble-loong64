@@ -1,0 +1,62 @@
+=== glibc stage2 artifacts
+2026-12-26T16:02:51Z
+log: reports/work/toolchain-w2-glibc-stage2.log (exit 0)
+
+data/processed/w2-build/glibc-stage2/glibc-doc_2.39-0ubuntu8.14_all.deb
+data/processed/w2-build/glibc-stage2/glibc-source_2.39-0ubuntu8.14_all.deb
+data/processed/w2-build/glibc-stage2/libc6_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage2/libc6-dbg_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage2/libc6-dev_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage2/libc-bin_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage2/libc-dev-bin_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage2/locales_2.39-0ubuntu8.14_all.deb
+data/processed/w2-build/glibc-stage2/nscd_2.39-0ubuntu8.14_loong64.deb
+
+--- sha256
+d6b3fd90c733e8c0de5b8e8f0a855a0fa529125666e8e7682f2812c6213dc8b9  data/processed/w2-build/glibc-stage2/glibc-doc_2.39-0ubuntu8.14_all.deb
+241c305ef7eecfe48da618614f8e5975348f365f98ed84e56c47ba83dbf6dfb0  data/processed/w2-build/glibc-stage2/glibc-source_2.39-0ubuntu8.14_all.deb
+f446f595a6d49f4dd45ae968282b9832a346fb8494bab3cf14cc10c11edbb0cd  data/processed/w2-build/glibc-stage2/libc6_2.39-0ubuntu8.14_loong64.deb
+50b99784df6ddaadfbe58d6ba2daec3d5801caf6cced2de6d637113a7445dc0b  data/processed/w2-build/glibc-stage2/libc6-dbg_2.39-0ubuntu8.14_loong64.deb
+9eaec5a2a3485e5da1f3e53987be2a53c2cdf3c1b783be45c9c645d54782199b  data/processed/w2-build/glibc-stage2/libc6-dev_2.39-0ubuntu8.14_loong64.deb
+26240caaec21e957502ced8a44bdaf275953086bf35c41dede32305814854ea2  data/processed/w2-build/glibc-stage2/libc-bin_2.39-0ubuntu8.14_loong64.deb
+9c06dceecce7b96da3427a08627c883be713008e1fa63860eee0554686ab2109  data/processed/w2-build/glibc-stage2/libc-dev-bin_2.39-0ubuntu8.14_loong64.deb
+5e007ddbcb6603cdb2522f5a383db7875bba5dcd09add8a29074f7bc5a8f69e0  data/processed/w2-build/glibc-stage2/locales_2.39-0ubuntu8.14_all.deb
+d90c2e2c40b0bb1a7b07dcd5a1fa2fc2e50cd13eed1689c23a46f5a9883799c2  data/processed/w2-build/glibc-stage2/nscd_2.39-0ubuntu8.14_loong64.deb
+
+--- package metadata
+glibc-doc_2.39-0ubuntu8.14_all.deb: Package: glibc-doc Version: 2.39-0ubuntu8.14 Architecture: all 
+glibc-source_2.39-0ubuntu8.14_all.deb: Package: glibc-source Version: 2.39-0ubuntu8.14 Architecture: all 
+libc6_2.39-0ubuntu8.14_loong64.deb: Package: libc6 Version: 2.39-0ubuntu8.14 Architecture: loong64 
+libc6-dbg_2.39-0ubuntu8.14_loong64.deb: Package: libc6-dbg Version: 2.39-0ubuntu8.14 Architecture: loong64 
+libc6-dev_2.39-0ubuntu8.14_loong64.deb: Package: libc6-dev Version: 2.39-0ubuntu8.14 Architecture: loong64 
+libc-bin_2.39-0ubuntu8.14_loong64.deb: Package: libc-bin Version: 2.39-0ubuntu8.14 Architecture: loong64 
+libc-dev-bin_2.39-0ubuntu8.14_loong64.deb: Package: libc-dev-bin Version: 2.39-0ubuntu8.14 Architecture: loong64 
+locales_2.39-0ubuntu8.14_all.deb: Package: locales Version: 2.39-0ubuntu8.14 Architecture: all 
+nscd_2.39-0ubuntu8.14_loong64.deb: Package: nscd Version: 2.39-0ubuntu8.14 Architecture: loong64 
+
+--- changes
+Format: 1.8
+Date: Mon, 21 Dec 2026 12:51:49 -0300
+Source: glibc
+Binary: glibc-doc glibc-source libc-bin libc-dev-bin libc6 libc6-dbg libc6-dev locales nscd
+Built-For-Profiles: noudeb stage2 nocheck nodoc
+Architecture: all loong64
+Version: 2.39-0ubuntu8.14
+Distribution: noble-security
+Urgency: medium
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Changed-By: Leonidas Da Silva Barbosa <leo.barbosa@canonical.com>
+Description:
+ glibc-doc  - GNU C Library: Documentation
+ glibc-source - GNU C Library: sources
+ libc-bin   - GNU C Library: Binaries
+ libc-dev-bin - GNU C Library: Development binaries
+ libc6      - GNU C Library: Shared libraries
+ libc6-dbg  - GNU C Library: detached debugging symbols
+ libc6-dev  - GNU C Library: Development Libraries and Header Files
+ locales    - GNU C Library: National Language (locale) data [support]
+ nscd       - GNU C Library: Name Service Cache Daemon
+Changes:
+ glibc (2.39-0ubuntu8.14) noble-security; urgency=medium
+ .
+   * SECURITY UPDATE: arbitrary message catalog load location via LANG var

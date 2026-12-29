@@ -1,0 +1,503 @@
+# T71 clean build (no -d)
+date: 2026-12-28T03:02:30+08:00
+source: attr
+source_version: 1:2.5.2-1ubuntu0.1
+dsc: data/raw/w3/attr/attr_2.5.2-1ubuntu0.1.dsc
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+gpgv: Signature made Mon 24 Aug 2026 09:50:11 AM CST
+gpgv:                using RSA key C8C0C73931B4607E54B1A8C8F294825506581F28
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for /data/dsh/ubuntu-loongarch64/data/raw/w3/attr/attr_2.5.2-1ubuntu0.1.dsc: no acceptable signature found
+dpkg-source: info: extracting attr in /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src
+dpkg-source: info: unpacking attr_2.5.2.orig.tar.xz
+dpkg-source: info: unpacking attr_2.5.2-1ubuntu0.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying compat-xattr-header.patch
+dpkg-source: info: applying gettext-musl.patch
+dpkg-source: info: applying 0001-man-Fix-formatting-markup-for-attr-1.patch
+dpkg-source: info: applying 0002-man-Clarify-attr-1-manual-page.patch
+dpkg-source: info: applying CVE-2026-54371-01-add-visibility-attribute-header.patch
+dpkg-source: info: applying CVE-2026-54371-02-add-xattrat-syscall-wrappers.patch
+dpkg-source: info: applying CVE-2026-54371-03-add-xattrat-syscall-backwards-compatibility-code.patch
+dpkg-source: info: applying CVE-2026-54371-04-rename-walk_tree-to-old_walk_tree.patch
+dpkg-source: info: applying CVE-2026-54371-05-add-the-new-walk_tree-helper.patch
+dpkg-source: info: applying CVE-2026-54371-06-harden-getfattr.patch
+dpkg-source: info: applying CVE-2026-54371-07-setfattr-multiple-restore-accesses-freed-buffer.patch
+dpkg-source: info: applying CVE-2026-54371-08-setfattr-do-not-ignore-no-dereference-after-restore.patch
+dpkg-source: info: applying CVE-2026-54371-09-add-openat2-syscall-wrapper.patch
+dpkg-source: info: applying CVE-2026-54371-10-harden-setfattr-restore.patch
+
+== dpkg-checkbuilddeps (no -d; target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package attr
+dpkg-buildpackage: info: source version 1:2.5.2-1ubuntu0.1
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by John Breton <john.breton@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf
+autopoint: using AM_GNU_GETTEXT_REQUIRE_VERSION instead of AM_GNU_GETTEXT_VERSION
+Copying file ABOUT-NLS
+Copying file build-aux/config.rpath
+Copying file m4/gettext.m4
+Copying file m4/host-cpu-c-abi.m4
+Copying file m4/iconv.m4
+Copying file m4/intlmacosx.m4
+Copying file m4/lib-ld.m4
+Copying file m4/lib-link.m4
+Copying file m4/lib-prefix.m4
+Copying file m4/nls.m4
+Copying file m4/po.m4
+Copying file m4/progtest.m4
+Copying file po/Makefile.in.in
+Copying file po/Makevars.template
+Copying file po/Rules-quot
+Copying file po/en@boldquot.header
+Copying file po/en@quot.header
+Copying file po/insert-header.sin
+Copying file po/remove-potcdate.sin
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:28: installing 'build-aux/compile'
+configure.ac:24: installing 'build-aux/missing'
+Makefile.am: installing 'build-aux/depcomp'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+# CVE-2026-54371: keep the new --restore safety warnings out of the
+# stable release; the -P (--physical) hardening itself is unaffected.
+dh_auto_configure -- --disable-unsafe-restore-warnings
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --disable-unsafe-restore-warnings
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether make supports nested variables... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking for an ANSI C-conforming const... yes
+checking for mode_t... yes
+checking for size_t... yes
+checking for working alloca.h... yes
+checking for alloca... yes
+checking whether __attribute__((visibility())) is supported... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking the archiver (loongarch64-linux-gnu-ar) interface... ar
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... (cached) loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for openat2... no
+checking for linux/openat2.h... yes
+checking for loongarch64-linux-gnu-gcc options needed to detect all undeclared functions... none needed
+checking whether __NR_openat2 is declared... yes
+checking for getxattrat... no
+checking for setxattrat... no
+checking for listxattrat... no
+checking for removexattrat... no
+checking whether NLS is requested... yes
+checking for msgfmt... /usr/bin/msgfmt
+checking for gmsgfmt... /usr/bin/msgfmt
+checking for xgettext... /usr/bin/xgettext
+checking for msgmerge... /usr/bin/msgmerge
+checking for ld... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for shared library run path origin... done
+checking 32-bit host C ABI... unknown
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking for ELF binary format... yes
+checking for the common suffixes of directories in the library search path... lib,lib,lib64
+checking for CFPreferencesCopyAppValue... no
+checking for CFLocaleCopyPreferredLanguages... no
+checking for GNU gettext in libc... yes
+checking whether to use NLS... yes
+checking where the gettext function comes from... libc
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating libattr.pc
+config.status: creating Makefile
+config.status: creating po/Makefile.in
+config.status: creating include/config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+config.status: executing po-directories commands
+config.status: creating po/POTFILES
+config.status: creating po/Makefile
+config.status: executing include/attr commands
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+   dh_auto_build
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+Making all in po
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/po'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/po'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o tools/getfattr.o tools/getfattr.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o tools/setfattr.o tools/setfattr.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o tools/attr.o tools/attr.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-attr_copy_action.lo `test -f 'libattr/attr_copy_action.c' || echo './'`libattr/attr_copy_action.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_action.c  -fPIC -DPIC -o libattr/.libs/la-attr_copy_action.o
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-attr_copy_check.lo `test -f 'libattr/attr_copy_check.c' || echo './'`libattr/attr_copy_check.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_check.c  -fPIC -DPIC -o libattr/.libs/la-attr_copy_check.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_action.c -o libattr/la-attr_copy_action.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_check.c -o libattr/la-attr_copy_check.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-attr_copy_fd.lo `test -f 'libattr/attr_copy_fd.c' || echo './'`libattr/attr_copy_fd.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-attr_copy_file.lo `test -f 'libattr/attr_copy_file.c' || echo './'`libattr/attr_copy_file.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_fd.c  -fPIC -DPIC -o libattr/.libs/la-attr_copy_fd.o
+libattr/attr_copy_fd.c: In function 'attr_copy_fd':
+libattr/attr_copy_fd.c:128:24: warning: argument 3 is null but the corresponding size argument 4 value is [1, 9223372036854775807] [-Wnonnull]
+  128 |                 size = fgetxattr (src_fd, name, value, size);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from libattr/attr_copy_fd.c:25:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/xattr.h:73:16: note: in a call to function 'fgetxattr' declared with attribute 'access (write_only, 3, 4)'
+   73 | extern ssize_t fgetxattr (int __fd, const char *__name, void *__value,
+      |                ^~~~~~~~~
+libattr/attr_copy_fd.c:128:24: warning: argument 3 is null but the corresponding size argument 4 value is [1, 9223372036854775807] [-Wnonnull]
+  128 |                 size = fgetxattr (src_fd, name, value, size);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/xattr.h:73:16: note: in a call to function 'fgetxattr' declared with attribute 'access (write_only, 3, 4)'
+   73 | extern ssize_t fgetxattr (int __fd, const char *__name, void *__value,
+      |                ^~~~~~~~~
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_file.c  -fPIC -DPIC -o libattr/.libs/la-attr_copy_file.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_fd.c -o libattr/la-attr_copy_fd.o >/dev/null 2>&1
+libattr/attr_copy_file.c: In function 'attr_copy_file':
+libattr/attr_copy_file.c:126:24: warning: argument 3 is null but the corresponding size argument 4 value is [1, 9223372036854775807] [-Wnonnull]
+  126 |                 size = lgetxattr (src_path, name, value, size);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from libattr/attr_copy_file.c:25:
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/xattr.h:67:16: note: in a call to function 'lgetxattr' declared with attribute 'access (write_only, 3, 4)'
+   67 | extern ssize_t lgetxattr (const char *__path, const char *__name,
+      |                ^~~~~~~~~
+libattr/attr_copy_file.c:126:24: warning: argument 3 is null but the corresponding size argument 4 value is [1, 9223372036854775807] [-Wnonnull]
+  126 |                 size = lgetxattr (src_path, name, value, size);
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu/sys/xattr.h:67:16: note: in a call to function 'lgetxattr' declared with attribute 'access (write_only, 3, 4)'
+   67 | extern ssize_t lgetxattr (const char *__path, const char *__name,
+      |                ^~~~~~~~~
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/attr_copy_file.c -o libattr/la-attr_copy_file.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-libattr.lo `test -f 'libattr/libattr.c' || echo './'`libattr/libattr.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libattr/la-syscalls.lo `test -f 'libattr/syscalls.c' || echo './'`libattr/syscalls.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/libattr.c  -fPIC -DPIC -o libattr/.libs/la-libattr.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/syscalls.c  -fPIC -DPIC -o libattr/.libs/la-syscalls.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/syscalls.c -o libattr/la-syscalls.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/getxattrat_compat.lo libmisc/getxattrat_compat.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libattr/libattr.c -o libattr/la-libattr.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/getxattrat_compat.c  -fPIC -DPIC -o libmisc/.libs/getxattrat_compat.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/getxattrat_compat.c -o libmisc/getxattrat_compat.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/high_water_alloc.lo libmisc/high_water_alloc.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/listxattrat_compat.lo libmisc/listxattrat_compat.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/high_water_alloc.c  -fPIC -DPIC -o libmisc/.libs/high_water_alloc.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/high_water_alloc.c -o libmisc/high_water_alloc.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/listxattrat_compat.c  -fPIC -DPIC -o libmisc/.libs/listxattrat_compat.o
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/next_line.lo libmisc/next_line.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/listxattrat_compat.c -o libmisc/listxattrat_compat.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/next_line.c  -fPIC -DPIC -o libmisc/.libs/next_line.o
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/old_walk_tree.lo libmisc/old_walk_tree.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/next_line.c -o libmisc/next_line.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/old_walk_tree.c  -fPIC -DPIC -o libmisc/.libs/old_walk_tree.o
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/proc-self-fd.lo libmisc/proc-self-fd.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/proc-self-fd.c  -fPIC -DPIC -o libmisc/.libs/proc-self-fd.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/old_walk_tree.c -o libmisc/old_walk_tree.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/proc-self-fd.c -o libmisc/proc-self-fd.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/quote.lo libmisc/quote.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/removexattrat_compat.lo libmisc/removexattrat_compat.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/quote.c  -fPIC -DPIC -o libmisc/.libs/quote.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/removexattrat_compat.c  -fPIC -DPIC -o libmisc/.libs/removexattrat_compat.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/quote.c -o libmisc/quote.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/removexattrat_compat.c -o libmisc/removexattrat_compat.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/setxattrat_compat.lo libmisc/setxattrat_compat.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/unquote.lo libmisc/unquote.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/setxattrat_compat.c  -fPIC -DPIC -o libmisc/.libs/setxattrat_compat.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/unquote.c  -fPIC -DPIC -o libmisc/.libs/unquote.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/setxattrat_compat.c -o libmisc/setxattrat_compat.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/unquote.c -o libmisc/unquote.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/walk_tree.lo libmisc/walk_tree.c
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/xattrat.lo libmisc/xattrat.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/walk_tree.c  -fPIC -DPIC -o libmisc/.libs/walk_tree.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/xattrat.c  -fPIC -DPIC -o libmisc/.libs/xattrat.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/xattrat.c -o libmisc/xattrat.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include  -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c -o libmisc/openat2.lo libmisc/openat2.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/walk_tree.c -o libmisc/walk_tree.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/openat2.c  -fPIC -DPIC -o libmisc/.libs/openat2.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I./include -I./include -I./include -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/etc\" -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DNDEBUG -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -c libmisc/openat2.c -o libmisc/openat2.o >/dev/null 2>&1
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -include libattr/libattr.h -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -Wl,--version-script,./exports -version-info 2:2502:1 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libattr.la -rpath /usr/lib/loongarch64-linux-gnu libattr/la-attr_copy_action.lo libattr/la-attr_copy_check.lo libattr/la-attr_copy_fd.lo libattr/la-attr_copy_file.lo libattr/la-libattr.lo libattr/la-syscalls.lo  
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libmisc.la  libmisc/getxattrat_compat.lo libmisc/high_water_alloc.lo libmisc/listxattrat_compat.lo libmisc/next_line.lo libmisc/old_walk_tree.lo libmisc/proc-self-fd.lo libmisc/quote.lo libmisc/removexattrat_compat.lo libmisc/setxattrat_compat.lo libmisc/unquote.lo libmisc/walk_tree.lo libmisc/xattrat.lo libmisc/openat2.lo  
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  libattr/.libs/la-attr_copy_action.o libattr/.libs/la-attr_copy_check.o libattr/.libs/la-attr_copy_fd.o libattr/.libs/la-attr_copy_file.o libattr/.libs/la-libattr.o libattr/.libs/la-syscalls.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,--version-script -Wl,./exports -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libattr.so.1 -o .libs/libattr.so.1.1.2502
+libtool: link: (cd ".libs" && rm -f "libattr.so.1" && ln -s "libattr.so.1.1.2502" "libattr.so.1")
+libtool: link: (cd ".libs" && rm -f "libattr.so" && ln -s "libattr.so.1.1.2502" "libattr.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libattr.a  libattr/la-attr_copy_action.o libattr/la-attr_copy_check.o libattr/la-attr_copy_fd.o libattr/la-attr_copy_file.o libattr/la-libattr.o libattr/la-syscalls.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libattr.a
+libtool: link: ( cd ".libs" && rm -f "libattr.la" && ln -s "../libattr.la" "libattr.la" )
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libmisc.a libmisc/.libs/getxattrat_compat.o libmisc/.libs/high_water_alloc.o libmisc/.libs/listxattrat_compat.o libmisc/.libs/next_line.o libmisc/.libs/old_walk_tree.o libmisc/.libs/proc-self-fd.o libmisc/.libs/quote.o libmisc/.libs/removexattrat_compat.o libmisc/.libs/setxattrat_compat.o libmisc/.libs/unquote.o libmisc/.libs/walk_tree.o libmisc/.libs/xattrat.o libmisc/.libs/openat2.o 
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libmisc.a
+libtool: link: ( cd ".libs" && rm -f "libmisc.la" && ln -s "../libmisc.la" "libmisc.la" )
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o attr tools/attr.o  libattr.la libmisc.la  
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o getfattr tools/getfattr.o  libattr.la libmisc.la  
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/getfattr tools/getfattr.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libattr.so ./.libs/libmisc.a -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/attr tools/attr.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libattr.so ./.libs/libmisc.a -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ./libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o setfattr tools/setfattr.o  libattr.la libmisc.la  
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src=/usr/src/attr-1:2.5.2-1ubuntu0.1 -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/setfattr tools/setfattr.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libattr.so ./.libs/libmisc.a -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_auto_install
+	make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+Making install in po
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/po'
+installing cs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/cs/LC_MESSAGES/attr.mo
+installing de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/de/LC_MESSAGES/attr.mo
+installing es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/es/LC_MESSAGES/attr.mo
+installing fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/fr/LC_MESSAGES/attr.mo
+installing gl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/gl/LC_MESSAGES/attr.mo
+installing ka.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/ka/LC_MESSAGES/attr.mo
+installing nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/nl/LC_MESSAGES/attr.mo
+installing pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/pl/LC_MESSAGES/attr.mo
+installing sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/sv/LC_MESSAGES/attr.mo
+installing en@boldquot.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/en@boldquot/LC_MESSAGES/attr.mo
+installing en@quot.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/locale/en@quot/LC_MESSAGES/attr.mo
+if test "attr" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ./$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/po'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ./libtool   --mode=install /usr/bin/install -c   libattr.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libattr.so.1.1.2502 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libattr.so.1.1.2502
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libattr.so.1.1.2502 libattr.so.1 || { rm -f libattr.so.1 && ln -s libattr.so.1.1.2502 libattr.so.1; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libattr.so.1.1.2502 libattr.so || { rm -f libattr.so && ln -s libattr.so.1.1.2502 libattr.so; }; })
+libtool: install: /usr/bin/install -c .libs/libattr.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libattr.la
+libtool: install: /usr/bin/install -c .libs/libattr.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libattr.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libattr.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libattr.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/bin'
+  /bin/sh ./libtool   --mode=install /usr/bin/install -c attr getfattr setfattr '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/bin'
+libtool: warning: 'libattr.la' has not been installed in '/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/attr /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/bin/attr
+libtool: warning: 'libattr.la' has not been installed in '/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/getfattr /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/bin/getfattr
+libtool: warning: 'libattr.la' has not been installed in '/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/setfattr /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/bin/setfattr
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/etc'
+ /usr/bin/install -c -m 644 xattr.conf '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/etc'
+subst_install_header() { file=`echo "$1" | sed -e 's,^.*/,,'`; /usr/bin/sed -e "s/\<EXPORT\>/extern/" < "$1" > "include/$file.t" || exit 1; /usr/bin/mkdir -p "$2" || exit 1; /usr/bin/install -c -m 644 "include/$file.t" "$2/$file" || exit 1; rm -f "include/$file.t"; }; subst_install_header "include/attributes.h" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/include/attr"
+subst_install_header() { file=`echo "$1" | sed -e 's,^.*/,,'`; /usr/bin/sed -e "s/\<EXPORT\>/extern/" < "$1" > "include/$file.t" || exit 1; /usr/bin/mkdir -p "$2" || exit 1; /usr/bin/install -c -m 644 "include/$file.t" "$2/$file" || exit 1; rm -f "include/$file.t"; }; subst_install_header "include/error_context.h" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/include/attr"
+subst_install_header() { file=`echo "$1" | sed -e 's,^.*/,,'`; /usr/bin/sed -e "s/\<EXPORT\>/extern/" < "$1" > "include/$file.t" || exit 1; /usr/bin/mkdir -p "$2" || exit 1; /usr/bin/install -c -m 644 "include/$file.t" "$2/$file" || exit 1; rm -f "include/$file.t"; }; subst_install_header "include/libattr.h" "/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/include/attr"
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/doc/attr'
+ /usr/bin/install -c -m 644 doc/CHANGES doc/COPYING doc/COPYING.LGPL '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/doc/attr'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/man/man1'
+ /usr/bin/install -c -m 644 man/man1/attr.1 man/man1/getfattr.1 man/man1/setfattr.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/man/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/man/man3'
+ /usr/bin/install -c -m 644 man/man3/attr_get.3 man/man3/attr_list.3 man/man3/attr_multi.3 man/man3/attr_remove.3 man/man3/attr_set.3 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/man/man3'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 libattr.pc '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/include/attr'
+ /usr/bin/install -c -m 644 include/xattr.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/include/attr'
+make  install-data-hook
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+set -e; \
+cd "/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src/debian/tmp/usr/share/man"; \
+for d in man/man1/attr.1 man/man1/getfattr.1 man/man1/setfattr.1 man/man3/attr_get.3 man/man3/attr_list.3 man/man3/attr_multi.3 man/man3/attr_remove.3 man/man3/attr_set.3; do \
+	man_section=${d##*.}; \
+	d=${d#man/}; \
+	dst=${d##*/}; \
+	for m in `gawk \
+		'/^\.S[h|H] NAME/ {ok=1; next} ok {print; exit}' $d \
+		| /usr/bin/sed \
+			-e 's/^\.Nm //' -e 's/,/ /g' -e 's/\\-.*//' \
+			-e 's/\\\f[0-9]//g' -e 's/  / /g;q'`; \
+	do \
+		[ "$m" = "\\" ] && continue; \
+		ln="man$man_section/$m.$man_section"; \
+		[ -e "$ln" ] && continue; \
+		echo ln -s $dst $ln; \
+		ln -s $dst $ln; \
+	done; \
+done
+ln -s attr_get.3 man3/attr_getf.3
+ln -s attr_list.3 man3/attr_listf.3
+ln -s attr_multi.3 man3/attr_multif.3
+ln -s attr_remove.3 man3/attr_removef.3
+ln -s attr_set.3 man3/attr_setf.3
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+   dh_install
+   dh_installdocs
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+dh_installchangelogs --no-trim doc/CHANGES
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+   dh_installman
+   dh_lintian
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+	Normalized debian/attr/usr/share/locale/sv/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/nl/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/es/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/ka/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/fr/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/cs/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/en@quot/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/en@boldquot/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/pl/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/de/LC_MESSAGES/attr.mo
+	Normalized debian/attr/usr/share/locale/gl/LC_MESSAGES/attr.mo
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/attr/usr/bin/attr: Unknown DWARF DW_FORM_0x1f20
+e6096aa6ffdae93e2984c77092eccd3476fdaaf7
+6695367b4a7e4ef7d679c101b1a663eadce28e2a
+debugedit: debian/attr/usr/bin/setfattr: Unknown DWARF DW_FORM_0x1f21
+cefb9b9e8cb225a90ab4ac0dc35deaf9569359f4
+debugedit: debian/attr/usr/bin/getfattr: Unknown DWARF DW_FORM_0x1f20
+96bf6fc90f267a004de17e0fc9523335924ee5a5
+   debian/rules override_dh_makeshlibs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+dh_makeshlibs -N libattr1
+dh_makeshlibs -p libattr1 -V 'libattr1 (>= 1:2.4.48)'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/src'
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'attr' in '../attr_2.5.2-1ubuntu0.1_loong64.deb'.
+dpkg-deb: building package 'libattr1' in '../libattr1_2.5.2-1ubuntu0.1_loong64.deb'.
+dpkg-deb: building package 'libattr1-dbgsym' in 'debian/.debhelper/scratch-space/build-libattr1/libattr1-dbgsym_2.5.2-1ubuntu0.1_loong64.deb'.
+	Renaming libattr1-dbgsym_2.5.2-1ubuntu0.1_loong64.deb to libattr1-dbgsym_2.5.2-1ubuntu0.1_loong64.ddeb
+dpkg-deb: building package 'attr-dbgsym' in 'debian/.debhelper/scratch-space/build-attr/attr-dbgsym_2.5.2-1ubuntu0.1_loong64.deb'.
+	Renaming attr-dbgsym_2.5.2-1ubuntu0.1_loong64.deb to attr-dbgsym_2.5.2-1ubuntu0.1_loong64.ddeb
+dpkg-deb: building package 'libattr1-dev' in '../libattr1-dev_2.5.2-1ubuntu0.1_loong64.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t71-clean-admin.xZlYW0 -O../attr_2.5.2-1ubuntu0.1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../attr_2.5.2-1ubuntu0.1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  7557 Dec 28 03:02 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/attr_2.5.2-1ubuntu0.1_loong64.buildinfo
+-rw-r--r-- 1 root root  4732 Dec 28 03:02 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/attr_2.5.2-1ubuntu0.1_loong64.changes
+-rw-r--r-- 1 root root 48662 Dec 28 03:02 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/attr_2.5.2-1ubuntu0.1_loong64.deb
+-rw-r--r-- 1 root root 23724 Dec 28 03:02 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/libattr1_2.5.2-1ubuntu0.1_loong64.deb
+-rw-r--r-- 1 root root 46846 Dec 28 03:02 /data/dsh/ubuntu-loongarch64/data/processed/m3-t71-clean/attr/libattr1-dev_2.5.2-1ubuntu0.1_loong64.deb
+
+T71_CLEAN_BUILD source=attr dsc_version=1:2.5.2-1ubuntu0.1 check_rc=0 build_rc=0

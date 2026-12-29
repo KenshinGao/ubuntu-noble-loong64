@@ -1,0 +1,16 @@
+T91 downstream build-dependency recheck (no build; no -d)
+temporary admin: host + T69 target + T83 + T86 + T88 + T89 sqlite3 + T91 successful debs
+target sysroot is read-only; no host package installs
+
+== libnsl (../../../tmp/t91-down-src-ehgj_bld/libnsl)
+full: rc=0 (satisfied)
+arch-only -B: rc=0 (satisfied)
+
+== gnupg2 (data/processed/w3-build/gnupg2/src)
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libldap2-dev libusb-1.0-0-dev binutils-multiarch libassuan-mingw-w64-dev (>= 2.5.0) libgcrypt-mingw-w64-dev (>= 1.9.1) libgpg-error-mingw-w64-dev (>= 1.46) libksba-mingw-w64-dev (>= 1.6.3) libnpth-mingw-w64-dev (>= 1.2) libz-mingw-w64-dev mingw-w64
+arch-only -B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libldap2-dev libusb-1.0-0-dev
+
+== openldap (../../../tmp/t91-down-src-ehgj_bld/openldap)
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: dh-apparmor heimdal-multidev (>= 7.4.0.dfsg.1-1~) libcrack2-dev libltdl-dev libperl-dev (>= 5.8.0) libsasl2-dev libwrap0-dev unixodbc-dev
+arch-only -B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: dh-apparmor heimdal-multidev (>= 7.4.0.dfsg.1-1~) libcrack2-dev libltdl-dev libperl-dev (>= 5.8.0) libsasl2-dev libwrap0-dev unixodbc-dev
+

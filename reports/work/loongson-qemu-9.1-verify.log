@@ -1,0 +1,34 @@
+# QEMU 9.1.0 verification (host: Linux 5.10.0-60.116.0.143.oe2203.loongarch64, loongarch64)
+# date: 2026-12-27T15:14:19+08:00
+## --version
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+rc=0
+## -accel help
+Accelerators supported in QEMU binary:
+kvm
+tcg
+rc=0
+## -machine help (virt/none)
+none                 empty machine
+virt                 (null) (default)
+## -cpu help
+Available CPUs:
+  la132
+  la464
+  max
+## file
+/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64: ELF 64-bit LSB pie executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=3c64c24a9e2650d20b88228a8382afdf1b3d361f, for GNU/Linux 5.10.0, with debug_info, not stripped
+## ELF machine
+  Class:                             ELF64
+  Machine:                           LoongArch
+## ldd glib/pixman
+	libpixman-1.so.0 => /usr/lib64/libpixman-1.so.0 (0x000000fff0b4c000)
+	libglib-2.0.so.0 => /usr/lib64/libglib-2.0.so.0 (0x000000fff0790000)
+## sha256
+6a6217f8a370aa62033d5b3fe914f2d79a83788658f1e6171d6118e5fd0da7dc  /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+## /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 27 15:13 /dev/kvm
+## kvm module
+filename:       /lib/modules/5.10.0-60.116.0.143.oe2203.loongarch64/kernel/arch/loongarch/kvm/kvm.ko.xz
+vermagic:       5.10.0-60.116.0.143.oe2203.loongarch64 SMP mod_unload modversions LOONGARCH 64BIT 

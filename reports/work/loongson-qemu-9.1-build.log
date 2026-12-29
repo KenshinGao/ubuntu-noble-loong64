@@ -1,0 +1,2330 @@
+[1/2329] Generating trace/trace-root.h with a custom command
+[2/2329] Generating trace/trace-root.c with a custom command
+[3/2329] Generating qemu-version.h with a custom command (wrapped by meson to capture output)
+[4/2329] Generating qemu-img-cmds.h with a custom command (wrapped by meson to capture output)
+[5/2329] Generating config-poison.h with a custom command (wrapped by meson to capture output)
+[6/2329] Generating hmp-commands-info.h with a custom command (wrapped by meson to capture output)
+[7/2329] Generating hmp-commands.h with a custom command (wrapped by meson to capture output)
+[8/2329] Generating trace/trace-crypto.c with a custom command
+[9/2329] Generating trace/trace-crypto.h with a custom command
+[10/2329] Generating trace/trace-qapi.c with a custom command
+[11/2329] Generating trace/trace-qapi.h with a custom command
+[12/2329] Generating trace/trace-qom.h with a custom command
+[13/2329] Generating trace/trace-qom.c with a custom command
+[14/2329] Generating trace/trace-monitor.c with a custom command
+[15/2329] Generating trace/trace-monitor.h with a custom command
+[16/2329] Generating qemu-options.def with a custom command (wrapped by meson to capture output)
+[17/2329] Generating trace/trace-util.c with a custom command
+[18/2329] Generating trace/trace-gdbstub.h with a custom command
+[19/2329] Generating trace/trace-util.h with a custom command
+[20/2329] Generating trace/trace-gdbstub.c with a custom command
+[21/2329] Generating trace/trace-authz.c with a custom command
+[22/2329] Generating trace/trace-authz.h with a custom command
+[23/2329] Generating trace/trace-chardev.c with a custom command
+[24/2329] Generating trace/trace-chardev.h with a custom command
+[25/2329] Generating trace/trace-block.c with a custom command
+[26/2329] Generating trace/trace-io.c with a custom command
+[27/2329] Generating trace/trace-io.h with a custom command
+[28/2329] Generating trace/trace-block.h with a custom command
+[29/2329] Generating trace/trace-nbd.h with a custom command
+[30/2329] Generating trace/trace-scsi.h with a custom command
+[31/2329] Generating trace/trace-scsi.c with a custom command
+[32/2329] Generating trace/trace-nbd.c with a custom command
+[33/2329] Generating trace/trace-accel_kvm.c with a custom command
+[34/2329] Generating trace/trace-accel_kvm.h with a custom command
+[35/2329] Generating trace/trace-audio.h with a custom command
+[36/2329] Generating trace/trace-audio.c with a custom command
+[37/2329] Generating trace/trace-backends.c with a custom command
+[38/2329] Generating trace/trace-backends.h with a custom command
+[39/2329] Generating trace/trace-backends_tpm.h with a custom command
+[40/2329] Generating trace/trace-backends_tpm.c with a custom command
+[41/2329] Generating trace/trace-ebpf.h with a custom command
+[42/2329] Generating trace/trace-ebpf.c with a custom command
+[43/2329] Generating trace/trace-hw_9pfs.c with a custom command
+[44/2329] Generating trace/trace-hw_9pfs.h with a custom command
+[45/2329] Generating trace/trace-hw_acpi.c with a custom command
+[46/2329] Generating trace/trace-hw_adc.h with a custom command
+[47/2329] Generating trace/trace-hw_acpi.h with a custom command
+[48/2329] Generating trace/trace-hw_adc.c with a custom command
+[49/2329] Generating trace/trace-hw_alpha.h with a custom command
+[50/2329] Generating trace/trace-hw_alpha.c with a custom command
+[51/2329] Generating trace/trace-hw_arm.c with a custom command
+[52/2329] Generating trace/trace-hw_audio.c with a custom command
+[53/2329] Generating trace/trace-hw_arm.h with a custom command
+[54/2329] Generating trace/trace-hw_audio.h with a custom command
+[55/2329] Generating trace/trace-hw_block.c with a custom command
+[56/2329] Generating trace/trace-hw_block.h with a custom command
+[57/2329] Generating trace/trace-hw_char.c with a custom command
+[58/2329] Generating trace/trace-hw_char.h with a custom command
+[59/2329] Generating trace/trace-hw_dma.c with a custom command
+[60/2329] Generating trace/trace-hw_display.c with a custom command
+[61/2329] Generating trace/trace-hw_dma.h with a custom command
+[62/2329] Generating trace/trace-hw_fsi.h with a custom command
+[63/2329] Generating trace/trace-hw_fsi.c with a custom command
+[64/2329] Generating trace/trace-hw_display.h with a custom command
+[65/2329] Generating trace/trace-hw_hyperv.h with a custom command
+[66/2329] Generating trace/trace-hw_hyperv.c with a custom command
+[67/2329] Generating trace/trace-hw_i2c.c with a custom command
+[68/2329] Generating trace/trace-hw_i2c.h with a custom command
+[69/2329] Generating trace/trace-hw_i386_xen.h with a custom command
+[70/2329] Generating trace/trace-hw_i386.c with a custom command
+[71/2329] Generating trace/trace-hw_i386_xen.c with a custom command
+[72/2329] Generating trace/trace-hw_i386_kvm.h with a custom command
+[73/2329] Generating trace/trace-hw_i386_kvm.c with a custom command
+[74/2329] Generating trace/trace-hw_i386.h with a custom command
+[75/2329] Generating trace/trace-hw_input.c with a custom command
+[76/2329] Generating trace/trace-hw_ide.c with a custom command
+[77/2329] Generating trace/trace-hw_ide.h with a custom command
+[78/2329] Generating trace/trace-hw_input.h with a custom command
+[79/2329] Generating trace/trace-hw_isa.h with a custom command
+[80/2329] Generating trace/trace-hw_intc.c with a custom command
+[81/2329] Generating trace/trace-hw_isa.c with a custom command
+[82/2329] Generating trace/trace-hw_mem.h with a custom command
+[83/2329] Generating trace/trace-hw_mem.c with a custom command
+[84/2329] Generating trace/trace-hw_mips.h with a custom command
+[85/2329] Generating trace/trace-hw_mips.c with a custom command
+[86/2329] Generating trace/trace-hw_misc_macio.c with a custom command
+[87/2329] Generating trace/trace-hw_intc.h with a custom command
+[88/2329] Generating trace/trace-hw_misc_macio.h with a custom command
+[89/2329] Generating trace/trace-hw_misc.c with a custom command
+[90/2329] Generating trace/trace-hw_net_can.h with a custom command
+[91/2329] Generating trace/trace-hw_net.c with a custom command
+[92/2329] Generating trace/trace-hw_net_can.c with a custom command
+[93/2329] Generating trace/trace-hw_nubus.h with a custom command
+[94/2329] Generating trace/trace-hw_nubus.c with a custom command
+[95/2329] Generating trace/trace-hw_misc.h with a custom command
+[96/2329] Generating trace/trace-hw_nvram.c with a custom command
+[97/2329] Generating trace/trace-hw_nvram.h with a custom command
+[98/2329] Generating trace/trace-hw_pci.h with a custom command
+[99/2329] Generating trace/trace-hw_nvme.c with a custom command
+[100/2329] Generating trace/trace-hw_pci.c with a custom command
+[101/2329] Generating trace/trace-hw_pci_host.c with a custom command
+[102/2329] Generating trace/trace-hw_net.h with a custom command
+[103/2329] Generating trace/trace-hw_pci_host.h with a custom command
+[104/2329] Generating trace/trace-hw_rtc.h with a custom command
+[105/2329] Generating trace/trace-hw_nvme.h with a custom command
+[106/2329] Generating trace/trace-hw_ppc.c with a custom command
+[107/2329] Generating trace/trace-hw_rtc.c with a custom command
+[108/2329] Generating trace/trace-hw_ppc.h with a custom command
+[109/2329] Generating trace/trace-hw_s390x.h with a custom command
+[110/2329] Generating trace/trace-hw_s390x.c with a custom command
+[111/2329] Generating trace/trace-hw_sd.h with a custom command
+[112/2329] Generating trace/trace-hw_sd.c with a custom command
+[113/2329] Generating trace/trace-hw_sh4.c with a custom command
+[114/2329] Generating trace/trace-hw_sh4.h with a custom command
+[115/2329] Generating trace/trace-hw_scsi.c with a custom command
+[116/2329] Generating trace/trace-hw_sparc.h with a custom command
+[117/2329] Generating trace/trace-hw_sparc.c with a custom command
+[118/2329] Generating trace/trace-hw_sparc64.h with a custom command
+[119/2329] Generating trace/trace-hw_sparc64.c with a custom command
+[120/2329] Generating trace/trace-hw_ssi.c with a custom command
+[121/2329] Generating trace/trace-hw_ssi.h with a custom command
+[122/2329] Generating trace/trace-hw_timer.h with a custom command
+[123/2329] Generating trace/trace-hw_scsi.h with a custom command
+[124/2329] Generating trace/trace-hw_timer.c with a custom command
+[125/2329] Generating trace/trace-hw_tpm.c with a custom command
+[126/2329] Generating trace/trace-hw_tpm.h with a custom command
+[127/2329] Generating trace/trace-hw_ufs.c with a custom command
+[128/2329] Generating trace/trace-hw_ufs.h with a custom command
+[129/2329] Generating trace/trace-hw_vfio.c with a custom command
+[130/2329] Generating trace/trace-hw_usb.c with a custom command
+[131/2329] Generating trace/trace-hw_watchdog.h with a custom command
+[132/2329] Generating trace/trace-hw_virtio.c with a custom command
+[133/2329] Generating trace/trace-hw_vfio.h with a custom command
+[134/2329] Generating trace/trace-hw_virtio.h with a custom command
+[135/2329] Generating trace/trace-hw_watchdog.c with a custom command
+[136/2329] Generating trace/trace-hw_xen.c with a custom command
+[137/2329] Generating trace/trace-hw_gpio.h with a custom command
+[138/2329] Generating trace/trace-hw_xen.h with a custom command
+[139/2329] Generating trace/trace-hw_gpio.c with a custom command
+[140/2329] Generating trace/trace-hw_usb.h with a custom command
+[141/2329] Generating trace/trace-net.h with a custom command
+[142/2329] Generating trace/trace-net.c with a custom command
+[143/2329] Generating trace/trace-migration.c with a custom command
+[144/2329] Generating trace/trace-system.h with a custom command
+[145/2329] Generating trace/trace-system.c with a custom command
+[146/2329] Generating trace/trace-hw_remote.h with a custom command
+[147/2329] Generating trace/trace-ui.c with a custom command
+[148/2329] Generating trace/trace-hw_remote.c with a custom command
+[149/2329] Generating trace/trace-accel_tcg.h with a custom command
+[150/2329] Generating trace/trace-accel_tcg.c with a custom command
+[151/2329] Generating trace/trace-ui.h with a custom command
+[152/2329] Generating trace/trace-migration.h with a custom command
+[153/2329] Generating trace/trace-hw_core.h with a custom command
+[154/2329] Generating trace/trace-hw_core.c with a custom command
+[155/2329] Generating trace/trace-target_arm.h with a custom command
+[156/2329] Generating trace/trace-target_arm.c with a custom command
+[157/2329] Generating trace/trace-target_arm_hvf.c with a custom command
+[158/2329] Generating trace/trace-target_arm_hvf.h with a custom command
+[159/2329] Generating trace/trace-target_hppa.h with a custom command
+[160/2329] Generating trace/trace-target_hppa.c with a custom command
+[161/2329] Generating trace/trace-target_i386.c with a custom command
+[162/2329] Generating trace/trace-target_i386.h with a custom command
+[163/2329] Generating trace/trace-target_i386_kvm.h with a custom command
+[164/2329] Generating trace/trace-target_i386_kvm.c with a custom command
+[165/2329] Generating trace/trace-target_loongarch.h with a custom command
+[166/2329] Generating trace/trace-target_loongarch.c with a custom command
+[167/2329] Generating trace/trace-target_mips_tcg.c with a custom command
+[168/2329] Generating trace/trace-target_mips_tcg.h with a custom command
+[169/2329] Generating trace/trace-target_ppc.c with a custom command
+[170/2329] Generating trace/trace-target_riscv.h with a custom command
+[171/2329] Generating trace/trace-target_ppc.h with a custom command
+[172/2329] Generating trace/trace-target_riscv.c with a custom command
+[173/2329] Generating trace/trace-target_s390x.h with a custom command
+[174/2329] Generating trace/trace-target_s390x.c with a custom command
+[175/2329] Generating trace/trace-target_s390x_kvm.h with a custom command
+[176/2329] Generating trace/trace-target_s390x_kvm.c with a custom command
+[177/2329] Generating trace/trace-target_sparc.c with a custom command
+[178/2329] Generating trace/trace-target_sparc.h with a custom command
+[179/2329] Generating ui/input-keymap-linux-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[180/2329] Generating ui/input-keymap-qcode-to-atset1.c.inc with a custom command (wrapped by meson to capture output)
+[181/2329] Generating ui/input-keymap-qcode-to-atset2.c.inc with a custom command (wrapped by meson to capture output)
+[182/2329] Generating ui/input-keymap-qcode-to-atset3.c.inc with a custom command (wrapped by meson to capture output)
+[183/2329] Generating ui/input-keymap-qcode-to-linux.c.inc with a custom command (wrapped by meson to capture output)
+[184/2329] Generating ui/input-keymap-qcode-to-qnum.c.inc with a custom command (wrapped by meson to capture output)
+[185/2329] Generating ui/input-keymap-qcode-to-sun.c.inc with a custom command (wrapped by meson to capture output)
+[186/2329] Generating ui/input-keymap-qnum-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[187/2329] Generating ui/input-keymap-usb-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[188/2329] Generating ui/input-keymap-win32-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[189/2329] Generating ui/input-keymap-xorgevdev-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[190/2329] Generating ui/input-keymap-atset1-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[191/2329] Generating ui/shader/texture-blit-frag.h with a custom command (wrapped by meson to capture output)
+[192/2329] Generating ui/shader/texture-blit-vert.h with a custom command (wrapped by meson to capture output)
+[193/2329] Generating ui/input-keymap-xorgkbd-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[194/2329] Generating ui/input-keymap-xorgxquartz-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[195/2329] Generating ui/input-keymap-xorgxwin-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[196/2329] Generating ui/input-keymap-osx-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[197/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_empty_tree.c.o
+[198/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_check.c.o
+[199/2329] Generating ui/shader/texture-blit-flip-vert.h with a custom command (wrapped by meson to capture output)
+[200/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_addresses.c.o
+[201/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_strerror.c.o
+[202/2329] Generating ui/input-keymap-x11-to-qcode.c.inc with a custom command (wrapped by meson to capture output)
+[203/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt.c.o
+[204/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_wip.c.o
+[205/2329] Generating tests/Test QAPI files with a custom command
+[206/2329] Generating block/module_block.h with a custom command
+[207/2329] Generating tests/include/QAPI test (include) with a custom command
+[208/2329] Generating block/block-gen.c with a custom command
+[209/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_overlay.c.o
+[210/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_sw.c.o
+[211/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_eq128.c.o
+[212/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_rw.c.o
+[213/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_lt128.c.o
+[214/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_le128.c.o
+[215/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRight128.c.o
+[216/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftLeft128.c.o
+[217/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam64.c.o
+[218/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam64Extra.c.o
+[219/2329] Generating loongarch64-softmmu-gdbstub-xml.c with a custom command (wrapped by meson to capture output)
+[220/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam128.c.o
+[221/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shortShiftRightJam128Extra.c.o
+[222/2329] Compiling C object subprojects/dtc/libfdt/libfdt.a.p/fdt_ro.c.o
+[223/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam32.c.o
+[224/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam64.c.o
+[225/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam64Extra.c.o
+[226/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam128.c.o
+[227/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam128Extra.c.o
+[228/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros8.c.o
+[229/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros16.c.o
+[230/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros32.c.o
+[231/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_add128.c.o
+[232/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_countLeadingZeros64.c.o
+[233/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_shiftRightJam256M.c.o
+[234/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_add256M.c.o
+[235/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_sub128.c.o
+[236/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul64ByShifted32To128.c.o
+[237/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_sub256M.c.o
+[238/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul64To128.c.o
+[239/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecip_1Ks.c.o
+[240/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul128By32.c.o
+[241/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mul128To256M.c.o
+[242/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecipSqrt_1Ks.c.o
+[243/2329] Generating 'libcommon.a.p/decode-insns.c.inc'
+[244/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecip32_1.c.o
+[245/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_approxRecipSqrt32_1.c.o
+[246/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToUI32.c.o
+[247/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToUI64.c.o
+[248/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToI32.c.o
+[249/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundToI64.c.o
+[250/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF16Sig.c.o
+[251/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF16.c.o
+[252/2329] Generating 'libqemu-loongarch64-softmmu.a.p/decode-insns.c.inc'
+[253/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF16.c.o
+[254/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF32Sig.c.o
+[255/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF16.c.o
+[256/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF32.c.o
+[257/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF16.c.o
+[258/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF32.c.o
+[259/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF64Sig.c.o
+[260/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF16.c.o
+[261/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF32.c.o
+[262/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF32.c.o
+[263/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF64.c.o
+[264/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF64.c.o
+[265/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF64.c.o
+[266/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalExtF80Sig.c.o
+[267/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF32.c.o
+[268/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF64.c.o
+[269/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToExtF80.c.o
+[270/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normSubnormalF128Sig.c.o
+[271/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsExtF80.c.o
+[272/2329] Compiling C object subprojects/libvduse/libvduse.a.p/libvduse.c.o
+[273/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsExtF80.c.o
+[274/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF64.c.o
+[275/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_softfloat_state.c.o
+[276/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_normRoundPackToF128.c.o
+[277/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToF128.c.o
+[278/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_roundPackToExtF80.c.o
+[279/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_addMagsF128.c.o
+[280/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_subMagsF128.c.o
+[281/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f32.c.o
+[282/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f16.c.o
+[283/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f64.c.o
+[284/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_extF80.c.o
+[285/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_extF80M.c.o
+[286/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f128M.c.o
+[287/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui32_to_f128.c.o
+[288/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f16.c.o
+[289/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f64.c.o
+[290/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f32.c.o
+[291/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_extF80.c.o
+[292/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_extF80M.c.o
+[293/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f128.c.o
+[294/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_ui64_to_f128M.c.o
+[295/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f32.c.o
+[296/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f16.c.o
+[297/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f64.c.o
+[298/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_extF80.c.o
+[299/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_extF80M.c.o
+[300/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_s_mulAddF128.c.o
+[301/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f128.c.o
+[302/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i32_to_f128M.c.o
+[303/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_extF80M.c.o
+[304/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f64.c.o
+[305/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f16.c.o
+[306/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f32.c.o
+[307/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f128M.c.o
+[308/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_extF80.c.o
+[309/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_i64_to_f128.c.o
+[310/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui32.c.o
+[311/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui64.c.o
+[312/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i32.c.o
+[313/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i64.c.o
+[314/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui64_r_minMag.c.o
+[315/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_ui32_r_minMag.c.o
+[316/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i32_r_minMag.c.o
+[317/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_extF80M.c.o
+[318/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_i64_r_minMag.c.o
+[319/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f32.c.o
+[320/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f64.c.o
+[321/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_extF80.c.o
+[322/2329] Generating qapi/shared QAPI source files with a custom command
+[323/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f128.c.o
+[324/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_to_f128M.c.o
+[325/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_roundToInt.c.o
+[326/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_add.c.o
+[327/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_sub.c.o
+[328/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_mul.c.o
+[329/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_mulAdd.c.o
+[330/2329] Generating trace/trace-qapi_commands_authz_trace_events.c with a custom command
+[331/2329] Generating trace/trace-qapi_commands_authz_trace_events.h with a custom command
+[332/2329] Generating trace/trace-qapi_commands_block_trace_events.c with a custom command
+[333/2329] Generating trace/trace-qapi_commands_block_export_trace_events.c with a custom command
+[334/2329] Generating trace/trace-qapi_commands_block_export_trace_events.h with a custom command
+[335/2329] Generating trace/trace-qapi_commands_block_trace_events.h with a custom command
+[336/2329] Generating trace/trace-qapi_commands_block_core_trace_events.c with a custom command
+[337/2329] Generating trace/trace-qapi_commands_block_core_trace_events.h with a custom command
+[338/2329] Generating trace/trace-qapi_commands_common_trace_events.h with a custom command
+[339/2329] Generating trace/trace-qapi_commands_char_trace_events.c with a custom command
+[340/2329] Generating trace/trace-qapi_commands_common_trace_events.c with a custom command
+[341/2329] Generating trace/trace-qapi_commands_char_trace_events.h with a custom command
+[342/2329] Generating trace/trace-qapi_commands_compat_trace_events.h with a custom command
+[343/2329] Generating trace/trace-qapi_commands_compat_trace_events.c with a custom command
+[344/2329] Generating trace/trace-qapi_commands_control_trace_events.h with a custom command
+[345/2329] Generating trace/trace-qapi_commands_control_trace_events.c with a custom command
+[346/2329] Generating trace/trace-qapi_commands_crypto_trace_events.h with a custom command
+[347/2329] Generating trace/trace-qapi_commands_crypto_trace_events.c with a custom command
+[348/2329] Generating trace/trace-qapi_commands_cxl_trace_events.c with a custom command
+[349/2329] Generating trace/trace-qapi_commands_dump_trace_events.c with a custom command
+[350/2329] Generating trace/trace-qapi_commands_cxl_trace_events.h with a custom command
+[351/2329] Generating trace/trace-qapi_commands_dump_trace_events.h with a custom command
+[352/2329] Generating trace/trace-qapi_commands_ebpf_trace_events.h with a custom command
+[353/2329] Generating trace/trace-qapi_commands_ebpf_trace_events.c with a custom command
+[354/2329] Generating trace/trace-qapi_commands_error_trace_events.c with a custom command
+[355/2329] Generating trace/trace-qapi_commands_error_trace_events.h with a custom command
+[356/2329] Generating trace/trace-qapi_commands_introspect_trace_events.h with a custom command
+[357/2329] Generating trace/trace-qapi_commands_introspect_trace_events.c with a custom command
+[358/2329] Generating trace/trace-qapi_commands_job_trace_events.c with a custom command
+[359/2329] Generating trace/trace-qapi_commands_machine_common_trace_events.h with a custom command
+[360/2329] Generating trace/trace-qapi_commands_job_trace_events.h with a custom command
+[361/2329] Generating trace/trace-qapi_commands_machine_common_trace_events.c with a custom command
+[362/2329] Generating trace/trace-qapi_commands_machine_trace_events.c with a custom command
+[363/2329] Generating trace/trace-qapi_commands_migration_trace_events.c with a custom command
+[364/2329] Generating trace/trace-qapi_commands_misc_trace_events.c with a custom command
+[365/2329] Generating trace/trace-qapi_commands_net_trace_events.h with a custom command
+[366/2329] Generating trace/trace-qapi_commands_misc_trace_events.h with a custom command
+[367/2329] Generating trace/trace-qapi_commands_machine_trace_events.h with a custom command
+[368/2329] Generating trace/trace-qapi_commands_migration_trace_events.h with a custom command
+[369/2329] Generating trace/trace-qapi_commands_net_trace_events.c with a custom command
+[370/2329] Generating trace/trace-qapi_commands_pragma_trace_events.h with a custom command
+[371/2329] Generating trace/trace-qapi_commands_pragma_trace_events.c with a custom command
+[372/2329] Generating trace/trace-qapi_commands_qom_trace_events.h with a custom command
+[373/2329] Generating trace/trace-qapi_commands_qom_trace_events.c with a custom command
+[374/2329] Generating trace/trace-qapi_commands_replay_trace_events.h with a custom command
+[375/2329] Generating trace/trace-qapi_commands_replay_trace_events.c with a custom command
+[376/2329] Generating trace/trace-qapi_commands_run_state_trace_events.h with a custom command
+[377/2329] Generating trace/trace-qapi_commands_run_state_trace_events.c with a custom command
+[378/2329] Generating trace/trace-qapi_commands_sockets_trace_events.h with a custom command
+[379/2329] Generating trace/trace-qapi_commands_sockets_trace_events.c with a custom command
+[380/2329] Generating trace/trace-qapi_commands_stats_trace_events.c with a custom command
+[381/2329] Generating trace/trace-qapi_commands_stats_trace_events.h with a custom command
+[382/2329] Generating trace/trace-qapi_commands_trace_trace_events.h with a custom command
+[383/2329] Generating trace/trace-qapi_commands_trace_trace_events.c with a custom command
+[384/2329] Generating trace/trace-qapi_commands_transaction_trace_events.c with a custom command
+[385/2329] Generating trace/trace-qapi_commands_transaction_trace_events.h with a custom command
+[386/2329] Generating trace/trace-qapi_commands_vfio_trace_events.c with a custom command
+[387/2329] Generating trace/trace-qapi_commands_vfio_trace_events.h with a custom command
+[388/2329] Generating trace/trace-qapi_commands_virtio_trace_events.h with a custom command
+[389/2329] Generating trace/trace-qapi_commands_virtio_trace_events.c with a custom command
+[390/2329] Generating trace/trace-qapi_commands_yank_trace_events.c with a custom command
+[391/2329] Generating trace/trace-qapi_commands_yank_trace_events.h with a custom command
+[392/2329] Generating trace/trace-qapi_commands_acpi_trace_events.h with a custom command
+[393/2329] Generating trace/trace-qapi_commands_acpi_trace_events.c with a custom command
+[394/2329] Generating trace/trace-qapi_commands_audio_trace_events.h with a custom command
+[395/2329] Generating trace/trace-qapi_commands_audio_trace_events.c with a custom command
+[396/2329] Generating trace/trace-qapi_commands_cryptodev_trace_events.c with a custom command
+[397/2329] Generating trace/trace-qapi_commands_cryptodev_trace_events.h with a custom command
+[398/2329] Generating trace/trace-qapi_commands_qdev_trace_events.h with a custom command
+[399/2329] Generating trace/trace-qapi_commands_qdev_trace_events.c with a custom command
+[400/2329] Generating trace/trace-qapi_commands_pci_trace_events.c with a custom command
+[401/2329] Generating trace/trace-qapi_commands_pci_trace_events.h with a custom command
+[402/2329] Generating trace/trace-qapi_commands_rocker_trace_events.c with a custom command
+[403/2329] Generating trace/trace-qapi_commands_rocker_trace_events.h with a custom command
+[404/2329] Generating trace/trace-qapi_commands_tpm_trace_events.h with a custom command
+[405/2329] Generating trace/trace-qapi_commands_tpm_trace_events.c with a custom command
+[406/2329] Generating trace/trace-qapi_commands_ui_trace_events.c with a custom command
+[407/2329] Generating trace/trace-qapi_commands_machine_target_trace_events.c with a custom command
+[408/2329] Generating trace/trace-qapi_commands_machine_target_trace_events.h with a custom command
+[409/2329] Generating trace/trace-qapi_commands_ui_trace_events.h with a custom command
+[410/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_eq.c.o
+[411/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_le.c.o
+[412/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_lt.c.o
+[413/2329] Generating trace/trace-qapi_commands_misc_target_trace_events.c with a custom command
+[414/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_div.c.o
+[415/2329] Generating trace/trace-qapi_commands_misc_target_trace_events.h with a custom command
+[416/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_sqrt.c.o
+[417/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_rem.c.o
+[418/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_isSignalingNaN.c.o
+[419/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_eq_signaling.c.o
+[420/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui32.c.o
+[421/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_le_quiet.c.o
+[422/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f16_lt_quiet.c.o
+[423/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-authz.c.o
+[424/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-authz.c.o
+[425/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-authz.c.o
+[426/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-types.c.o
+[427/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block.c.o
+[428/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-authz.c.o
+[429/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-builtin-visit.c.o
+[430/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block.c.o
+[431/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block.c.o
+[432/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-export.c.o
+[433/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block-core.c.o
+[434/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-block-export.c.o
+[435/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block.c.o
+[436/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-export.c.o
+[437/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-char.c.o
+[438/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-char.c.o
+[439/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-block-core.c.o
+[440/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block-export.c.o
+[441/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-common.c.o
+[442/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-common.c.o
+[443/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-common.c.o
+[444/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-common.c.o
+[445/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-compat.c.o
+[446/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-compat.c.o
+[447/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-compat.c.o
+[448/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-char.c.o
+[449/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-char.c.o
+[450/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-compat.c.o
+[451/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-control.c.o
+[452/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-control.c.o
+[453/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-control.c.o
+[454/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-crypto.c.o
+[455/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-crypto.c.o
+[456/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-crypto.c.o
+[457/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-control.c.o
+[458/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-cxl.c.o
+[459/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-cxl.c.o
+[460/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-dump.c.o
+[461/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-dump.c.o
+[462/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-cxl.c.o
+[463/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-dump.c.o
+[464/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-block-core.c.o
+[465/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-ebpf.c.o
+[466/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-ebpf.c.o
+[467/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-cxl.c.o
+[468/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-dump.c.o
+[469/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-crypto.c.o
+[470/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-ebpf.c.o
+[471/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-ebpf.c.o
+[472/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-error.c.o
+[473/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-error.c.o
+[474/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-error.c.o
+[475/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-error.c.o
+[476/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-introspect.c.o
+[477/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-introspect.c.o
+[478/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-job.c.o
+[479/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-job.c.o
+[480/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-introspect.c.o
+[481/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-job.c.o
+[482/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine-common.c.o
+[483/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine-common.c.o
+[484/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-machine-common.c.o
+[485/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-machine-common.c.o
+[486/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-introspect.c.o
+[487/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-job.c.o
+[488/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-machine.c.o
+[489/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-machine.c.o
+[490/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-migration.c.o
+[491/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-migration.c.o
+[492/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-misc.c.o
+[493/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-misc.c.o
+[494/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-misc.c.o
+[495/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-net.c.o
+[496/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-migration.c.o
+[497/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-net.c.o
+[498/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-misc.c.o
+[499/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-machine.c.o
+[500/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-pragma.c.o
+[501/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-pragma.c.o
+[502/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-migration.c.o
+[503/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-pragma.c.o
+[504/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-net.c.o
+[505/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-machine.c.o
+[506/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-net.c.o
+[507/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-pragma.c.o
+[508/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-replay.c.o
+[509/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-replay.c.o
+[510/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-replay.c.o
+[511/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-qom.c.o
+[512/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-qom.c.o
+[513/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-run-state.c.o
+[514/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-replay.c.o
+[515/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-run-state.c.o
+[516/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-qom.c.o
+[517/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-run-state.c.o
+[518/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-sockets.c.o
+[519/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-run-state.c.o
+[520/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-block-core.c.o
+[521/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-sockets.c.o
+[522/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-sockets.c.o
+[523/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-stats.c.o
+[524/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-stats.c.o
+[525/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-trace.c.o
+[526/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-sockets.c.o
+[527/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-trace.c.o
+[528/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-trace.c.o
+[529/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-stats.c.o
+[530/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-stats.c.o
+[531/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-trace.c.o
+[532/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-vfio.c.o
+[533/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-qom.c.o
+[534/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-transaction.c.o
+[535/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-transaction.c.o
+[536/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-vfio.c.o
+[537/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-transaction.c.o
+[538/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-vfio.c.o
+[539/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-vfio.c.o
+[540/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-virtio.c.o
+[541/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-virtio.c.o
+[542/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-yank.c.o
+[543/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-transaction.c.o
+[544/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-yank.c.o
+[545/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-yank.c.o
+[546/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-acpi.c.o
+[547/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-acpi.c.o
+[548/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-yank.c.o
+[549/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-virtio.c.o
+[550/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-acpi.c.o
+[551/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-acpi.c.o
+[552/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-virtio.c.o
+[553/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-audio.c.o
+[554/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-audio.c.o
+[555/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-cryptodev.c.o
+[556/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-audio.c.o
+[557/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-cryptodev.c.o
+[558/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-cryptodev.c.o
+[559/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-cryptodev.c.o
+[560/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-qdev.c.o
+[561/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-qdev.c.o
+[562/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-pci.c.o
+[563/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-pci.c.o
+[564/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-qdev.c.o
+[565/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-qdev.c.o
+[566/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-audio.c.o
+[567/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-pci.c.o
+[568/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-rocker.c.o
+[569/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-rocker.c.o
+[570/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-pci.c.o
+[571/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-tpm.c.o
+[572/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-tpm.c.o
+[573/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-tpm.c.o
+[574/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-tpm.c.o
+[575/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-rocker.c.o
+[576/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-rocker.c.o
+[577/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-events-ui.c.o
+[578/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-types-ui.c.o
+[579/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-root.c.o
+[580/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-crypto.c.o
+[581/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qom.c.o
+[582/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi.c.o
+[583/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-monitor.c.o
+[584/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-gdbstub.c.o
+[585/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-authz.c.o
+[586/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-util.c.o
+[587/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-chardev.c.o
+[588/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-io.c.o
+[589/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-block.c.o
+[590/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-scsi.c.o
+[591/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_kvm.c.o
+[592/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-nbd.c.o
+[593/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-commands-ui.c.o
+[594/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-audio.c.o
+[595/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-backends.c.o
+[596/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-backends_tpm.c.o
+[597/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-ebpf.c.o
+[598/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_9pfs.c.o
+[599/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_acpi.c.o
+[600/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_adc.c.o
+[601/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_alpha.c.o
+[602/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_arm.c.o
+[603/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_audio.c.o
+[604/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_block.c.o
+[605/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_char.c.o
+[606/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_dma.c.o
+[607/2329] Compiling C object libqemuutil.a.p/meson-generated_.._qapi_qapi-visit-ui.c.o
+[608/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_fsi.c.o
+[609/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_display.c.o
+[610/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_hyperv.c.o
+[611/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i2c.c.o
+[612/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386_xen.c.o
+[613/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386.c.o
+[614/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_i386_kvm.c.o
+[615/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_input.c.o
+[616/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ide.c.o
+[617/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_mem.c.o
+[618/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_isa.c.o
+[619/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_intc.c.o
+[620/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_mips.c.o
+[621/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_misc_macio.c.o
+[622/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_net_can.c.o
+[623/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_misc.c.o
+[624/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nubus.c.o
+[625/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nvram.c.o
+[626/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_pci.c.o
+[627/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_nvme.c.o
+[628/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_net.c.o
+[629/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_pci_host.c.o
+[630/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_rtc.c.o
+[631/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_s390x.c.o
+[632/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ppc.c.o
+[633/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sh4.c.o
+[634/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sparc.c.o
+[635/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sd.c.o
+[636/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_sparc64.c.o
+[637/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_scsi.c.o
+[638/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_tpm.c.o
+[639/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ssi.c.o
+[640/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_timer.c.o
+[641/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_ufs.c.o
+[642/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_vfio.c.o
+[643/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_watchdog.c.o
+[644/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_virtio.c.o
+[645/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_gpio.c.o
+[646/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_xen.c.o
+[647/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_usb.c.o
+[648/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-net.c.o
+[649/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-migration.c.o
+[650/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-system.c.o
+[651/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_remote.c.o
+[652/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-accel_tcg.c.o
+[653/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-ui.c.o
+[654/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-hw_core.c.o
+[655/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm.c.o
+[656/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_arm_hvf.c.o
+[657/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_hppa.c.o
+[658/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386.c.o
+[659/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_i386_kvm.c.o
+[660/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_loongarch.c.o
+[661/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_mips_tcg.c.o
+[662/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_ppc.c.o
+[663/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_riscv.c.o
+[664/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x.c.o
+[665/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_s390x_kvm.c.o
+[666/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-target_sparc.c.o
+[667/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_authz_trace_events.c.o
+[668/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_trace_events.c.o
+[669/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_export_trace_events.c.o
+[670/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_block_core_trace_events.c.o
+[671/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_char_trace_events.c.o
+[672/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_common_trace_events.c.o
+[673/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_compat_trace_events.c.o
+[674/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_control_trace_events.c.o
+[675/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_crypto_trace_events.c.o
+[676/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_cxl_trace_events.c.o
+[677/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_ebpf_trace_events.c.o
+[678/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_error_trace_events.c.o
+[679/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_dump_trace_events.c.o
+[680/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_introspect_trace_events.c.o
+[681/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_job_trace_events.c.o
+[682/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_common_trace_events.c.o
+[683/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_migration_trace_events.c.o
+[684/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_trace_events.c.o
+[685/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_pragma_trace_events.c.o
+[686/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_net_trace_events.c.o
+[687/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_misc_trace_events.c.o
+[688/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_qom_trace_events.c.o
+[689/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_run_state_trace_events.c.o
+[690/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_replay_trace_events.c.o
+[691/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_sockets_trace_events.c.o
+[692/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_stats_trace_events.c.o
+[693/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_trace_trace_events.c.o
+[694/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_transaction_trace_events.c.o
+[695/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_vfio_trace_events.c.o
+[696/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_virtio_trace_events.c.o
+[697/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_acpi_trace_events.c.o
+[698/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_yank_trace_events.c.o
+[699/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_audio_trace_events.c.o
+[700/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_cryptodev_trace_events.c.o
+[701/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_qdev_trace_events.c.o
+[702/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_pci_trace_events.c.o
+[703/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_rocker_trace_events.c.o
+[704/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_tpm_trace_events.c.o
+[705/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_machine_target_trace_events.c.o
+[706/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_ui_trace_events.c.o
+[707/2329] Compiling C object libqemuutil.a.p/meson-generated_.._trace_trace-qapi_commands_misc_target_trace_events.c.o
+[708/2329] Compiling C object libqemuutil.a.p/qapi_qapi-dealloc-visitor.c.o
+[709/2329] Compiling C object libqemuutil.a.p/qapi_qapi-clone-visitor.c.o
+[710/2329] Compiling C object libqemuutil.a.p/qapi_qapi-util.c.o
+[711/2329] Compiling C object libqemuutil.a.p/qapi_opts-visitor.c.o
+[712/2329] Compiling C object libqemuutil.a.p/qapi_qapi-forward-visitor.c.o
+[713/2329] Compiling C object libqemuutil.a.p/qapi_qobject-output-visitor.c.o
+[714/2329] Compiling C object libqemuutil.a.p/qapi_qapi-type-helpers.c.o
+[715/2329] Compiling C object libqemuutil.a.p/qapi_qmp-event.c.o
+[716/2329] Compiling C object libqemuutil.a.p/qapi_string-input-visitor.c.o
+[717/2329] Compiling C object libqemuutil.a.p/qapi_string-output-visitor.c.o
+[718/2329] Compiling C object libqemuutil.a.p/qobject_qnull.c.o
+[719/2329] Compiling C object libqemuutil.a.p/qapi_qobject-input-visitor.c.o
+[720/2329] Compiling C object libqemuutil.a.p/qobject_qstring.c.o
+[721/2329] Compiling C object libqemuutil.a.p/qapi_qmp-dispatch.c.o
+[722/2329] Compiling C object libqemuutil.a.p/qobject_qnum.c.o
+[723/2329] Compiling C object libqemuutil.a.p/qapi_qmp-registry.c.o
+[724/2329] Compiling C object libqemuutil.a.p/qapi_qapi-visit-core.c.o
+[725/2329] Compiling C object libqemuutil.a.p/qobject_qbool.c.o
+[726/2329] Compiling C object libqemuutil.a.p/qobject_qlist.c.o
+[727/2329] Compiling C object libqemuutil.a.p/qobject_qobject.c.o
+[728/2329] Compiling C object libqemuutil.a.p/qobject_qlit.c.o
+[729/2329] Compiling C object libqemuutil.a.p/qobject_json-lexer.c.o
+[730/2329] Compiling C object libqemuutil.a.p/qobject_qjson.c.o
+[731/2329] Compiling C object libqemuutil.a.p/qobject_qdict.c.o
+[732/2329] Compiling C object libqemuutil.a.p/qobject_json-writer.c.o
+[733/2329] Compiling C object libqemuutil.a.p/qobject_json-streamer.c.o
+[734/2329] Compiling C object libqemuutil.a.p/util_qemu-timer-common.c.o
+[735/2329] Compiling C object libqemuutil.a.p/util_unicode.c.o
+[736/2329] Compiling C object libqemuutil.a.p/qobject_json-parser.c.o
+[737/2329] Compiling C object libqemuutil.a.p/util_osdep.c.o
+[738/2329] Compiling C object libqemuutil.a.p/qobject_block-qdict.c.o
+[739/2329] Compiling C object libqemuutil.a.p/util_fdmon-poll.c.o
+[740/2329] Compiling C object libqemuutil.a.p/util_thread-context.c.o
+[741/2329] Compiling C object libqemuutil.a.p/util_fdmon-epoll.c.o
+[742/2329] Compiling C object libqemuutil.a.p/util_compatfd.c.o
+[743/2329] Compiling C object libqemuutil.a.p/util_event_notifier-posix.c.o
+[744/2329] Compiling C object libqemuutil.a.p/util_mmap-alloc.c.o
+[745/2329] Compiling C object libqemuutil.a.p/util_cutils.c.o
+[746/2329] Compiling C object libqemuutil.a.p/util_memfd.c.o
+[747/2329] Compiling C object libqemuutil.a.p/util_drm.c.o
+[748/2329] Compiling C object libqemuutil.a.p/util_aio-posix.c.o
+[749/2329] Compiling C object libqemuutil.a.p/util_defer-call.c.o
+[750/2329] Compiling C object libqemuutil.a.p/util_path.c.o
+[751/2329] Compiling C object libqemuutil.a.p/util_envlist.c.o
+[752/2329] Compiling C object libqemuutil.a.p/util_module.c.o
+[753/2329] Compiling C object libqemuutil.a.p/util_qemu-thread-posix.c.o
+[754/2329] Compiling C object libqemuutil.a.p/util_oslib-posix.c.o
+[755/2329] Compiling C object libqemuutil.a.p/util_host-utils.c.o
+[756/2329] Compiling C object libqemuutil.a.p/util_bitops.c.o
+[757/2329] Compiling C object libqemuutil.a.p/util_qtree.c.o
+[758/2329] Compiling C object libqemuutil.a.p/util_fifo8.c.o
+[759/2329] Compiling C object libqemuutil.a.p/util_cacheflush.c.o
+[760/2329] Compiling C object libqemuutil.a.p/util_id.c.o
+[761/2329] Compiling C object libqemuutil.a.p/util_bitmap.c.o
+[762/2329] Compiling C object libqemuutil.a.p/util_error.c.o
+[763/2329] Compiling C object libqemuutil.a.p/util_notify.c.o
+[764/2329] Compiling C object libqemuutil.a.p/util_qemu-print.c.o
+[765/2329] Compiling C object libqemuutil.a.p/util_qemu-config.c.o
+[766/2329] Compiling C object libqemuutil.a.p/util_error-report.c.o
+[767/2329] Compiling C object libqemuutil.a.p/util_qemu-progress.c.o
+[768/2329] Compiling C object libqemuutil.a.p/util_crc32c.c.o
+[769/2329] Compiling C object libqemuutil.a.p/util_getauxval.c.o
+[770/2329] Compiling C object libqemuutil.a.p/util_uuid.c.o
+[771/2329] Compiling C object libqemuutil.a.p/util_keyval.c.o
+[772/2329] Compiling C object libqemuutil.a.p/util_rcu.c.o
+[773/2329] Compiling C object libqemuutil.a.p/util_range.c.o
+[774/2329] Compiling C object libqemuutil.a.p/util_qdist.c.o
+[775/2329] Compiling C object libqemuutil.a.p/util_log.c.o
+[776/2329] Compiling C object libqemuutil.a.p/util_qemu-option.c.o
+[777/2329] Compiling C object libqemuutil.a.p/util_stats64.c.o
+[778/2329] Compiling C object libqemuutil.a.p/util_reserved-region.c.o
+[779/2329] Compiling C object libqemuutil.a.p/util_systemd.c.o
+[780/2329] Compiling C object libqemuutil.a.p/util_transactions.c.o
+[781/2329] Compiling C object libqemuutil.a.p/util_qht.c.o
+[782/2329] Compiling C object libqemuutil.a.p/util_guest-random.c.o
+[783/2329] Compiling C object libqemuutil.a.p/util_int128.c.o
+[784/2329] Compiling C object libqemuutil.a.p/util_qsp.c.o
+[785/2329] Compiling C object libqemuutil.a.p/util_memalign.c.o
+[786/2329] Compiling C object libqemuutil.a.p/util_crc-ccitt.c.o
+[787/2329] Compiling C object libqemuutil.a.p/util_aiocb.c.o
+[788/2329] Compiling C object libqemuutil.a.p/util_base64.c.o
+[789/2329] Compiling C object libqemuutil.a.p/util_lockcnt.c.o
+[790/2329] Compiling C object libqemuutil.a.p/util_dbus.c.o
+[791/2329] Compiling C object libqemuutil.a.p/util_interval-tree.c.o
+[792/2329] Compiling C object libqemuutil.a.p/util_userfaultfd.c.o
+[793/2329] Compiling C object libqemuutil.a.p/util_main-loop.c.o
+[794/2329] Compiling C object libqemuutil.a.p/util_qemu-coroutine-io.c.o
+[795/2329] Compiling C object libqemuutil.a.p/util_async.c.o
+[796/2329] Compiling C object libqemuutil.a.p/util_coroutine-ucontext.c.o
+[797/2329] Compiling C object libqemuutil.a.p/util_qemu-coroutine.c.o
+[798/2329] Compiling C object libqemuutil.a.p/util_qemu-coroutine-lock.c.o
+[799/2329] Compiling C object libqemuutil.a.p/util_thread-pool.c.o
+[800/2329] Compiling C object libqemuutil.a.p/util_aio-wait.c.o
+[801/2329] Compiling C object libqemuutil.a.p/util_bufferiszero.c.o
+[802/2329] Compiling C object libqemuutil.a.p/util_buffer.c.o
+[803/2329] Compiling C object libqemuutil.a.p/util_hexdump.c.o
+[804/2329] Compiling C object libqemuutil.a.p/util_qemu-timer.c.o
+[805/2329] Compiling C object libqemuutil.a.p/util_block-helpers.c.o
+[806/2329] Compiling C object libqemuutil.a.p/util_nvdimm-utils.c.o
+[807/2329] Compiling C object libqemuutil.a.p/util_iova-tree.c.o
+[808/2329] Compiling C object libqemuutil.a.p/util_qemu-coroutine-sleep.c.o
+[809/2329] Compiling C object libqemuutil.a.p/util_qemu-co-shared-resource.c.o
+[810/2329] Compiling C object libqemuutil.a.p/util_qemu-co-timeout.c.o
+[811/2329] Compiling C object libqemuutil.a.p/util_iov.c.o
+[812/2329] Compiling C object libqemuutil.a.p/util_hbitmap.c.o
+[813/2329] Compiling C object libqemuutil.a.p/util_qemu-sockets.c.o
+[814/2329] Compiling C object libqemuutil.a.p/util_timed-average.c.o
+[815/2329] Compiling C object libqemuutil.a.p/util_readline.c.o
+[816/2329] Compiling C object libqemuutil.a.p/util_chardev_open.c.o
+[817/2329] Compiling C object libqemuutil.a.p/util_throttle.c.o
+[818/2329] Compiling C object libqemuutil.a.p/util_cpuinfo-loongarch.c.o
+[819/2329] Compiling C object libqemuutil.a.p/util_filemonitor-inotify.c.o
+[820/2329] Compiling C object libqemuutil.a.p/util_vhost-user-server.c.o
+[821/2329] Compiling C object libqemuutil.a.p/util_yank.c.o
+[822/2329] Compiling C object libqemuutil.a.p/crypto_clmul.c.o
+[823/2329] Compiling C object libqemuutil.a.p/crypto_sm4.c.o
+[824/2329] Compiling C object libqemuutil.a.p/crypto_init.c.o
+[825/2329] Compiling C object libqemuutil.a.p/crypto_random-gnutls.c.o
+[826/2329] Compiling C object libqemuutil.a.p/trace_qmp.c.o
+[827/2329] Compiling C object libqemuutil.a.p/stubs_cpu-get-clock.c.o
+[828/2329] Compiling C object libqemuutil.a.p/stubs_iothread-lock.c.o
+[829/2329] Compiling C object libqemuutil.a.p/stubs_is-daemonized.c.o
+[830/2329] Compiling C object libqemuutil.a.p/stubs_error-printf.c.o
+[831/2329] Compiling C object libqemuutil.a.p/stubs_fdset.c.o
+[832/2329] Compiling C object libqemuutil.a.p/trace_control.c.o
+[833/2329] Compiling C object libqemuutil.a.p/util_vfio-helpers.c.o
+[834/2329] Compiling C object libqemuutil.a.p/stubs_monitor-core.c.o
+[835/2329] Compiling C object libqemuutil.a.p/stubs_trace-control.c.o
+[836/2329] Compiling C object libqemuutil.a.p/stubs_replay-mode.c.o
+[837/2329] Compiling C object libqemuutil.a.p/crypto_aes.c.o
+[838/2329] Compiling C object libqemuutil.a.p/stubs_blk-exp-close-all.c.o
+[839/2329] Compiling C object libqemuutil.a.p/stubs_bdrv-next-monitor-owned.c.o
+[840/2329] Compiling C object libqemuutil.a.p/stubs_blk-commit-all.c.o
+[841/2329] Compiling C object libqemuutil.a.p/stubs_blockdev-close-all-bdrv-states.c.o
+[842/2329] Compiling C object libqemuutil.a.p/stubs_change-state-handler.c.o
+[843/2329] Compiling C object libqemuutil.a.p/stubs_get-vm-name.c.o
+[844/2329] Compiling C object libqemuutil.a.p/stubs_migr-blocker.c.o
+[845/2329] Compiling C object libqemuutil.a.p/stubs_iothread-lock-block.c.o
+[846/2329] Compiling C object libqemuutil.a.p/stubs_runstate-check.c.o
+[847/2329] Compiling C object libqemuutil.a.p/stubs_physmem.c.o
+[848/2329] Compiling C object libqemuutil.a.p/stubs_uuid.c.o
+[849/2329] Compiling C object libqemuutil.a.p/stubs_ram-block.c.o
+[850/2329] Compiling C object libqemuutil.a.p/stubs_graph-lock.c.o
+[851/2329] Compiling C object libqemuutil.a.p/stubs_cpus-virtual-clock.c.o
+[852/2329] Compiling C object libqemuutil.a.p/stubs_icount.c.o
+[853/2329] Compiling C object libqemuutil.a.p/stubs_replay-tools.c.o
+[854/2329] Compiling C object libqemuutil.a.p/stubs_qemu-timer-notify-cb.c.o
+[855/2329] Compiling C object libqemuutil.a.p/stubs_vm-stop.c.o
+[856/2329] Compiling C object libqemuutil.a.p/stubs_vmstate.c.o
+[857/2329] Compiling C object libqemuutil.a.p/stubs_dump.c.o
+[858/2329] Compiling C object libqemuutil.a.p/stubs_qtest.c.o
+[859/2329] Compiling C object libqemuutil.a.p/stubs_monitor-internal.c.o
+[860/2329] Compiling C object libqemuutil.a.p/stubs_qmp-command-available.c.o
+[861/2329] Compiling C object libqemuutil.a.p/stubs_qmp-quit.c.o
+[862/2329] Compiling C object libqemuutil.a.p/stubs_target-get-monitor-def.c.o
+[863/2329] Compiling C object libqemuutil.a.p/stubs_target-monitor-defs.c.o
+[864/2329] Compiling C object libqemuutil.a.p/stubs_win32-kbd-hook.c.o
+[865/2329] Compiling C object libqemuutil.a.p/stubs_cmos.c.o
+[866/2329] Compiling C object libqemuutil.a.p/stubs_gdbstub.c.o
+[867/2329] Compiling C object libqemuutil.a.p/stubs_replay.c.o
+[868/2329] Compiling C object libqemuutil.a.p/stubs_fw_cfg.c.o
+[869/2329] Compiling C object libqemuutil.a.p/stubs_sysbus.c.o
+[870/2329] Compiling C object libqemuutil.a.p/stubs_hotplug-stubs.c.o
+[871/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._qapi-builtin-types.c.o
+[872/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-commands-sub-sub-module.c.o
+[873/2329] Compiling C object libqemuutil.a.p/stubs_xen-hw-stub.c.o
+[874/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-emit-events.c.o
+[875/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._qapi-builtin-visit.c.o
+[876/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-events-sub-sub-module.c.o
+[877/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-introspect.c.o
+[878/2329] Linking static target libqemuutil.a
+[879/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-types-sub-sub-module.c.o
+[880/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-commands.c.o
+[881/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-init-commands.c.o
+[882/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-visit-sub-sub-module.c.o
+[883/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-events.c.o
+[884/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i32.c.o
+[885/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui64.c.o
+[886/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui32_r_minMag.c.o
+[887/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i64.c.o
+[888/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-commands-sub-module.c.o
+[889/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-events-sub-module.c.o
+[890/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_ui64_r_minMag.c.o
+[891/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i32_r_minMag.c.o
+[892/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_i64_r_minMag.c.o
+[893/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f64.c.o
+[894/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f16.c.o
+[895/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_extF80.c.o
+[896/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-types-sub-module.c.o
+[897/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_extF80M.c.o
+[898/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f128M.c.o
+[899/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._include_test-qapi-visit-sub-module.c.o
+[900/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_to_f128.c.o
+[901/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_add.c.o
+[902/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_sub.c.o
+[903/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_roundToInt.c.o
+[904/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-types.c.o
+[905/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_mulAdd.c.o
+[906/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_mul.c.o
+[907/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_div.c.o
+[908/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_eq.c.o
+[909/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_le.c.o
+[910/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_lt.c.o
+[911/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_sqrt.c.o
+[912/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_rem.c.o
+[913/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_eq_signaling.c.o
+[914/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_isSignalingNaN.c.o
+[915/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_le_quiet.c.o
+[916/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui32.c.o
+[917/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f32_lt_quiet.c.o
+[918/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui64.c.o
+[919/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i32.c.o
+[920/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i64.c.o
+[921/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui32_r_minMag.c.o
+[922/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i32_r_minMag.c.o
+[923/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_i64_r_minMag.c.o
+[924/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_ui64_r_minMag.c.o
+[925/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f16.c.o
+[926/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_extF80M.c.o
+[927/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f32.c.o
+[928/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_extF80.c.o
+[929/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f128M.c.o
+[930/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_add.c.o
+[931/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_sub.c.o
+[932/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_to_f128.c.o
+[933/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_mulAdd.c.o
+[934/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_roundToInt.c.o
+[935/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_mul.c.o
+[936/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_eq.c.o
+[937/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_le.c.o
+[938/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_sqrt.c.o
+[939/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_lt.c.o
+[940/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_eq_signaling.c.o
+[941/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_div.c.o
+[942/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_rem.c.o
+[943/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_isSignalingNaN.c.o
+[944/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_le_quiet.c.o
+[945/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui32.c.o
+[946/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f64_lt_quiet.c.o
+[947/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui64.c.o
+[948/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i32.c.o
+[949/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i64.c.o
+[950/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui64_r_minMag.c.o
+[951/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_ui32_r_minMag.c.o
+[952/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i32_r_minMag.c.o
+[953/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_i64_r_minMag.c.o
+[954/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f16.c.o
+[955/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f32.c.o
+[956/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f64.c.o
+[957/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_add.c.o
+[958/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_sub.c.o
+[959/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_to_f128.c.o
+[960/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_roundToInt.c.o
+[961/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_mul.c.o
+[962/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_eq.c.o
+[963/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_le.c.o
+[964/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_eq_signaling.c.o
+[965/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_div.c.o
+[966/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_lt.c.o
+[967/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_rem.c.o
+[968/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_sqrt.c.o
+[969/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_lt_quiet.c.o
+[970/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_le_quiet.c.o
+[971/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui32.c.o
+[972/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui64.c.o
+[973/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80_isSignalingNaN.c.o
+[974/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i64.c.o
+[975/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i32.c.o
+[976/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui32_r_minMag.c.o
+[977/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_ui64_r_minMag.c.o
+[978/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i32_r_minMag.c.o
+[979/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_i64_r_minMag.c.o
+[980/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f64.c.o
+[981/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f32.c.o
+[982/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f128M.c.o
+[983/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_roundToInt.c.o
+[984/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_to_f16.c.o
+[985/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_sub.c.o
+[986/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_add.c.o
+[987/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_div.c.o
+[988/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_mul.c.o
+[989/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_sqrt.c.o
+[990/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_rem.c.o
+[991/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_eq.c.o
+[992/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_le.c.o
+[993/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_lt.c.o
+[994/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_eq_signaling.c.o
+[995/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_le_quiet.c.o
+[996/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_extF80M_lt_quiet.c.o
+[997/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui32.c.o
+[998/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui64.c.o
+[999/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i32.c.o
+[1000/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui32_r_minMag.c.o
+[1001/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i32_r_minMag.c.o
+[1002/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i64.c.o
+[1003/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_ui64_r_minMag.c.o
+[1004/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_i64_r_minMag.c.o
+[1005/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f16.c.o
+[1006/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f32.c.o
+[1007/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_add.c.o
+[1008/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_extF80.c.o
+[1009/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_to_f64.c.o
+[1010/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_sub.c.o
+[1011/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_mulAdd.c.o
+[1012/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_roundToInt.c.o
+[1013/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_eq.c.o
+[1014/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_mul.c.o
+[1015/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_le.c.o
+[1016/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_eq_signaling.c.o
+[1017/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_lt.c.o
+[1018/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_rem.c.o
+[1019/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_div.c.o
+[1020/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_sqrt.c.o
+[1021/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_le_quiet.c.o
+[1022/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui32.c.o
+[1023/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_isSignalingNaN.c.o
+[1024/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128_lt_quiet.c.o
+[1025/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui64.c.o
+[1026/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i64.c.o
+[1027/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i32.c.o
+[1028/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui32_r_minMag.c.o
+[1029/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_ui64_r_minMag.c.o
+[1030/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i32_r_minMag.c.o
+[1031/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_i64_r_minMag.c.o
+[1032/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f16.c.o
+[1033/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f32.c.o
+[1034/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_f64.c.o
+[1035/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_to_extF80M.c.o
+[1036/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_roundToInt.c.o
+[1037/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_add.c.o
+[1038/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_sub.c.o
+[1039/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_mul.c.o
+[1040/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_rem.c.o
+[1041/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_sqrt.c.o
+[1042/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_mulAdd.c.o
+[1043/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_div.c.o
+[1044/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_eq.c.o
+[1045/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_le.c.o
+[1046/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_softfloat_raiseFlags.c.o
+[1047/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_lt.c.o
+[1048/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_le_quiet.c.o
+[1049/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF16UI.c.o
+[1050/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_eq_signaling.c.o
+[1051/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_f128M_lt_quiet.c.o
+[1052/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f16UIToCommonNaN.c.o
+[1053/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF32UI.c.o
+[1054/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF64UI.c.o
+[1055/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f64UIToCommonNaN.c.o
+[1056/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF16UI.c.o
+[1057/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f32UIToCommonNaN.c.o
+[1058/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF32UI.c.o
+[1059/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF64UI.c.o
+[1060/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_extF80M_isSignalingNaN.c.o
+[1061/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToExtF80UI.c.o
+[1062/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_extF80UIToCommonNaN.c.o
+[1063/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_f128M_isSignalingNaN.c.o
+[1064/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_commonNaNToF128UI.c.o
+[1065/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_f128UIToCommonNaN.c.o
+[1066/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNExtF80UI.c.o
+[1067/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_functions_common.c.o
+[1068/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_uint128_inline.c.o
+[1069/2329] Compiling C object subprojects/berkeley-softfloat-3/libsoftfloat.a.p/source_8086-SSE_s_propagateNaNF128UI.c.o
+[1070/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_uint128.c.o
+[1071/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_functionInfos.c.o
+[1072/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_fail.c.o
+[1073/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_standardFunctionInfos.c.o
+[1074/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_common.c.o
+[1075/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_ui32.c.o
+[1076/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_ui64.c.o
+[1077/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_i32.c.o
+[1078/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_i64.c.o
+[1079/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_random.c.o
+[1080/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_writeTestsTotal.c.o
+[1081/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_inline.c.o
+[1082/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_writeFunctionName.c.o
+[1083/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_verCases_common.c.o
+[1084/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f16.c.o
+[1085/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f32.c.o
+[1086/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_extF80.c.o
+[1087/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_ui32.c.o
+[1088/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_ui64.c.o
+[1089/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f64.c.o
+[1090/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f16.c.o
+[1091/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f16.c.o
+[1092/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f16.c.o
+[1093/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_genCases_f128.c.o
+[1094/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_readHex.c.o
+[1095/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f32.c.o
+[1096/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f32.c.o
+[1097/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f32.c.o
+[1098/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f64.c.o
+[1099/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f64.c.o
+[1100/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f64.c.o
+[1101/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_extF80M.c.o
+[1102/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_a_f128M.c.o
+[1103/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_extF80M.c.o
+[1104/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeHex.c.o
+[1105/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_abc_f128M.c.o
+[1106/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_ab_f128M.c.o
+[1107/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_bool.c.o
+[1108/2329] Compiling C object tests/libtestqapi.a.p/meson-generated_.._test-qapi-visit.c.o
+[1109/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_ui32.c.o
+[1110/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_ui64.c.o
+[1111/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f16.c.o
+[1112/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f32.c.o
+[1113/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f64.c.o
+[1114/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_extF80M.c.o
+[1115/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_testLoops_common.c.o
+[1116/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_writeCase_z_f128M.c.o
+[1117/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f16.c.o
+[1118/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f32.c.o
+[1119/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f64.c.o
+[1120/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_extF80.c.o
+[1121/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f16.c.o
+[1122/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f32.c.o
+[1123/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui32_z_f128.c.o
+[1124/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f64.c.o
+[1125/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f16.c.o
+[1126/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f64.c.o
+[1127/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f32.c.o
+[1128/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f16.c.o
+[1129/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_f128.c.o
+[1130/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_extF80.c.o
+[1131/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_ui64_z_extF80.c.o
+[1132/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i32_z_f128.c.o
+[1133/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui32_rx.c.o
+[1134/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui64_rx.c.o
+[1135/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f32.c.o
+[1136/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f64.c.o
+[1137/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i64_rx.c.o
+[1138/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_extF80.c.o
+[1139/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i32_rx.c.o
+[1140/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_i64_z_f128.c.o
+[1141/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui32_x.c.o
+[1142/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_ui64_x.c.o
+[1143/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i32_x.c.o
+[1144/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_i64_x.c.o
+[1145/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f32.c.o
+[1146/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f64.c.o
+[1147/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_extF80.c.o
+[1148/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f16_z_f128.c.o
+[1149/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui32_rx.c.o
+[1150/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f16_z_bool.c.o
+[1151/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui64_rx.c.o
+[1152/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f16.c.o
+[1153/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f16_rx.c.o
+[1154/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f16.c.o
+[1155/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f16.c.o
+[1156/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i32_rx.c.o
+[1157/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui32_x.c.o
+[1158/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_ui64_x.c.o
+[1159/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i64_rx.c.o
+[1160/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i64_x.c.o
+[1161/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f16.c.o
+[1162/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f64.c.o
+[1163/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_i32_x.c.o
+[1164/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_extF80.c.o
+[1165/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f32_z_bool.c.o
+[1166/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui32_rx.c.o
+[1167/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f32.c.o
+[1168/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f32_rx.c.o
+[1169/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f32.c.o
+[1170/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f32.c.o
+[1171/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui64_rx.c.o
+[1172/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f32_z_f128.c.o
+[1173/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui32_x.c.o
+[1174/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_ui64_x.c.o
+[1175/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i32_rx.c.o
+[1176/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i64_rx.c.o
+[1177/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i32_x.c.o
+[1178/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_i64_x.c.o
+[1179/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f16.c.o
+[1180/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f32.c.o
+[1181/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui32_rx.c.o
+[1182/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f64.c.o
+[1183/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f64_z_bool.c.o
+[1184/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f64_rx.c.o
+[1185/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f64.c.o
+[1186/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f64.c.o
+[1187/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_extF80.c.o
+[1188/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f64_z_f128.c.o
+[1189/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui64_rx.c.o
+[1190/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui32_x.c.o
+[1191/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_ui64_x.c.o
+[1192/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i64_x.c.o
+[1193/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i32_rx.c.o
+[1194/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i64_rx.c.o
+[1195/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_i32_x.c.o
+[1196/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f16.c.o
+[1197/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui32_rx.c.o
+[1198/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f32.c.o
+[1199/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f64.c.o
+[1200/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_extF80_z_bool.c.o
+[1201/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_extF80.c.o
+[1202/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_extF80_rx.c.o
+[1203/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_extF80.c.o
+[1204/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_extF80_z_f128.c.o
+[1205/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui64_x.c.o
+[1206/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui64_rx.c.o
+[1207/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_ui32_x.c.o
+[1208/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i32_x.c.o
+[1209/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i32_rx.c.o
+[1210/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i64_rx.c.o
+[1211/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_i64_x.c.o
+[1212/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f16.c.o
+[1213/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_ab_f128_z_bool.c.o
+[1214/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f32.c.o
+[1215/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_f64.c.o
+[1216/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_a_f128_z_extF80.c.o
+[1217/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f128.c.o
+[1218/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_az_f128_rx.c.o
+[1219/2329] Linking static target subprojects/libvduse/libvduse.a
+[1220/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abz_f128.c.o
+[1221/2329] Compiling C object subprojects/berkeley-testfloat-3/libtestfloat.a.p/source_test_abcz_f128.c.o
+[1222/2329] Linking static target subprojects/dtc/libfdt/libfdt.a
+[1223/2329] Compiling C object libqom.a.p/qom_qom-qobject.c.o
+[1224/2329] Compiling C object libqom.a.p/qom_container.c.o
+[1225/2329] Compiling C object libevent-loop-base.a.p/event-loop-base.c.o
+[1226/2329] Compiling C object libqom.a.p/qom_object_interfaces.c.o
+[1227/2329] Compiling C object tcg/libtcg_system.a.p/region.c.o
+[1228/2329] Compiling C object tcg/libtcg_system.a.p/tcg-common.c.o
+[1229/2329] Compiling C object gdbstub/libgdb_system.a.p/system.c.o
+[1230/2329] Compiling C object gdbstub/libgdb_system.a.p/gdbstub.c.o
+[1231/2329] Compiling C object libqom.a.p/qom_object.c.o
+[1232/2329] Compiling C object tcg/libtcg_system.a.p/debuginfo.c.o
+[1233/2329] Compiling C object subprojects/berkeley-testfloat-3/libslowfloat.a.p/source_slowfloat.c.o
+[1234/2329] Compiling C object tcg/libtcg_system.a.p/tcg-op-vec.c.o
+[1235/2329] Compiling C object tcg/libtcg_system.a.p/optimize.c.o
+[1236/2329] Compiling C object tcg/libtcg_system.a.p/perf.c.o
+[1237/2329] Compiling C object tcg/libtcg_system.a.p/tcg-op-ldst.c.o
+[1238/2329] Compiling C object tests/qtest/libqos/libqos.a.p/.._libqmp.c.o
+[1239/2329] Compiling C object tests/qtest/libqos/libqos.a.p/qos_external.c.o
+[1240/2329] Compiling C object tests/qtest/libqos/libqos.a.p/qgraph.c.o
+[1241/2329] Compiling C object tcg/libtcg_system.a.p/tcg-op.c.o
+[1242/2329] Compiling C object tests/qtest/libqos/libqos.a.p/fw_cfg.c.o
+[1243/2329] Compiling C object tests/qtest/libqos/libqos.a.p/sdhci-cmd.c.o
+[1244/2329] Compiling C object tests/qtest/libqos/libqos.a.p/libqos-malloc.c.o
+[1245/2329] Compiling C object tests/qtest/libqos/libqos.a.p/libqos.c.o
+[1246/2329] Compiling C object tests/qtest/libqos/libqos.a.p/pci.c.o
+[1247/2329] Compiling C object tests/qtest/libqos/libqos.a.p/malloc-spapr.c.o
+[1248/2329] Compiling C object tests/qtest/libqos/libqos.a.p/libqos-spapr.c.o
+[1249/2329] Compiling C object tests/qtest/libqos/libqos.a.p/rtas.c.o
+[1250/2329] Compiling C object tests/qtest/libqos/libqos.a.p/.._libqtest.c.o
+[1251/2329] Compiling C object tests/qtest/libqos/libqos.a.p/malloc-pc.c.o
+[1252/2329] Compiling C object tests/qtest/libqos/libqos.a.p/pci-spapr.c.o
+[1253/2329] Compiling C object tests/qtest/libqos/libqos.a.p/libqos-pc.c.o
+[1254/2329] Compiling C object tests/qtest/libqos/libqos.a.p/pci-pc.c.o
+[1255/2329] Compiling C object tests/qtest/libqos/libqos.a.p/usb.c.o
+[1256/2329] Compiling C object tests/qtest/libqos/libqos.a.p/i2c.c.o
+[1257/2329] Compiling C object tests/qtest/libqos/libqos.a.p/e1000e.c.o
+[1258/2329] Compiling C object tcg/libtcg_system.a.p/tcg-op-gvec.c.o
+[1259/2329] Compiling C object tests/qtest/libqos/libqos.a.p/i2c-omap.c.o
+[1260/2329] Compiling C object tests/qtest/libqos/libqos.a.p/i2c-imx.c.o
+[1261/2329] Compiling C object tests/qtest/libqos/libqos.a.p/igb.c.o
+[1262/2329] Compiling C object tests/qtest/libqos/libqos.a.p/tpci200.c.o
+[1263/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-balloon.c.o
+[1264/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-blk.c.o
+[1265/2329] Compiling C object tests/qtest/libqos/libqos.a.p/sdhci.c.o
+[1266/2329] Compiling C object tests/qtest/libqos/libqos.a.p/vhost-user-blk.c.o
+[1267/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-mmio.c.o
+[1268/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio.c.o
+[1269/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-rng.c.o
+[1270/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-net.c.o
+[1271/2329] Compiling C object tests/qtest/libqos/libqos.a.p/ahci.c.o
+[1272/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-pci-modern.c.o
+[1273/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-scsi.c.o
+[1274/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-serial.c.o
+[1275/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-gpio.c.o
+[1276/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-pci.c.o
+[1277/2329] Compiling C object tests/qtest/libqos/libqos.a.p/aarch64-xlnx-zcu102-machine.c.o
+[1278/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-scmi.c.o
+[1279/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-imx25-pdk-machine.c.o
+[1280/2329] Compiling C object tests/qtest/libqos/libqos.a.p/generic-pcihost.c.o
+[1281/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-iommu.c.o
+[1282/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-n800-machine.c.o
+[1283/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-raspi2-machine.c.o
+[1284/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-sabrelite-machine.c.o
+[1285/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-smdkc210-machine.c.o
+[1286/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-virt-machine.c.o
+[1287/2329] Compiling C object tests/qtest/libqos/libqos.a.p/arm-xilinx-zynq-a9-machine.c.o
+[1288/2329] Compiling C object tests/qtest/libqos/libqos.a.p/ppc64_pseries-machine.c.o
+[1289/2329] Compiling C object tests/qtest/libqos/libqos.a.p/x86_64_pc-machine.c.o
+[1290/2329] Compiling C object tests/qtest/libqos/libqos.a.p/riscv-virt-machine.c.o
+[1291/2329] Compiling C object tests/qtest/libqos/libqos.a.p/loongarch-virt-machine.c.o
+[1292/2329] Generating block.syms with a custom command (wrapped by meson to capture output)
+[1293/2329] Generating qemu.syms with a custom command (wrapped by meson to capture output)
+[1294/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-9p.c.o
+[1295/2329] Compiling C object libauthz.a.p/authz_base.c.o
+[1296/2329] Compiling C object tcg/libtcg_system.a.p/tcg.c.o
+[1297/2329] Compiling C object libcrypto.a.p/crypto_afsplit.c.o
+[1298/2329] Compiling C object libcrypto.a.p/crypto_akcipher.c.o
+[1299/2329] Compiling C object libauthz.a.p/authz_simple.c.o
+[1300/2329] Compiling C object libauthz.a.p/authz_list.c.o
+[1301/2329] Compiling C object libcrypto.a.p/crypto_block-qcow.c.o
+[1302/2329] Compiling C object libauthz.a.p/authz_listfile.c.o
+[1303/2329] Compiling C object libcrypto.a.p/crypto_hash.c.o
+[1304/2329] Compiling C object libcrypto.a.p/crypto_hmac.c.o
+[1305/2329] Compiling C object libcrypto.a.p/crypto_ivgen-essiv.c.o
+[1306/2329] Compiling C object libcrypto.a.p/crypto_cipher.c.o
+[1307/2329] Compiling C object libcrypto.a.p/crypto_der.c.o
+[1308/2329] Compiling C object libcrypto.a.p/crypto_block.c.o
+[1309/2329] Compiling C object libcrypto.a.p/crypto_ivgen-plain.c.o
+[1310/2329] Compiling C object libcrypto.a.p/crypto_ivgen-plain64.c.o
+[1311/2329] Compiling C object libcrypto.a.p/crypto_ivgen.c.o
+[1312/2329] Compiling C object libcrypto.a.p/crypto_pbkdf.c.o
+[1313/2329] Compiling C object libcrypto.a.p/crypto_secret.c.o
+[1314/2329] Compiling C object tests/qtest/libqos/libqos.a.p/virtio-9p-client.c.o
+[1315/2329] Compiling C object libcrypto.a.p/crypto_block-luks.c.o
+[1316/2329] Compiling C object libcrypto.a.p/crypto_secret_common.c.o
+[1317/2329] Compiling C object libcrypto.a.p/crypto_tlscreds.c.o
+[1318/2329] Compiling C object libcrypto.a.p/crypto_tlscredsanon.c.o
+[1319/2329] Compiling C object libcrypto.a.p/crypto_tlscredspsk.c.o
+[1320/2329] Compiling C object libcrypto.a.p/crypto_rsakey.c.o
+[1321/2329] Compiling C object libcrypto.a.p/crypto_hash-gnutls.c.o
+[1322/2329] Compiling C object libcrypto.a.p/crypto_hmac-gnutls.c.o
+[1323/2329] Compiling C object libcrypto.a.p/crypto_pbkdf-gnutls.c.o
+[1324/2329] Compiling C object libcrypto.a.p/crypto_tlssession.c.o
+[1325/2329] Compiling C object libcrypto.a.p/crypto_secret_keyring.c.o
+[1326/2329] Compiling C object libcrypto.a.p/crypto_tlscredsx509.c.o
+[1327/2329] Compiling C object libio.a.p/io_channel-buffer.c.o
+[1328/2329] Compiling C object libio.a.p/io_channel-null.c.o
+[1329/2329] Compiling C object libio.a.p/io_channel-command.c.o
+[1330/2329] Compiling C object libio.a.p/io_channel-file.c.o
+[1331/2329] Compiling C object libio.a.p/io_channel-util.c.o
+[1332/2329] Compiling C object libio.a.p/io_channel-watch.c.o
+[1333/2329] Compiling C object libio.a.p/io_dns-resolver.c.o
+[1334/2329] Compiling C object libio.a.p/io_channel-tls.c.o
+[1335/2329] Compiling C object libio.a.p/io_net-listener.c.o
+[1336/2329] Compiling C object libio.a.p/io_task.c.o
+[1337/2329] Compiling C object libio.a.p/io_channel-socket.c.o
+[1338/2329] Compiling C object libmigration.a.p/migration_migration-stats.c.o
+[1339/2329] Compiling C object libio.a.p/io_channel.c.o
+[1340/2329] Compiling C object libmigration.a.p/migration_xbzrle.c.o
+[1341/2329] Compiling C object libmigration.a.p/migration_page_cache.c.o
+[1342/2329] Compiling C object libmigration.a.p/migration_yank_functions.c.o
+[1343/2329] Compiling C object libio.a.p/io_channel-websock.c.o
+[1344/2329] Compiling C object libmigration.a.p/migration_vmstate-types.c.o
+[1345/2329] Compiling C object libmigration.a.p/migration_vmstate.c.o
+[1346/2329] Compiling C object libmigration.a.p/migration_qemu-file.c.o
+[1347/2329] Compiling C object libblock.a.p/blockjob.c.o
+[1348/2329] Compiling C object libblock.a.p/nbd_common.c.o
+[1349/2329] Compiling C object libblock.a.p/scsi_utils.c.o
+[1350/2329] Compiling C object libblock.a.p/job.c.o
+[1351/2329] Compiling C object libblock.a.p/nbd_client-connection.c.o
+[1352/2329] Compiling C object libblock.a.p/block_aio_task.c.o
+[1353/2329] Compiling C object libblock.a.p/scsi_pr-manager.c.o
+[1354/2329] Compiling C object libblock.a.p/scsi_pr-manager-helper.c.o
+[1355/2329] Compiling C object libblock.a.p/meson-generated_.._block_block-gen.c.o
+[1356/2329] Compiling C object libblock.a.p/block_accounting.c.o
+[1357/2329] Compiling C object libblock.a.p/qemu-io-cmds.c.o
+[1358/2329] Compiling C object libblock.a.p/block_amend.c.o
+[1359/2329] Compiling C object libblock.a.p/block_backup.c.o
+[1360/2329] Compiling C object libblock.a.p/block_blkverify.c.o
+[1361/2329] Compiling C object libblock.a.p/nbd_client.c.o
+[1362/2329] Compiling C object libblock.a.p/block_blklogwrites.c.o
+[1363/2329] Compiling C object libblock.a.p/block_blkdebug.c.o
+[1364/2329] Compiling C object libblock.a.p/block_copy-on-read.c.o
+[1365/2329] Compiling C object libblock.a.p/block_create.c.o
+[1366/2329] Compiling C object libblock.a.p/block_commit.c.o
+[1367/2329] Compiling C object libblock.a.p/block_copy-before-write.c.o
+[1368/2329] Compiling C object libblock.a.p/block_block-copy.c.o
+[1369/2329] Compiling C object libblock.a.p/block_filter-compress.c.o
+[1370/2329] Compiling C object libblock.a.p/block_graph-lock.c.o
+[1371/2329] Compiling C object libblock.a.p/block_crypto.c.o
+[1372/2329] Compiling C object libblock.a.p/block_dirty-bitmap.c.o
+[1373/2329] Compiling C object libblock.a.p/block_null.c.o
+[1374/2329] Compiling C object libblock.a.p/block_progress_meter.c.o
+[1375/2329] Compiling C object libblock.a.p/block_preallocate.c.o
+[1376/2329] Compiling C object libblock.a.p/block_block-backend.c.o
+[1377/2329] Compiling C object libblock.a.p/block_mirror.c.o
+[1378/2329] Compiling C object libblock.a.p/block.c.o
+[1379/2329] Compiling C object libblock.a.p/block_qapi.c.o
+[1380/2329] Compiling C object libblock.a.p/block_qcow2-cache.c.o
+[1381/2329] Compiling C object libblock.a.p/block_nbd.c.o
+[1382/2329] Compiling C object libblock.a.p/block_qcow2-bitmap.c.o
+[1383/2329] Compiling C object libblock.a.p/block_qcow2-threads.c.o
+[1384/2329] Compiling C object libblock.a.p/block_io.c.o
+[1385/2329] Compiling C object libblock.a.p/block_reqlist.c.o
+[1386/2329] Compiling C object libblock.a.p/block_qcow2-snapshot.c.o
+[1387/2329] Compiling C object libblock.a.p/block_raw-format.c.o
+[1388/2329] Compiling C object libblock.a.p/block_quorum.c.o
+[1389/2329] Compiling C object libblock.a.p/block_snapshot-access.c.o
+[1390/2329] Compiling C object libblock.a.p/block_snapshot.c.o
+[1391/2329] Compiling C object libblock.a.p/block_throttle.c.o
+[1392/2329] Compiling C object libblock.a.p/block_write-threshold.c.o
+[1393/2329] Compiling C object libblock.a.p/block_vhdx-endian.c.o
+[1394/2329] Compiling C object libblock.a.p/block_throttle-groups.c.o
+[1395/2329] Compiling C object libblock.a.p/block_qcow2-cluster.c.o
+[1396/2329] Compiling C object libblock.a.p/block_vdi.c.o
+[1397/2329] Compiling C object libblock.a.p/block_qcow.c.o
+[1398/2329] Compiling C object libblock.a.p/block_qcow2-refcount.c.o
+[1399/2329] Compiling C object libblock.a.p/block_qcow2.c.o
+[1400/2329] Compiling C object libblock.a.p/block_vhdx-log.c.o
+[1401/2329] Compiling C object libblock.a.p/block_cloop.c.o
+[1402/2329] Compiling C object libblock.a.p/block_bochs.c.o
+[1403/2329] Compiling C object libblock.a.p/block_vpc.c.o
+[1404/2329] Compiling C object libblock.a.p/block_qed-cluster.c.o
+[1405/2329] Compiling C object libblock.a.p/block_qed-check.c.o
+[1406/2329] Compiling C object libblock.a.p/block_dmg.c.o
+[1407/2329] Compiling C object libblock.a.p/block_vhdx.c.o
+[1408/2329] Compiling C object libblock.a.p/block_qed-l2-cache.c.o
+[1409/2329] Compiling C object libblock.a.p/block_qed-table.c.o
+[1410/2329] Compiling C object libblock.a.p/block_parallels-ext.c.o
+[1411/2329] Compiling C object libblock.a.p/block_vmdk.c.o
+[1412/2329] Compiling C object libblock.a.p/block_stream.c.o
+[1413/2329] Compiling C object libblock.a.p/block_parallels.c.o
+[1414/2329] Compiling C object libblock.a.p/block_monitor_bitmap-qmp-cmds.c.o
+[1415/2329] Compiling C object libblock.a.p/block_qed.c.o
+[1416/2329] Compiling C object libblockdev.a.p/block_export_vduse-blk.c.o
+[1417/2329] Compiling C object libblockdev.a.p/block_export_export.c.o
+[1418/2329] Compiling C object libblockdev.a.p/block_export_virtio-blk-handler.c.o
+[1419/2329] Compiling C object libblock.a.p/block_curl.c.o
+[1420/2329] Compiling C object libblock.a.p/block_nvme.c.o
+[1421/2329] Compiling C object libblock.a.p/block_file-posix.c.o
+[1422/2329] Compiling C object libblockdev.a.p/blockdev-nbd.c.o
+[1423/2329] Compiling C object libblockdev.a.p/job-qmp.c.o
+[1424/2329] Compiling C object libblockdev.a.p/iothread.c.o
+[1425/2329] Compiling C object libblockdev.a.p/os-posix.c.o
+[1426/2329] Compiling C object libqmp.a.p/qom_qom-qmp-cmds.c.o
+[1427/2329] Compiling C object libblock.a.p/block_vvfat.c.o
+[1428/2329] Compiling C object libqmp.a.p/monitor_qmp-cmds-control.c.o
+[1429/2329] Compiling C object libchardev.a.p/chardev_char-fe.c.o
+[1430/2329] Compiling C object libchardev.a.p/chardev_char-file.c.o
+[1431/2329] Compiling C object libqmp.a.p/monitor_qmp.c.o
+[1432/2329] Compiling C object libchardev.a.p/chardev_char-io.c.o
+[1433/2329] Compiling C object libchardev.a.p/chardev_char-null.c.o
+[1434/2329] Compiling C object libqmp.a.p/monitor_monitor.c.o
+[1435/2329] Compiling C object libchardev.a.p/chardev_char-pipe.c.o
+[1436/2329] Compiling C object libchardev.a.p/chardev_char-ringbuf.c.o
+[1437/2329] Compiling C object libchardev.a.p/chardev_char-mux.c.o
+[1438/2329] Compiling C object libchardev.a.p/chardev_char-stdio.c.o
+[1439/2329] Compiling C object libchardev.a.p/chardev_char-serial.c.o
+[1440/2329] Compiling C object libchardev.a.p/chardev_char-udp.c.o
+[1441/2329] Compiling C object libchardev.a.p/chardev_char-fd.c.o
+[1442/2329] Compiling C object libchardev.a.p/chardev_char-parallel.c.o
+[1443/2329] Compiling C object libblockdev.a.p/blockdev.c.o
+[1444/2329] Compiling C object libchardev.a.p/chardev_char-pty.c.o
+[1445/2329] Compiling C object libblockdev.a.p/nbd_server.c.o
+[1446/2329] Compiling C object libhwcore.a.p/hw_core_bus.c.o
+[1447/2329] Compiling C object libhwcore.a.p/hw_core_resetcontainer.c.o
+[1448/2329] Compiling C object libhwcore.a.p/hw_core_vmstate-if.c.o
+[1449/2329] Compiling C object libchardev.a.p/chardev_char-socket.c.o
+[1450/2329] Compiling C object libchardev.a.p/chardev_char.c.o
+[1451/2329] Compiling C object libhwcore.a.p/hw_core_resettable.c.o
+[1452/2329] Compiling C object libhwcore.a.p/hw_core_irq.c.o
+[1453/2329] Compiling C object libhwcore.a.p/hw_core_clock.c.o
+[1454/2329] Compiling C object libhwcore.a.p/hw_core_qdev-properties.c.o
+[1455/2329] Compiling C object libhwcore.a.p/hw_core_qdev-clock.c.o
+[1456/2329] Compiling C object libcommon.a.p/gdbstub_syscalls.c.o
+[1457/2329] Compiling C object libcommon.a.p/page-vary-common.c.o
+[1458/2329] Compiling C object libhwcore.a.p/hw_core_qdev.c.o
+[1459/2329] Compiling C object libcommon.a.p/disas_disas-host.c.o
+[1460/2329] Compiling C object libcommon.a.p/disas_disas-target.c.o
+[1461/2329] Compiling C object libcommon.a.p/hw_core_machine-smp.c.o
+[1462/2329] Compiling C object libcommon.a.p/hw_core_cpu-common.c.o
+[1463/2329] Compiling C object libcommon.a.p/disas_objdump.c.o
+[1464/2329] Compiling C object libcommon.a.p/semihosting_stubs-all.c.o
+[1465/2329] Compiling C object libcommon.a.p/disas_disas-common.c.o
+[1466/2329] Compiling C object libcommon.a.p/cpu-common.c.o
+[1467/2329] Compiling C object libcommon.a.p/accel_tcg_cpu-exec-common.c.o
+[1468/2329] Compiling C object libcommon.a.p/trace_trace-hmp-cmds.c.o
+[1469/2329] Compiling C object libcommon.a.p/ui_clipboard.c.o
+[1470/2329] Compiling C object libcommon.a.p/qom_qom-hmp-cmds.c.o
+[1471/2329] Compiling C object libcommon.a.p/crypto_tls-cipher-suites.c.o
+[1472/2329] Compiling C object libcommon.a.p/ui_dmabuf.c.o
+[1473/2329] Compiling C object libcommon.a.p/ui_cursor.c.o
+[1474/2329] Compiling C object libcommon.a.p/ui_input-keymap.c.o
+[1475/2329] Compiling C object libcommon.a.p/ui_input-legacy.c.o
+[1476/2329] Compiling C object libcommon.a.p/ui_kbd-state.c.o
+[1477/2329] Compiling C object libcommon.a.p/ui_keymaps.c.o
+[1478/2329] Compiling C object libcommon.a.p/ui_qemu-pixman.c.o
+[1479/2329] Compiling C object libcommon.a.p/ui_input-barrier.c.o
+[1480/2329] Compiling C object libcommon.a.p/ui_input.c.o
+[1481/2329] Compiling C object libcommon.a.p/ui_ui-hmp-cmds.c.o
+[1482/2329] Compiling C object libcommon.a.p/ui_ui-qmp-cmds.c.o
+[1483/2329] Compiling C object libcommon.a.p/ui_spice-module.c.o
+[1484/2329] Compiling C object libcommon.a.p/ui_util.c.o
+[1485/2329] Compiling C object libcommon.a.p/ui_console.c.o
+[1486/2329] Compiling C object libcommon.a.p/ui_vnc-stubs.c.o
+[1487/2329] Compiling C object libcommon.a.p/ui_udmabuf.c.o
+[1488/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-posix-acl.c.o
+[1489/2329] Compiling C object libcommon.a.p/ui_input-linux.c.o
+[1490/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-xattr-user.c.o
+[1491/2329] Compiling C object libcommon.a.p/ui_console-vc.c.o
+[1492/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-synth.c.o
+[1493/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-xattr.c.o
+[1494/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-proxy.c.o
+[1495/2329] Compiling C object libcommon.a.p/hw_9pfs_codir.c.o
+[1496/2329] Compiling C object libcommon.a.p/hw_9pfs_cofile.c.o
+[1497/2329] Compiling C object libcommon.a.p/hw_9pfs_coth.c.o
+[1498/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-local.c.o
+[1499/2329] Compiling C object libcommon.a.p/hw_9pfs_9p-util-linux.c.o
+[1500/2329] Compiling C object libcommon.a.p/hw_9pfs_coxattr.c.o
+[1501/2329] Compiling C object libcommon.a.p/hw_acpi_ghes-stub.c.o
+[1502/2329] Compiling C object libcommon.a.p/hw_9pfs_cofs.c.o
+[1503/2329] Compiling C object libcommon.a.p/hw_acpi_pci-bridge-stub.c.o
+[1504/2329] Compiling C object libcommon.a.p/hw_acpi_acpi_interface.c.o
+[1505/2329] Compiling C object libcommon.a.p/hw_acpi_acpi_generic_initiator.c.o
+[1506/2329] Compiling C object libcommon.a.p/hw_acpi_utils.c.o
+[1507/2329] Compiling C object libcommon.a.p/hw_acpi_acpi-cpu-hotplug-stub.c.o
+[1508/2329] Compiling C object libcommon.a.p/hw_acpi_bios-linker-loader.c.o
+[1509/2329] Compiling C object libcommon.a.p/hw_acpi_pci.c.o
+[1510/2329] Compiling C object libcommon.a.p/hw_acpi_core.c.o
+[1511/2329] Compiling C object libcommon.a.p/hw_acpi_cxl-stub.c.o
+[1512/2329] Compiling C object libcommon.a.p/hw_acpi_hmat.c.o
+[1513/2329] Compiling C object libcommon.a.p/hw_acpi_acpi-pci-hotplug-stub.c.o
+[1514/2329] Compiling C object libcommon.a.p/hw_acpi_memory_hotplug.c.o
+[1515/2329] Compiling C object libcommon.a.p/hw_acpi_generic_event_device.c.o
+[1516/2329] Compiling C object libcommon.a.p/hw_acpi_ipmi-stub.c.o
+[1517/2329] Compiling C object libcommon.a.p/hw_acpi_nvdimm.c.o
+[1518/2329] Compiling C object libcommon.a.p/hw_acpi_acpi-x86-stub.c.o
+[1519/2329] Compiling C object libcommon.a.p/hw_acpi_acpi-qmp-cmds.c.o
+[1520/2329] Compiling C object libcommon.a.p/hw_audio_soundhw.c.o
+[1521/2329] Compiling C object libcommon.a.p/hw_9pfs_9p.c.o
+[1522/2329] Compiling C object libcommon.a.p/hw_acpi_erst.c.o
+[1523/2329] Compiling C object libcommon.a.p/hw_acpi_aml-build.c.o
+[1524/2329] Compiling C object libcommon.a.p/hw_audio_es1370.c.o
+[1525/2329] Compiling C object libcommon.a.p/hw_audio_ac97.c.o
+[1526/2329] Compiling C object libcommon.a.p/hw_audio_virtio-snd-pci.c.o
+[1527/2329] Compiling C object libcommon.a.p/hw_audio_intel-hda.c.o
+[1528/2329] Compiling C object libcommon.a.p/hw_block_cdrom.c.o
+[1529/2329] Compiling C object libcommon.a.p/hw_block_block.c.o
+[1530/2329] Compiling C object libcommon.a.p/hw_block_hd-geometry.c.o
+[1531/2329] Compiling C object libcommon.a.p/hw_audio_hda-codec.c.o
+[1532/2329] Compiling C object libcommon.a.p/hw_char_ipoctal232.c.o
+[1533/2329] Compiling C object libcommon.a.p/hw_char_serial-pci.c.o
+[1534/2329] Compiling C object libcommon.a.p/hw_audio_virtio-snd.c.o
+[1535/2329] Compiling C object libcommon.a.p/hw_char_serial-pci-multi.c.o
+[1536/2329] Compiling C object libcommon.a.p/hw_char_virtio-console.c.o
+[1537/2329] Compiling C object libcommon.a.p/hw_char_serial.c.o
+[1538/2329] Compiling C object libcommon.a.p/hw_core_generic-loader.c.o
+[1539/2329] Compiling C object libcommon.a.p/hw_core_platform-bus.c.o
+[1540/2329] Compiling C object libcommon.a.p/hw_core_guest-loader.c.o
+[1541/2329] Compiling C object libcommon.a.p/hw_core_fw-path-provider.c.o
+[1542/2329] Compiling C object libcommon.a.p/hw_core_cpu-sysemu.c.o
+[1543/2329] Compiling C object libcommon.a.p/hw_block_pflash_cfi01.c.o
+[1544/2329] Compiling C object libcommon.a.p/hw_core_hotplug.c.o
+[1545/2329] Compiling C object libcommon.a.p/hw_core_sysbus-fdt.c.o
+[1546/2329] Compiling C object libcommon.a.p/hw_core_gpio.c.o
+[1547/2329] Compiling C object libcommon.a.p/hw_core_nmi.c.o
+[1548/2329] Compiling C object libcommon.a.p/hw_core_machine-hmp-cmds.c.o
+[1549/2329] Compiling C object libcommon.a.p/hw_core_null-machine.c.o
+[1550/2329] Compiling C object libcommon.a.p/hw_core_machine-qmp-cmds.c.o
+[1551/2329] Compiling C object libcommon.a.p/hw_core_qdev-fw.c.o
+[1552/2329] Compiling C object libcommon.a.p/hw_core_reset.c.o
+[1553/2329] Compiling C object libcommon.a.p/hw_core_qdev-hotplug.c.o
+[1554/2329] Compiling C object libcommon.a.p/hw_core_numa.c.o
+[1555/2329] Compiling C object libcommon.a.p/hw_core_vm-change-state-handler.c.o
+[1556/2329] Compiling C object libcommon.a.p/hw_core_clock-vmstate.c.o
+[1557/2329] Compiling C object libcommon.a.p/hw_core_sysbus.c.o
+[1558/2329] Compiling C object libcommon.a.p/hw_core_machine.c.o
+[1559/2329] Compiling C object libcommon.a.p/hw_cpu_core.c.o
+[1560/2329] Compiling C object libcommon.a.p/hw_display_i2c-ddc.c.o
+[1561/2329] Compiling C object libcommon.a.p/hw_core_qdev-properties-system.c.o
+[1562/2329] Compiling C object libcommon.a.p/hw_cxl_cxl-host-stubs.c.o
+[1563/2329] Compiling C object libcommon.a.p/hw_display_edid-region.c.o
+[1564/2329] Compiling C object libcommon.a.p/hw_display_edid-generate.c.o
+[1565/2329] Compiling C object libcommon.a.p/hw_core_loader.c.o
+[1566/2329] Compiling C object libcommon.a.p/hw_display_ramfb-standalone.c.o
+[1567/2329] Compiling C object libcommon.a.p/hw_display_ramfb.c.o
+[1568/2329] Compiling C object libcommon.a.p/hw_display_bochs-display.c.o
+[1569/2329] Compiling C object libcommon.a.p/hw_display_vga-pci.c.o
+[1570/2329] Compiling C object libcommon.a.p/hw_display_virtio-dmabuf.c.o
+[1571/2329] Compiling C object libcommon.a.p/hw_display_acpi-vga.c.o
+[1572/2329] Compiling C object libcommon.a.p/hw_display_ati_dbg.c.o
+[1573/2329] Compiling C object libcommon.a.p/hw_i2c_bitbang_i2c.c.o
+[1574/2329] Compiling C object libcommon.a.p/hw_display_ati_2d.c.o
+[1575/2329] Compiling C object libcommon.a.p/hw_i2c_core.c.o
+[1576/2329] Compiling C object libcommon.a.p/hw_ide_cf.c.o
+[1577/2329] Compiling C object libcommon.a.p/hw_display_ati.c.o
+[1578/2329] Compiling C object libcommon.a.p/hw_ide_ide-bus.c.o
+[1579/2329] Compiling C object libcommon.a.p/hw_ide_ich.c.o
+[1580/2329] Compiling C object libcommon.a.p/hw_ide_ide-dev.c.o
+[1581/2329] Compiling C object libcommon.a.p/hw_input_hid.c.o
+[1582/2329] Compiling C object libcommon.a.p/hw_display_vga.c.o
+[1583/2329] Compiling C object libcommon.a.p/hw_input_virtio-input-hid.c.o
+[1584/2329] Compiling C object libcommon.a.p/hw_ide_atapi.c.o
+[1585/2329] Compiling C object libcommon.a.p/hw_input_virtio-input.c.o
+[1586/2329] Compiling C object libcommon.a.p/hw_input_virtio-input-host.c.o
+[1587/2329] Compiling C object libcommon.a.p/hw_intc_ioapic-stub.c.o
+[1588/2329] Compiling C object libcommon.a.p/hw_intc_intc.c.o
+[1589/2329] Compiling C object libcommon.a.p/hw_ide_ahci.c.o
+[1590/2329] Compiling C object libcommon.a.p/hw_ipack_ipack.c.o
+[1591/2329] Compiling C object libcommon.a.p/hw_mem_cxl_type3_stubs.c.o
+[1592/2329] Compiling C object libcommon.a.p/hw_ipack_tpci200.c.o
+[1593/2329] Compiling C object libcommon.a.p/hw_mem_nvdimm.c.o
+[1594/2329] Compiling C object libcommon.a.p/hw_mem_pc-dimm.c.o
+[1595/2329] Compiling C object libcommon.a.p/hw_misc_vmcoreinfo.c.o
+[1596/2329] Compiling C object libcommon.a.p/hw_mem_memory-device.c.o
+[1597/2329] Compiling C object libcommon.a.p/hw_misc_unimp.c.o
+[1598/2329] Compiling C object libcommon.a.p/hw_misc_pvpanic.c.o
+[1599/2329] Compiling C object libcommon.a.p/hw_ide_core.c.o
+[1600/2329] Compiling C object libcommon.a.p/hw_misc_pvpanic-pci.c.o
+[1601/2329] Compiling C object libcommon.a.p/hw_net_ne2000-pci.c.o
+[1602/2329] Compiling C object libcommon.a.p/hw_net_ne2000.c.o
+[1603/2329] Compiling C object libcommon.a.p/hw_misc_ivshmem.c.o
+[1604/2329] Compiling C object libcommon.a.p/hw_net_pcnet-pci.c.o
+[1605/2329] Compiling C object libcommon.a.p/hw_net_eepro100.c.o
+[1606/2329] Compiling C object libcommon.a.p/target_loongarch_disas.c.o
+[1607/2329] Compiling C object libcommon.a.p/hw_net_net_tx_pkt.c.o
+[1608/2329] Compiling C object libcommon.a.p/hw_net_e1000x_common.c.o
+[1609/2329] Compiling C object libcommon.a.p/hw_net_pcnet.c.o
+[1610/2329] Compiling C object libcommon.a.p/hw_net_e1000.c.o
+[1611/2329] Compiling C object libcommon.a.p/hw_net_net_rx_pkt.c.o
+[1612/2329] Compiling C object libcommon.a.p/hw_net_e1000e.c.o
+[1613/2329] Compiling C object libcommon.a.p/hw_net_igbvf.c.o
+[1614/2329] Compiling C object libcommon.a.p/hw_net_igb.c.o
+[1615/2329] Compiling C object libcommon.a.p/hw_net_vhost_net-stub.c.o
+[1616/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker_desc.c.o
+[1617/2329] Compiling C object libcommon.a.p/hw_net_tulip.c.o
+[1618/2329] Compiling C object libcommon.a.p/hw_net_rtl8139.c.o
+[1619/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker_fp.c.o
+[1620/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker_world.c.o
+[1621/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker.c.o
+[1622/2329] Compiling C object libcommon.a.p/hw_net_vmxnet3.c.o
+[1623/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker-hmp-cmds.c.o
+[1624/2329] Compiling C object libcommon.a.p/hw_net_can_can_sja1000.c.o
+[1625/2329] Compiling C object libcommon.a.p/hw_net_can_can_kvaser_pci.c.o
+[1626/2329] Compiling C object libcommon.a.p/hw_net_can_can_pcm3680_pci.c.o
+[1627/2329] Compiling C object libcommon.a.p/hw_net_rocker_rocker_of_dpa.c.o
+[1628/2329] Compiling C object libcommon.a.p/hw_net_can_can_mioe3680_pci.c.o
+[1629/2329] Compiling C object libcommon.a.p/hw_net_can_ctucan_pci.c.o
+[1630/2329] Compiling C object libcommon.a.p/hw_net_can_ctucan_core.c.o
+[1631/2329] Compiling C object libcommon.a.p/hw_net_igb_core.c.o
+[1632/2329] Compiling C object libcommon.a.p/hw_net_e1000e_core.c.o
+[1633/2329] Compiling C object libcommon.a.p/hw_nvme_nguid.c.o
+[1634/2329] Compiling C object libcommon.a.p/hw_nvme_subsys.c.o
+[1635/2329] Compiling C object libcommon.a.p/hw_nvme_ns.c.o
+[1636/2329] Compiling C object libcommon.a.p/hw_nvram_fw_cfg-interface.c.o
+[1637/2329] Compiling C object libcommon.a.p/hw_nvme_dif.c.o
+[1638/2329] Compiling C object libcommon.a.p/hw_nvram_eeprom93xx.c.o
+[1639/2329] Compiling C object libcommon.a.p/hw_pci_pcie_port.c.o
+[1640/2329] Compiling C object libcommon.a.p/hw_pci_pcie_host.c.o
+[1641/2329] Compiling C object libcommon.a.p/hw_pci_msi.c.o
+[1642/2329] Compiling C object libcommon.a.p/hw_nvram_fw_cfg.c.o
+[1643/2329] Compiling C object libcommon.a.p/hw_pci_msix.c.o
+[1644/2329] Compiling C object libcommon.a.p/hw_pci_pci_host.c.o
+[1645/2329] Compiling C object libcommon.a.p/hw_pci_pci_bridge.c.o
+[1646/2329] Compiling C object libcommon.a.p/hw_pci_pci-hmp-cmds.c.o
+[1647/2329] Compiling C object libcommon.a.p/hw_pci_pci-qmp-cmds.c.o
+[1648/2329] Compiling C object libcommon.a.p/hw_pci_slotid_cap.c.o
+[1649/2329] Compiling C object libcommon.a.p/hw_pci_pcie_sriov.c.o
+[1650/2329] Compiling C object libcommon.a.p/hw_pci_shpc.c.o
+[1651/2329] Compiling C object libcommon.a.p/hw_pci_pcie_doe.c.o
+[1652/2329] Compiling C object libcommon.a.p/hw_pci-bridge_pci_bridge_dev.c.o
+[1653/2329] Compiling C object libcommon.a.p/hw_pci_pcie_aer.c.o
+[1654/2329] Compiling C object libcommon.a.p/hw_pci_pci.c.o
+[1655/2329] Compiling C object libcommon.a.p/hw_pci_pcie.c.o
+[1656/2329] Compiling C object libcommon.a.p/hw_pci-bridge_i82801b11.c.o
+[1657/2329] Compiling C object libcommon.a.p/hw_pci-bridge_ioh3420.c.o
+[1658/2329] Compiling C object libcommon.a.p/hw_pci-bridge_pcie_root_port.c.o
+[1659/2329] Compiling C object libcommon.a.p/hw_pci-bridge_gen_pcie_root_port.c.o
+[1660/2329] Compiling C object libcommon.a.p/hw_pci-bridge_pci_expander_bridge_stubs.c.o
+[1661/2329] Compiling C object libcommon.a.p/hw_pci-bridge_pcie_pci_bridge.c.o
+[1662/2329] Compiling C object libcommon.a.p/hw_pci-bridge_xio3130_upstream.c.o
+[1663/2329] Compiling C object libcommon.a.p/hw_pci-bridge_xio3130_downstream.c.o
+[1664/2329] Compiling C object libcommon.a.p/hw_scsi_emulation.c.o
+[1665/2329] Compiling C object libcommon.a.p/hw_pci-host_gpex.c.o
+[1666/2329] Compiling C object libcommon.a.p/hw_pci-host_remote.c.o
+[1667/2329] Compiling C object libcommon.a.p/hw_rtc_ls7a_rtc.c.o
+[1668/2329] Compiling C object libcommon.a.p/hw_pci-host_gpex-acpi.c.o
+[1669/2329] Compiling C object libcommon.a.p/hw_scsi_scsi-generic.c.o
+[1670/2329] Compiling C object libcommon.a.p/hw_scsi_esp-pci.c.o
+[1671/2329] Compiling C object libcommon.a.p/hw_scsi_scsi-bus.c.o
+[1672/2329] Compiling C object libcommon.a.p/hw_scsi_esp.c.o
+[1673/2329] Compiling C object libcommon.a.p/hw_scsi_scsi-disk.c.o
+[1674/2329] Compiling C object libcommon.a.p/hw_scsi_mptendian.c.o
+[1675/2329] Compiling C object libcommon.a.p/hw_scsi_mptsas.c.o
+[1676/2329] Compiling C object libcommon.a.p/hw_display_cirrus_vga.c.o
+[1677/2329] Compiling C object libcommon.a.p/hw_scsi_mptconfig.c.o
+[1678/2329] Compiling C object libcommon.a.p/hw_scsi_virtio-scsi-dataplane.c.o
+[1679/2329] Compiling C object libcommon.a.p/hw_sd_core.c.o
+[1680/2329] Compiling C object libcommon.a.p/hw_scsi_lsi53c895a.c.o
+[1681/2329] Compiling C object libcommon.a.p/hw_smbios_smbios_type_38-stub.c.o
+[1682/2329] Compiling C object libcommon.a.p/hw_sd_sdhci-pci.c.o
+[1683/2329] Compiling C object libcommon.a.p/hw_smbios_smbios_legacy_stub.c.o
+[1684/2329] Compiling C object libcommon.a.p/hw_scsi_vmw_pvscsi.c.o
+[1685/2329] Compiling C object libcommon.a.p/hw_scsi_megasas.c.o
+[1686/2329] Compiling C object libcommon.a.p/hw_ufs_lu.c.o
+[1687/2329] Compiling C object libcommon.a.p/hw_nvme_ctrl.c.o
+[1688/2329] Compiling C object libcommon.a.p/hw_sd_sdhci.c.o
+[1689/2329] Compiling C object libcommon.a.p/hw_usb_combined-packet.c.o
+[1690/2329] Compiling C object libcommon.a.p/hw_sd_sd.c.o
+[1691/2329] Compiling C object libcommon.a.p/hw_smbios_smbios.c.o
+[1692/2329] Compiling C object libcommon.a.p/hw_usb_bus.c.o
+[1693/2329] Compiling C object libcommon.a.p/hw_usb_desc-msos.c.o
+[1694/2329] Compiling C object libcommon.a.p/hw_usb_pcap.c.o
+[1695/2329] Compiling C object libcommon.a.p/hw_usb_libhw.c.o
+[1696/2329] Compiling C object libcommon.a.p/hw_usb_core.c.o
+[1697/2329] Compiling C object libcommon.a.p/hw_usb_desc.c.o
+[1698/2329] Compiling C object libcommon.a.p/hw_ufs_ufs.c.o
+[1699/2329] Compiling C object libcommon.a.p/hw_usb_hcd-ohci-pci.c.o
+[1700/2329] Compiling C object libcommon.a.p/hw_usb_hcd-ehci-pci.c.o
+[1701/2329] Compiling C object libcommon.a.p/hw_usb_hcd-xhci-pci.c.o
+[1702/2329] Compiling C object libcommon.a.p/hw_usb_imx-usb-phy.c.o
+[1703/2329] Compiling C object libcommon.a.p/hw_usb_hcd-xhci-nec.c.o
+[1704/2329] Compiling C object libcommon.a.p/hw_usb_hcd-uhci.c.o
+[1705/2329] Compiling C object libcommon.a.p/hw_usb_dev-wacom.c.o
+[1706/2329] Compiling C object libcommon.a.p/hw_usb_dev-hid.c.o
+[1707/2329] Compiling C object libcommon.a.p/hw_usb_dev-hub.c.o
+[1708/2329] Compiling C object libcommon.a.p/hw_usb_dev-storage-bot.c.o
+[1709/2329] Compiling C object libcommon.a.p/hw_usb_dev-storage.c.o
+[1710/2329] Compiling C object libcommon.a.p/hw_usb_dev-storage-classic.c.o
+[1711/2329] Compiling C object libcommon.a.p/hw_usb_dev-audio.c.o
+[1712/2329] Compiling C object libcommon.a.p/hw_usb_hcd-ohci.c.o
+[1713/2329] Compiling C object libcommon.a.p/hw_usb_dev-network.c.o
+[1714/2329] Compiling C object libcommon.a.p/hw_usb_dev-serial.c.o
+[1715/2329] Compiling C object libcommon.a.p/hw_usb_dev-uas.c.o
+[1716/2329] Compiling C object libcommon.a.p/hw_usb_u2f.c.o
+[1717/2329] Compiling C object libcommon.a.p/hw_usb_dev-smartcard-reader.c.o
+[1718/2329] Compiling C object libcommon.a.p/hw_usb_u2f-passthru.c.o
+[1719/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-bus.c.o
+[1720/2329] Compiling C object libcommon.a.p/hw_virtio_vhost-stub.c.o
+[1721/2329] Compiling C object libcommon.a.p/hw_usb_hcd-ehci.c.o
+[1722/2329] Compiling C object libcommon.a.p/hw_usb_hcd-xhci.c.o
+[1723/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-md-stubs.c.o
+[1724/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-acpi.c.o
+[1725/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-crypto.c.o
+[1726/2329] Compiling C object libcommon.a.p/hw_watchdog_watchdog.c.o
+[1727/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-hmp-cmds.c.o
+[1728/2329] Compiling C object libcommon.a.p/hw_usb_dev-mtp.c.o
+[1729/2329] Compiling C object libcommon.a.p/hw_watchdog_wdt_i6300esb.c.o
+[1730/2329] Compiling C object libcommon.a.p/hw_remote_machine.c.o
+[1731/2329] Compiling C object libcommon.a.p/hw_remote_message.c.o
+[1732/2329] Compiling C object libcommon.a.p/hw_remote_mpqemu-link.c.o
+[1733/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-pci.c.o
+[1734/2329] Compiling C object libcommon.a.p/hw_remote_remote-obj.c.o
+[1735/2329] Compiling C object libcommon.a.p/hw_remote_vfio-user-obj-stub.c.o
+[1736/2329] Compiling C object libcommon.a.p/hw_remote_proxy.c.o
+[1737/2329] Compiling C object libcommon.a.p/hw_remote_iommu.c.o
+[1738/2329] Compiling C object libcommon.a.p/hw_remote_iohub.c.o
+[1739/2329] Compiling C object libcommon.a.p/hw_virtio_virtio-iommu.c.o
+[1740/2329] Compiling C object libcommon.a.p/audio_audio-hmp-cmds.c.o
+[1741/2329] Compiling C object libcommon.a.p/audio_noaudio.c.o
+[1742/2329] Compiling C object libcommon.a.p/audio_wavcapture.c.o
+[1743/2329] Compiling C object libcommon.a.p/chardev_msmouse.c.o
+[1744/2329] Compiling C object libcommon.a.p/audio_wavaudio.c.o
+[1745/2329] Compiling C object libcommon.a.p/chardev_char-hmp-cmds.c.o
+[1746/2329] Compiling C object libcommon.a.p/fsdev_qemu-fsdev-opts.c.o
+[1747/2329] Compiling C object libcommon.a.p/chardev_testdev.c.o
+[1748/2329] Compiling C object libcommon.a.p/fsdev_9p-marshal.c.o
+[1749/2329] Compiling C object libcommon.a.p/chardev_wctablet.c.o
+[1750/2329] Compiling C object libcommon.a.p/fsdev_9p-iov-marshal.c.o
+[1751/2329] Compiling C object libcommon.a.p/fsdev_qemu-fsdev-throttle.c.o
+[1752/2329] Compiling C object libcommon.a.p/audio_mixeng.c.o
+[1753/2329] Compiling C object libcommon.a.p/fsdev_qemu-fsdev.c.o
+[1754/2329] Compiling C object libcommon.a.p/dump_dump-hmp-cmds.c.o
+[1755/2329] Compiling C object libcommon.a.p/block_block-ram-registrar.c.o
+[1756/2329] Compiling C object libcommon.a.p/block_blkreplay.c.o
+[1757/2329] Compiling C object libcommon.a.p/system_balloon.c.o
+[1758/2329] Compiling C object libcommon.a.p/block_qapi-sysemu.c.o
+[1759/2329] Compiling C object libcommon.a.p/system_cpu-throttle.c.o
+[1760/2329] Compiling C object libcommon.a.p/system_cpu-timers.c.o
+[1761/2329] Compiling C object libcommon.a.p/system_datadir.c.o
+[1762/2329] Compiling C object libcommon.a.p/system_bootdevice.c.o
+[1763/2329] Compiling C object libcommon.a.p/block_monitor_block-hmp-cmds.c.o
+[1764/2329] Compiling C object libcommon.a.p/audio_audio.c.o
+[1765/2329] Compiling C object libcommon.a.p/system_globals.c.o
+[1766/2329] Compiling C object libcommon.a.p/system_cpus.c.o
+[1767/2329] Compiling C object libcommon.a.p/system_memory_mapping.c.o
+[1768/2329] Compiling C object libcommon.a.p/dump_dump.c.o
+[1769/2329] Compiling C object libcommon.a.p/system_dma-helpers.c.o
+[1770/2329] Compiling C object libcommon.a.p/system_runstate-action.c.o
+[1771/2329] Compiling C object libcommon.a.p/system_dirtylimit.c.o
+[1772/2329] Compiling C object libcommon.a.p/system_rtc.c.o
+[1773/2329] Compiling C object libcommon.a.p/system_runstate-hmp-cmds.c.o
+[1774/2329] Compiling C object libcommon.a.p/system_tpm-hmp-cmds.c.o
+[1775/2329] Compiling C object libcommon.a.p/system_async-teardown.c.o
+[1776/2329] Compiling C object libcommon.a.p/system_qdev-monitor.c.o
+[1777/2329] Compiling C object libcommon.a.p/backends_cryptodev-hmp-cmds.c.o
+[1778/2329] Compiling C object libcommon.a.p/backends_cryptodev-builtin.c.o
+[1779/2329] Compiling C object libcommon.a.p/system_qtest.c.o
+[1780/2329] Compiling C object libcommon.a.p/system_runstate.c.o
+[1781/2329] Compiling C object libcommon.a.p/system_device_tree.c.o
+[1782/2329] Compiling C object libcommon.a.p/backends_hostmem-ram.c.o
+[1783/2329] Compiling C object libcommon.a.p/backends_rng-builtin.c.o
+[1784/2329] Compiling C object libcommon.a.p/backends_confidential-guest-support.c.o
+[1785/2329] Compiling C object libcommon.a.p/backends_rng-egd.c.o
+[1786/2329] Compiling C object libcommon.a.p/backends_cryptodev.c.o
+[1787/2329] Compiling C object libcommon.a.p/backends_rng.c.o
+[1788/2329] Compiling C object libcommon.a.p/backends_rng-random.c.o
+[1789/2329] Compiling C object libcommon.a.p/backends_host_iommu_device.c.o
+[1790/2329] Compiling C object libcommon.a.p/backends_hostmem.c.o
+[1791/2329] Compiling C object libcommon.a.p/backends_hostmem-shm.c.o
+[1792/2329] Compiling C object libcommon.a.p/backends_hostmem-memfd.c.o
+[1793/2329] Compiling C object libcommon.a.p/backends_hostmem-file.c.o
+[1794/2329] Compiling C object libcommon.a.p/backends_spdm-socket.c.o
+[1795/2329] Compiling C object libcommon.a.p/backends_cryptodev-vhost.c.o
+[1796/2329] Compiling C object libcommon.a.p/backends_cryptodev-lkcf.c.o
+[1797/2329] Compiling C object libcommon.a.p/disas_disas-mon.c.o
+[1798/2329] Compiling C object libcommon.a.p/migration_channel.c.o
+[1799/2329] Compiling C object libcommon.a.p/backends_dbus-vmstate.c.o
+[1800/2329] Compiling C object libcommon.a.p/migration_channel-block.c.o
+[1801/2329] Compiling C object libcommon.a.p/migration_exec.c.o
+[1802/2329] Compiling C object libcommon.a.p/migration_fd.c.o
+[1803/2329] Compiling C object libcommon.a.p/system_vl.c.o
+[1804/2329] Compiling C object libcommon.a.p/migration_global_state.c.o
+[1805/2329] Compiling C object libcommon.a.p/migration_file.c.o
+[1806/2329] Compiling C object libcommon.a.p/migration_dirtyrate.c.o
+[1807/2329] Compiling C object libcommon.a.p/migration_block-dirty-bitmap.c.o
+[1808/2329] Compiling C object libcommon.a.p/migration_migration-hmp-cmds.c.o
+[1809/2329] Compiling C object libcommon.a.p/migration_multifd-zero-page.c.o
+[1810/2329] Compiling C object libcommon.a.p/migration_multifd-zlib.c.o
+[1811/2329] Compiling C object libcommon.a.p/migration_threadinfo.c.o
+[1812/2329] Compiling C object libcommon.a.p/migration_options.c.o
+[1813/2329] Compiling C object libcommon.a.p/migration_socket.c.o
+[1814/2329] Compiling C object libcommon.a.p/migration_tls.c.o
+[1815/2329] Compiling C object libcommon.a.p/migration_colo-stubs.c.o
+[1816/2329] Compiling C object libcommon.a.p/migration_multifd.c.o
+[1817/2329] Compiling C object libcommon.a.p/migration_multifd-zstd.c.o
+[1818/2329] Compiling C object libcommon.a.p/monitor_fds.c.o
+[1819/2329] Compiling C object libcommon.a.p/monitor_hmp-cmds.c.o
+[1820/2329] Compiling C object libcommon.a.p/monitor_qemu-config-qmp.c.o
+[1821/2329] Compiling C object libcommon.a.p/migration_postcopy-ram.c.o
+[1822/2329] Compiling C object libcommon.a.p/net_checksum.c.o
+[1823/2329] Compiling C object libcommon.a.p/monitor_qmp-cmds.c.o
+[1824/2329] Compiling C object libcommon.a.p/net_announce.c.o
+[1825/2329] Compiling C object libcommon.a.p/net_dump.c.o
+[1826/2329] Compiling C object libcommon.a.p/net_filter-buffer.c.o
+[1827/2329] Compiling C object libcommon.a.p/monitor_hmp.c.o
+[1828/2329] Compiling C object libcommon.a.p/migration_migration.c.o
+[1829/2329] Compiling C object libcommon.a.p/net_eth.c.o
+[1830/2329] Compiling C object libcommon.a.p/net_filter-mirror.c.o
+[1831/2329] Compiling C object libcommon.a.p/net_filter.c.o
+[1832/2329] Compiling C object libcommon.a.p/net_hub.c.o
+[1833/2329] Compiling C object libcommon.a.p/net_net-hmp-cmds.c.o
+[1834/2329] Compiling C object libcommon.a.p/net_queue.c.o
+[1835/2329] Compiling C object libcommon.a.p/net_util.c.o
+[1836/2329] Compiling C object libcommon.a.p/net_stream.c.o
+[1837/2329] Compiling C object libcommon.a.p/migration_savevm.c.o
+[1838/2329] Compiling C object libcommon.a.p/net_socket.c.o
+[1839/2329] Compiling C object libcommon.a.p/net_colo.c.o
+[1840/2329] Compiling C object libcommon.a.p/net_dgram.c.o
+[1841/2329] Compiling C object libcommon.a.p/net_filter-rewriter.c.o
+[1842/2329] Compiling C object libcommon.a.p/net_filter-replay.c.o
+[1843/2329] Compiling C object libcommon.a.p/net_tap-linux.c.o
+[1844/2329] Compiling C object libcommon.a.p/net_l2tpv3.c.o
+[1845/2329] Compiling C object libcommon.a.p/net_can_can_core.c.o
+[1846/2329] Compiling C object libcommon.a.p/net_can_can_host.c.o
+[1847/2329] Compiling C object libcommon.a.p/net_can_can_socketcan.c.o
+[1848/2329] Compiling C object libcommon.a.p/net_net.c.o
+[1849/2329] Compiling C object libcommon.a.p/replay_replay-time.c.o
+[1850/2329] Compiling C object libcommon.a.p/net_colo-compare.c.o
+[1851/2329] Compiling C object libcommon.a.p/replay_replay.c.o
+[1852/2329] Compiling C object libcommon.a.p/replay_replay-input.c.o
+[1853/2329] Compiling C object libcommon.a.p/net_tap.c.o
+[1854/2329] Compiling C object libcommon.a.p/replay_replay-char.c.o
+[1855/2329] Compiling C object libcommon.a.p/replay_replay-events.c.o
+[1856/2329] Compiling C object libcommon.a.p/replay_replay-internal.c.o
+[1857/2329] Compiling C object libcommon.a.p/replay_replay-audio.c.o
+[1858/2329] Compiling C object libcommon.a.p/replay_replay-net.c.o
+[1859/2329] Compiling C object libcommon.a.p/semihosting_stubs-system.c.o
+[1860/2329] Compiling C object libcommon.a.p/replay_replay-random.c.o
+[1861/2329] Compiling C object libcommon.a.p/replay_replay-snapshot.c.o
+[1862/2329] Compiling C object libcommon.a.p/stats_stats-qmp-cmds.c.o
+[1863/2329] Compiling C object libcommon.a.p/ebpf_ebpf_rss-stub.c.o
+[1864/2329] Compiling C object libcommon.a.p/accel_accel-blocker.c.o
+[1865/2329] Compiling C object libcommon.a.p/replay_replay-debugging.c.o
+[1866/2329] Compiling C object libcommon.a.p/stats_stats-hmp-cmds.c.o
+[1867/2329] Compiling C object libcommon.a.p/accel_dummy-cpus.c.o
+[1868/2329] Compiling C object libcommon.a.p/accel_accel-system.c.o
+[1869/2329] Compiling C object libcommon.a.p/accel_tcg_monitor.c.o
+[1870/2329] Compiling C object libcommon.a.p/accel_tcg_icount-common.c.o
+[1871/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._loongarch64-softmmu-gdbstub-xml.c.o
+[1872/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-types-machine-target.c.o
+[1873/2329] Compiling C object libcommon.a.p/hw_display_virtio-gpu-udmabuf.c.o
+[1874/2329] Compiling C object libcommon.a.p/hw_display_virtio-gpu-pci.c.o
+[1875/2329] Compiling C object libcommon.a.p/hw_display_virtio-gpu-base.c.o
+[1876/2329] Compiling C object libcommon.a.p/hw_display_virtio-vga.c.o
+[1877/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-events-machine-target.c.o
+[1878/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-visit-machine-target.c.o
+[1879/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-types-misc-target.c.o
+[1880/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-visit-misc-target.c.o
+[1881/2329] Compiling C object libcommon.a.p/audio_ossaudio.c.o
+[1882/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-commands-machine-target.c.o
+[1883/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-events-misc-target.c.o
+[1884/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-commands-misc-target.c.o
+[1885/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-emit-events.c.o
+[1886/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-types.c.o
+[1887/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-visit.c.o
+[1888/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-commands.c.o
+[1889/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-events.c.o
+[1890/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-init-commands.c.o
+[1891/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_cpu_helper.c.o
+[1892/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_loongarch-qmp-cmds.c.o
+[1893/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_machine.c.o
+[1894/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_constant_timer.c.o
+[1895/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_csr_helper.c.o
+[1896/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/meson-generated_.._qapi_qapi-introspect.c.o
+[1897/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_iocsr_helper.c.o
+[1898/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_loongarch_fw_cfg.c.o
+[1899/2329] Compiling C object libcommon.a.p/hw_display_virtio-gpu.c.o
+[1900/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_loongarch_boot.c.o
+[1901/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_tlb_helper.c.o
+[1902/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_gdbstub.c.o
+[1903/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_loongarch_acpi-build.c.o
+[1904/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_op_helper.c.o
+[1905/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_cpu.c.o
+[1906/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/trace_control-target.c.o
+[1907/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_loongarch_virt.c.o
+[1908/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_block_virtio-blk-common.c.o
+[1909/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_9pfs_virtio-9p-device.c.o
+[1910/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_hyperv_hv-balloon-stub.c.o
+[1911/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_fpu_helper.c.o
+[1912/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_kvm_kvm.c.o
+[1913/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_intc_loongson_ipi_common.c.o
+[1914/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_intc_loongarch_ipi.c.o
+[1915/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_intc_loongarch_pch_msi.c.o
+[1916/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_char_virtio-serial-bus.c.o
+[1917/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_intc_loongarch_pch_pic.c.o
+[1918/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_nvram_fw_cfg-acpi.c.o
+[1919/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_block_virtio-blk.c.o
+[1920/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_intc_loongarch_extioi.c.o
+[1921/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_container-base.c.o
+[1922/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_helpers.c.o
+[1923/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_scsi_virtio-scsi.c.o
+[1924/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_cpr.c.o
+[1925/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_common.c.o
+[1926/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_container.c.o
+[1927/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_migration.c.o
+[1928/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_display.c.o
+[1929/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_calxeda-xgmac.c.o
+[1930/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_net_virtio-net.c.o
+[1931/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_amd-xgbe.c.o
+[1932/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_platform.c.o
+[1933/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-config-io.c.o
+[1934/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_pci-quirks.c.o
+[1935/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-qmp.c.o
+[1936/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-crypto-pci.c.o
+[1937/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-rng.c.o
+[1938/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-balloon.c.o
+[1939/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-input-host-pci.c.o
+[1940/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-rng-pci.c.o
+[1941/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-input-pci.c.o
+[1942/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-balloon-pci.c.o
+[1943/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-9p-pci.c.o
+[1944/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-blk-pci.c.o
+[1945/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-scsi-pci.c.o
+[1946/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_vfio_pci.c.o
+[1947/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-net-pci.c.o
+[1948/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-serial-pci.c.o
+[1949/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_i386_kvm_xen-stubs.c.o
+[1950/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio-iommu-pci.c.o
+[1951/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/dump_win_dump.c.o
+[1952/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_remote_memory.c.o
+[1953/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/system_arch_init.c.o
+[1954/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_remote_proxy-memory-listener.c.o
+[1955/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/cpu-target.c.o
+[1956/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/page-target.c.o
+[1957/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/system_watchpoint.c.o
+[1958/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/hw_virtio_virtio.c.o
+[1959/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/system_ioport.c.o
+[1960/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/page-vary-target.c.o
+[1961/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/migration_target.c.o
+[1962/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/monitor_hmp-target.c.o
+[1963/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/monitor_hmp-cmds-target.c.o
+[1964/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_accel-target.c.o
+[1965/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-all.c.o
+[1966/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_cpu-exec.c.o
+[1967/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tb-maint.c.o
+[1968/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-runtime.c.o
+[1969/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/system_memory.c.o
+[1970/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_vec_helper.c.o
+[1971/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/migration_ram.c.o
+[1972/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_translate-all.c.o
+[1973/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_translator.c.o
+[1974/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_plugin-gen.c.o
+[1975/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_watchpoint.c.o
+[1976/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_stubs_xen-stub.c.o
+[1977/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_kvm_kvm-accel-ops.c.o
+[1978/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/system_physmem.c.o
+[1979/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/plugins_loader.c.o
+[1980/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/plugins_core.c.o
+[1981/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/plugins_api.c.o
+[1982/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-accel-ops.c.o
+[1983/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-accel-ops-icount.c.o
+[1984/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-accel-ops-mttcg.c.o
+[1985/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-runtime-gvec.c.o
+[1986/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_tcg-accel-ops-rr.c.o
+[1987/2329] Compiling C object qemu-system-loongarch64.p/system_main.c.o
+[1988/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_qtest_qtest.c.o
+[1989/2329] Compiling C object tests/bench/bufferiszero-bench.p/bufferiszero-bench.c.o
+[1990/2329] Compiling C object tests/bench/qtree-bench.p/qtree-bench.c.o
+[1991/2329] Compiling C object tests/bench/qht-bench.p/qht-bench.c.o
+[1992/2329] Compiling C object tests/bench/benchmark-crypto-hash.p/benchmark-crypto-hash.c.o
+[1993/2329] Linking static target tests/libtestqapi.a
+[1994/2329] Compiling C object tests/bench/benchmark-crypto-hmac.p/benchmark-crypto-hmac.c.o
+[1995/2329] Linking static target subprojects/berkeley-testfloat-3/libtestfloat.a
+[1996/2329] Linking static target subprojects/berkeley-testfloat-3/libslowfloat.a
+[1997/2329] Linking static target subprojects/berkeley-softfloat-3/libsoftfloat.a
+[1998/2329] Compiling C object tests/bench/benchmark-crypto-akcipher.p/benchmark-crypto-akcipher.c.o
+[1999/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_kvm_kvm-all.c.o
+[2000/2329] Compiling C object tests/bench/benchmark-crypto-cipher.p/benchmark-crypto-cipher.c.o
+[2001/2329] Compiling C object tests/fp/fp-test-log2.p/fp-test-log2.c.o
+[2002/2329] Compiling C object tests/fp/fp-test.p/fp-test.c.o
+[2003/2329] Compiling C object tests/tcg/plugins/libbb.so.p/bb.c.o
+[2004/2329] Compiling C object tests/tcg/plugins/libempty.so.p/empty.c.o
+[2005/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/accel_tcg_cputlb.c.o
+[2006/2329] Compiling C object tests/tcg/plugins/libinline.so.p/inline.c.o
+[2007/2329] Compiling C object tests/fp/fp-bench.p/fp-bench.c.o
+[2008/2329] Compiling C object tests/tcg/plugins/libmem.so.p/mem.c.o
+[2009/2329] Compiling C object tests/tcg/plugins/libinsn.so.p/insn.c.o
+[2010/2329] Compiling C object tests/tcg/plugins/libsyscall.so.p/syscall.c.o
+[2011/2329] Compiling C object tests/unit/check-qdict.p/check-qdict.c.o
+[2012/2329] Compiling C object tests/unit/check-qnum.p/check-qnum.c.o
+[2013/2329] Compiling C object tests/unit/check-qstring.p/check-qstring.c.o
+[2014/2329] Compiling C object tests/unit/check-qlist.p/check-qlist.c.o
+[2015/2329] Compiling C object tests/unit/check-block-qdict.p/check-block-qdict.c.o
+[2016/2329] Compiling C object tests/unit/check-qnull.p/check-qnull.c.o
+[2017/2329] Compiling C object tests/unit/check-qobject.p/check-qobject.c.o
+[2018/2329] Compiling C object tests/unit/check-qlit.p/check-qlit.c.o
+[2019/2329] Compiling C object tests/unit/test-error-report.p/test-error-report.c.o
+[2020/2329] Compiling C object tests/unit/test-clone-visitor.p/test-clone-visitor.c.o
+[2021/2329] Compiling C object tests/unit/check-qjson.p/check-qjson.c.o
+[2022/2329] Compiling C object tests/unit/test-qobject-output-visitor.p/test-qobject-output-visitor.c.o
+[2023/2329] Compiling C object tests/unit/test-forward-visitor.p/test-forward-visitor.c.o
+[2024/2329] Compiling C object tests/unit/test-string-output-visitor.p/test-string-output-visitor.c.o
+[2025/2329] Compiling C object tests/unit/test-string-input-visitor.p/test-string-input-visitor.c.o
+[2026/2329] Compiling C object tests/unit/test-qobject-input-visitor.p/test-qobject-input-visitor.c.o
+[2027/2329] Compiling C object tests/unit/test-bitmap.p/test-bitmap.c.o
+[2028/2329] Compiling C object tests/unit/test-visitor-serialization.p/test-visitor-serialization.c.o
+[2029/2329] Compiling C object tests/unit/test-x86-topo.p/test-x86-topo.c.o
+[2030/2329] Compiling C object tests/unit/test-resv-mem.p/test-resv-mem.c.o
+[2031/2329] Compiling C object tests/unit/test-div128.p/test-div128.c.o
+[2032/2329] Compiling C object tests/unit/test-shift128.p/test-shift128.c.o
+[2033/2329] Compiling C object tests/unit/test-mul64.p/test-mul64.c.o
+[2034/2329] Compiling C object tests/unit/test-int128.p/test-int128.c.o
+[2035/2329] Compiling C object tests/unit/rcutorture.p/rcutorture.c.o
+[2036/2329] Compiling C object tests/unit/test-rcu-list.p/test-rcu-list.c.o
+[2037/2329] Compiling C object tests/unit/test-rcu-simpleq.p/test-rcu-simpleq.c.o
+[2038/2329] Compiling C object tests/unit/test-rcu-tailq.p/test-rcu-tailq.c.o
+[2039/2329] Compiling C object tests/unit/test-rcu-slist.p/test-rcu-slist.c.o
+[2040/2329] Compiling C object tests/unit/test-qdist.p/test-qdist.c.o
+[2041/2329] Compiling C object tests/unit/test-qht.p/test-qht.c.o
+[2042/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/fpu_softfloat.c.o
+[2043/2329] Compiling C object tests/unit/test-bitops.p/test-bitops.c.o
+[2044/2329] Compiling C object tests/unit/test-qtree.p/test-qtree.c.o
+[2045/2329] Compiling C object tests/unit/test-bitcnt.p/test-bitcnt.c.o
+[2046/2329] Compiling C object tests/unit/check-qom-interface.p/check-qom-interface.c.o
+[2047/2329] Compiling C object tests/unit/test-qgraph.p/test-qgraph.c.o
+[2048/2329] Compiling C object tests/unit/test-qgraph.p/.._qtest_libqos_qgraph.c.o
+[2049/2329] Compiling C object tests/unit/check-qom-proplist.p/check-qom-proplist.c.o
+[2050/2329] Compiling C object tests/unit/test-logging.p/test-logging.c.o
+[2051/2329] Compiling C object tests/unit/test-qapi-util.p/test-qapi-util.c.o
+[2052/2329] Compiling C object tests/unit/test-cutils.p/test-cutils.c.o
+[2053/2329] Compiling C object tests/unit/test-qemu-opts.p/test-qemu-opts.c.o
+[2054/2329] Compiling C object tests/unit/test-keyval.p/test-keyval.c.o
+[2055/2329] Compiling C object tests/unit/test-qmp-event.p/test-qmp-event.c.o
+[2056/2329] Compiling C object tests/unit/test-interval-tree.p/test-interval-tree.c.o
+[2057/2329] Compiling C object tests/unit/test-coroutine.p/iothread.c.o
+[2058/2329] Compiling C object tests/unit/test-aio.p/iothread.c.o
+[2059/2329] Compiling C object tests/unit/test-coroutine.p/test-coroutine.c.o
+[2060/2329] Compiling C object tests/unit/test-aio-multithread.p/iothread.c.o
+[2061/2329] Compiling C object tests/unit/test-aio-multithread.p/test-aio-multithread.c.o
+[2062/2329] Compiling C object tests/unit/test-throttle.p/iothread.c.o
+[2063/2329] Compiling C object tests/unit/test-thread-pool.p/iothread.c.o
+[2064/2329] Compiling C object tests/unit/test-thread-pool.p/test-thread-pool.c.o
+[2065/2329] Compiling C object tests/unit/test-aio.p/test-aio.c.o
+[2066/2329] Compiling C object tests/unit/test-throttle.p/test-throttle.c.o
+[2067/2329] Compiling C object tests/unit/test-hbitmap.p/iothread.c.o
+[2068/2329] Compiling C object tests/unit/test-bdrv-drain.p/iothread.c.o
+[2069/2329] Compiling C object tests/unit/test-bdrv-graph-mod.p/test-bdrv-graph-mod.c.o
+[2070/2329] Compiling C object tests/unit/test-bdrv-graph-mod.p/iothread.c.o
+[2071/2329] Compiling C object tests/unit/test-blockjob.p/iothread.c.o
+[2072/2329] Compiling C object tests/unit/test-blockjob.p/test-blockjob.c.o
+[2073/2329] Compiling C object tests/unit/test-hbitmap.p/test-hbitmap.c.o
+[2074/2329] Compiling C object tests/unit/test-blockjob-txn.p/test-blockjob-txn.c.o
+[2075/2329] Compiling C object tests/unit/test-blockjob-txn.p/iothread.c.o
+[2076/2329] Compiling C object tests/unit/test-bdrv-drain.p/test-bdrv-drain.c.o
+[2077/2329] Compiling C object tests/unit/test-block-backend.p/test-block-backend.c.o
+[2078/2329] Compiling C object tests/unit/test-block-backend.p/iothread.c.o
+[2079/2329] Compiling C object tests/unit/test-block-iothread.p/iothread.c.o
+[2080/2329] Compiling C object tests/unit/test-write-threshold.p/iothread.c.o
+[2081/2329] Compiling C object tests/unit/test-write-threshold.p/test-write-threshold.c.o
+[2082/2329] Compiling C object tests/unit/test-crypto-hash.p/test-crypto-hash.c.o
+[2083/2329] Compiling C object tests/fp/fp-test.p/.._.._fpu_softfloat.c.o
+[2084/2329] Compiling C object tests/unit/test-crypto-hmac.p/test-crypto-hmac.c.o
+[2085/2329] Compiling C object tests/unit/test-crypto-cipher.p/test-crypto-cipher.c.o
+[2086/2329] Compiling C object tests/unit/test-block-iothread.p/test-block-iothread.c.o
+[2087/2329] Compiling C object tests/unit/test-crypto-akcipher.p/test-crypto-akcipher.c.o
+[2088/2329] Compiling C object tests/fp/fp-bench.p/.._.._fpu_softfloat.c.o
+[2089/2329] Compiling C object tests/unit/test-crypto-der.p/test-crypto-der.c.o
+[2090/2329] Compiling C object tests/unit/test-authz-simple.p/test-authz-simple.c.o
+[2091/2329] Compiling C object tests/unit/test-authz-list.p/test-authz-list.c.o
+[2092/2329] Compiling C object tests/unit/test-crypto-secret.p/test-crypto-secret.c.o
+[2093/2329] Compiling C object tests/unit/test-authz-listfile.p/test-authz-listfile.c.o
+[2094/2329] Compiling C object tests/unit/test-io-task.p/test-io-task.c.o
+[2095/2329] Compiling C object tests/unit/test-io-task.p/iothread.c.o
+[2096/2329] Compiling C object tests/fp/fp-test-log2.p/.._.._fpu_softfloat.c.o
+[2097/2329] Compiling C object tests/unit/test-io-channel-socket.p/socket-helpers.c.o
+[2098/2329] Compiling C object tests/unit/test-io-channel-socket.p/io-channel-helpers.c.o
+[2099/2329] Compiling C object tests/unit/test-io-channel-file.p/test-io-channel-file.c.o
+[2100/2329] Compiling C object tests/unit/test-io-channel-file.p/io-channel-helpers.c.o
+[2101/2329] Compiling C object tests/unit/test-io-channel-command.p/test-io-channel-command.c.o
+[2102/2329] Compiling C object tests/unit/test-io-channel-command.p/io-channel-helpers.c.o
+[2103/2329] Compiling C object tests/unit/test-io-channel-socket.p/test-io-channel-socket.c.o
+[2104/2329] Compiling C object tests/unit/test-io-channel-buffer.p/test-io-channel-buffer.c.o
+[2105/2329] Compiling C object tests/unit/test-crypto-ivgen.p/test-crypto-ivgen.c.o
+[2106/2329] Compiling C object tests/unit/test-io-channel-buffer.p/io-channel-helpers.c.o
+[2107/2329] Compiling C object tests/unit/test-io-channel-null.p/test-io-channel-null.c.o
+[2108/2329] Compiling C object tests/unit/test-crypto-afsplit.p/test-crypto-afsplit.c.o
+[2109/2329] Compiling C object tests/unit/test-timed-average.p/test-timed-average.c.o
+[2110/2329] Compiling C object tests/unit/test-uuid.p/test-uuid.c.o
+[2111/2329] Compiling C object tests/unit/test-crypto-tlssession.p/crypto-tls-psk-helpers.c.o
+[2112/2329] Compiling C object tests/unit/test-crypto-block.p/test-crypto-block.c.o
+[2113/2329] Compiling C object tests/unit/test-crypto-tlscredsx509.p/crypto-tls-x509-helpers.c.o
+[2114/2329] Compiling C object tests/unit/test-crypto-tlscredsx509.p/test-crypto-tlscredsx509.c.o
+[2115/2329] Compiling C object tests/unit/test-crypto-tlssession.p/crypto-tls-x509-helpers.c.o
+[2116/2329] Compiling C object tests/unit/test-crypto-tlssession.p/test-crypto-tlssession.c.o
+[2117/2329] Compiling C object tests/unit/test-io-channel-tls.p/io-channel-helpers.c.o
+[2118/2329] Compiling C object tests/unit/test-io-channel-tls.p/test-io-channel-tls.c.o
+[2119/2329] Compiling C object tests/unit/test-image-locking.p/iothread.c.o
+[2120/2329] Compiling C object tests/unit/test-nested-aio-poll.p/test-nested-aio-poll.c.o
+[2121/2329] Compiling C object tests/unit/test-io-channel-tls.p/crypto-tls-x509-helpers.c.o
+[2122/2329] Compiling C object tests/unit/test-image-locking.p/test-image-locking.c.o
+[2123/2329] Compiling C object tests/unit/test-nested-aio-poll.p/iothread.c.o
+[2124/2329] Compiling C object tests/unit/ptimer-test.p/ptimer-test-stubs.c.o
+[2125/2329] Compiling C object tests/unit/ptimer-test.p/_home_m1-vm_qemu-9.1.0_hw_core_ptimer.c.o
+[2126/2329] Compiling C object tests/unit/test-opts-visitor.p/test-opts-visitor.c.o
+[2127/2329] Compiling C object tests/unit/test-virtio-dmabuf.p/test-virtio-dmabuf.c.o
+[2128/2329] Compiling C object tests/unit/test-virtio-dmabuf.p/_home_m1-vm_qemu-9.1.0_hw_display_virtio-dmabuf.c.o
+[2129/2329] Compiling C object tests/unit/test-xbzrle.p/test-xbzrle.c.o
+[2130/2329] Compiling C object tests/unit/test-iov.p/test-iov.c.o
+[2131/2329] Compiling C object tests/unit/test-util-sockets.p/socket-helpers.c.o
+[2132/2329] Compiling C object tests/unit/ptimer-test.p/ptimer-test.c.o
+[2133/2329] Compiling C object tests/unit/test-base64.p/test-base64.c.o
+[2134/2329] Compiling C object tests/unit/test-bufferiszero.p/test-bufferiszero.c.o
+[2135/2329] Compiling C object tests/unit/test-qmp-cmds.p/test-qmp-cmds.c.o
+[2136/2329] Compiling C object tests/unit/test-util-sockets.p/test-util-sockets.c.o
+[2137/2329] Compiling C object tests/unit/test-smp-parse.p/_home_m1-vm_qemu-9.1.0_hw_core_machine-smp.c.o
+[2138/2329] Compiling C object tests/unit/test-yank.p/socket-helpers.c.o
+[2139/2329] Compiling C object tests/unit/test-yank.p/test-yank.c.o
+[2140/2329] Compiling C object tests/unit/test-char.p/socket-helpers.c.o
+[2141/2329] Compiling C object tests/unit/test-smp-parse.p/test-smp-parse.c.o
+[2142/2329] Compiling C object tests/unit/test-qdev-global-props.p/test-qdev-global-props.c.o
+[2143/2329] Compiling C object tests/unit/test-util-filemonitor.p/test-util-filemonitor.c.o
+[2144/2329] Compiling C object tests/qtest/test-filter-mirror.p/test-filter-mirror.c.o
+[2145/2329] Compiling C object tests/qtest/boot-serial-test.p/boot-serial-test.c.o
+[2146/2329] Compiling C object tests/qtest/test-filter-redirector.p/test-filter-redirector.c.o
+[2147/2329] Compiling C object tests/unit/test-vmstate.p/test-vmstate.c.o
+[2148/2329] Compiling C object tests/qtest/cdrom-test.p/cdrom-test.c.o
+[2149/2329] Compiling C object tests/unit/test-xs-node.p/test-xs-node.c.o
+[2150/2329] Compiling C object tests/qtest/cdrom-test.p/boot-sector.c.o
+[2151/2329] Compiling C object tests/qtest/machine-none-test.p/machine-none-test.c.o
+[2152/2329] Compiling C object tests/qtest/device-introspect-test.p/device-introspect-test.c.o
+[2153/2329] Compiling C object tests/qtest/qom-test.p/qom-test.c.o
+[2154/2329] Compiling C object tests/unit/test-char.p/test-char.c.o
+[2155/2329] Compiling C object tests/qtest/numa-test.p/numa-test.c.o
+[2156/2329] Compiling C object tests/qtest/test-hmp.p/test-hmp.c.o
+[2157/2329] Compiling C object tests/qtest/qmp-test.p/qmp-test.c.o
+[2158/2329] Compiling C object tests/qtest/qmp-cmd-test.p/qmp-cmd-test.c.o
+[2159/2329] Compiling C object tests/qtest/qos-test.p/ac97-test.c.o
+[2160/2329] Compiling C object tests/qtest/qos-test.p/ds1338-test.c.o
+[2161/2329] Compiling C object tests/qtest/qos-test.p/e1000-test.c.o
+[2162/2329] Compiling C object tests/qtest/qos-test.p/eepro100-test.c.o
+[2163/2329] Compiling C object tests/qtest/qos-test.p/qos-test.c.o
+[2164/2329] Compiling C object tests/qtest/qos-test.p/adm1266-test.c.o
+[2165/2329] Compiling C object tests/qtest/qos-test.p/ipoctal232-test.c.o
+[2166/2329] Compiling C object tests/qtest/qos-test.p/es1370-test.c.o
+[2167/2329] Compiling C object tests/qtest/qos-test.p/megasas-test.c.o
+[2168/2329] Compiling C object tests/qtest/qos-test.p/lsm303dlhc-mag-test.c.o
+[2169/2329] Compiling C object tests/qtest/qos-test.p/ne2000-test.c.o
+[2170/2329] Compiling C object tests/qtest/qos-test.p/adm1272-test.c.o
+[2171/2329] Compiling C object tests/qtest/qos-test.p/tulip-test.c.o
+[2172/2329] Compiling C object tests/qtest/qos-test.p/pca9552-test.c.o
+[2173/2329] Compiling C object tests/qtest/qos-test.p/pci-test.c.o
+[2174/2329] Compiling C object tests/qtest/qos-test.p/pcnet-test.c.o
+[2175/2329] Compiling C object tests/qtest/qos-test.p/max34451-test.c.o
+[2176/2329] Compiling C object tests/qtest/qos-test.p/nvme-test.c.o
+[2177/2329] Compiling C object tests/qtest/qos-test.p/spapr-phb-test.c.o
+[2178/2329] Compiling C object tests/qtest/qos-test.p/virtio-test.c.o
+[2179/2329] Compiling C object tests/qtest/qos-test.p/isl_pmbus_vr-test.c.o
+[2180/2329] Compiling C object tests/qtest/qos-test.p/usb-hcd-ohci-test.c.o
+[2181/2329] Compiling C object tests/qtest/qos-test.p/emc141x-test.c.o
+[2182/2329] Compiling C object tests/qtest/qos-test.p/sdhci-test.c.o
+[2183/2329] Compiling C object tests/qtest/qos-test.p/tmp105-test.c.o
+[2184/2329] Compiling C object tests/qtest/qos-test.p/virtio-rng-test.c.o
+[2185/2329] Compiling C object tests/qtest/qos-test.p/vmxnet3-test.c.o
+[2186/2329] Compiling C object tests/qtest/qos-test.p/igb-test.c.o
+[2187/2329] Compiling C object tests/qtest/qos-test.p/virtio-scsi-test.c.o
+[2188/2329] Compiling C object tests/qtest/qos-test.p/virtio-serial-test.c.o
+[2189/2329] Compiling C object tests/qtest/qos-test.p/virtio-net-test.c.o
+[2190/2329] Compiling C object tests/qtest/qos-test.p/virtio-blk-test.c.o
+[2191/2329] Compiling C object tests/qtest/qos-test.p/virtio-iommu-test.c.o
+[2192/2329] Compiling C object tests/qtest/qos-test.p/e1000e-test.c.o
+[2193/2329] Compiling C object tests/qtest/netdev-socket.p/.._unit_socket-helpers.c.o
+[2194/2329] Generating subprojects/dtc/version_gen.h with a custom command
+[2195/2329] Compiling C object tests/qtest/qos-test.p/ufs-test.c.o
+[2196/2329] Generating trace/trace-events-all with a custom command (wrapped by meson to capture output)
+[2197/2329] Compiling C object tests/qtest/readconfig-test.p/readconfig-test.c.o
+[2198/2329] Linking target tests/bench/qht-bench
+[2199/2329] Linking target tests/bench/qtree-bench
+[2200/2329] Linking target tests/bench/bufferiszero-bench
+[2201/2329] Compiling C object tests/qtest/netdev-socket.p/netdev-socket.c.o
+[2202/2329] Linking target tests/bench/benchmark-crypto-hash
+[2203/2329] Linking target tests/bench/benchmark-crypto-hmac
+[2204/2329] Linking target tests/tcg/plugins/libbb.so
+[2205/2329] Linking target tests/tcg/plugins/libempty.so
+[2206/2329] Compiling C object tests/qtest/qos-test.p/virtio-9p-test.c.o
+[2207/2329] Linking target tests/tcg/plugins/libinline.so
+[2208/2329] Linking target tests/tcg/plugins/libinsn.so
+[2209/2329] Linking target tests/bench/benchmark-crypto-cipher
+[2210/2329] Linking target tests/tcg/plugins/libmem.so
+[2211/2329] Linking target tests/tcg/plugins/libsyscall.so
+[2212/2329] Linking target tests/bench/benchmark-crypto-akcipher
+[2213/2329] Linking target tests/fp/fp-bench
+[2214/2329] Linking target tests/fp/fp-test
+[2215/2329] Linking target tests/fp/fp-test-log2
+[2216/2329] Linking target tests/unit/check-block-qdict
+[2217/2329] Linking target tests/unit/check-qnum
+[2218/2329] Linking target tests/unit/check-qdict
+[2219/2329] Linking target tests/unit/check-qstring
+[2220/2329] Linking target tests/unit/check-qlist
+[2221/2329] Linking target tests/unit/check-qnull
+[2222/2329] Linking target tests/unit/check-qobject
+[2223/2329] Linking target tests/unit/check-qjson
+[2224/2329] Linking target tests/unit/test-error-report
+[2225/2329] Linking target tests/unit/check-qlit
+[2226/2329] Linking target tests/unit/test-qobject-output-visitor
+[2227/2329] Linking target tests/unit/test-clone-visitor
+[2228/2329] Linking target tests/unit/test-qobject-input-visitor
+[2229/2329] Linking target tests/unit/test-forward-visitor
+[2230/2329] Linking target tests/unit/test-string-input-visitor
+[2231/2329] Linking target tests/unit/test-string-output-visitor
+[2232/2329] Linking target tests/unit/test-visitor-serialization
+[2233/2329] Linking target tests/unit/test-bitmap
+[2234/2329] Linking target tests/unit/test-resv-mem
+[2235/2329] Linking target tests/unit/test-x86-topo
+[2236/2329] Linking target tests/unit/test-cutils
+[2237/2329] Linking target tests/unit/test-div128
+[2238/2329] Linking target tests/unit/test-shift128
+[2239/2329] Linking target tests/unit/test-mul64
+[2240/2329] Linking target tests/unit/test-int128
+[2241/2329] Linking target tests/unit/rcutorture
+[2242/2329] Linking target tests/unit/test-rcu-list
+[2243/2329] Linking target tests/unit/test-rcu-simpleq
+[2244/2329] Linking target tests/unit/test-rcu-tailq
+[2245/2329] Linking target tests/unit/test-qdist
+[2246/2329] Linking target tests/unit/test-rcu-slist
+[2247/2329] Linking target tests/unit/test-qht
+[2248/2329] Linking target tests/unit/test-qtree
+[2249/2329] Linking target tests/unit/test-bitops
+[2250/2329] Linking target tests/unit/test-bitcnt
+[2251/2329] Linking target tests/unit/test-qgraph
+[2252/2329] Linking target tests/unit/check-qom-proplist
+[2253/2329] Linking target tests/unit/check-qom-interface
+[2254/2329] Linking target tests/unit/test-qemu-opts
+[2255/2329] Linking target tests/unit/test-keyval
+[2256/2329] Linking target tests/unit/test-logging
+[2257/2329] Linking target tests/unit/test-qapi-util
+[2258/2329] Linking target tests/unit/test-interval-tree
+[2259/2329] Linking target tests/unit/test-qmp-event
+[2260/2329] Linking target tests/unit/test-coroutine
+[2261/2329] Linking target tests/unit/test-aio
+[2262/2329] Linking target tests/unit/test-aio-multithread
+[2263/2329] Linking target tests/unit/test-throttle
+[2264/2329] Linking target tests/unit/test-thread-pool
+[2265/2329] Linking target tests/unit/test-hbitmap
+[2266/2329] Linking target tests/unit/test-bdrv-drain
+[2267/2329] Linking target tests/unit/test-crypto-hash
+[2268/2329] Linking target tests/unit/test-bdrv-graph-mod
+[2269/2329] Linking target tests/unit/test-blockjob
+[2270/2329] Linking target tests/unit/test-crypto-hmac
+[2271/2329] Linking target tests/unit/test-blockjob-txn
+[2272/2329] Linking target tests/unit/test-block-backend
+[2273/2329] Linking target tests/unit/test-block-iothread
+[2274/2329] Linking target tests/unit/test-write-threshold
+[2275/2329] Linking target tests/unit/test-crypto-cipher
+[2276/2329] Linking target tests/unit/test-crypto-akcipher
+[2277/2329] Linking target tests/unit/test-crypto-secret
+[2278/2329] Linking target tests/unit/test-crypto-der
+[2279/2329] Linking target tests/unit/test-authz-simple
+[2280/2329] Linking target tests/unit/test-authz-list
+[2281/2329] Linking target tests/unit/test-authz-listfile
+[2282/2329] Linking target tests/unit/test-io-channel-socket
+[2283/2329] Linking target tests/unit/test-io-channel-file
+[2284/2329] Linking target tests/unit/test-io-channel-command
+[2285/2329] Linking target tests/unit/test-io-channel-buffer
+[2286/2329] Linking target tests/unit/test-io-channel-null
+[2287/2329] Linking target tests/unit/test-crypto-ivgen
+[2288/2329] Linking target tests/unit/test-uuid
+[2289/2329] Linking target tests/unit/test-timed-average
+[2290/2329] Linking target tests/unit/test-crypto-afsplit
+[2291/2329] Linking target tests/unit/test-crypto-block
+[2292/2329] Linking target tests/unit/test-crypto-tlscredsx509
+[2293/2329] Linking target tests/unit/test-crypto-tlssession
+[2294/2329] Linking target tests/unit/test-io-task
+[2295/2329] Linking target tests/unit/test-iov
+[2296/2329] Linking target tests/unit/ptimer-test
+[2297/2329] Linking target tests/unit/test-io-channel-tls
+[2298/2329] Linking target tests/unit/test-opts-visitor
+[2299/2329] Linking target tests/unit/test-xs-node
+[2300/2329] Linking target tests/unit/test-virtio-dmabuf
+[2301/2329] Linking target tests/unit/test-qmp-cmds
+[2302/2329] Linking target tests/unit/test-base64
+[2303/2329] Linking target tests/unit/test-util-sockets
+[2304/2329] Linking target tests/unit/test-xbzrle
+[2305/2329] Linking target tests/unit/test-bufferiszero
+[2306/2329] Linking target tests/unit/test-smp-parse
+[2307/2329] Linking target tests/unit/test-image-locking
+[2308/2329] Linking target tests/unit/test-nested-aio-poll
+[2309/2329] Linking target tests/unit/test-util-filemonitor
+[2310/2329] Linking target tests/unit/test-vmstate
+[2311/2329] Linking target tests/unit/test-yank
+[2312/2329] Linking target tests/unit/test-qdev-global-props
+[2313/2329] Linking target tests/qtest/test-filter-mirror
+[2314/2329] Linking target tests/unit/test-char
+[2315/2329] Linking target tests/qtest/test-filter-redirector
+[2316/2329] Linking target tests/qtest/boot-serial-test
+[2317/2329] Linking target tests/qtest/numa-test
+[2318/2329] Linking target tests/qtest/cdrom-test
+[2319/2329] Linking target tests/qtest/device-introspect-test
+[2320/2329] Linking target tests/qtest/machine-none-test
+[2321/2329] Linking target tests/qtest/qmp-test
+[2322/2329] Linking target tests/qtest/qmp-cmd-test
+[2323/2329] Linking target tests/qtest/qom-test
+[2324/2329] Linking target tests/qtest/test-hmp
+[2325/2329] Linking target tests/qtest/readconfig-test
+[2326/2329] Linking target tests/qtest/netdev-socket
+[2327/2329] Linking target tests/qtest/qos-test
+[2328/2329] Compiling C object libqemu-loongarch64-softmmu.a.p/target_loongarch_tcg_translate.c.o
+[2329/2329] Linking target qemu-system-loongarch64
+NINJA_RC=0  # marker appended after run

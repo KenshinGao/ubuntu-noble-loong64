@@ -1,0 +1,38 @@
+dpkg-buildpackage: info: source package bash
+dpkg-buildpackage: info: source version 5.2.21-2ubuntu4
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh_testdir
+dh_testroot
+rm -rf stamps build-*
+rm -f debian/README.Debian
+rm -rf locales
+rm -f clear_console
+dh_autotools-dev_restoreconfig
+dh_autotools-dev_restoreconfig: warning: dh_autotools-dev_restoreconfig is deprecated; please see dh_autotools-dev_restoreconfig(1) for a replacement
+dh_autotools-dev_restoreconfig: warning: This feature will be removed in compat 12.
+dh_clean
+ debian/rules build
+dh_testdir
+dh_autotools-dev_updateconfig
+dh_autotools-dev_updateconfig: warning: dh_autotools-dev_updateconfig is deprecated; please see dh_autotools-dev_updateconfig(1) for a replacement
+dh_autotools-dev_updateconfig: warning: This feature will be removed in compat 12.
+mkdir -p stamps
+: # see #327477, needed to have HAVE_DEV_STDIN defined
+(test -d /dev/fd && test -r /dev/stdin < /dev/null) \
+  || (test -d /proc/self/fd && test -r /dev/stdin < /dev/null)
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/bash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/bash/src=/usr/src/bash-5.2.21-2ubuntu4 -Wall -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -o clear_console \
+    debian/clear_console.c  -lncurses
+debian/clear_console.c: In function 'clear_console':
+debian/clear_console.c:179:3: warning: ignoring return value of 'write' declared with attribute 'warn_unused_result' [-Wunused-result]
+  179 |   write(1, "\e[3J", 4);
+      |   ^~~~~~~~~~~~~~~~~~~~
+/usr/lib/gcc-cross/loongarch64-linux-gnu/13/../../../../loongarch64-linux-gnu/bin/ld: cannot find libncurses.so.6: No such file or directory
+collect2: error: ld returned 1 exit status
+make: *** [debian/rules:103: before-build] Error 1
+dpkg-buildpackage: error: debian/rules build subprocess returned exit status 2
+EXIT=2

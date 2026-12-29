@@ -1,0 +1,16 @@
+M4_QEMU_MODE=iso-direct
+M4_QEMU_ARTIFACT vmlinux_sha256=60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinux-6.8.0-163
+M4_QEMU_ARTIFACT vmlinuz_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/vmlinuz-6.8.0-163-generic
+M4_QEMU_ARTIFACT initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-initramfs.cpio.gz
+M4_QEMU_ARTIFACT squashfs_sha256=f10b6819416dda9a33d1cd4dd601e0d3d7d77da695f953f52aca5c75a6be2b41 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/rootfs.squashfs
+M4_QEMU_ARTIFACT iso_sha256=43419b500fe231facf93139edf5d5438daaf1e4d136d4bc18ccd6cd6bddc10f9 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live.iso
+M4_QEMU_ARTIFACT bootdisk_sha256=758026e49ed842300d3de2f9cbe766596241749149739c19b41dd4f648e0b326 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot.img
+M4_QEMU_ARTIFACT firmware_sha256=572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd path=/data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd
+run tag=live marker=M4_LIVE_SHELL_READY found=1 elapsed=7s log=/data/dsh/ubuntu-loongarch64/reports/work/m4-qemu-iso-direct-live.log
+check OK: M4_LIVE_INIT_START (m4-qemu-iso-direct-live.log)
+check OK: M4_LIVE_ROOT_READY (m4-qemu-iso-direct-live.log)
+check OK: M4_LIVE_INIT_OK (m4-qemu-iso-direct-live.log)
+check OK: M4_LIVE_BOOT_OK (m4-qemu-iso-direct-live.log)
+check OK: M4_LIVE_SHELL_READY (m4-qemu-iso-direct-live.log)
+check OK: ISO9660 loop-mounted /live/rootfs.squashfs
+M4_QEMU_iso-direct_OK

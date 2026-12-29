@@ -1,0 +1,13 @@
+PRETTY_NAME="Ubuntu @UBUNTU_VERSION@ @UBUNTU_LTS@"
+NAME="Ubuntu"
+VERSION_ID="@UBUNTU_VERSION@"
+VERSION="@UBUNTU_VERSION@ @UBUNTU_LTS@ (@UBUNTU_CODENAME_TITLE@ @UBUNTU_ANIMAL@)"
+VERSION_CODENAME=@UBUNTU_SERIES@
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=@UBUNTU_SERIES@
+LOGO=ubuntu-logo

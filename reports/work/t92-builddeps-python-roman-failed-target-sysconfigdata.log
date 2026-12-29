@@ -1,0 +1,163 @@
+# T92 dependency clean build
+date: 2026-12-28T06:46:01+08:00
+source: python-roman
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t92-sources/python-roman/3.3-3/python-roman_3.3-3.dsc
+dsc_sha256: f19d1b4b95f893c29dd6765e813e3817b30f151223d1137693b82fc072fc7105
+outdir: data/processed/m3-t92-builddeps/python-roman
+build_flag: -A
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+T91+prior-T92-debs> -a loong64 -A -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91_T92deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting python-roman in data/processed/m3-t92-builddeps/python-roman/src
+dpkg-source: info: unpacking python-roman_3.3.orig.tar.gz
+dpkg-source: info: unpacking python-roman_3.3-3.debian.tar.xz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-A; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package python-roman
+dpkg-buildpackage: info: source version 3.3-3
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Athos Ribeiro <athoscribeiro@gmail.com>
+ dpkg-source --before-build .
+ debian/rules clean
+dh clean --with python3 --buildsystem pybuild
+   dh_auto_clean -O--buildsystem=pybuild
+I: pybuild base:311: python3.12 setup.py clean
+running clean
+removing '/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/.pybuild/cpython3_3.12_roman/build' (and everything under it)
+'build/bdist.linux-loongarch64' does not exist -- can't clean it
+'build/scripts-3.12' does not exist -- can't clean it
+   dh_autoreconf_clean -O--buildsystem=pybuild
+   dh_clean -O--buildsystem=pybuild
+ debian/rules binary-indep
+dh binary-indep --with python3 --buildsystem pybuild
+   dh_update_autotools_config -i -O--buildsystem=pybuild
+   dh_autoreconf -i -O--buildsystem=pybuild
+   dh_auto_configure -i -O--buildsystem=pybuild
+I: pybuild base:311: python3.12 setup.py config
+running config
+   dh_auto_build -i -O--buildsystem=pybuild
+I: pybuild base:311: /usr/bin/python3 setup.py build
+running build
+running build_py
+copying src/roman.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/.pybuild/cpython3_3.12_roman/build
+running egg_info
+creating src/roman.egg-info
+writing src/roman.egg-info/PKG-INFO
+writing dependency_links to src/roman.egg-info/dependency_links.txt
+writing entry points to src/roman.egg-info/entry_points.txt
+writing top-level names to src/roman.egg-info/top_level.txt
+writing manifest file 'src/roman.egg-info/SOURCES.txt'
+reading manifest file 'src/roman.egg-info/SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*.pyc' found anywhere in distribution
+writing manifest file 'src/roman.egg-info/SOURCES.txt'
+dh: command-omitted: The call to "dh_auto_test -i -O--buildsystem=pybuild" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_testroot -i -O--buildsystem=pybuild
+   dh_prep -i -O--buildsystem=pybuild
+   dh_auto_install --destdir=debian/python3-roman/ -i -O--buildsystem=pybuild
+I: pybuild base:311: /usr/bin/python3 setup.py install --root /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/debian/python3-roman
+running install
+/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py:66: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 145, in _resolve_scheme
+    resolved = sysconfig.get_preferred_scheme(key)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/sysconfig.py", line 343, in get_preferred_scheme
+    scheme = _get_preferred_schemes()[key]
+             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'system'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/setup.py", line 6, in <module>
+    setup(
+  File "/usr/lib/python3/dist-packages/setuptools/__init__.py", line 107, in setup
+    return distutils.core.setup(**attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 185, in setup
+    return run_commands(dist)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 201, in run_commands
+    dist.run_commands()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 969, in run_commands
+    self.run_command(cmd)
+  File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+    super().run_command(command)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 987, in run_command
+    cmd_obj.ensure_finalized()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 111, in ensure_finalized
+    self.finalize_options()
+  File "/usr/lib/python3/dist-packages/setuptools/command/install.py", line 55, in finalize_options
+    orig.install.finalize_options(self)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 390, in finalize_options
+    self.finalize_unix()
+  File "/usr/lib/python3.12/_distutils_system_mod.py", line 59, in finalize_unix
+    super().finalize_unix()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 580, in finalize_unix
+    self.select_scheme("posix_prefix")
+  File "/usr/lib/python3.12/_distutils_system_mod.py", line 55, in select_scheme
+    super().select_scheme(name)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 605, in select_scheme
+    _select_scheme(self, name)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 131, in _select_scheme
+    scheme = _inject_headers(name, _load_scheme(_resolve_scheme(name)))
+                                                ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 147, in _resolve_scheme
+    resolved = fw.scheme(_pypy_hack(name))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/_framework_compat.py", line 53, in scheme
+    if not enabled() or not name.endswith('_prefix'):
+           ^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/_framework_compat.py", line 21, in enabled
+    homebrew = "Cellar" in sysconfig.get_config_var('projectbase')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/sysconfig.py", line 782, in get_config_var
+    return get_config_vars().get(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/sysconfig.py", line 765, in get_config_vars
+    _init_config_vars()
+  File "/usr/lib/python3.12/sysconfig.py", line 706, in _init_config_vars
+    _init_posix(_CONFIG_VARS)
+  File "/usr/lib/python3.12/sysconfig.py", line 572, in _init_posix
+    _temp = __import__(name, globals(), locals(), ['build_time_vars'], 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named '_sysconfigdata__loongarch64-linux-gnu'
+E: pybuild pybuild:389: install: plugin distutils failed with: exit code=1: /usr/bin/python3 setup.py install --root /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/debian/python3-roman
+dh_auto_install: error: pybuild --install -i python{version} -p 3.12 --dest-dir /data/dsh/ubuntu-loongarch64/data/processed/m3-t92-builddeps/python-roman/src/debian/python3-roman returned exit code 13
+make: *** [debian/rules:7: binary-indep] Error 255
+dpkg-buildpackage: error: debian/rules binary-indep subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T92_BUILD_DEP source=python-roman build_flag=-A check_rc=0 mode_check_rc=0 build_rc=2 include_style=isystem

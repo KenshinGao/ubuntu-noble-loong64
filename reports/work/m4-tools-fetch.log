@@ -1,0 +1,68 @@
+# M4 live/ISO host tooling fetch & firmware provenance (2026-12-27)
+
+Owner: `m4-live`.  All downloads are workspace-local under `data/` (gitignored);
+**no host package was installed, no host /etc /usr /boot /network was changed**.
+These are test/build tools, not target Ubuntu repository content.
+
+## 1. Workspace-local ISO build tools (extracted Ubuntu Noble amd64 .debs)
+
+Directory: `data/raw/tools/iso/` -> extracted to `data/processed/tools/iso/root/`.
+Base URL: `https://mirrors.aliyun.com/ubuntu/pool/main/...`.
+Verified with the `SHA256` values from the local Noble amd64 Packages index
+(`data/raw/tools/iso/SHA256SUMS`); all `sha256sum -c` passed.
+
+| Package (amd64) | Version | .deb file | SHA256 |
+|---|---|---|---|
+| `xorriso` | `1:1.5.6-1.1ubuntu3` | `xorriso_1.5.6-1.1ubuntu3_amd64.deb` | `7a0644fc4bc269d22ce8d27bd39e14b5849b532097265161938a9b216468f84d` |
+| `libisoburn1t64` | `1:1.5.6-1.1ubuntu3` | `libisoburn1t64_1.5.6-1.1ubuntu3_amd64.deb` | `0ddf6338c1ae7a30bf40a1222f5defebb7415bd46d64f57071c93f132d8c8a93` |
+| `libburn4t64` | `1.5.6-1.1build1` | `libburn4t64_1.5.6-1.1build1_amd64.deb` | `1ffba645a32e490ef69b3142d12d5a02f1efc495f11179202a760e04baf03c19` |
+| `libisofs6t64` | `1.5.6.pl01-1.1ubuntu2` | `libisofs6t64_1.5.6.pl01-1.1ubuntu2_amd64.deb` | `05404ceb43455cbbc1c4c0976ac2720976d2764ae5f7a8698ea733887a3184f9` |
+| `mtools` | `4.0.43-1build1` | `mtools_4.0.43-1build1_amd64.deb` | `deb50411c17b001c2400dd8a0146f39d12070a2fe5e92d734b1c6d0e73119262` |
+
+`scripts/bootstrap/m4-env.sh` puts `data/processed/tools/iso/root/usr/bin` on
+PATH and `.../usr/lib/x86_64-linux-gnu` on LD_LIBRARY_PATH.  Host `libreadline8t64`
+8.2-4build1 was already installed and is used by `libisoburn1t64`.
+
+Already present on the x86 build host (not fetched): `mksquashfs`/`unsquashfs`
+(squashfs-tools 4.6.1), `mkfs.fat`/`mkfs.vfat` (dosfstools 4.2), `sfdisk`/`parted`/
+`sgdisk`, `mkfs.ext4`/`e2fsck`/`debugfs` (e2fsprogs), `cpio` 2.15, `gzip`, `zstd`,
+`grub-mkimage`/`grub-mkstandalone`/`grub-mkrescue` (host GRUB 2.12; host
+`grub-mkimage` accepts `-O loongarch64-efi` when given m4-grub's module dir),
+`file`, `readelf`, `objdump`, `dpkg-deb`.
+
+## 2. Test-only EDK2 LoongArch UEFI firmware (NOT target repo content)
+
+Source: Debian `edk2` binary package `qemu-efi-loongarch64`
+`2025.02-8+deb13u1` (all), URL:
+`https://deb.debian.org/debian/pool/main/e/edk2/qemu-efi-loongarch64_2025.02-8+deb13u1_all.deb`
+Downloaded to `data/raw/firmware/edk2-loongarch64/` and extracted to
+`data/processed/tools/firmware/qemu-efi/`.  Deb SHA256:
+`2a1bd3b00413af313d6105f38bda3f8156be514f5026f3ec29ba8e81b68f0633`
+(recorded in `data/raw/firmware/edk2-loongarch64/SHA256SUMS`).
+Contents used: `/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd` (16,777,216 B) and
+`QEMU_VARS.fd` (16,777,216 B).
+
+Purpose: QEMU-only test fixture for UEFI → GRUB EFI → kernel/initrd.  It is
+**not** placed in the ISO, any target package, or the target repository, and
+no physical firmware is touched.  m4-grub independently fetched the same
+package (same SHA256) for its QEMU tests.  Before physical acceptance the lead
+must either accept this test-only fixture for QEMU evidence or schedule an
+Ubuntu-source EDK2 LoongArchVirt build (upstream `edk2` OvmfPkg/LoongArchVirt).
+
+### EDK2 probe (host x86 QEMU 9.1 TCG)
+
+Command (recorded in `reports/work/m4-edk2-probe.log`):
+`qemu-system-loongarch64 -machine virt -cpu la464 -m 2G -smp 1 -bios QEMU_EFI.fd -nographic -no-reboot -nic none`
+Result: EDK2 >= UEFI v2.70 `UEFI Interactive Shell v2.2`, `Shell>` prompt after
+~25 s TCG.  (Debian package emits `PROGRESS CODE` debug lines on serial.)
+
+## 3. Loongson host availability (from prior read-only rpm-qa capture, no SSH by m4-live)
+
+From `reports/work/hardware-loongson-20261227/raw/rpm-qa.txt`:
+- has `squashfs-tools 4.5`, `dosfstools 4.2`, `e2fsprogs 1.46.4`, `util-linux 2.37.2`,
+  `parted 3.4`, `grub2-efi-loongarch64 2.06`, `grub2-tools-*`, `fuse-common`;
+- has no `xorriso`, no `mtools`/`genisoimage`, no `edk2`/OVMF, no QEMU RPM
+  (QEMU 9.1 is the isolated build in `/home/m1-vm/qemu-9.1-install`).
+So the ISO is built on the x86 workspace and the artifacts (+ EDK2 test
+firmware + QEMU test harness) are uploaded for the Loongson-host QEMU run by
+lead/QA (`scripts/test/m4-live-qemu-host.sh`).

@@ -1,0 +1,83 @@
+T79 commands (batch 7; final full-satisfied patch-free sources)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74/T75/T76/T77/T78 outputs were
+not modified.
+
+Selected sources (all T69 merged -B and full satisfied; no T72
+debian/rules or patches/<source> local change):
+  adduser        3.137ubuntu1
+  openssl        3.0.13-0ubuntu3.18
+  sysvinit       3.08-6ubuntu3
+  ubuntu-keyring 2023.11.28.1
+
+sed is NOT in T79: it has T72 local debian/rules and patches/sed; it requires
+a governed local-rule series (T80/lead decision).
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  for s in adduser openssl sysvinit ubuntu-keyring; do
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc debian/control)
+  done
+  # all four rc=0
+
+For adduser, sysvinit, ubuntu-keyring:
+  bash scripts/test/m3-clean-build-t79-isystem.sh "$s"
+
+For openssl:
+  T79 first attempt used the standard harness with explicit
+  CC=loongarch64-linux-gnu-gcc, CXX=loongarch64-linux-gnu-g++.
+  It failed (build_rc=2) because openssl debian/rules exports
+  CROSS_COMPILE ?= $(DEB_HOST_GNU_TYPE)- and OpenSSL Configure prefixed the
+  already-target-prefixed CC, producing:
+    loongarch64-linux-gnu-loongarch64-linux-gnu-gcc: command not found
+  Preserved:
+    reports/work/t79-clean-openssl-cross-prefix-failed.log
+    data/processed/m3-t79-clean/openssl-cross-prefix-failed/
+
+  T79 final openssl retry (explicit target CC/CXX preserved, CROSS_COMPILE
+  empty so the source does not double-prefix):
+    CROSS_COMPILE= bash scripts/test/m3-clean-build-t79-isystem.sh openssl
+
+Common T79 harness environment:
+  - fresh dpkg-source --no-check -x <dsc>
+  - temporary dpkg admin = host status shadowed by target names +
+    reports/work/t69-target-dpkg-status.txt (221 packages), --admindir
+  - check and arch-only check with -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc, CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"; DEB_BUILD_OPTIONS="nocheck nodoc"
+  - DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+      -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+  - DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+      -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc)
+  - no host packages; no canonical target sysroot/shlibs writes
+  - no governed patch series used
+
+Result logs (all check_rc=0, check_arch_only_rc=0, build_rc=0,
+include_style=isystem, no -I fallback):
+  reports/work/t79-clean-adduser.log
+  reports/work/t79-clean-openssl.log
+  reports/work/t79-clean-sysvinit.log
+  reports/work/t79-clean-ubuntu-keyring.log
+Preserved failed openssl attempt:
+  reports/work/t79-clean-openssl-cross-prefix-failed.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t79-clean-builds.py
+  -> reports/work/t79-clean-build-verify.log
+     reports/work/t79-clean-build-results.tsv
+     reports/work/t79-clean-builds-manifest.tsv
+     reports/work/t79-clean-build-summary.json
+
+Outputs under data/processed/m3-t79-clean/<source>/:
+  adduser:        adduser (all) (1)
+  openssl:        libssl3t64, libssl-dev, libssl-doc (all), openssl (4)
+  sysvinit:       sysvinit-utils (1)
+  ubuntu-keyring: ubuntu-keyring, ubuntu-cloudimage-keyring,
+                  ubuntu-cloud-keyring, ubuntu-dbgsym-keyring,
+                  ubuntu-oem-keyring (all) (5)
+  = 11 clean debs; 4 T62 matches; 7 extras; 3 byte-identical; no adoption.

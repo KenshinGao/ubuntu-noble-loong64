@@ -1,0 +1,385 @@
+# T78 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:11:48+08:00
+source: sensible-utils
+source_version: 0.0.22
+dsc: data/raw/w3/sensible-utils/sensible-utils_0.0.22.dsc
+dsc_sha256: 2a49b3be4b85b3f455f9c15c26f9bfb6c508496025a414f32649b16fe6326773
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting sensible-utils in /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src
+dpkg-source: info: unpacking sensible-utils_0.0.22.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package sensible-utils
+dpkg-buildpackage: info: source version 0.0.22
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Bastien Roucariès <rouca@debian.org>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking for po4a... po4a
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating man/Makefile
+   dh_auto_build
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+Making all in man
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' sensible-editor.man >sensible-editor.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' sensible-browser.man >sensible-browser.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' sensible-pager.man >sensible-pager.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' select-editor.man >select-editor.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' sensible-terminal.man >sensible-terminal.1
+po4a --previous --srcdir . --destdir . --no-backups --porefs noline --msgmerge-opt=--add-location=file --package-name sensible-utils  ./po4a/po4a.cfg
+ (56 entries)
+Discard cs/sensible-editor.man (7 of 35 strings; only 20% translated; need 80%).
+Discard cs/sensible-browser.man (6 of 14 strings; only 42.85% translated; need 80%).
+Discard cs/sensible-pager.man (6 of 13 strings; only 46.15% translated; need 80%).
+Discard cs/select-editor.man (5 of 13 strings; only 38.46% translated; need 80%).
+Discard cs/sensible-terminal.man (4 of 11 strings; only 36.36% translated; need 80%).
+Discard de/sensible-terminal.man (8 of 11 strings; only 72.72% translated; need 80%).
+Discard es/sensible-editor.man (7 of 35 strings; only 20% translated; need 80%).
+Discard es/sensible-browser.man (6 of 14 strings; only 42.85% translated; need 80%).
+Discard es/sensible-pager.man (6 of 13 strings; only 46.15% translated; need 80%).
+Discard es/select-editor.man (5 of 13 strings; only 38.46% translated; need 80%).
+Discard es/sensible-terminal.man (4 of 11 strings; only 36.36% translated; need 80%).
+Discard it/sensible-editor.man (7 of 35 strings; only 20% translated; need 80%).
+Discard it/sensible-browser.man (6 of 14 strings; only 42.85% translated; need 80%).
+Discard it/sensible-pager.man (6 of 13 strings; only 46.15% translated; need 80%).
+Discard it/select-editor.man (5 of 13 strings; only 38.46% translated; need 80%).
+Discard it/sensible-terminal.man (4 of 11 strings; only 36.36% translated; need 80%).
+Discard ja/sensible-editor.man (7 of 35 strings; only 20% translated; need 80%).
+Discard ja/sensible-browser.man (6 of 14 strings; only 42.85% translated; need 80%).
+Discard ja/sensible-pager.man (6 of 13 strings; only 46.15% translated; need 80%).
+Discard ja/select-editor.man (5 of 13 strings; only 38.46% translated; need 80%).
+Discard ja/sensible-terminal.man (4 of 11 strings; only 36.36% translated; need 80%).
+Discard pl/sensible-editor.man (7 of 35 strings; only 20% translated; need 80%).
+Discard pl/sensible-browser.man (6 of 14 strings; only 42.85% translated; need 80%).
+Discard pl/sensible-pager.man (6 of 13 strings; only 46.15% translated; need 80%).
+Discard pl/select-editor.man (5 of 13 strings; only 38.46% translated; need 80%).
+Discard pl/sensible-terminal.man (4 of 11 strings; only 36.36% translated; need 80%).
+Discard pt/sensible-editor.man (8 of 35 strings; only 22.85% translated; need 80%).
+Discard pt/sensible-browser.man (10 of 14 strings; only 71.42% translated; need 80%).
+Discard pt/sensible-pager.man (9 of 13 strings; only 69.23% translated; need 80%).
+Discard pt/sensible-terminal.man (5 of 11 strings; only 45.45% translated; need 80%).
+touch man.stamp
+for lang in `sed -ne 's/^.*\[po4a_langs\] \(.*\)$/\1/p' ./po4a/po4a.cfg`; do \
+  files=""; \
+  for man in sensible-editor.1 sensible-browser.1 sensible-pager.1 select-editor.1 sensible-terminal.1; do \
+            trans="${man%%.[0-9]}.man"; \
+    if [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    elif [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    fi; \
+  done; \
+  make mandir="/usr/share/man/$lang" man_MANS="" man-once $files; \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' de/sensible-editor.man >de/sensible-editor.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' de/sensible-browser.man >de/sensible-browser.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' de/sensible-pager.man >de/sensible-pager.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' de/select-editor.man >de/select-editor.1
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' fr/sensible-editor.man >fr/sensible-editor.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' fr/sensible-browser.man >fr/sensible-browser.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' fr/sensible-pager.man >fr/sensible-pager.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' fr/select-editor.man >fr/select-editor.1
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' fr/sensible-terminal.man >fr/sensible-terminal.1
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+sed -f ./utf8toman.sed -e 's/%PACKAGE%/sensible-utils/g' -e 's/%VERSION%/0.0.21/g' -e 's/%RELEASE_DATE%//g' -e 's:%CONFDIR%:/etc:g' -e 's:%LOGDIR%::g' -e 's:%ADMINDIR%::g' -e 's:%PKGDOCDIR%:/usr/share/doc/sensible-utils:g' -e 's:%PKGCONFDIR%::g' -e 's:%PKGLIBDIR%:/usr/libexec/sensible-utils:g' -e 's:%PKGDATADIR%:/usr/share/sensible-utils:g' pt/select-editor.man >pt/select-editor.1
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+rm -f sensible-browser sensible-browser.tmp
+rm -f sensible-editor sensible-editor.tmp
+sed -e 's|@binpkgdatadir[@]|/usr/share/sensible-utils/bin|g' -e 's|@prefix[@]|/usr|g' './sensible-browser.in' >sensible-browser.tmp
+sed -e 's|@binpkgdatadir[@]|/usr/share/sensible-utils/bin|g' -e 's|@prefix[@]|/usr|g' './sensible-editor.in' >sensible-editor.tmp
+chmod +x sensible-browser.tmp
+chmod +x sensible-editor.tmp
+chmod a-w sensible-browser.tmp
+chmod a-w sensible-editor.tmp
+mv sensible-browser.tmp sensible-browser
+mv sensible-editor.tmp sensible-editor
+rm -f sensible-pager sensible-pager.tmp
+rm -f select-editor select-editor.tmp
+sed -e 's|@binpkgdatadir[@]|/usr/share/sensible-utils/bin|g' -e 's|@prefix[@]|/usr|g' './sensible-pager.in' >sensible-pager.tmp
+sed -e 's|@binpkgdatadir[@]|/usr/share/sensible-utils/bin|g' -e 's|@prefix[@]|/usr|g' './select-editor.in' >select-editor.tmp
+chmod +x sensible-pager.tmp
+chmod +x select-editor.tmp
+chmod a-w sensible-pager.tmp
+chmod a-w select-editor.tmp
+mv sensible-pager.tmp sensible-pager
+mv select-editor.tmp select-editor
+rm -f sensible-terminal sensible-terminal.tmp
+sed -e 's|@binpkgdatadir[@]|/usr/share/sensible-utils/bin|g' -e 's|@prefix[@]|/usr|g' './sensible-terminal.in' >sensible-terminal.tmp
+chmod +x sensible-terminal.tmp
+chmod a-w sensible-terminal.tmp
+mv sensible-terminal.tmp sensible-terminal
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_auto_install --destdir=debian/sensible-utils/
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+Making install in man
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+for lang in `sed -ne 's/^.*\[po4a_langs\] \(.*\)$/\1/p' ./po4a/po4a.cfg`; do \
+  files=""; \
+  for man in sensible-editor.1 sensible-browser.1 sensible-pager.1 select-editor.1 sensible-terminal.1; do \
+            trans="${man%%.[0-9]}.man"; \
+    if [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    elif [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    fi; \
+  done; \
+  make mandir="/usr/share/man/$lang" man_MANS="" man-once $files; \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: 'de/sensible-editor.1' is up to date.
+make[3]: 'de/sensible-browser.1' is up to date.
+make[3]: 'de/sensible-pager.1' is up to date.
+make[3]: 'de/select-editor.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: 'fr/sensible-editor.1' is up to date.
+make[3]: 'fr/sensible-browser.1' is up to date.
+make[3]: 'fr/sensible-pager.1' is up to date.
+make[3]: 'fr/select-editor.1' is up to date.
+make[3]: 'fr/sensible-terminal.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'man-once'.
+make[3]: 'pt/select-editor.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[3]: Nothing to be done for 'install-exec-am'.
+for lang in `sed -ne 's/^.*\[po4a_langs\] \(.*\)$/\1/p' ./po4a/po4a.cfg`; do \
+  files=""; \
+  for man in sensible-editor.1 sensible-browser.1 sensible-pager.1 select-editor.1 sensible-terminal.1; do \
+            trans="${man%%.[0-9]}.man"; \
+    if [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    elif [ -f ./$lang/$trans ]; then \
+      files="$files ./$lang/$man"; \
+    fi; \
+  done; \
+  make install-man mandir="/usr/share/man/$lang" man_MANS="$files"; \
+done
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/man1'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+ /usr/bin/install -c -m 644 sensible-editor.1 sensible-browser.1 sensible-pager.1 select-editor.1 sensible-terminal.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/man1'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/de/man1'
+ /usr/bin/install -c -m 644 ./de/sensible-editor.1 ./de/sensible-browser.1 ./de/sensible-pager.1 ./de/select-editor.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/de/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/fr/man1'
+ /usr/bin/install -c -m 644 ./fr/sensible-editor.1 ./fr/sensible-browser.1 ./fr/sensible-pager.1 ./fr/select-editor.1 ./fr/sensible-terminal.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/fr/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+Makefile:543: warning: ignoring prerequisites on suffix rule definition
+Makefile:545: warning: ignoring prerequisites on suffix rule definition
+Makefile:547: warning: ignoring prerequisites on suffix rule definition
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/pt/man1'
+ /usr/bin/install -c -m 644 ./pt/select-editor.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/man/pt/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/man'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/sensible-utils/bin'
+ /usr/bin/install -c sensible-browser sensible-editor sensible-pager select-editor sensible-terminal '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/bin'
+ /usr/bin/install -c tools/gettext tools/realpath '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src/debian/sensible-utils/usr/share/sensible-utils/bin'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_installmime
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'sensible-utils' in '../sensible-utils_0.0.22_all.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t78-clean-admin.V1fLPa -O../sensible-utils_0.0.22_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../sensible-utils_0.0.22_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 22404 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/sensible-utils_0.0.22_all.deb
+-rw-r--r-- 1 root root  6650 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/sensible-utils_0.0.22_loong64.buildinfo
+-rw-r--r-- 1 root root  2287 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/sensible-utils/sensible-utils_0.0.22_loong64.changes
+
+T78_CLEAN_BUILD source=sensible-utils dsc_version=0.0.22 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

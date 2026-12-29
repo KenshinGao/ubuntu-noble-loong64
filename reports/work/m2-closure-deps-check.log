@@ -1,0 +1,9 @@
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+overlay_packages: 11
+elf_files_checked: 93
+missing_elf_libs: 0 []
+missing_interpreter: 0 []
+package_dependency_gaps:
+  (none)
+manifest: reports/work/m2-closure-deps-manifest.tsv
+CLOSURE_DEPS_CHECK=OK

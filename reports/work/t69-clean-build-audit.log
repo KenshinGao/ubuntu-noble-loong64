@@ -1,0 +1,83 @@
+{
+  "build_roots": {
+    "libseccomp-build": 1,
+    "m2-t57": 1,
+    "m2-t59": 23,
+    "w2-build": 7,
+    "w3-build": 108
+  },
+  "builddeps": {
+    "host_only_arch_only_missing_sources": 49,
+    "host_only_arch_only_ok": 32,
+    "merged_arch_only_conflict_sources": [
+      "util-linux"
+    ],
+    "merged_arch_only_ok": 48,
+    "merged_arch_only_unmet_depends_sources": 32,
+    "merged_full_ok": 37,
+    "merged_full_unmet_extra_sources": [
+      "bzip2",
+      "debconf",
+      "gnutls28",
+      "gzip",
+      "libassuan",
+      "libgcrypt20",
+      "libgpg-error",
+      "libtasn1-6",
+      "npth",
+      "tzdata",
+      "xz-utils"
+    ],
+    "missing_entries_by_mode": {
+      "host_arch_only": {
+        "entries": 328,
+        "unique": 194
+      },
+      "merged_arch_only": {
+        "entries": 112,
+        "unique": 83
+      },
+      "merged_full": {
+        "entries": 161,
+        "unique": 113
+      }
+    },
+    "profiles": "nocheck,nodoc",
+    "sources": 81,
+    "unique_missing_entries": 218
+  },
+  "built_with_d": {
+    "yes": 140
+  },
+  "categories": {
+    "runtime": 7,
+    "t57-base": 109,
+    "t57-dash-pie": 1,
+    "t59": 23
+  },
+  "origins": {
+    "m1-base": 38,
+    "m2-apt-chrony-closure": 60,
+    "t46-dbus": 7,
+    "t46-kmod": 2,
+    "t52-systemd-helper": 3,
+    "t60-runtime": 7,
+    "t60-t59": 23
+  },
+  "packages": 140,
+  "provenance_source_strings": 82,
+  "source_complete": 81,
+  "source_files_expected": 257,
+  "target_sysroot": {
+    "append_only_log_packages": 146,
+    "baseline_packages": 75,
+    "doc_dirs": 222,
+    "empty_doc_dirs": [
+      "libssl3"
+    ],
+    "excluded_without_local_deb": [],
+    "nonempty_doc_dirs": 221,
+    "status_packages": 221
+  },
+  "unique_canonical_sources": 81
+}

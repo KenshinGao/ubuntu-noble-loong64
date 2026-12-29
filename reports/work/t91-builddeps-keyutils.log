@@ -1,0 +1,212 @@
+# T91 dependency clean build
+date: 2026-12-28T06:23:49+08:00
+source: keyutils
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t91-sources/keyutils/1.6.3-3build1/keyutils_1.6.3-3build1.dsc
+dsc_sha256: d81679165d93bfcadd5bf3fdca123ce0e4562e2ad9712aa2b9d8c2d1c701324d
+outdir: data/processed/m3-t91-builddeps/keyutils
+build_flag: -B
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+prior-T91-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting keyutils in data/processed/m3-t91-builddeps/keyutils/src
+dpkg-source: info: unpacking keyutils_1.6.3.orig.tar.gz
+dpkg-source: info: unpacking keyutils_1.6.3-3build1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying cflags.patch
+dpkg-source: info: applying hardening.patch
+dpkg-source: info: applying Debian-specific-kernel-feature-tests.patch
+dpkg-source: info: applying Make-build-reproducible.patch
+dpkg-source: info: applying pkg-config-install-tweaks.patch
+dpkg-source: info: applying man-page-fixes.patch
+dpkg-source: info: applying Tests-for-KEYCTL_MOVE-require-kernel-5.3-or-above.patch
+dpkg-source: info: applying Mark-test-requiring-root-as-such.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package keyutils
+dpkg-buildpackage: info: source version 1.6.3-3build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_auto_clean
+	make -j2 distclean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+/bin/sh: line 1: rpmspec: command not found
+make -C tests clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/tests'
+rm -f *~ *.rpm
+find * -name test.out -delete
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/tests'
+rm -f libkeyutils.so* libkeyutils.a libkeyutils.pc
+rm -f keyctl request-key key.dns_resolver
+rm -f *.o *.os *~
+rm -f debugfiles.list debugsources.list
+rm -f cxx.stamp
+rm -f -r rpmbuild keyutils-1.6.3.tar
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+   dh_autoreconf -a
+   dh_auto_configure -a
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+dh_auto_build -- BUILDDATE=2024-04-08 CC=loongarch64-linux-gnu-gcc AR=loongarch64-linux-gnu-ar
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc BUILDDATE=2024-04-08 CC=loongarch64-linux-gnu-gcc AR=loongarch64-linux-gnu-ar
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+/bin/sh: line 1: rpmspec: command not found
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o keyctl.o -c keyctl.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o keyctl_testing.o -c keyctl_testing.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o keyctl_watch.o -c keyctl_watch.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -DPKGBUILD="\"2024-04-08\"" -DPKGVERSION="\"keyutils-1.6.3\"" -DAPIVERSION="\"libkeyutils-1.10\"" -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -fPIC -o keyutils.os -c keyutils.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o request-key.o -c request-key.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o key.dns_resolver.o -c key.dns_resolver.c
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -o dns.afsdb.o -c dns.afsdb.c
+loongarch64-linux-gnu-g++ -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -x c++-header -fsyntax-only keyutils.h
+touch cxx.stamp
+loongarch64-linux-gnu-gcc -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I. -DPKGBUILD="\"2024-04-08\"" -DPKGVERSION="\"keyutils-1.6.3\"" -DAPIVERSION="\"libkeyutils-1.10\"" -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -UNO_GLIBC_KEYERR -o keyutils.o -c keyutils.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -fPIC -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -shared -Wl,-soname,libkeyutils.so.1 -Wl,--version-script,version.lds -o libkeyutils.so.1.10 keyutils.os
+ln -sf libkeyutils.so.1.10 libkeyutils.so.1
+ln -sf libkeyutils.so.1 libkeyutils.so
+loongarch64-linux-gnu-gcc -L. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -o keyctl \
+	keyctl.o keyctl_testing.o keyctl_watch.o -lkeyutils
+loongarch64-linux-gnu-gcc -L. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -o request-key request-key.o -lkeyutils
+loongarch64-linux-gnu-gcc -L. -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src=/usr/src/keyutils-1.6.3-3build1 -g -Wall -Werror -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -o key.dns_resolver \
+	key.dns_resolver.o dns.afsdb.o -lkeyutils -lresolv
+loongarch64-linux-gnu-ar rcs libkeyutils.a keyutils.o
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+dh: command-omitted: The call to "debian/rules override_dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+dh_auto_install -- BINDIR=/usr/bin LIBDIR=/usr/lib/loongarch64-linux-gnu USRLIBDIR=/usr/lib/loongarch64-linux-gnu SBINDIR=/usr/sbin
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp AM_UPDATE_INFO_DIR=no "INSTALL=install --strip-program=true" BINDIR=/usr/bin LIBDIR=/usr/lib/loongarch64-linux-gnu USRLIBDIR=/usr/lib/loongarch64-linux-gnu SBINDIR=/usr/sbin
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+/bin/sh: line 1: rpmspec: command not found
+install --strip-program=true -D -m 0644 libkeyutils.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libkeyutils.a
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install --strip-program=true -D libkeyutils.so.1.10 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libkeyutils.so.1.10
+install: WARNING: ignoring --strip-program option as -s option was not specified
+ln -sf libkeyutils.so.1.10 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libkeyutils.so.1
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu
+ln -sf /usr/lib/loongarch64-linux-gnu/libkeyutils.so.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libkeyutils.so
+sed \
+-e 's,@VERSION\@,1.6.3,g' \
+-e 's,@prefix\@,/usr,g' \
+-e 's,@exec_prefix\@,/usr,g' \
+-e 's,@libdir\@,/usr/lib/loongarch64-linux-gnu,g' \
+-e 's,@includedir\@,/usr/include,g' \
+< libkeyutils.pc.in > libkeyutils.pc || rm libkeyutils.pc
+install --strip-program=true -D -m 0644 libkeyutils.pc /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig/libkeyutils.pc
+install: WARNING: ignoring --strip-program option as -s option was not specified
+rm libkeyutils.pc
+install --strip-program=true -D keyctl /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/bin/keyctl
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install --strip-program=true -D request-key /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/sbin/request-key
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install --strip-program=true -D request-key-debug.sh /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/keyutils/request-key-debug.sh
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install --strip-program=true -D key.dns_resolver /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/sbin/key.dns_resolver
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install --strip-program=true -D -m 0644 request-key.conf /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/etc/request-key.conf
+install: WARNING: ignoring --strip-program option as -s option was not specified
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/etc/request-key.d
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/etc/keyutils
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man1
+install --strip-program=true -m 0644 man/keyctl.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man1
+install: WARNING: ignoring --strip-program option as -s option was not specified
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3
+install --strip-program=true -m 0644 man/find_key_by_type_and_name.3 man/keyctl.3 man/keyctl_capabilities.3 man/keyctl_chown.3 man/keyctl_clear.3 man/keyctl_describe.3 man/keyctl_dh_compute.3 man/keyctl_get_keyring_ID.3 man/keyctl_get_persistent.3 man/keyctl_get_security.3 man/keyctl_instantiate.3 man/keyctl_invalidate.3 man/keyctl_join_session_keyring.3 man/keyctl_link.3 man/keyctl_move.3 man/keyctl_pkey_decrypt.3 man/keyctl_pkey_encrypt.3 man/keyctl_pkey_query.3 man/keyctl_pkey_sign.3 man/keyctl_pkey_verify.3 man/keyctl_read.3 man/keyctl_restrict_keyring.3 man/keyctl_revoke.3 man/keyctl_search.3 man/keyctl_session_to_parent.3 man/keyctl_setperm.3 man/keyctl_set_reqkey_keyring.3 man/keyctl_set_timeout.3 man/keyctl_update.3 man/keyctl_watch_key.3 man/recursive_key_scan.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3
+install: WARNING: ignoring --strip-program option as -s option was not specified
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man5
+install --strip-program=true -m 0644 man/key.dns_resolver.conf.5 man/request-key.conf.5 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man5
+install: WARNING: ignoring --strip-program option as -s option was not specified
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man7
+install --strip-program=true -m 0644 man/asymmetric-key.7 man/keyutils.7 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man7
+install: WARNING: ignoring --strip-program option as -s option was not specified
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man8
+install --strip-program=true -m 0644 man/key.dns_resolver.8 man/request-key.8 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man8
+install: WARNING: ignoring --strip-program option as -s option was not specified
+ln -sf keyctl_describe.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_describe_alloc.3
+ln -sf keyctl_get_security.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_get_security_alloc.3
+ln -sf keyctl_instantiate.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_instantiate_iov.3
+ln -sf keyctl_instantiate.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_reject.3
+ln -sf keyctl_instantiate.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_negate.3
+ln -sf keyctl_instantiate.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_assume_authority.3
+ln -sf keyctl_link.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_unlink.3
+ln -sf keyctl_read.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_read_alloc.3
+ln -sf recursive_key_scan.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/recursive_session_key_scan.3
+ln -sf keyctl_dh_compute.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_dh_compute_alloc.3
+ln -sf keyctl_dh_compute.3 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/share/man/man3/keyctl_dh_compute_kdf.3
+install --strip-program=true -D -m 0644 keyutils.h /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src/debian/tmp/usr/include/keyutils.h
+install: WARNING: ignoring --strip-program option as -s option was not specified
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/keyutils/src'
+   dh_install -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_installman -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/keyutils/usr/bin/keyctl: Unknown DWARF DW_FORM_0x1f21
+0330e04723b9a515938a117fab18ca1b1640eedd
+debugedit: debian/keyutils/usr/sbin/request-key: Unknown DWARF DW_FORM_0x1f20
+b078a9ebc4d531e07e1bbfa7855954fc324f24f3
+debugedit: debian/keyutils/usr/sbin/key.dns_resolver: Unknown DWARF DW_FORM_0x1f20
+db84eaa37fe49404fe693a95666c29c0d7376180
+840664f3dec5362cb9e8a9079568fc540f486eb0
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'keyutils' in '../keyutils_1.6.3-3build1_loong64.deb'.
+dpkg-deb: building package 'libkeyutils1-dbgsym' in 'debian/.debhelper/scratch-space/build-libkeyutils1/libkeyutils1-dbgsym_1.6.3-3build1_loong64.deb'.
+	Renaming libkeyutils1-dbgsym_1.6.3-3build1_loong64.deb to libkeyutils1-dbgsym_1.6.3-3build1_loong64.ddeb
+dpkg-deb: building package 'libkeyutils-dev' in '../libkeyutils-dev_1.6.3-3build1_loong64.deb'.
+dpkg-deb: building package 'keyutils-dbgsym' in 'debian/.debhelper/scratch-space/build-keyutils/keyutils-dbgsym_1.6.3-3build1_loong64.deb'.
+	Renaming keyutils-dbgsym_1.6.3-3build1_loong64.deb to keyutils-dbgsym_1.6.3-3build1_loong64.ddeb
+dpkg-deb: building package 'libkeyutils1' in '../libkeyutils1_1.6.3-3build1_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.OZpTFW -O../keyutils_1.6.3-3build1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../keyutils_1.6.3-3build1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  7623 Dec 28 06:23 data/processed/m3-t91-builddeps/keyutils/keyutils_1.6.3-3build1_loong64.buildinfo
+-rw-r--r-- 1 root root  2538 Dec 28 06:23 data/processed/m3-t91-builddeps/keyutils/keyutils_1.6.3-3build1_loong64.changes
+-rw-r--r-- 1 root root 57260 Dec 28 06:23 data/processed/m3-t91-builddeps/keyutils/keyutils_1.6.3-3build1_loong64.deb
+-rw-r--r-- 1 root root  9686 Dec 28 06:23 data/processed/m3-t91-builddeps/keyutils/libkeyutils1_1.6.3-3build1_loong64.deb
+-rw-r--r-- 1 root root 54778 Dec 28 06:23 data/processed/m3-t91-builddeps/keyutils/libkeyutils-dev_1.6.3-3build1_loong64.deb
+
+T91_BUILD_DEP source=keyutils build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

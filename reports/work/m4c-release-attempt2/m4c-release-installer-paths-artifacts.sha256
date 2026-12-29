@@ -1,0 +1,12 @@
+e016ef2b788c9d6bd83c237c59f7558c5ba0d2ea5ac9934793ebb56f642afc4c  reports/work/m4c-release-installer-paths-report.md
+e0f1582c20603b997f7fd4f02193cc067700fdb9f06bf0813b1a2aab9b7e202f  reports/work/m4c-release-installer-paths-auto-install.log
+c92d2416b0c1430ae047a51d19d0d38171fc07774b7025ceb8a36f1b81f9ba15  reports/work/m4c-release-installer-paths-auto-install-result.txt
+405c416a0f723bc1aa1a693448f564c80092ebea12fc2952b400e5671e06185a  reports/work/m4c-release-installer-paths-auto-target-boot.log
+c565560700e51247c03f27dfd2f33083858cfdce47fe9e54413b1ac10dde1e0b  reports/work/m4c-release-installer-paths-auto-target-result.txt
+ccae915b4ea6ed4c2cea8115c98f70028aef766c281640edd6052a639030abd5  reports/work/m4c-release-installer-paths-auto-target-inspection.txt
+72df6082c54f14ca0e08833e24dfdb7b964b96a58304662915687464c1251bed  reports/work/m4c-release-installer-paths-try-live.log
+055dd029a04bf5ac4175672f7f875888fea154d7d010c841f453386c53b08fa5  reports/work/m4c-release-installer-paths-try-live-result.txt
+3fb125678608874f9fae77d2c9a37d1d401077d11884fdf9e22af67148d0cf75  scripts/test/m4c-release-installer-paths-qemu.sh
+6702dd311f909cfa04b459105a8d277ad1586737a0ee717bbdb28dd6e6e43e48  scripts/test/m4c-release-installer-paths-inspect.sh
+4f666c78c88a49198948e4f4ae0e4755fafebe7b0831bb3f45b07eee9d1495cf  data/processed/release-t65-test/auto-target.img
+a7c744c13cc101ed66c29f672f92455547889cc586ce6d44fe76ae824958ea51  data/processed/release-t65-test/try-target.img

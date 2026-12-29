@@ -1,0 +1,97 @@
+T82 commands (batch 10; final 6 arch-only-satisfied sources, -B semantics)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73/T74/T75/T76/T77/T78/T79/T80/T81
+outputs were not modified.
+
+Selected six remaining T69 arch-only-satisfied / not-full sources:
+  debconf       1.5.86ubuntu1
+  gnutls28      3.8.3-1.1ubuntu3.6
+  libgcrypt20   1.10.3-2ubuntu0.2
+  libtasn1-6    4.19.0-3ubuntu0.24.04.2
+  tzdata        2026f-0ubuntu0.24.04.1
+  xz-utils      5.6.1+really5.4.5-1ubuntu0.4
+
+All six have T72 rules_diff=no and no patches/<source>/ directory; no
+governed series/local patch was applied.
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  full check: dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+      -P nocheck,nodoc debian/control
+  arch check: dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+      -P nocheck,nodoc -B debian/control
+
+Observed:
+  debconf:     full_rc=1 (perl python3); arch_rc=0
+  gnutls28:    full_rc=1 (gtk-doc-tools texlive-latex-base texlive-plain-generic); arch_rc=0
+  libgcrypt20: full_rc=1 (libgpg-error-mingw-w64-dev mingw-w64 texlive-latex-base texlive-plain-generic); arch_rc=0
+  libtasn1-6:  full_rc=1 (gtk-doc-tools texlive-latex-base); arch_rc=0
+  tzdata:      full_rc=1 (python3 (>= 3.9) python3-natsort python3-polib); arch_rc=0
+  xz-utils:    full_rc=1 (doxygen); arch_rc=0
+
+For each source:
+  bash scripts/test/m3-clean-build-t82-isystem.sh "$s"
+
+What the T82 script does:
+  - fresh dpkg-source --no-check -x <dsc>
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 packages); --admindir
+  - full and arch-only -B check with -a loong64 -P nocheck,nodoc
+  - explicit CC=loongarch64-linux-gnu-gcc
+             CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -B -uc -us -j2
+      (arch-only -B; no -d, no -nc)
+  - no host packages; no canonical target sysroot/shlibs writes
+
+Result:
+  SUCCESS (build_rc=0):
+    gnutls28, libgcrypt20, libtasn1-6, xz-utils
+  FAILED_NO_BINARY_ARTIFACTS (build_rc=2, no debs):
+    debconf, tzdata
+    both sources have only Architecture: all binary packages. With -B,
+    debian/rules build-arch/binary-arch produce no binary artifacts, and
+    dpkg-genbuildinfo fails:
+      dpkg-genbuildinfo: error: binary build with no binary artifacts found;
+        .buildinfo is meaningless
+      dpkg-buildpackage: error: dpkg-genbuildinfo ... exit status 25
+    Their Build-Depends-Indep also remain unsatisfied under the T69 merged
+    status (above). Closing them requires an arch-independent -A build and
+    acquisition of those Indep dependencies; using -d is not allowed and no
+    false success is claimed.
+
+Logs:
+  reports/work/t82-clean-debconf.log
+  reports/work/t82-clean-gnutls28.log
+  reports/work/t82-clean-libgcrypt20.log
+  reports/work/t82-clean-libtasn1-6.log
+  reports/work/t82-clean-tzdata.log
+  reports/work/t82-clean-xz-utils.log
+
+Verification:
+  python3 scripts/test/m3-verify-t82-clean-builds.py
+  -> reports/work/t82-clean-build-verify.log
+     reports/work/t82-clean-build-results.tsv
+     reports/work/t82-clean-builds-manifest.tsv
+     reports/work/t82-clean-build-summary.json
+Remaining manifest:
+  reports/work/t82-remaining-arch-only.tsv
+  (2 arch-only-satisfied failed/no-artifact + 33 arch-only Build-Depends-blocked)
+
+Outputs under data/processed/m3-t82-clean/<source>/:
+  debconf:      no deb (failed no artifacts)
+  gnutls28:     libgnutls30t64, libgnutls-dane0t64, gnutls-bin, libgnutls28-dev,
+                libgnutls-openssl27t64 (5)
+  libgcrypt20:  libgcrypt20, libgcrypt20-dev (2)
+  libtasn1-6:   libtasn1-6, libtasn1-6-dev, libtasn1-bin (3)
+  tzdata:       no deb (failed no artifacts)
+  xz-utils:     liblzma5, xz-utils, liblzma-dev, xzdec (4)
+  = 14 clean debs from 4 successful sources; 6 T62 matches; 8 extras;
+    3 byte-identical; no adoption.

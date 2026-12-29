@@ -1,0 +1,183 @@
+# T88 dependency clean build
+date: 2026-12-28T05:36:35+08:00
+source: brotli
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/brotli/1.1.0-2ubuntu0.1/brotli_1.1.0-2ubuntu0.1.dsc
+dsc_sha256: 20d71900a6ed7f7edf6ef3b0084892510aae1b3b72ed7b99f38919f802c2a779
+outdir: data/processed/m3-t88-builddeps/brotli
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting brotli in data/processed/m3-t88-builddeps/brotli/src
+dpkg-source: info: unpacking brotli_1.1.0.orig.tar.gz
+dpkg-source: info: unpacking brotli_1.1.0-2ubuntu0.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-build-static-libraries-by-default.patch
+dpkg-source: info: applying CVE-2026-111497.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package brotli
+dpkg-buildpackage: info: source version 1.1.0-2ubuntu0.1
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Marc Deslauriers <marc.deslauriers@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean --buildsystem=pybuild --with=python3
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+dh_auto_clean
+I: pybuild base:311: python3.12 setup.py clean
+running clean
+removing '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src/.pybuild/cpython3_3.12_brotli/build' (and everything under it)
+'bin/bdist.linux-loongarch64' does not exist -- can't clean it
+'bin/scripts-3.12' does not exist -- can't clean it
+dh_auto_clean --buildsystem=cmake
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+   dh_autoreconf_clean -O--buildsystem=pybuild
+   dh_clean -O--buildsystem=pybuild
+ debian/rules binary-arch
+dh binary-arch --buildsystem=pybuild --with=python3
+   dh_update_autotools_config -a -O--buildsystem=pybuild
+   dh_autoreconf -a -O--buildsystem=pybuild
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+dh_auto_configure
+I: pybuild base:311: python3.12 setup.py config
+running config
+dh_auto_configure --buildsystem=cmake
+	cd obj-loongarch64-linux-gnu && DEB_PYTHON_INSTALL_LAYOUT=deb cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=None -DCMAKE_INSTALL_SYSCONFDIR=/etc -DCMAKE_INSTALL_LOCALSTATEDIR=/var -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY=ON -DFETCHCONTENT_FULLY_DISCONNECTED=ON -DCMAKE_INSTALL_RUNSTATEDIR=/run -DCMAKE_SKIP_INSTALL_ALL_DEPENDENCY=ON "-GUnix Makefiles" -DCMAKE_VERBOSE_MAKEFILE=ON -DCMAKE_C_COMPILER=loongarch64-linux-gnu-gcc -DCMAKE_CXX_COMPILER=loongarch64-linux-gnu-g\+\+ -DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=loongarch64 -DPKG_CONFIG_EXECUTABLE=/usr/bin/loongarch64-linux-gnu-pkg-config -DPKGCONFIG_EXECUTABLE=/usr/bin/loongarch64-linux-gnu-pkg-config -DQMAKE_EXECUTABLE=/usr/bin/loongarch64-linux-gnu-qmake -DCMAKE_INSTALL_LIBDIR=lib/loongarch64-linux-gnu -DBUILD_TESTING:BOOL=OFF ..
+-- The C compiler identification is GNU 13.3.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Build type is 'None'
+-- Performing Test BROTLI_EMSCRIPTEN
+-- Performing Test BROTLI_EMSCRIPTEN - Failed
+-- Compiler is not EMSCRIPTEN
+-- Looking for log2
+-- Looking for log2 - not found
+-- Looking for log2
+-- Looking for log2 - found
+CMake Warning at CMakeLists.txt:267 (message):
+  Test file tests/testdata/alice29.txt does not exist.
+
+
+CMake Warning at CMakeLists.txt:267 (message):
+  Test file tests/testdata/asyoulik.txt does not exist.
+
+
+CMake Warning at CMakeLists.txt:267 (message):
+  Test file tests/testdata/lcet10.txt does not exist.
+
+
+CMake Warning at CMakeLists.txt:267 (message):
+  Test file tests/testdata/plrabn12.txt does not exist.
+
+
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_CXX_COMPILER
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    CMAKE_FIND_PACKAGE_NO_PACKAGE_REGISTRY
+    CMAKE_FIND_USE_PACKAGE_REGISTRY
+    FETCHCONTENT_FULLY_DISCONNECTED
+    PKGCONFIG_EXECUTABLE
+    PKG_CONFIG_EXECUTABLE
+    QMAKE_EXECUTABLE
+
+
+-- Build files have been written to: /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src/obj-loongarch64-linux-gnu
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+dh_auto_build
+I: pybuild base:311: /usr/bin/python3 setup.py build
+running build
+running build_py
+copying python/brotli.py -> /data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src/.pybuild/cpython3_3.12_brotli/build
+running build_ext
+Traceback (most recent call last):
+  File "/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src/setup.py", line 279, in <module>
+    setup(
+  File "/usr/lib/python3/dist-packages/setuptools/__init__.py", line 107, in setup
+    return distutils.core.setup(**attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 185, in setup
+    return run_commands(dist)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 201, in run_commands
+    dist.run_commands()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 969, in run_commands
+    self.run_command(cmd)
+  File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+    super().run_command(command)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 988, in run_command
+    cmd_obj.run()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/build.py", line 131, in run
+    self.run_command(cmd_name)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 318, in run_command
+    self.distribution.run_command(command)
+  File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+    super().run_command(command)
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 987, in run_command
+    cmd_obj.ensure_finalized()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 111, in ensure_finalized
+    self.finalize_options()
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/build_ext.py", line 154, in finalize_options
+    py_include = sysconfig.get_python_inc()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py", line 130, in get_python_inc
+    return getter(resolved_prefix, prefix, plat_specific)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py", line 146, in _get_python_inc_posix
+    or _extant(_get_python_inc_from_config(plat_specific, spec_prefix))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py", line 187, in _get_python_inc_from_config
+    return get_config_var('CONF' * plat_specific + 'INCLUDEPY')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py", line 559, in get_config_var
+    return get_config_vars().get(name)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/setuptools/_distutils/sysconfig.py", line 544, in get_config_vars
+    _config_vars = sysconfig.get_config_vars().copy()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/sysconfig.py", line 765, in get_config_vars
+    _init_config_vars()
+  File "/usr/lib/python3.12/sysconfig.py", line 706, in _init_config_vars
+    _init_posix(_CONFIG_VARS)
+  File "/usr/lib/python3.12/sysconfig.py", line 572, in _init_posix
+    _temp = __import__(name, globals(), locals(), ['build_time_vars'], 0)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named '_sysconfigdata__loongarch64-linux-gnu'
+E: pybuild pybuild:389: build: plugin distutils failed with: exit code=1: /usr/bin/python3 setup.py build
+dh_auto_build: error: pybuild --build -i python{version} -p 3.12 returned exit code 13
+make[1]: *** [debian/rules:18: override_dh_auto_build] Error 255
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t88-builddeps/brotli/src'
+make: *** [debian/rules:11: binary-arch] Error 2
+dpkg-buildpackage: error: debian/rules binary-arch subprocess returned exit status 2
+build_rc=2
+
+== outputs ==
+
+T88_BUILD_DEP source=brotli build_flag=-B check_rc=0 mode_check_rc=0 build_rc=2 include_style=isystem

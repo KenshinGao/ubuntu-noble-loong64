@@ -1,0 +1,25 @@
+{
+  "architectures": [
+    "all"
+  ],
+  "builds": 2,
+  "debs": 4,
+  "elf_files": 0,
+  "elf_machine": "LoongArch (258)",
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "key_packages": {
+    "bluez": false,
+    "docutils-common": true,
+    "docutils-doc": true,
+    "libasound2-dev": false,
+    "libbluetooth-dev": false,
+    "libical-dev": false,
+    "python3-docutils": true,
+    "python3-roman": true
+  },
+  "successful_sources": [
+    "python-docutils",
+    "python-roman"
+  ]
+}

@@ -1,0 +1,69 @@
+# M4 live QEMU tests on Loongson test host
+date_utc=2026-12-27T10:26:22Z
+host_arch=loongarch64 host_kernel=5.10.0-60.116.0.143.oe2203.loongarch64
+qemu=/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+modes=uefi-iso uefi-iso-install
+
+########## HOST mode=uefi-iso suffix=none
+M4_QEMU_MODE=uefi-iso
+M4_QEMU_ARTIFACT vmlinux_sha256=60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee path=/home/m1-vm/m4-live/bundle/vmlinux-6.8.0-163
+M4_QEMU_ARTIFACT vmlinuz_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/home/m1-vm/m4-live/bundle/vmlinuz-6.8.0-163-generic
+M4_QEMU_ARTIFACT initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff path=/home/m1-vm/m4-live/bundle/m4-live-initramfs.cpio.gz
+M4_QEMU_ARTIFACT iso_sha256=43419b500fe231facf93139edf5d5438daaf1e4d136d4bc18ccd6cd6bddc10f9 path=/home/m1-vm/m4-live/bundle/m4-live.iso
+M4_QEMU_ARTIFACT bootdisk_sha256=758026e49ed842300d3de2f9cbe766596241749149739c19b41dd4f648e0b326 path=/home/m1-vm/m4-live/bundle/m4-live-qemu-boot.img
+M4_QEMU_ARTIFACT firmware_sha256=572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd path=/home/m1-vm/m4-live/bundle/QEMU_EFI.fd
+run tag=live marker=M4_LIVE_SHELL_READY|M4_LIVE_INIT_FAILED|BdsDxe: failed found=1 elapsed=24s log=/home/m1-vm/m4-live/logs/m4-qemu-uefi-iso-live.log
+check OK: M4_GRUB_LIVE_MENU_START (m4-qemu-uefi-iso-live.log)
+check OK: M4_GRUB_LIVE_LINUX_OK (m4-qemu-uefi-iso-live.log)
+check OK: M4_GRUB_LIVE_INITRD_OK (m4-qemu-uefi-iso-live.log)
+check OK: M4_LIVE_INIT_OK (m4-qemu-uefi-iso-live.log)
+check OK: M4_LIVE_BOOT_OK (m4-qemu-uefi-iso-live.log)
+M4_QEMU_uefi-iso_OK
+
+########## HOST mode=uefi-iso-install suffix=-isoauto
+M4_QEMU_MODE=uefi-iso-install
+M4_QEMU_ARTIFACT vmlinux_sha256=60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee path=/home/m1-vm/m4-live/bundle/vmlinux-6.8.0-163
+M4_QEMU_ARTIFACT vmlinuz_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/home/m1-vm/m4-live/bundle/vmlinuz-6.8.0-163-generic
+M4_QEMU_ARTIFACT initrd_sha256=3a5f47ca9be79d93949956b9b33c8430ede959976bdd40fbbcca24cca33bbfff path=/home/m1-vm/m4-live/bundle/m4-live-initramfs.cpio.gz
+M4_QEMU_ARTIFACT iso_sha256=9fc9a49e5551bd761b2279bda8c1093665f972547a5f995aadd3beb36e832a4b path=/home/m1-vm/m4-live/bundle/m4-live-isoauto.iso
+M4_QEMU_ARTIFACT bootdisk_sha256=051ab937bc5e94835b3dc8345899ec9429c55644458f0f0bffff72ee91fbe945 path=/home/m1-vm/m4-live/bundle/m4-live-qemu-boot-isoauto.img
+M4_QEMU_ARTIFACT firmware_sha256=572759adf3285d5c9583ea294dd78786bbaca0a2347d56d08e5a028954fee2cd path=/home/m1-vm/m4-live/bundle/QEMU_EFI.fd
+target_image: /home/m1-vm/m4-live/bundle/m4-qemu-target.img size=2147483648
+run tag=install marker=M4_INSTALL_OK|M4_INSTALL_FAILED|M4_LIVE_AUTOINSTALL_FAILED|BdsDxe: failed found=1 elapsed=110s log=/home/m1-vm/m4-live/logs/m4-qemu-uefi-iso-install-install.log
+check OK: M4_GRUB_LIVE_MENU_START (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_INSTALL_START (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_TARGET_DPKG_OK (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_TARGET_DPKG_INSTALLED_COUNT=38 (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_INSTALL_OK (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_GRUB_LIVE_LINUX_OK (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_GRUB_LIVE_INITRD_OK (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_LIVE_MODULE_LOADED=/modules/virtio_scsi.ko (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_LIVE_SQUASHFS=/media/live/rootfs.squashfs (m4-qemu-uefi-iso-install-install.log)
+check OK: M4_LIVE_BOOT_OK (m4-qemu-uefi-iso-install-install.log)
+install_root_uuid=1947c31a-01e0-11f2-bd6e-dbf003270a65 install_root_partuuid=c4c6c200-27bc-4626-8d2c-2f1b2b68921b
+run tag=target marker=M4_TARGET_INIT_DONE|BdsDxe: failed found=1 elapsed=12s log=/home/m1-vm/m4-live/logs/m4-qemu-uefi-iso-install-target.log
+check OK: M4_TARGET_GRUB_LINUX_START (m4-qemu-uefi-iso-install-target.log)
+check OK: M4_TARGET_GRUB_LINUX_OK (m4-qemu-uefi-iso-install-target.log)
+check OK: M4_TARGET_INIT_START (m4-qemu-uefi-iso-install-target.log)
+check OK: M4_TARGET_BOOT_OK (m4-qemu-uefi-iso-install-target.log)
+check OK: M4_TARGET_SH_OK (m4-qemu-uefi-iso-install-target.log)
+check OK: M4_TARGET_INIT_DONE (m4-qemu-uefi-iso-install-target.log)
+check OK: target=/dev/vda (m4-qemu-uefi-iso-install-target.log)
+M4_QEMU_uefi-iso-install_OK
+
+M4_HOST_EXIT=0
+--- ssh stderr (banner/errors) ---
+
+Authorized users only. All activities may be monitored and reported.
+scp: dest open "/home/m1-vm/m4-live/bundle.tar": No such file or directory
+scp: failed to upload file /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-host-bundle.tar to /home/m1-vm/m4-live/bundle.tar
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+ssh_rc=0
+M4_LIVE_QEMU_HOST_OK

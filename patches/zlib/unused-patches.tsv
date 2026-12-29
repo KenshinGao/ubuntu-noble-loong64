@@ -1,0 +1,2 @@
+path	sha256	status	reason
+scripts/bootstrap/patches/zlib-bootstrap-cross-minizip.patch	3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7	unused-duplicate	byte-identical to governed 0001-bootstrap-cross-minizip.patch; preserved outside series; not applied

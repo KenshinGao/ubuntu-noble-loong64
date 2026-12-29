@@ -1,0 +1,790 @@
+# T81 arch-only clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:32:14+08:00
+source: libgpg-error
+source_version: 1.47-3build2.1
+dsc: data/raw/w3/libgpg-error/libgpg-error_1.47-3build2.1.dsc
+dsc_sha256: 3c8abf463c9ade945fe2e9d87c4aa2bff0026964207b07e99432d9ef6d9436d8
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+CROSS_COMPILE_env=<unset>
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -B -uc -us -j2 (no -d; arch-only)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting libgpg-error in /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src
+dpkg-source: info: unpacking libgpg-error_1.47.orig.tar.bz2
+dpkg-source: info: unpacking libgpg-error_1.47-3build2.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-Remove-upstream-git-fanciness.patch
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: mingw-w64
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, arch-only binary -B) ==
+dpkg-buildpackage: info: source package libgpg-error
+dpkg-buildpackage: info: source version 1.47-3build2.1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Matthias Klose <doko@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+   dh_update_autotools_config -a
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf -a
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:78: installing 'build-aux/compile'
+configure.ac:65: installing 'build-aux/missing'
+doc/Makefile.am: installing 'build-aux/depcomp'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+touch po/libgpg-error.pot
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dh_auto_configure --builddirectory=build -- \
+    --enable-static \
+    --disable-rpath \
+    --infodir=\${prefix}/share/info \
+    --libdir=\${prefix}/lib/loongarch64-linux-gnu
+	cd build && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --enable-static --disable-rpath --infodir=\${prefix}/share/info --libdir=\${prefix}/lib/loongarch64-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking whether to enable maintainer-specific portions of Makefiles... no
+checking whether make supports nested variables... (cached) yes
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+configure: autobuild project... libgpg-error
+configure: autobuild revision... 1.47
+configure: autobuild hostname... homeserver
+configure: autobuild timestamp... 20261228-043221
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking for gawk... (cached) gawk
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking for threads.h... yes
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking for nl_langinfo and CODESET... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... (cached) loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking for loongarch64-linux-gnu-windres... no
+checking for windres... no
+checking for build system executable suffix... no
+checking whether NLS is requested... yes
+checking for msgfmt... /usr/bin/msgfmt
+checking for gmsgfmt... /usr/bin/msgfmt
+checking for xgettext... /usr/bin/xgettext
+checking for msgmerge... /usr/bin/msgmerge
+checking for ld... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for shared library run path origin... done
+checking 32-bit host C ABI... unknown
+checking for ELF binary format... yes
+checking for the common suffixes of directories in the library search path... lib,lib,lib64
+checking for CFPreferencesCopyAppValue... no
+checking for CFLocaleCopyPreferredLanguages... no
+checking for GNU gettext in libc... yes
+checking whether to use NLS... yes
+checking where the gettext function comes from... libc
+checking for locale.h... yes
+checking for stdint.h... (cached) yes
+checking for sys/select.h... yes
+checking for sys/time.h... yes
+checking for signal.h... yes
+checking for poll.h... yes
+checking for pwd.h... yes
+checking for loongarch64-linux-gnu-gcc options needed to detect all undeclared functions... none needed
+checking whether strerror_r is declared... yes
+checking whether strerror_r returns char *... yes
+checking for strerror_r... yes
+checking for flockfile... yes
+checking for vasprintf... yes
+checking for mmap... yes
+checking for rand... yes
+checking for strlwr... no
+checking for stpcpy... yes
+checking for setenv... yes
+checking for stat... yes
+checking for getrlimit... yes
+checking for getpwnam... yes
+checking for getpwuid... yes
+checking for getpwnam_r... yes
+checking for getpwuid_r... yes
+checking for inet_pton... yes
+checking for an ANSI C-conforming const... yes
+checking size of int... 4
+checking size of long... 8
+checking size of long long... 8
+checking for sys/stat.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for direct.h... no
+checking if mkdir takes one argument... no
+configure: checking for cc features
+checking if gcc ignores unknown -Wno-* options... yes
+checking if gcc supports -Wpointer-arith... yes
+checking whether the GCC style aligned attribute is supported... yes
+checking whether the visibility attribute is supported... yes
+checking for broken visibility attribute... no
+checking for broken alias attribute... no
+checking if gcc supports -fvisibility=hidden... yes
+checking whether imported symbols can be declared weak... guessing yes
+checking for pthread.h... yes
+checking for pthread_kill in -lpthread... yes
+checking whether POSIX threads API is available... yes
+checking for multithread API to use... posix
+checking for pthread_rwlock_t... yes
+checking size of pthread_mutex_t... 40
+checking for sys/single_threaded.h... yes
+checking for library containing sched_yield... none required
+checking for library containing inet_addr... none required
+checking for library containing socket... none required
+checking whether readline via "-lreadline" is present and sane... yes
+checking for unsigned long long int... yes
+configure: checking system features for estream-printf
+checking for stdint.h... (cached) yes
+checking for long long int... yes
+checking for long double... yes
+checking for intmax_t... yes
+checking for uintmax_t... yes
+checking for ptrdiff_t... yes
+checking size of unsigned long... 8
+checking size of void *... 8
+checking for nl_langinfo and THOUSEP... yes
+configure: checking system features for estream
+checking for memrchr... yes
+checking for loongarch64-linux-gnu-objdump... (cached) loongarch64-linux-gnu-objdump
+configure: generated src/lock-obj-pub.native.h using loongarch64-linux-gnu-objdump and gawk
+checking whether to enable log_clock... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating doc/Makefile
+config.status: creating po/Makefile.in
+config.status: creating m4/Makefile
+config.status: creating src/Makefile
+config.status: creating tests/Makefile
+config.status: creating lang/Makefile
+config.status: creating lang/cl/Makefile
+config.status: creating lang/cl/gpg-error.asd
+config.status: creating src/versioninfo.rc
+config.status: creating src/gpg-error.w32-manifest
+config.status: creating src/gpg-error.pc
+config.status: creating src/gpg-error-config-old
+config.status: creating src/gpgrt-config
+config.status: creating src/gpg-error-config-test.sh
+config.status: creating config.h
+config.status: executing depfiles commands
+config.status: executing libtool commands
+config.status: executing po-directories commands
+config.status: creating po/POTFILES
+config.status: creating po/Makefile
+
+        libgpg-error v1.47 has been configured as follows:
+
+        Revision: 000038a  (906)
+        Platform: loongarch64-unknown-linux-gnu
+
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+   debian/rules override_dh_auto_build-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+dh_auto_build --builddirectory=build
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+	cd build && make -j2
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make  all-recursive
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+Making all in m4
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+Making all in src
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+gawk -f ../../src/mkerrnos.awk ../../src/errnos.in >code-to-errno.h
+gawk -f ../../src/mkerrcodes1.awk ../../src/errnos.in >_mkerrcodes.h
+gawk -f ../../src/mkstrtable.awk -v textidx=2 -v nogettext=1 \
+	../../src/err-sources.h.in >err-sources-sym.h
+loongarch64-linux-gnu-gcc -E -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -P _mkerrcodes.h | grep GPG_ERR_ | \
+               gawk -f ../../src/mkerrcodes.awk >mkerrcodes.h
+gawk -f ../../src/mkstrtable.awk -v textidx=2 -v nogettext=1 \
+	../../src/err-codes.h.in >err-codes-sym.h
+gawk -f ../../src/mkstrtable.awk -v textidx=2 -v nogettext=1 \
+	-v prefix=GPG_ERR_ -v pkg_namespace=errnos_ \
+	../../src/errnos.in >errnos-sym.h
+rm _mkerrcodes.h
+gcc -g -O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu \
+ -g -I. -I../../src -o mkheader ../../src/mkheader.c
+cat ../../src/gpg-error.def.in >_gpg-error.def.h
+loongarch64-linux-gnu-gcc -E -I. -I../../src -I..  _gpg-error.def.h | \
+  grep -v '^#' >gpg-error.def
+rm _gpg-error.def.h
+gcc -g -O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu \
+ -I. -I../../src -o mkerrcodes ../../src/mkerrcodes.c
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+./mkerrcodes | gawk -f ../../src/mkerrcodes2.awk >code-from-errno.h
+:
+./mkheader        \
+                   loongarch64-unknown-linux-gnu  ../../src/gpg-error.h.in \
+                   ../config.h 1.47 0x012f00 >gpg-error.h
+cp gpg-error.h gpgrt.h
+make  all-am
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DPKGDATADIR=\"/usr/share/libgpg-error\" -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o gpg_error-strsource-sym.o `test -f 'strsource-sym.c' || echo '../../src/'`strsource-sym.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DPKGDATADIR=\"/usr/share/libgpg-error\" -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o gpg_error-strerror-sym.o `test -f 'strerror-sym.c' || echo '../../src/'`strerror-sym.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DPKGDATADIR=\"/usr/share/libgpg-error\" -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o gpg_error-gpg-error.o `test -f 'gpg-error.c' || echo '../../src/'`gpg-error.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-posix-lock.lo `test -f 'posix-lock.c' || echo '../../src/'`posix-lock.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/posix-lock.c  -fPIC -DPIC -o .libs/libgpg_error_la-posix-lock.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/posix-lock.c -o libgpg_error_la-posix-lock.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-posix-thread.lo `test -f 'posix-thread.c' || echo '../../src/'`posix-thread.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/posix-thread.c  -fPIC -DPIC -o .libs/libgpg_error_la-posix-thread.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-spawn-posix.lo `test -f 'spawn-posix.c' || echo '../../src/'`spawn-posix.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/spawn-posix.c  -fPIC -DPIC -o .libs/libgpg_error_la-spawn-posix.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/posix-thread.c -o libgpg_error_la-posix-thread.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-init.lo `test -f 'init.c' || echo '../../src/'`init.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/init.c  -fPIC -DPIC -o .libs/libgpg_error_la-init.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/spawn-posix.c -o libgpg_error_la-spawn-posix.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/init.c -o libgpg_error_la-init.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-version.lo `test -f 'version.c' || echo '../../src/'`version.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/version.c  -fPIC -DPIC -o .libs/libgpg_error_la-version.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-estream.lo `test -f 'estream.c' || echo '../../src/'`estream.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/version.c -o libgpg_error_la-version.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/estream.c  -fPIC -DPIC -o .libs/libgpg_error_la-estream.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-estream-printf.lo `test -f 'estream-printf.c' || echo '../../src/'`estream-printf.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/estream-printf.c  -fPIC -DPIC -o .libs/libgpg_error_la-estream-printf.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/estream-printf.c -o libgpg_error_la-estream-printf.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/estream.c -o libgpg_error_la-estream.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-strsource.lo `test -f 'strsource.c' || echo '../../src/'`strsource.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/strsource.c  -fPIC -DPIC -o .libs/libgpg_error_la-strsource.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/strsource.c -o libgpg_error_la-strsource.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-strerror.lo `test -f 'strerror.c' || echo '../../src/'`strerror.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/strerror.c  -fPIC -DPIC -o .libs/libgpg_error_la-strerror.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/strerror.c -o libgpg_error_la-strerror.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-code-to-errno.lo `test -f 'code-to-errno.c' || echo '../../src/'`code-to-errno.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/code-to-errno.c  -fPIC -DPIC -o .libs/libgpg_error_la-code-to-errno.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/code-to-errno.c -o libgpg_error_la-code-to-errno.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-code-from-errno.lo `test -f 'code-from-errno.c' || echo '../../src/'`code-from-errno.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/code-from-errno.c  -fPIC -DPIC -o .libs/libgpg_error_la-code-from-errno.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/code-from-errno.c -o libgpg_error_la-code-from-errno.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-visibility.lo `test -f 'visibility.c' || echo '../../src/'`visibility.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/visibility.c  -fPIC -DPIC -o .libs/libgpg_error_la-visibility.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-sysutils.lo `test -f 'sysutils.c' || echo '../../src/'`sysutils.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/visibility.c -o libgpg_error_la-visibility.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/sysutils.c  -fPIC -DPIC -o .libs/libgpg_error_la-sysutils.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/sysutils.c -o libgpg_error_la-sysutils.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-stringutils.lo `test -f 'stringutils.c' || echo '../../src/'`stringutils.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-syscall-clamp.lo `test -f 'syscall-clamp.c' || echo '../../src/'`syscall-clamp.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/stringutils.c  -fPIC -DPIC -o .libs/libgpg_error_la-stringutils.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/syscall-clamp.c  -fPIC -DPIC -o .libs/libgpg_error_la-syscall-clamp.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/syscall-clamp.c -o libgpg_error_la-syscall-clamp.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/stringutils.c -o libgpg_error_la-stringutils.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-logging.lo `test -f 'logging.c' || echo '../../src/'`logging.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/logging.c  -fPIC -DPIC -o .libs/libgpg_error_la-logging.o
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-b64dec.lo `test -f 'b64dec.c' || echo '../../src/'`b64dec.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/b64dec.c  -fPIC -DPIC -o .libs/libgpg_error_la-b64dec.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/b64dec.c -o libgpg_error_la-b64dec.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/logging.c -o libgpg_error_la-logging.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-b64enc.lo `test -f 'b64enc.c' || echo '../../src/'`b64enc.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/b64enc.c  -fPIC -DPIC -o .libs/libgpg_error_la-b64enc.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/b64enc.c -o libgpg_error_la-b64enc.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..  -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o libgpg_error_la-argparse.lo `test -f 'argparse.c' || echo '../../src/'`argparse.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I..   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o gen-posix-lock-obj.o ../../src/gen-posix-lock-obj.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/argparse.c  -fPIC -DPIC -o .libs/libgpg_error_la-argparse.o
+Confirm gpg-error-config works... libtool: compile:  loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../src -I.. -DLOCALEDIR=\"/usr/share/locale\" -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c ../../src/argparse.c -o libgpg_error_la-argparse.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-undefined  -Wl,--version-script=../../src/gpg-error.vers  -version-info 34:0:34 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libgpg-error.la -rpath /usr/lib/loongarch64-linux-gnu libgpg_error_la-posix-lock.lo libgpg_error_la-posix-thread.lo libgpg_error_la-spawn-posix.lo libgpg_error_la-init.lo libgpg_error_la-version.lo libgpg_error_la-estream.lo libgpg_error_la-estream-printf.lo libgpg_error_la-strsource.lo libgpg_error_la-strerror.lo libgpg_error_la-code-to-errno.lo libgpg_error_la-code-from-errno.lo libgpg_error_la-visibility.lo libgpg_error_la-sysutils.lo libgpg_error_la-stringutils.lo libgpg_error_la-syscall-clamp.lo libgpg_error_la-logging.lo libgpg_error_la-b64dec.lo libgpg_error_la-b64enc.lo libgpg_error_la-argparse.lo
+libtool: link: loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libgpg_error_la-posix-lock.o .libs/libgpg_error_la-posix-thread.o .libs/libgpg_error_la-spawn-posix.o .libs/libgpg_error_la-init.o .libs/libgpg_error_la-version.o .libs/libgpg_error_la-estream.o .libs/libgpg_error_la-estream-printf.o .libs/libgpg_error_la-strsource.o .libs/libgpg_error_la-strerror.o .libs/libgpg_error_la-code-to-errno.o .libs/libgpg_error_la-code-from-errno.o .libs/libgpg_error_la-visibility.o .libs/libgpg_error_la-sysutils.o .libs/libgpg_error_la-stringutils.o .libs/libgpg_error_la-syscall-clamp.o .libs/libgpg_error_la-logging.o .libs/libgpg_error_la-b64dec.o .libs/libgpg_error_la-b64enc.o .libs/libgpg_error_la-argparse.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -g -O2 -fstack-protector-strong -Wl,--version-script=../../src/gpg-error.vers -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libgpg-error.so.0 -o .libs/libgpg-error.so.0.34.0
+libtool: link: (cd ".libs" && rm -f "libgpg-error.so.0" && ln -s "libgpg-error.so.0.34.0" "libgpg-error.so.0")
+libtool: link: (cd ".libs" && rm -f "libgpg-error.so" && ln -s "libgpg-error.so.0.34.0" "libgpg-error.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libgpg-error.a  libgpg_error_la-posix-lock.o libgpg_error_la-posix-thread.o libgpg_error_la-spawn-posix.o libgpg_error_la-init.o libgpg_error_la-version.o libgpg_error_la-estream.o libgpg_error_la-estream-printf.o libgpg_error_la-strsource.o libgpg_error_la-strerror.o libgpg_error_la-code-to-errno.o libgpg_error_la-code-from-errno.o libgpg_error_la-visibility.o libgpg_error_la-sysutils.o libgpg_error_la-stringutils.o libgpg_error_la-syscall-clamp.o libgpg_error_la-logging.o libgpg_error_la-b64dec.o libgpg_error_la-b64enc.o libgpg_error_la-argparse.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libgpg-error.a
+libtool: link: ( cd ".libs" && rm -f "libgpg-error.la" && ln -s "../libgpg-error.la" "libgpg-error.la" )
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o gen-posix-lock-obj gen-posix-lock-obj.o
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o gen-posix-lock-obj gen-posix-lock-obj.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o gpg-error gpg_error-strsource-sym.o gpg_error-strerror-sym.o gpg_error-gpg-error.o libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o .libs/gpg-error gpg_error-strsource-sym.o gpg_error-strerror-sym.o gpg_error-gpg-error.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ./.libs/libgpg-error.so -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+good
+cp gpg-error-config-old gpg-error-config
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+Making all in doc
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+restore=: && backupdir=".am$$" && \
+am__cwd=`pwd` && CDPATH="${ZSH_VERSION+.}:" && cd ../../doc && \
+rm -rf $backupdir && mkdir $backupdir && \
+if (/bin/sh '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build-aux/missing' makeinfo --version) >/dev/null 2>&1; then \
+  for f in ../../doc/gpgrt.info ../../doc/gpgrt.info-[0-9] ../../doc/gpgrt.info-[0-9][0-9] ../../doc/gpgrt.i[0-9] ../../doc/gpgrt.i[0-9][0-9]; do \
+    if test -f $f; then mv $f $backupdir; restore=mv; else :; fi; \
+  done; \
+else :; fi && \
+cd "$am__cwd"; \
+if /bin/sh '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build-aux/missing' makeinfo   -I ../../doc \
+ -o ../../doc/gpgrt.info ../../doc/gpgrt.texi; \
+then \
+  rc=0; \
+  CDPATH="${ZSH_VERSION+.}:" && cd ../../doc; \
+else \
+  rc=$?; \
+  CDPATH="${ZSH_VERSION+.}:" && cd ../../doc && \
+  $restore $backupdir/* `echo "./../../doc/gpgrt.info" | sed 's|[^/]*$||'`; \
+fi; \
+rm -rf $backupdir; exit $rc
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../doc -I..   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DPACKAGE_VERSION="\"1.47\"" -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o yat2m-yat2m.o `test -f 'yat2m.c' || echo '../../doc/'`yat2m.c
+gcc -g -O2 -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -flto=auto -ffat-lto-objects -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wl,-Bsymbolic-functions -flto=auto -ffat-lto-objects -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu \
+ -o yat2m-for-build ../../doc/yat2m.c
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -DPACKAGE_VERSION="\"1.47\"" -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o yat2m yat2m-yat2m.o
+libtool: link: loongarch64-linux-gnu-gcc -DPACKAGE_VERSION=\"1.47\" -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o yat2m yat2m-yat2m.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.so when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libc.a when searching for -lc
+/usr/bin/ld: skipping incompatible /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libgcc_s.so.1 when searching for libgcc_s.so.1
+for file in gpgrt.texi ; do \
+              ./yat2m-for-build -I ../../doc --release "Libgpg-error 1.47" --source "GnuPG" --store \
+          `test -f '$file' || echo '../../doc/'`$file ; done
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+Making all in tests
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-version.o ../../tests/t-version.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-strerror.o ../../tests/t-strerror.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-syserror.o ../../tests/t-syserror.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-lock.o ../../tests/t-lock.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-printf.o ../../tests/t-printf.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-poll.o ../../tests/t-poll.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-b64.o ../../tests/t-b64.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-argparse.o ../../tests/t-argparse.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-logging.o ../../tests/t-logging.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-stringutils.o ../../tests/t-stringutils.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-malloc.o ../../tests/t-malloc.c
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I../../tests -I..  -I../src -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c -o t-lock-single-posix.o ../../tests/t-lock-single-posix.c
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-version t-version.o ../src/libgpg-error.la
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-strerror t-strerror.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-version t-version.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-syserror t-syserror.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-strerror t-strerror.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-lock t-lock.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-syserror t-syserror.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-printf t-printf.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-lock t-lock.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-poll t-poll.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-printf t-printf.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-b64 t-b64.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-poll t-poll.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-argparse t-argparse.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-b64 t-b64.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-logging t-logging.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-argparse t-argparse.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-stringutils t-stringutils.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-logging t-logging.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-malloc t-malloc.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-stringutils t-stringutils.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -no-install -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-lock-single-posix t-lock-single-posix.o ../src/libgpg-error.la
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-malloc t-malloc.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+libtool: link: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src=/usr/src/libgpg-error-1.47-3build2.1 -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-z -Wl,now -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o t-lock-single-posix t-lock-single-posix.o  -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../src/.libs/libgpg-error.so -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+Making all in po
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+test ! -f ../../po/libgpg-error.pot || \
+  test -z "../../po/cs.gmo ../../po/da.gmo ../../po/de.gmo ../../po/eo.gmo ../../po/es.gmo ../../po/fr.gmo ../../po/hu.gmo ../../po/it.gmo ../../po/ja.gmo ../../po/nl.gmo ../../po/pl.gmo ../../po/pt.gmo ../../po/ro.gmo ../../po/ru.gmo ../../po/sr.gmo ../../po/sv.gmo ../../po/tr.gmo ../../po/uk.gmo ../../po/vi.gmo ../../po/zh_CN.gmo ../../po/zh_TW.gmo" || make ../../po/cs.gmo ../../po/da.gmo ../../po/de.gmo ../../po/eo.gmo ../../po/es.gmo ../../po/fr.gmo ../../po/hu.gmo ../../po/it.gmo ../../po/ja.gmo ../../po/nl.gmo ../../po/pl.gmo ../../po/pt.gmo ../../po/ro.gmo ../../po/ru.gmo ../../po/sr.gmo ../../po/sv.gmo ../../po/tr.gmo ../../po/uk.gmo ../../po/vi.gmo ../../po/zh_CN.gmo ../../po/zh_TW.gmo
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=cs --previous cs.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=da --previous da.po libgpg-error.pot
+............................................................................................................................................................................. done.
+ done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=de --previous de.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=eo --previous eo.po libgpg-error.pot
+........................................................................................................................................ done.
+.... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=es --previous es.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=fr --previous fr.po libgpg-error.pot
+................................................................. done.
+...................................................................................cd ../../po && /usr/bin/msgmerge --update --previous --lang=hu --previous hu.po libgpg-error.pot
+. done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=it --previous it.po libgpg-error.pot
+......................................................................... done.
+...............................................................................cd ../../po && /usr/bin/msgmerge --update --previous --lang=ja --previous ja.po libgpg-error.pot
+..... done.
+..........................................................................................cd ../../po && /usr/bin/msgmerge --update --previous --lang=nl --previous nl.po libgpg-error.pot
+.. done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=pl --previous pl.po libgpg-error.pot
+............................................................................................ done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=pt --previous pt.po libgpg-error.pot
+............................................................................... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=ro --previous ro.po libgpg-error.pot
+................................................................................ done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=ru --previous ru.po libgpg-error.pot
+...................................................................................... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=sr --previous sr.po libgpg-error.pot
+.......................................................................................... done.
+.................................................................................... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=sv --previous sv.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=tr --previous tr.po libgpg-error.pot
+............................................................................... done.
+....................................................................... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=uk --previous uk.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=vi --previous vi.po libgpg-error.pot
+......................................................................................... done.
+.................................................................................... done.
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=zh_CN --previous zh_CN.po libgpg-error.pot
+cd ../../po && /usr/bin/msgmerge --update --previous --lang=zh_TW --previous zh_TW.po libgpg-error.pot
+......................................................................................... done.
+..................................................... done.
+cd ../../po && rm -f cs.gmo && /usr/bin/msgmerge --for-msgfmt -o cs.1po cs.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o cs.gmo cs.1po && rm -f cs.1po
+cd ../../po && rm -f da.gmo && /usr/bin/msgmerge --for-msgfmt -o da.1po da.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o da.gmo da.1po && rm -f da.1po
+cs.1po: 489 translated messages.
+da.1po: 325 translated messages.
+cd ../../po && rm -f de.gmo && /usr/bin/msgmerge --for-msgfmt -o de.1po de.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o de.gmo de.1po && rm -f de.1po
+cd ../../po && rm -f eo.gmo && /usr/bin/msgmerge --for-msgfmt -o eo.1po eo.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o eo.gmo eo.1po && rm -f eo.1po
+de.1po: 493 translated messages.
+eo.1po: 261 translated messages.
+cd ../../po && rm -f es.gmo && /usr/bin/msgmerge --for-msgfmt -o es.1po es.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o es.gmo es.1po && rm -f es.1po
+cd ../../po && rm -f fr.gmo && /usr/bin/msgmerge --for-msgfmt -o fr.1po fr.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o fr.gmo fr.1po && rm -f fr.1po
+es.1po: 392 translated messages.
+cd ../../po && rm -f hu.gmo && /usr/bin/msgmerge --for-msgfmt -o hu.1po hu.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o hu.gmo hu.1po && rm -f hu.1po
+fr.1po: 327 translated messages.
+cd ../../po && rm -f it.gmo && /usr/bin/msgmerge --for-msgfmt -o it.1po it.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o it.gmo it.1po && rm -f it.1po
+hu.1po: 261 translated messages.
+cd ../../po && rm -f ja.gmo && /usr/bin/msgmerge --for-msgfmt -o ja.1po ja.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o ja.gmo ja.1po && rm -f ja.1po
+it.1po: 311 translated messages.
+cd ../../po && rm -f nl.gmo && /usr/bin/msgmerge --for-msgfmt -o nl.1po nl.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o nl.gmo nl.1po && rm -f nl.1po
+ja.1po: 489 translated messages.
+cd ../../po && rm -f pl.gmo && /usr/bin/msgmerge --for-msgfmt -o pl.1po pl.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o pl.gmo pl.1po && rm -f pl.1po
+nl.1po: 310 translated messages.
+cd ../../po && rm -f pt.gmo && /usr/bin/msgmerge --for-msgfmt -o pt.1po pt.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o pt.gmo pt.1po && rm -f pt.1po
+pl.1po: 489 translated messages.
+pt.1po: 311 translated messages.
+cd ../../po && rm -f ro.gmo && /usr/bin/msgmerge --for-msgfmt -o ro.1po ro.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o ro.gmo ro.1po && rm -f ro.1po
+cd ../../po && rm -f ru.gmo && /usr/bin/msgmerge --for-msgfmt -o ru.1po ru.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o ru.gmo ru.1po && rm -f ru.1po
+ro.1po: 225 translated messages.
+cd ../../po && rm -f sr.gmo && /usr/bin/msgmerge --for-msgfmt -o sr.1po sr.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o sr.gmo sr.1po && rm -f sr.1po
+ru.1po: 450 translated messages.
+cd ../../po && rm -f sv.gmo && /usr/bin/msgmerge --for-msgfmt -o sv.1po sv.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o sv.gmo sv.1po && rm -f sv.1po
+sr.1po: 261 translated messages.
+cd ../../po && rm -f tr.gmo && /usr/bin/msgmerge --for-msgfmt -o tr.1po tr.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o tr.gmo tr.1po && rm -f tr.1po
+sv.1po: 275 translated messages.
+cd ../../po && rm -f uk.gmo && /usr/bin/msgmerge --for-msgfmt -o uk.1po uk.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o uk.gmo uk.1po && rm -f uk.1po
+tr.1po: 489 translated messages.
+cd ../../po && rm -f vi.gmo && /usr/bin/msgmerge --for-msgfmt -o vi.1po vi.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o vi.gmo vi.1po && rm -f vi.1po
+uk.1po: 481 translated messages.
+vi.1po: 261 translated messages.
+cd ../../po && rm -f zh_CN.gmo && /usr/bin/msgmerge --for-msgfmt -o zh_CN.1po zh_CN.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o zh_CN.gmo zh_CN.1po && rm -f zh_CN.1po
+cd ../../po && rm -f zh_TW.gmo && /usr/bin/msgmerge --for-msgfmt -o zh_TW.1po zh_TW.po libgpg-error.pot && /usr/bin/msgfmt -c --statistics --verbose -o zh_TW.gmo zh_TW.1po && rm -f zh_TW.1po
+zh_CN.1po: 489 translated messages.
+zh_TW.1po: 489 translated messages.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+touch ../../po/stamp-po
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+Making all in lang
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+Making all in cl
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+echo '@errnos@' | cat ../../../src/err-codes.h.in - ../../../src/errnos.in \
+| gawk -f ../../../lang/cl/mkerrcodes.awk >gpg-error-codes.lisp
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[5]: Nothing to be done for 'all-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   debian/rules override_dh_auto_install-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+dh_auto_install --builddirectory=build
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+	cd build && make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+Making install in m4
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/m4'
+Making install in src
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+make  install-am
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libgpg-error.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libgpg-error.so.0.34.0 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libgpg-error.so.0.34.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libgpg-error.so.0.34.0 libgpg-error.so.0 || { rm -f libgpg-error.so.0 && ln -s libgpg-error.so.0.34.0 libgpg-error.so.0; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libgpg-error.so.0.34.0 libgpg-error.so || { rm -f libgpg-error.so && ln -s libgpg-error.so.0.34.0 libgpg-error.so; }; })
+libtool: install: /usr/bin/install -c .libs/libgpg-error.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libgpg-error.la
+libtool: install: /usr/bin/install -c .libs/libgpg-error.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libgpg-error.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libgpg-error.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libgpg-error.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c gpg-error '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+libtool: warning: 'libgpg-error.la' has not been installed in '/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/gpg-error /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin/gpg-error
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+ /usr/bin/install -c gpgrt-config '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/install -c -m 644 ../../src/gpg-error.m4 ../../src/gpgrt.m4 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/include'
+ /usr/bin/install -c -m 644 gpg-error.h gpgrt.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/include'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 gpg-error.pc '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/src'
+Making install in doc
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c yat2m '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin'
+libtool: install: /usr/bin/install -c yat2m /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/bin/yat2m
+sed '/^##/ d' ../../doc/errorref.txt >errorref.txt.x
+echo "# Installed by libgpg-error 1.47" >>errorref.txt.x
+/bin/sh /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build-aux/install-sh -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/libgpg-error
+/usr/bin/install -c -m 644 errorref.txt.x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/libgpg-error/errorref.txt
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/info'
+ /usr/bin/install -c -m 644 ../../doc/gpgrt.info '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/info'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/man/man1'
+ /usr/bin/install -c -m 644 gpgrt-config.1 '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/man/man1'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/doc'
+Making install in tests
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/tests'
+Making install in po
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+installing ../../po/cs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/cs/LC_MESSAGES/libgpg-error.mo
+installing ../../po/da.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/da/LC_MESSAGES/libgpg-error.mo
+installing ../../po/de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/de/LC_MESSAGES/libgpg-error.mo
+installing ../../po/eo.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/eo/LC_MESSAGES/libgpg-error.mo
+installing ../../po/es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/es/LC_MESSAGES/libgpg-error.mo
+installing ../../po/fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/fr/LC_MESSAGES/libgpg-error.mo
+installing ../../po/hu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/hu/LC_MESSAGES/libgpg-error.mo
+installing ../../po/it.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/it/LC_MESSAGES/libgpg-error.mo
+installing ../../po/ja.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/ja/LC_MESSAGES/libgpg-error.mo
+installing ../../po/nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/nl/LC_MESSAGES/libgpg-error.mo
+installing ../../po/pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/pl/LC_MESSAGES/libgpg-error.mo
+installing ../../po/pt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/pt/LC_MESSAGES/libgpg-error.mo
+installing ../../po/ro.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/ro/LC_MESSAGES/libgpg-error.mo
+installing ../../po/ru.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/ru/LC_MESSAGES/libgpg-error.mo
+installing ../../po/sr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/sr/LC_MESSAGES/libgpg-error.mo
+installing ../../po/sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/sv/LC_MESSAGES/libgpg-error.mo
+installing ../../po/tr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/tr/LC_MESSAGES/libgpg-error.mo
+installing ../../po/uk.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/uk/LC_MESSAGES/libgpg-error.mo
+installing ../../po/vi.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/vi/LC_MESSAGES/libgpg-error.mo
+installing ../../po/zh_CN.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/zh_CN/LC_MESSAGES/libgpg-error.mo
+installing ../../po/zh_TW.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/locale/zh_TW/LC_MESSAGES/libgpg-error.mo
+if test "libgpg-error" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ../../po/$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/po'
+Making install in lang
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+Making install in cl
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+make[5]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/common-lisp/source/gpg-error'
+ /usr/bin/install -c -m 644 gpg-error.asd ../../../lang/cl/gpg-error-package.lisp ../../../lang/cl/gpg-error.lisp '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/common-lisp/source/gpg-error'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/common-lisp/source/gpg-error'
+ /usr/bin/install -c -m 644 gpg-error-codes.lisp '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/debian/tmp/usr/share/common-lisp/source/gpg-error'
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang/cl'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build/lang'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[4]: Nothing to be done for 'install-exec-am'.
+make  install-data-hook
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[5]: Nothing to be done for 'install-data-hook'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src/build'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+   dh_install -a
+   debian/rules override_dh_installdocs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+dh_installdocs -A README
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+dh_installchangelogs -A NEWS
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+dpkg-architecture: warning: specified GNU system type x86_64-linux-gnu does not match CC system type loongarch64-linux-gnu, try setting a correct CC environment variable
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/src'
+   dh_installman -a
+   dh_installinfo -a
+   dh_lintian -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/gpgrt-tools/usr/bin/gpg-error: Unknown DWARF DW_FORM_0x1f20
+10f8da1b2614f15a7bdb604c5b6bfcdb087f81af
+debugedit: debian/gpgrt-tools/usr/bin/yat2m: Unknown DWARF DW_FORM_0x1f20
+d17dec6ce887e6f0e9d1562d39f966dcc57a0dbf
+794bbebc407f6844457bb421a31f85523e03f636
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+dpkg-gencontrol: warning: Depends field of package libgpg-error-dev: substitution variable ${shlibs:Depends} used, but is not defined
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'libgpg-error-dev' in '../libgpg-error-dev_1.47-3build2.1_loong64.deb'.
+dpkg-deb: building package 'gpgrt-tools' in '../gpgrt-tools_1.47-3build2.1_loong64.deb'.
+dpkg-deb: building package 'gpgrt-tools-dbgsym' in 'debian/.debhelper/scratch-space/build-gpgrt-tools/gpgrt-tools-dbgsym_1.47-3build2.1_loong64.deb'.
+	Renaming gpgrt-tools-dbgsym_1.47-3build2.1_loong64.deb to gpgrt-tools-dbgsym_1.47-3build2.1_loong64.ddeb
+dpkg-deb: building package 'libgpg-error0' in '../libgpg-error0_1.47-3build2.1_loong64.deb'.
+dpkg-deb: building package 'libgpg-error0-dbgsym' in 'debian/.debhelper/scratch-space/build-libgpg-error0/libgpg-error0-dbgsym_1.47-3build2.1_loong64.deb'.
+	Renaming libgpg-error0-dbgsym_1.47-3build2.1_loong64.deb to libgpg-error0-dbgsym_1.47-3build2.1_loong64.ddeb
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t81-clean-admin.PqB2Xf -O../libgpg-error_1.47-3build2.1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../libgpg-error_1.47-3build2.1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  37242 Dec 28 04:32 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/gpgrt-tools_1.47-3build2.1_loong64.deb
+-rw-r--r-- 1 root root  80906 Dec 28 04:32 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/libgpg-error0_1.47-3build2.1_loong64.deb
+-rw-r--r-- 1 root root   7968 Dec 28 04:32 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/libgpg-error_1.47-3build2.1_loong64.buildinfo
+-rw-r--r-- 1 root root   2735 Dec 28 04:32 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/libgpg-error_1.47-3build2.1_loong64.changes
+-rw-r--r-- 1 root root 213886 Dec 28 04:32 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/libgpg-error/libgpg-error-dev_1.47-3build2.1_loong64.deb
+
+T81_CLEAN_BUILD source=libgpg-error dsc_version=1.47-3build2.1 check_rc=1 check_arch_only_rc=0 build_rc=0 include_style=isystem

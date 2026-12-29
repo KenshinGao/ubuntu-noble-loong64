@@ -1,0 +1,18 @@
+--- a/debian/util-linux.install
++++ b/debian/util-linux.install
+@@ -11,7 +11,6 @@
+ bin/findmnt usr/bin/
+ bin/more usr/bin/                                              [linux-any]
+ bin/mountpoint usr/bin/
+-bin/su usr/bin/
+ sbin/agetty usr/sbin/
+ sbin/blkid usr/sbin/
+ sbin/findfs usr/sbin/
+@@ -22,7 +21,6 @@
+ sbin/mkfs.bfs usr/sbin/
+ sbin/mkfs.cramfs usr/sbin/
+ sbin/mkfs.minix usr/sbin/
+-sbin/runuser usr/sbin/
+ sbin/sulogin usr/sbin/
+ sbin/swaplabel usr/sbin/
+ sbin/wipefs usr/sbin/

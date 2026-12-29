@@ -1,0 +1,13 @@
+# 2026-12-27 T52/T56: fresh W3 cross builds use
+# scripts/bootstrap/prepare-w3-systemd-source.sh, which applies these three
+# patches in order to the unpacked systemd source (idempotent; stage1):
+#   patches/systemd/0001-debian-enable-loong64-seccomp.patch
+#   patches/systemd/0005-enable-cross-dbus-interfaces.patch
+#   patches/systemd/0006-enable-pie-for-loong64-cross.patch
+# T59/T60 full/UEFI builds use 0002/0003 as well (shared
+# scripts/bootstrap/build-w3-systemd-full.sh with W3_SYSTEMD_FULL_UEFI=1, or
+# T59 scripts/test/m2-systemd-uefi-build.sh); stage1 helper still uses 0001/0005/0006.
+# Historical 0003 instruction for debian/patches/series when enabling UEFI:
+# 将 0003 复制为 debian/patches/loongarch64-efi-simd-flags-conditional.patch 后，
+# 把下面一行追加到 debian/patches/series：
+loongarch64-efi-simd-flags-conditional.patch

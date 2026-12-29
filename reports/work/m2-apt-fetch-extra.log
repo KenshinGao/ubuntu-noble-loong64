@@ -1,0 +1,33 @@
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/xxhash/xxhash_0.8.2.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/xxhash/xxhash_0.8.2-2build1.debian.tar.xz
+source ready: xxhash 0.8.2-2build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg2-7.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg2.orig.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/db5.3/db5.3_5.3.28+dfsg2.orig.tar.xz
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/d/db5.3/db5.3_5.3.28+dfsg2-7.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/db5.3/db5.3_5.3.28+dfsg2-7.debian.tar.xz
+source ready: db5.3 5.3.28+dfsg2-7
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/d/db-defaults/db-defaults_5.3.21ubuntu2.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/d/db-defaults/db-defaults_5.3.21ubuntu2.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/db-defaults/db-defaults_5.3.21ubuntu2.tar.xz
+source ready: db-defaults 5.3.21ubuntu2
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/t/triehash/triehash_0.3-3.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/t/triehash/triehash_0.3.orig.tar.gz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/triehash/triehash_0.3.orig.tar.gz
+fetch https://mirrors.aliyun.com/ubuntu/pool/universe/t/triehash/triehash_0.3-3.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/triehash/triehash_0.3-3.debian.tar.xz
+source ready: triehash 0.3-3
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libassuan/libassuan_2.5.6-1build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libassuan/libassuan_2.5.6.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libassuan/libassuan_2.5.6.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libassuan/libassuan_2.5.6.orig.tar.bz2.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libassuan/libassuan_2.5.6.orig.tar.bz2.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/liba/libassuan/libassuan_2.5.6-1build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libassuan/libassuan_2.5.6-1build1.debian.tar.xz
+source ready: libassuan 2.5.6-1build1
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/n/npth/npth_1.6-3.1build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/n/npth/npth_1.6.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/npth/npth_1.6.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/n/npth/npth_1.6-3.1build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/npth/npth_1.6-3.1build1.debian.tar.xz
+source ready: npth 1.6-3.1build1

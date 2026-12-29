@@ -1,0 +1,20 @@
+{
+  "blocked_sources_after": 28,
+  "blocked_sources_before": 33,
+  "built_debs": 18,
+  "elf_files": 18,
+  "foreign_elf": 0,
+  "host_pkgconf": {
+    "exists": true,
+    "path": "data/processed/m3-t86-builddeps/host-tools/pkgconf/bin/pkgconf",
+    "sha256": "5ae9c57ac0d75eba13c566277f7e79b469da28b8e8590619d2482b433b1ac941",
+    "version": "1.8.1"
+  },
+  "unblocked_sources": [
+    "apt",
+    "cryptsetup",
+    "dpkg",
+    "libcap-ng",
+    "ncurses"
+  ]
+}

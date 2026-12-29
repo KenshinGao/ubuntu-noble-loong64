@@ -1,0 +1,59 @@
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/console is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/console is a character special file
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/null is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/null is a character special file
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/random is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/random is a character special file
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/tty is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/tty is a character special file
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/urandom is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/urandom is a character special file
+File data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/dev/zero is a character special file while file data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/dev/zero is a character special file
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/sysctl.d/99-sysctl.conf: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/sysctl.d/99-sysctl.conf: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/chronyd.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/chronyd.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/dbus-org.freedesktop.home1.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/dbus-org.freedesktop.home1.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/dbus-org.freedesktop.oom1.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/dbus-org.freedesktop.oom1.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/chrony.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/chrony.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/machines.target: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/machines.target: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/systemd-homed.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/systemd-homed.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/systemd-oomd.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/systemd-oomd.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/ubuntu-installer.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/multi-user.target.wants/ubuntu-installer.service: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/sockets.target.wants/systemd-oomd.socket: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/sockets.target.wants/systemd-oomd.socket: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/sockets.target.wants/systemd-userdbd.socket: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/sockets.target.wants/systemd-userdbd.socket: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/systemd-homed.service.wants/systemd-homed-activate.service: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/systemd/system/systemd-homed.service.wants/systemd-homed-activate.service: No such file or directory
+Files data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/lib/ubuntu-installer/ubuntu-installer.sh and data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/lib/ubuntu-installer/ubuntu-installer.sh differ
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/lib/ubuntu-installer: verify.service
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/lib/ubuntu-installer: verify-service.sh
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/lib/ubuntu-installer: verify.timer
+Files data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/ubuntu-installer/ubuntu-installer.sh and data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/ubuntu-installer/ubuntu-installer.sh differ
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/ubuntu-installer: verify.service
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/ubuntu-installer: verify-service.sh
+Only in data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/ubuntu-installer: verify.timer
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/doc/base-files/FAQ: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/doc/base-files/FAQ: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bunzip2.1.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bunzip2.1.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bzcat.1.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bzcat.1.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bzip2recover.1.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/bzip2recover.1.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/perl5.38.2.1: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man1/perl5.38.2.1: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man7/pam.7.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man7/pam.7.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/addgroup.8.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/addgroup.8.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/delgroup.8.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/delgroup.8.gz: No such file or directory
+diff: data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/deluser.local.8.gz: No such file or directory
+diff: data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/man/man8/deluser.local.8.gz: No such file or directory
+Files data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/InRelease and data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/InRelease differ
+Files data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release and data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release differ
+Files data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release.gpg and data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release.gpg differ

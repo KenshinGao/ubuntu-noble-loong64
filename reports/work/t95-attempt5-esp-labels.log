@@ -1,0 +1,6 @@
+-- /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img
+UBUNTU
+-- /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img
+UBUNTU
+-- /tmp/t95-audit.OFL3pW/iso/boot/grub/efi.img
+UBUNTU_EFI

@@ -1,0 +1,31 @@
+{
+  "byte_identical": 0,
+  "clean_debs": 6,
+  "elf_files": 103,
+  "extras": 2,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 4,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t89-clean/ncurses/libncurses-dev_6.4+20240113-1ubuntu2.2_loong64.deb",
+        "data/processed/m3-t89-clean/ncurses/libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb",
+        "data/processed/m3-t89-clean/ncurses/libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb",
+        "data/processed/m3-t89-clean/ncurses/libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb",
+        "data/processed/m3-t89-clean/ncurses/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb",
+        "data/processed/m3-t89-clean/ncurses/ncurses-examples_6.4+20240113-1ubuntu2.2_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "none",
+      "source": "ncurses"
+    }
+  ],
+  "sources_needing_include_fallback": [],
+  "t62_closure_total": 140
+}

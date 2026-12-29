@@ -1,0 +1,137 @@
+# T78 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:11:56+08:00
+source: xxhash
+source_version: 0.8.2-2build1
+dsc: data/raw/w3/xxhash/xxhash_0.8.2-2build1.dsc
+dsc_sha256: a500864f82084ce3c431c0f4a233fb1c0c48a3a8486cc49989ea073e05814d31
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting xxhash in /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src
+dpkg-source: info: unpacking xxhash_0.8.2.orig.tar.gz
+dpkg-source: info: unpacking xxhash_0.8.2-2build1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying reproducible-build.patch
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package xxhash
+dpkg-buildpackage: info: source version 0.8.2-2build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_auto_clean
+	make -j2 clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+make -C tests clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests'
+make -C tests/bench clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests/bench'
+rm -f *.o benchHash benchHash32 benchHash_avx2 benchHash_hw
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests/bench'
+make -C tests/collisions clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests/collisions'
+rm -f *.o allcodecs/*.o
+rm -f collisionsTest
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/tests/collisions'
+cleaning completed
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+   dh_auto_build
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o xxhash.o xxhash.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu xxhash.c -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -shared -Wl,-soname=libxxhash.so.0 -o libxxhash.so.0.8.2
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o cli/xxhsum.o cli/xxhsum.c
+ln -sf libxxhash.so.0.8.2 libxxhash.so.0
+ln -sf libxxhash.so.0.8.2 libxxhash.so
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o cli/xsum_os_specific.o cli/xsum_os_specific.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o cli/xsum_output.o cli/xsum_output.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o cli/xsum_sanity_check.o cli/xsum_sanity_check.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu  -c -o cli/xsum_bench.o cli/xsum_bench.c
+ar rcs libxxhash.a xxhash.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src=/usr/src/xxhash-0.8.2-2build1   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu xxhash.o cli/xxhsum.o cli/xsum_os_specific.o cli/xsum_output.o cli/xsum_sanity_check.o cli/xsum_bench.o -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o xxhsum
+ln -sf xxhsum xxh32sum
+ln -sf xxhsum xxh64sum
+ln -sf xxhsum xxh128sum
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+/usr/bin/make PREFIX=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/debian/tmp/usr LIBDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src/debian/tmp/usr/lib/loongarch64-linux-gnu install
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+Installing libxxhash.a
+Installing libxxhash
+creating pkgconfig
+Installing pkgconfig
+Installing xxhsum
+Installing man pages
+xxhash installation completed
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+dh_install
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/src'
+   dh_install
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_dwz -a
+   dh_strip -a
+bb7e20b24714d970feeea52311ec55a5d3b3932d
+77be8e01e5b3891ff15ff175cc53ab1f37bc40ae
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'xxhash' in '../xxhash_0.8.2-2build1_loong64.deb'.
+dpkg-deb: building package 'libxxhash0-dbgsym' in 'debian/.debhelper/scratch-space/build-libxxhash0/libxxhash0-dbgsym_0.8.2-2build1_loong64.deb'.
+	Renaming libxxhash0-dbgsym_0.8.2-2build1_loong64.deb to libxxhash0-dbgsym_0.8.2-2build1_loong64.ddeb
+dpkg-deb: building package 'libxxhash-dev' in '../libxxhash-dev_0.8.2-2build1_loong64.deb'.
+dpkg-deb: building package 'xxhash-dbgsym' in 'debian/.debhelper/scratch-space/build-xxhash/xxhash-dbgsym_0.8.2-2build1_loong64.deb'.
+	Renaming xxhash-dbgsym_0.8.2-2build1_loong64.deb to xxhash-dbgsym_0.8.2-2build1_loong64.ddeb
+dpkg-deb: building package 'libxxhash0' in '../libxxhash0_0.8.2-2build1_loong64.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t78-clean-admin.hsHwmZ -O../xxhash_0.8.2-2build1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../xxhash_0.8.2-2build1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  23412 Dec 28 04:12 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/libxxhash0_0.8.2-2build1_loong64.deb
+-rw-r--r-- 1 root root 136220 Dec 28 04:12 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/libxxhash-dev_0.8.2-2build1_loong64.deb
+-rw-r--r-- 1 root root   7565 Dec 28 04:12 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/xxhash_0.8.2-2build1_loong64.buildinfo
+-rw-r--r-- 1 root root   2481 Dec 28 04:12 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/xxhash_0.8.2-2build1_loong64.changes
+-rw-r--r-- 1 root root  36458 Dec 28 04:12 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/xxhash/xxhash_0.8.2-2build1_loong64.deb
+
+T78_CLEAN_BUILD source=xxhash dsc_version=0.8.2-2build1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

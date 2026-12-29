@@ -1,0 +1,64 @@
+T86 source acquisition and build-dependency build commands
+=========================================================
+Build host only. No host package installs; no host /etc or /usr edits; no
+SSH/BMC/kexec; no host QEMU; no git/docs edits; no candidate/repo/rootfs/ISO
+changes. T53/T58 target sysroot and canonical target-sysroot/shlibs read-only.
+T69-T85 outputs not modified. Official archive.ubuntu.com HTTPS used.
+
+Source acquisition:
+  python3 scripts/test/m3-fetch-t86-sources.py
+  - fetch Release/Release.gpg + main/universe Sources.gz for noble,
+    noble-updates, noble-security into data/raw/t86-sources/meta
+  - verify Release.gpg with /usr/share/keyrings/ubuntu-archive-keyring.gpg
+  - verify Sources.gz SHA256 against signed Release
+  - select exact source versions listed in reports/work/t86-source-manifest.tsv
+  - download dsc + orig/debian tar files into
+    data/raw/t86-sources/<source>/<version>/
+  - verify every file SHA256 against Sources; attempt dsc GPG with existing
+    Ubuntu/Debian keyrings and record result
+  Outputs: reports/work/t86-{release-verification,source-manifest,source-files}.tsv
+
+Built packages:
+  Target pkgconf:
+    bash scripts/test/m3-builddeps-t86.sh pkgconf \
+      data/raw/t86-sources/pkgconf/1.8.1-2build1/pkgconf_1.8.1-2build1.dsc \
+      data/processed/m3-t86-builddeps -B
+  Target autoconf-archive:
+    bash scripts/test/m3-builddeps-t86.sh autoconf-archive \
+      data/raw/t86-sources/autoconf-archive/20220903-3/autoconf-archive_20220903-3.dsc \
+      data/processed/m3-t86-builddeps -A
+  Target python3-defaults:
+    bash scripts/test/m3-builddeps-t86.sh python3-defaults \
+      data/raw/t86-sources/python3-defaults/3.12.3-0ubuntu2.1/python3-defaults_3.12.3-0ubuntu2.1.dsc \
+      data/processed/m3-t86-builddeps -B
+  Host-native workspace pkgconf (no install):
+    bash scripts/test/m3-build-host-pkgconf-t86.sh
+    -> data/processed/m3-t86-builddeps/host-tools/pkgconf/bin/pkgconf
+
+Each target build:
+  fresh dsc; temp admin = host + T69 target + T83 five deps + prior T86 debs;
+  full/mode dpkg-checkbuilddeps with -a loong64 -P nocheck,nodoc;
+  explicit target CC/CXX; target -isystem/-L/-Wl,-rpath-link;
+  dpkg-buildpackage -a loong64 -B|-A -uc -us -j2; NO -d, NO -nc.
+  Logs: reports/work/t86-builddeps-{pkgconf,autoconf-archive,python3-defaults}.log
+  Status: all check_rc=0, mode_check_rc=0, build_rc=0.
+
+Verification:
+  python3 scripts/test/m3-verify-t86-builddeps.py
+  -> reports/work/t86-builddeps-manifest.tsv (22 debs, SHAs, ELF)
+     reports/work/t86-builddeps-summary.json
+     reports/work/t86-blocked-after.tsv
+     reports/work/t86-bddep-checks.log
+  -> 22 target debs; ELF 2: libpkgconf3 (DYN) + pkgconf-bin (EXEC),
+     both LoongArch; 0 foreign ELF.
+  -> Build-Depends checks: cryptsetup/dpkg/libcap-ng full and arch rc=0.
+  -> T69 original blocked 33 -> 29 after T83/T86 admin
+     (apt passed from T83; cryptsetup/dpkg/libcap-ng newly pass in T86).
+
+Source preflight after T86:
+  reports/work/t86-source-preflight.tsv
+  pkgconf, autoconf-archive, python3-defaults pass.
+  openldap, krb5, nghttp2, libxslt, systemtap, python3.12 remain blocked;
+  exact missing lists in that file.
+
+No host packages installed; no host attempt; no full M3 claim.

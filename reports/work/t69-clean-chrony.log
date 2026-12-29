@@ -1,0 +1,37 @@
+# T69 clean build chrony (no -d)
+date: 2026-12-28T02:19:16+08:00
+dsc: data/raw/w3/chrony/chrony_4.5-1ubuntu4.2.dsc
+admindir: /tmp/t69-adm-o_xdp102
+profiles: DEB_BUILD_PROFILES='nocheck nodoc'
+
+== dpkg-source -x ==
+gpgv: Signature made Thu 03 Oct 2024 12:46:12 PM CST
+gpgv:                using RSA key 568BF22A66337CBFC9A6B9B72C83DBC8E9BD0E37
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/chrony/chrony_4.5-1ubuntu4.2.dsc: no acceptable signature found
+dpkg-source: info: extracting chrony in /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/chrony/src
+dpkg-source: info: unpacking chrony_4.5.orig.tar.gz
+dpkg-source: info: unpacking chrony_4.5-1ubuntu4.2.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying debianize-chronyd-restricted-unit-file.patch
+dpkg-source: info: applying nm-dispatcher-dhcp_Move-server_dir-to-run.patch
+extract_rc=0
+
+== dpkg-checkbuilddeps ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: asciidoctor dh-apparmor pps-tools
+check_rc=1
+
+== dpkg-buildpackage (no -d) ==
+dpkg-buildpackage: info: source package chrony
+dpkg-buildpackage: info: source version 4.5-1ubuntu4.2
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Matthias Klose <doko@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-checkbuilddeps: error: Unmet build dependencies: asciidoctor dh-apparmor pps-tools
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+build_rc=3
+
+== outputs ==

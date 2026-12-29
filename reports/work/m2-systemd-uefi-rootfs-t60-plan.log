@@ -1,0 +1,14 @@
+T60_PLAN_BASE_T57=125
+T60_PLAN_T59_INPUT=27 T60_PLAN_T59_SELECTED=23
+T60_PLAN_T59_NEW=8 ['libnss-mymachines', 'systemd-boot', 'systemd-boot-efi', 'systemd-container', 'systemd-coredump', 'systemd-homed', 'systemd-journal-remote', 'systemd-userdbd']
+T60_PLAN_RUNTIME_ADDED=7 ['libapparmor1', 'libargon2-1', 'libcryptsetup12', 'libcurl4t64', 'libdevmapper1.02.1', 'libjson-c5', 'libmicrohttpd12t64']
+T60_PLAN_EXPECTED_PACKAGES=140
+T60_PLAN_EXPECTED_FILE=/data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-uefi-rootfs-t60-expected-packages.tsv
+T60_PLAN_EXPECTED_VERSIONS_FILE=/data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-uefi-rootfs-t60-expected-versions.tsv
+T60_PLAN_DEBS_FILE=/data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-uefi-rootfs-t60-debs.tsv
+T60_PLAN_EXCLUDED=systemd-standalone-sysusers: Conflicts with systemd-sysusers (systemd)
+T60_PLAN_EXCLUDED=systemd-standalone-tmpfiles: Conflicts with systemd-tmpfiles (systemd)
+T60_PLAN_EXCLUDED=systemd-timesyncd: Conflicts with time-daemon (stock chrony)
+T60_PLAN_EXCLUDED=systemd-ukify: requires python3/python3-pefile; T57 rootfs has no python3
+T60_PLAN_UNRESOLVED=0
+T60_PLAN_OK

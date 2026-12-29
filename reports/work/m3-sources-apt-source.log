@@ -1,0 +1,61 @@
+### apt-get source --download-only acl
+Reading package lists...
+NOTICE: 'acl' packaging is maintained in the 'Git' version control system at:
+https://git.hadrons.org/git/debian/pkgs/acl.git
+Please use:
+git clone https://git.hadrons.org/git/debian/pkgs/acl.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/399 kB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (dsc) [2616 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (tar) [372 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (asc) [833 B]
+Get:4 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main acl 2.3.2-1build1.1 (diff) [23.5 kB]
+Download complete and in download only mode
+### apt-get source --download-only db5.3
+Reading package lists...
+NOTICE: 'db5.3' packaging is maintained in the 'Git' version control system at:
+https://salsa.debian.org/debian/db5.3.git
+Please use:
+git clone https://salsa.debian.org/debian/db5.3.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/21.3 MB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main db5.3 5.3.28+dfsg2-7 (dsc) [2374 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main db5.3 5.3.28+dfsg2-7 (tar) [21.3 MB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main db5.3 5.3.28+dfsg2-7 (diff) [35.2 kB]
+Download complete and in download only mode
+### apt-get source --download-only gmp
+Reading package lists...
+NOTICE: 'gmp' packaging is maintained in the 'Git' version control system at:
+https://salsa.debian.org/science-team/gmp.git
+Please use:
+git clone https://salsa.debian.org/science-team/gmp.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/1912 kB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main gmp 2:6.3.0+dfsg-2ubuntu6.1 (dsc) [2345 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main gmp 2:6.3.0+dfsg-2ubuntu6.1 (tar) [1871 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main gmp 2:6.3.0+dfsg-2ubuntu6.1 (diff) [38.9 kB]
+Download complete and in download only mode
+### apt-get source --download-only lvm2
+Reading package lists...
+NOTICE: 'lvm2' packaging is maintained in the 'Git' version control system at:
+https://salsa.debian.org/lvm-team/lvm2.git
+Please use:
+git clone https://salsa.debian.org/lvm-team/lvm2.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/1840 kB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main lvm2 2.03.16-3ubuntu3.2 (dsc) [3243 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main lvm2 2.03.16-3ubuntu3.2 (tar) [1790 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main lvm2 2.03.16-3ubuntu3.2 (diff) [46.9 kB]
+Download complete and in download only mode
+### apt-get source --download-only util-linux
+Reading package lists...
+NOTICE: 'util-linux' packaging is maintained in the 'Git' version control system at:
+https://salsa.debian.org/debian/util-linux.git
+Please use:
+git clone https://salsa.debian.org/debian/util-linux.git
+to retrieve the latest (possibly unreleased) updates to the package.
+Need to get 0 B/8687 kB of source archives.
+Get:1 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main util-linux 2.39.3-9ubuntu6.7 (dsc) [4767 B]
+Get:2 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main util-linux 2.39.3-9ubuntu6.7 (tar) [8526 kB]
+Get:3 file:/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo noble/main util-linux 2.39.3-9ubuntu6.7 (diff) [156 kB]
+Download complete and in download only mode

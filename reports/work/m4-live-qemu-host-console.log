@@ -1,0 +1,3 @@
+building upload bundle -> /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-host-bundle.tar
+bundle bytes: 785776640 files: m4-live-initramfs.cpio.gz vmlinux-6.8.0-163 vmlinuz-6.8.0-163-generic m4-live.iso m4-live-qemu-boot.img m4-live-auto.iso m4-live-qemu-boot-auto.img m4-live-isoauto.iso m4-live-qemu-boot-isoauto.img + scripts/test/m4-qemu-live.sh + QEMU_EFI.fd
+M4_LIVE_QEMU_HOST_OK

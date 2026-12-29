@@ -1,0 +1,1197 @@
+=== add-w3-sysroot-debs 2026-12-27T21:15:51+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libmnl/libmnl0_1.0.5-2build1_loong64.deb
+  package: libmnl0 1.0.5-2build1 (loong64)
+  sha256: fe85a601bbdd713e278024feb0a4eaffcef7f5b90ef31af62e1e13d8f59fcb93
+  new_files: 0 conflicts: 4
+  conflicts:
+    ./usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+    ./usr/share/doc/libmnl0/changelog.Debian.gz
+    ./usr/share/doc/libmnl0/copyright
+    ./usr/lib/loongarch64-linux-gnu/libmnl.so.0
+REFUSING to overwrite existing files; not extracting data/processed/w3-build/libmnl/libmnl0_1.0.5-2build1_loong64.deb
+deb: data/processed/w3-build/libmnl/libmnl-dev_1.0.5-2build1_loong64.deb
+  package: libmnl-dev 1.0.5-2build1 (loong64)
+  sha256: 7abd6cb3c1eec53c1cc52b04af26d8674c471b301f5e6cb9dd3a20db97769911
+  new_files: 0 conflicts: 6
+  conflicts:
+    ./usr/include/libmnl/libmnl.h
+    ./usr/lib/loongarch64-linux-gnu/libmnl.a
+    ./usr/lib/loongarch64-linux-gnu/pkgconfig/libmnl.pc
+    ./usr/share/doc/libmnl-dev/changelog.Debian.gz
+    ./usr/share/doc/libmnl-dev/copyright
+    ./usr/lib/loongarch64-linux-gnu/libmnl.so
+REFUSING to overwrite existing files; not extracting data/processed/w3-build/libmnl/libmnl-dev_1.0.5-2build1_loong64.deb
+deb: data/processed/w3-build/libnfnetlink/libnfnetlink0_1.0.2-2build1_loong64.deb
+  package: libnfnetlink0 1.0.2-2build1 (loong64)
+  sha256: 5fcfca3356cd268f4d984a8712cff44054b065d0e99ef9044b7630d9c7f8529a
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libnfnetlink.so.0.2.0
+    + ./usr/share/doc/libnfnetlink0/changelog.Debian.gz
+    + ./usr/share/doc/libnfnetlink0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnfnetlink.so.0
+deb: data/processed/w3-build/libnfnetlink/libnfnetlink-dev_1.0.2-2build1_loong64.deb
+  package: libnfnetlink-dev 1.0.2-2build1 (loong64)
+  sha256: 2af179beeacf8ff70133aedec0b8b5bd7955f1609181df423063850b076510ce
+  new_files: 7 conflicts: 0
+    + ./usr/include/libnfnetlink/libnfnetlink.h
+    + ./usr/include/libnfnetlink/linux_nfnetlink.h
+    + ./usr/include/libnfnetlink/linux_nfnetlink_compat.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libnfnetlink.pc
+    + ./usr/share/doc/libnfnetlink-dev/changelog.Debian.gz
+    + ./usr/share/doc/libnfnetlink-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnfnetlink.so
+=== summary ===
+added_packages: 2
+added_files: 11
+conflict_files: 10
+added: libnfnetlink0 1.0.2-2build1 loong64
+added: libnfnetlink-dev 1.0.2-2build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:17:19+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libnftnl/libnftnl11_1.2.6-2build1_loong64.deb
+  package: libnftnl11 1.2.6-2build1 (loong64)
+  sha256: 164870b3d7ac62f20b64e92590f582e7ca3dadd67cef484881685244d068585c
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libnftnl.so.11.6.0
+    + ./usr/share/doc/libnftnl11/changelog.Debian.gz
+    + ./usr/share/doc/libnftnl11/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnftnl.so.11
+deb: data/processed/w3-build/libnftnl/libnftnl-dev_1.2.6-2build1_loong64.deb
+  package: libnftnl-dev 1.2.6-2build1 (loong64)
+  sha256: e4b3fbdf6e60128853cd57431c633f8bdfeefd62bbd2501e2e28c048676561c0
+  new_files: 18 conflicts: 0
+    + ./usr/include/libnftnl/batch.h
+    + ./usr/include/libnftnl/chain.h
+    + ./usr/include/libnftnl/common.h
+    + ./usr/include/libnftnl/expr.h
+    + ./usr/include/libnftnl/flowtable.h
+    + ./usr/include/libnftnl/gen.h
+    + ./usr/include/libnftnl/object.h
+    + ./usr/include/libnftnl/rule.h
+    + ./usr/include/libnftnl/ruleset.h
+    + ./usr/include/libnftnl/set.h
+    + ./usr/include/libnftnl/table.h
+    + ./usr/include/libnftnl/trace.h
+    + ./usr/include/libnftnl/udata.h
+    + ./usr/lib/loongarch64-linux-gnu/libnftnl.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libnftnl.pc
+    + ./usr/share/doc/libnftnl-dev/changelog.Debian.gz
+    + ./usr/share/doc/libnftnl-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnftnl.so
+=== summary ===
+added_packages: 2
+added_files: 22
+conflict_files: 0
+added: libnftnl11 1.2.6-2build1 loong64
+added: libnftnl-dev 1.2.6-2build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:17:38+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libnetfilter-conntrack/libnetfilter-conntrack3_1.0.9-6build1_loong64.deb
+  package: libnetfilter-conntrack3 1.0.9-6build1 (loong64)
+  sha256: 430d31ecfb816ad3bef9eec23cccf7394af8bbf0327b58a24cdc12d5e9767c3f
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libnetfilter_conntrack.so.3.8.0
+    + ./usr/share/doc/libnetfilter-conntrack3/changelog.Debian.gz
+    + ./usr/share/doc/libnetfilter-conntrack3/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnetfilter_conntrack.so.3
+deb: data/processed/w3-build/libnetfilter-conntrack/libnetfilter-conntrack-dev_1.0.9-6build1_loong64.deb
+  package: libnetfilter-conntrack-dev 1.0.9-6build1 (loong64)
+  sha256: 99f0a8e76548c755123027d89023dffe5be27ad1e1accf7fe6bf7a618607f445
+  new_files: 14 conflicts: 0
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_dccp.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_icmp.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_ipv4.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_ipv6.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_sctp.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_tcp.h
+    + ./usr/include/libnetfilter_conntrack/libnetfilter_conntrack_udp.h
+    + ./usr/include/libnetfilter_conntrack/linux_nf_conntrack_common.h
+    + ./usr/include/libnetfilter_conntrack/linux_nfnetlink_conntrack.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libnetfilter_conntrack.pc
+    + ./usr/share/doc/libnetfilter-conntrack-dev/changelog.Debian.gz
+    + ./usr/share/doc/libnetfilter-conntrack-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libnetfilter_conntrack.so
+=== summary ===
+added_packages: 2
+added_files: 18
+conflict_files: 0
+added: libnetfilter-conntrack3 1.0.9-6build1 loong64
+added: libnetfilter-conntrack-dev 1.0.9-6build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:18:33+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/iptables/libip4tc2_1.8.10-3ubuntu2_loong64.deb
+  package: libip4tc2 1.8.10-3ubuntu2 (loong64)
+  sha256: b8ecbf80286feeac1bf9a686327200173a56fdb8e5b7efaefc604a8174eaf78a
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libip4tc.so.2.0.0
+    + ./usr/share/doc/libip4tc2/NEWS.Debian.gz
+    + ./usr/share/doc/libip4tc2/changelog.Debian.gz
+    + ./usr/share/doc/libip4tc2/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libip4tc.so.2
+deb: data/processed/w3-build/iptables/libip4tc-dev_1.8.10-3ubuntu2_loong64.deb
+  package: libip4tc-dev 1.8.10-3ubuntu2 (loong64)
+  sha256: c3977cc10bc1ed186a4b6b78f09162cdb1e970958e18fdb28a87e3b494086a77
+  new_files: 9 conflicts: 0
+    + ./usr/include/libiptc/ipt_kernel_headers.h
+    + ./usr/include/libiptc/libiptc.h
+    + ./usr/include/libiptc/libxtc.h
+    + ./usr/include/libiptc/xtcshared.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libip4tc.pc
+    + ./usr/share/doc/libip4tc-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libip4tc-dev/changelog.Debian.gz
+    + ./usr/share/doc/libip4tc-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libip4tc.so
+deb: data/processed/w3-build/iptables/libip6tc2_1.8.10-3ubuntu2_loong64.deb
+  package: libip6tc2 1.8.10-3ubuntu2 (loong64)
+  sha256: 9a079e0732eff83103b25b30521fc0fb4b57c0d1f4c753fdcd0c4ce16b6c6661
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libip6tc.so.2.0.0
+    + ./usr/share/doc/libip6tc2/NEWS.Debian.gz
+    + ./usr/share/doc/libip6tc2/changelog.Debian.gz
+    + ./usr/share/doc/libip6tc2/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libip6tc.so.2
+deb: data/processed/w3-build/iptables/libip6tc-dev_1.8.10-3ubuntu2_loong64.deb
+  package: libip6tc-dev 1.8.10-3ubuntu2 (loong64)
+  sha256: 266accc6cf0a5614425343382aff60b45a72c2cd526c317dc5cee135af245c66
+  new_files: 6 conflicts: 0
+    + ./usr/include/libiptc/libip6tc.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libip6tc.pc
+    + ./usr/share/doc/libip6tc-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libip6tc-dev/changelog.Debian.gz
+    + ./usr/share/doc/libip6tc-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libip6tc.so
+deb: data/processed/w3-build/iptables/libxtables12_1.8.10-3ubuntu2_loong64.deb
+  package: libxtables12 1.8.10-3ubuntu2 (loong64)
+  sha256: ba09f3277cf5226b643c8600e0a8b1ca3171b5738a5bc926ce0191b5da837872
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libxtables.so.12.7.0
+    + ./usr/share/doc/libxtables12/NEWS.Debian.gz
+    + ./usr/share/doc/libxtables12/changelog.Debian.gz
+    + ./usr/share/doc/libxtables12/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libxtables.so.12
+deb: data/processed/w3-build/iptables/libxtables-dev_1.8.10-3ubuntu2_loong64.deb
+  package: libxtables-dev 1.8.10-3ubuntu2 (loong64)
+  sha256: 02e517279ecace333e4f5ab6d70ded593da8783b498c7d7be14e471bea3705c7
+  new_files: 7 conflicts: 0
+    + ./usr/include/xtables-version.h
+    + ./usr/include/xtables.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/xtables.pc
+    + ./usr/share/doc/libxtables-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libxtables-dev/changelog.Debian.gz
+    + ./usr/share/doc/libxtables-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libxtables.so
+deb: data/processed/w3-build/iptables/libiptc-dev_1.8.10-3ubuntu2_loong64.deb
+  package: libiptc-dev 1.8.10-3ubuntu2 (loong64)
+  sha256: 0e7033cda573b18eb7bb761beeca487356c636dd1e4a3210fee9b46cf98e18cd
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libiptc.pc
+    + ./usr/share/doc/libiptc-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libiptc-dev/changelog.Debian.gz
+    + ./usr/share/doc/libiptc-dev/copyright
+=== summary ===
+added_packages: 7
+added_files: 41
+conflict_files: 0
+added: libip4tc2 1.8.10-3ubuntu2 loong64
+added: libip4tc-dev 1.8.10-3ubuntu2 loong64
+added: libip6tc2 1.8.10-3ubuntu2 loong64
+added: libip6tc-dev 1.8.10-3ubuntu2 loong64
+added: libxtables12 1.8.10-3ubuntu2 loong64
+added: libxtables-dev 1.8.10-3ubuntu2 loong64
+added: libiptc-dev 1.8.10-3ubuntu2 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:22:12+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/elfutils/libdw1t64_0.190-1.1ubuntu0.2_loong64.deb
+  package: libdw1t64 0.190-1.1ubuntu0.2 (loong64)
+  sha256: a75120f119271fb0de754428eb1032c6d0db84d716b6897346fcb0f55fc4a152
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libdw-0.190.so
+    + ./usr/share/doc/libdw1t64/changelog.Debian.gz
+    + ./usr/share/doc/libdw1t64/changelog.gz
+    + ./usr/share/doc/libdw1t64/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libdw.so.1
+deb: data/processed/w3-build/elfutils/libdw-dev_0.190-1.1ubuntu0.2_loong64.deb
+  package: libdw-dev 0.190-1.1ubuntu0.2 (loong64)
+  sha256: b2ee3b95d789c06191b07a181230cc7e1b7529c7fc33b9f49a048e21bed2a620
+  new_files: 11 conflicts: 0
+    + ./usr/include/dwarf.h
+    + ./usr/include/elfutils/known-dwarf.h
+    + ./usr/include/elfutils/libdw.h
+    + ./usr/include/elfutils/libdwelf.h
+    + ./usr/include/elfutils/libdwfl.h
+    + ./usr/lib/loongarch64-linux-gnu/libdw.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libdw.pc
+    + ./usr/share/doc/libdw-dev/changelog.Debian.gz
+    + ./usr/share/doc/libdw-dev/changelog.gz
+    + ./usr/share/doc/libdw-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libdw.so
+deb: data/processed/w3-build/elfutils/libelf1t64_0.190-1.1ubuntu0.2_loong64.deb
+  package: libelf1t64 0.190-1.1ubuntu0.2 (loong64)
+  sha256: 834a7f280ef284e3956eea53452050662dce78dc996991bc39e229e00ee486b0
+  new_files: 12 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libelf-0.190.so
+    + ./usr/share/doc/libelf1t64/changelog.Debian.gz
+    + ./usr/share/doc/libelf1t64/changelog.gz
+    + ./usr/share/doc/libelf1t64/copyright
+    + ./usr/share/locale/de/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/en@boldquot/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/en@quot/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/es/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/ja/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/pl/LC_MESSAGES/elfutils.mo
+    + ./usr/share/locale/uk/LC_MESSAGES/elfutils.mo
+    + ./usr/lib/loongarch64-linux-gnu/libelf.so.1
+deb: data/processed/w3-build/elfutils/libelf-dev_0.190-1.1ubuntu0.2_loong64.deb
+  package: libelf-dev 0.190-1.1ubuntu0.2 (loong64)
+  sha256: 3604c1a147e9b35eaa488553ece9893ddef0759a41ed5084c7cf6afcf577567f
+  new_files: 15 conflicts: 0
+    + ./usr/include/elfutils/elf-knowledge.h
+    + ./usr/include/elfutils/version.h
+    + ./usr/include/gelf.h
+    + ./usr/include/libelf.h
+    + ./usr/include/nlist.h
+    + ./usr/lib/loongarch64-linux-gnu/libelf.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libelf.pc
+    + ./usr/share/doc/libelf-dev/changelog.Debian.gz
+    + ./usr/share/doc/libelf-dev/changelog.gz
+    + ./usr/share/doc/libelf-dev/copyright
+    + ./usr/share/man/man3/elf_begin.3.gz
+    + ./usr/share/man/man3/elf_clone.3.gz
+    + ./usr/share/man/man3/elf_getdata.3.gz
+    + ./usr/share/man/man3/elf_update.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libelf.so
+deb: data/processed/w3-build/elfutils/libasm1t64_0.190-1.1ubuntu0.2_loong64.deb
+  package: libasm1t64 0.190-1.1ubuntu0.2 (loong64)
+  sha256: 40161ca85a08934bbe84a0384eabfff501ca9f9ce7dfee3e8f75cce4b18924bb
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libasm-0.190.so
+    + ./usr/share/doc/libasm1t64/changelog.Debian.gz
+    + ./usr/share/doc/libasm1t64/changelog.gz
+    + ./usr/share/doc/libasm1t64/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libasm.so.1
+deb: data/processed/w3-build/elfutils/libasm-dev_0.190-1.1ubuntu0.2_loong64.deb
+  package: libasm-dev 0.190-1.1ubuntu0.2 (loong64)
+  sha256: f138c96d99a10f2ee19943aa023d03fef1daabc0b18ca0942fe16f21a1205bfc
+  new_files: 6 conflicts: 0
+    + ./usr/include/elfutils/libasm.h
+    + ./usr/lib/loongarch64-linux-gnu/libasm.a
+    + ./usr/share/doc/libasm-dev/changelog.Debian.gz
+    + ./usr/share/doc/libasm-dev/changelog.gz
+    + ./usr/share/doc/libasm-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libasm.so
+=== summary ===
+added_packages: 6
+added_files: 54
+conflict_files: 0
+added: libdw1t64 0.190-1.1ubuntu0.2 loong64
+added: libdw-dev 0.190-1.1ubuntu0.2 loong64
+added: libelf1t64 0.190-1.1ubuntu0.2 loong64
+added: libelf-dev 0.190-1.1ubuntu0.2 loong64
+added: libasm1t64 0.190-1.1ubuntu0.2 loong64
+added: libasm-dev 0.190-1.1ubuntu0.2 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:22:59+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libmicrohttpd/libmicrohttpd12t64_1.0.0-2.1ubuntu2_loong64.deb
+  package: libmicrohttpd12t64 1.0.0-2.1ubuntu2 (loong64)
+  sha256: 09c689a3f7b07c7e192fffa6e7c2522993bdc0d2664a4c2104c0fd8860482138
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libmicrohttpd.so.12.62.0
+    + ./usr/share/doc/libmicrohttpd12t64/changelog.Debian.gz
+    + ./usr/share/doc/libmicrohttpd12t64/copyright
+    + ./usr/share/lintian/overrides/libmicrohttpd12t64
+    + ./usr/lib/loongarch64-linux-gnu/libmicrohttpd.so.12
+deb: data/processed/w3-build/libmicrohttpd/libmicrohttpd-dev_1.0.0-2.1ubuntu2_loong64.deb
+  package: libmicrohttpd-dev 1.0.0-2.1ubuntu2 (loong64)
+  sha256: 5fe1a41278e9959d5d0d448a75e6ad8a37fec4746afaf4d8458a9a907f8d07ac
+  new_files: 10 conflicts: 0
+    + ./usr/include/microhttpd.h
+    + ./usr/lib/loongarch64-linux-gnu/libmicrohttpd.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libmicrohttpd.pc
+    + ./usr/share/doc/libmicrohttpd-dev/changelog.Debian.gz
+    + ./usr/share/doc/libmicrohttpd-dev/copyright
+    + ./usr/share/info/libmicrohttpd-tutorial.info.gz
+    + ./usr/share/info/libmicrohttpd.info.gz
+    + ./usr/share/info/libmicrohttpd_performance_data.png
+    + ./usr/share/man/man3/libmicrohttpd.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libmicrohttpd.so
+=== summary ===
+added_packages: 2
+added_files: 15
+conflict_files: 0
+added: libmicrohttpd12t64 1.0.0-2.1ubuntu2 loong64
+added: libmicrohttpd-dev 1.0.0-2.1ubuntu2 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:23:27+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libpng1.6/libpng16-16t64_1.6.43-5ubuntu0.7_loong64.deb
+  package: libpng16-16t64 1.6.43-5ubuntu0.7 (loong64)
+  sha256: d48c8ee11632df5b169eaa4e7fefeb11addf2be9d0feb6c18b39cf4523033a4c
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libpng16.so.16.43.0
+    + ./usr/share/doc/libpng16-16t64/changelog.Debian.gz
+    + ./usr/share/doc/libpng16-16t64/copyright
+    + ./usr/share/lintian/overrides/libpng16-16t64
+    + ./usr/lib/loongarch64-linux-gnu/libpng16.so.16
+deb: data/processed/w3-build/libpng1.6/libpng-dev_1.6.43-5ubuntu0.7_loong64.deb
+  package: libpng-dev 1.6.43-5ubuntu0.7 (loong64)
+  sha256: dd422cf11439a5355b14d7561aca0e9590576240fe39673a4a861b3d95cfb8fa
+  new_files: 21 conflicts: 0
+    + ./usr/bin/libpng16-config
+    + ./usr/include/libpng16/png.h
+    + ./usr/include/libpng16/pngconf.h
+    + ./usr/include/libpng16/pnglibconf.h
+    + ./usr/lib/loongarch64-linux-gnu/libpng16.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libpng16.pc
+    + ./usr/share/doc/libpng-dev/changelog.Debian.gz
+    + ./usr/share/doc/libpng-dev/copyright
+    + ./usr/share/man/man3/libpng.3.gz
+    + ./usr/share/man/man3/libpngpf.3.gz
+    + ./usr/share/man/man5/png.5.gz
+    + ./usr/bin/libpng-config
+    + ./usr/include/libpng
+    + ./usr/include/png.h
+    + ./usr/include/pngconf.h
+    + ./usr/include/pnglibconf.h
+    + ./usr/lib/loongarch64-linux-gnu/libpng.a
+    + ./usr/lib/loongarch64-linux-gnu/libpng.so
+    + ./usr/lib/loongarch64-linux-gnu/libpng16.so
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libpng.pc
+    + ./usr/share/man/man1/libpng-config.1.gz
+=== summary ===
+added_packages: 2
+added_files: 26
+conflict_files: 0
+added: libpng16-16t64 1.6.43-5ubuntu0.7 loong64
+added: libpng-dev 1.6.43-5ubuntu0.7 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:25:48+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/qrencode/libqrencode4_4.1.1-1build2_loong64.deb
+  package: libqrencode4 4.1.1-1build2 (loong64)
+  sha256: 6913e66fd3afabc5a4b4b069cb93b8f21a19782eb5d1f3f348ff812896fcea6a
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libqrencode.so.4.1.1
+    + ./usr/share/doc/libqrencode4/changelog.Debian.gz
+    + ./usr/share/doc/libqrencode4/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libqrencode.so.4
+deb: data/processed/w3-build/qrencode/libqrencode-dev_4.1.1-1build2_loong64.deb
+  package: libqrencode-dev 4.1.1-1build2 (loong64)
+  sha256: 6353d3bd83c33ef927cb71ce3953963d4451b606efcdc5ca27de8d88a54e06ce
+  new_files: 5 conflicts: 0
+    + ./usr/include/qrencode.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libqrencode.pc
+    + ./usr/share/doc/libqrencode-dev/changelog.Debian.gz
+    + ./usr/share/doc/libqrencode-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libqrencode.so
+=== summary ===
+added_packages: 2
+added_files: 9
+conflict_files: 0
+added: libqrencode4 4.1.1-1build2 loong64
+added: libqrencode-dev 4.1.1-1build2 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:28:42+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/apparmor/libapparmor1_4.0.1really4.0.1-0ubuntu0.24.04.9_loong64.deb
+  package: libapparmor1 4.0.1really4.0.1-0ubuntu0.24.04.9 (loong64)
+  sha256: c6f5e81d51dcf22d3943e60f6d7994ce249943ed56100e340a9d729e3d333b36
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libapparmor.so.1.17.2
+    + ./usr/share/doc/libapparmor1/changelog.Debian.gz
+    + ./usr/share/doc/libapparmor1/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libapparmor.so.1
+deb: data/processed/w3-build/apparmor/libapparmor-dev_4.0.1really4.0.1-0ubuntu0.24.04.9_loong64.deb
+  package: libapparmor-dev 4.0.1really4.0.1-0ubuntu0.24.04.9 (loong64)
+  sha256: dfe518da654295f6b06b1a75a4339ae50c372873d306b66328dd5c822f7814ba
+  new_files: 8 conflicts: 0
+    + ./usr/include/aalogparse/aalogparse.h
+    + ./usr/include/sys/apparmor.h
+    + ./usr/include/sys/apparmor_private.h
+    + ./usr/lib/loongarch64-linux-gnu/libapparmor.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libapparmor.pc
+    + ./usr/share/doc/libapparmor-dev/changelog.Debian.gz
+    + ./usr/share/doc/libapparmor-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libapparmor.so
+=== summary ===
+added_packages: 2
+added_files: 12
+conflict_files: 0
+added: libapparmor1 4.0.1really4.0.1-0ubuntu0.24.04.9 loong64
+added: libapparmor-dev 4.0.1really4.0.1-0ubuntu0.24.04.9 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:32:05+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libcbor/libcbor0.10_0.10.2-1.2ubuntu2_loong64.deb
+  package: libcbor0.10 0.10.2-1.2ubuntu2 (loong64)
+  sha256: be91f6ed31edffc71f87f71ca68a897b65068318301bbb2ba613b0c000e37961
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libcbor.so.0.10.2
+    + ./usr/share/doc/libcbor0.10/changelog.Debian.gz
+    + ./usr/share/doc/libcbor0.10/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libcbor.so.0.10
+deb: data/processed/w3-build/libcbor/libcbor-dev_0.10.2-1.2ubuntu2_loong64.deb
+  package: libcbor-dev 0.10.2-1.2ubuntu2 (loong64)
+  sha256: 19675eef23689890f960d98a1d0430190c2cdc733daa201fc1f572e37bbcfce8
+  new_files: 26 conflicts: 0
+    + ./usr/include/cbor/arrays.h
+    + ./usr/include/cbor/bytestrings.h
+    + ./usr/include/cbor/callbacks.h
+    + ./usr/include/cbor/cbor_export.h
+    + ./usr/include/cbor/common.h
+    + ./usr/include/cbor/configuration.h
+    + ./usr/include/cbor/data.h
+    + ./usr/include/cbor/encoding.h
+    + ./usr/include/cbor/floats_ctrls.h
+    + ./usr/include/cbor/internal/builder_callbacks.h
+    + ./usr/include/cbor/internal/encoders.h
+    + ./usr/include/cbor/internal/loaders.h
+    + ./usr/include/cbor/internal/memory_utils.h
+    + ./usr/include/cbor/internal/stack.h
+    + ./usr/include/cbor/internal/unicode.h
+    + ./usr/include/cbor/ints.h
+    + ./usr/include/cbor/maps.h
+    + ./usr/include/cbor/serialization.h
+    + ./usr/include/cbor/streaming.h
+    + ./usr/include/cbor/strings.h
+    + ./usr/include/cbor/tags.h
+    + ./usr/include/cbor.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libcbor.pc
+    + ./usr/share/doc/libcbor-dev/changelog.Debian.gz
+    + ./usr/share/doc/libcbor-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libcbor.so
+deb: data/processed/w3-build/argon2/libargon2-1_0~20190702+dfsg-4build1_loong64.deb
+  package: libargon2-1 0~20190702+dfsg-4build1 (loong64)
+  sha256: 498b91b4481d25009d47efa5d69198edc7baa1de4cb64bd4a7b64fc3d496429e
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libargon2.so.1
+    + ./usr/share/doc/libargon2-1/changelog.Debian.gz
+    + ./usr/share/doc/libargon2-1/copyright
+deb: data/processed/w3-build/argon2/libargon2-dev_0~20190702+dfsg-4build1_loong64.deb
+  package: libargon2-dev 0~20190702+dfsg-4build1 (loong64)
+  sha256: 97976f14f208ec57acf6636ef9df67d93d379c1665469633a7dbb2cc3a20afe2
+  new_files: 6 conflicts: 0
+    + ./usr/include/argon2.h
+    + ./usr/lib/loongarch64-linux-gnu/libargon2.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libargon2.pc
+    + ./usr/share/doc/libargon2-dev/changelog.Debian.gz
+    + ./usr/share/doc/libargon2-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libargon2.so
+deb: data/processed/w3-build/popt/libpopt0_1.19+dfsg-1ubuntu0.1_loong64.deb
+  package: libpopt0 1.19+dfsg-1ubuntu0.1 (loong64)
+  sha256: 4c01c07b8207cf536d0cf54c4e8898ac49e8654acc7e9b31462de402ecd87e64
+  new_files: 40 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libpopt.so.0.0.2
+    + ./usr/share/doc/libpopt0/changelog.Debian.gz
+    + ./usr/share/doc/libpopt0/copyright
+    + ./usr/share/locale/ca/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/cs/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/da/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/de/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/eo/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/es/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/fi/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/fr/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ga/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/gl/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/hu/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/id/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/is/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/it/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ja/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ka/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ko/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/lv/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/nb/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/nl/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/pl/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/pt/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/pt_BR/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ro/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/ru/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/si/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/sk/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/sl/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/sv/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/th/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/tr/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/uk/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/vi/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/wa/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/zh_CN/LC_MESSAGES/popt.mo
+    + ./usr/share/locale/zh_TW/LC_MESSAGES/popt.mo
+    + ./usr/lib/loongarch64-linux-gnu/libpopt.so.0
+deb: data/processed/w3-build/popt/libpopt-dev_1.19+dfsg-1ubuntu0.1_loong64.deb
+  package: libpopt-dev 1.19+dfsg-1ubuntu0.1 (loong64)
+  sha256: b6952c77711fab514c14347e4954b825ae2ed36d5511d83a493c5c6195564da2
+  new_files: 7 conflicts: 0
+    + ./usr/include/popt.h
+    + ./usr/lib/loongarch64-linux-gnu/libpopt.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/popt.pc
+    + ./usr/share/doc/libpopt-dev/README.Debian
+    + ./usr/share/doc/libpopt-dev/changelog.Debian.gz
+    + ./usr/share/doc/libpopt-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libpopt.so
+deb: data/processed/w3-build/libtpms/libtpms0_0.9.3-0ubuntu4.24.04.1_loong64.deb
+  package: libtpms0 0.9.3-0ubuntu4.24.04.1 (loong64)
+  sha256: a1d9d4882e4bdfb7113241c2ff25655fdee203dd7d5663e1f45910efb43e0569
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtpms.so.0.9.3
+    + ./usr/share/doc/libtpms0/changelog.Debian.gz
+    + ./usr/share/doc/libtpms0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libtpms.so.0
+deb: data/processed/w3-build/libtpms/libtpms-dev_0.9.3-0ubuntu4.24.04.1_loong64.deb
+  package: libtpms-dev 0.9.3-0ubuntu4.24.04.1 (loong64)
+  sha256: c2a8e31f8fd6a38d6ec74534a5e6c42a8f6accc02a92ba8d07d3a7f71f1766ff
+  new_files: 37 conflicts: 0
+    + ./usr/include/libtpms/tpm_error.h
+    + ./usr/include/libtpms/tpm_library.h
+    + ./usr/include/libtpms/tpm_memory.h
+    + ./usr/include/libtpms/tpm_nvfilename.h
+    + ./usr/include/libtpms/tpm_tis.h
+    + ./usr/include/libtpms/tpm_types.h
+    + ./usr/lib/loongarch64-linux-gnu/libtpms.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libtpms.pc
+    + ./usr/share/doc/libtpms-dev/changelog.Debian.gz
+    + ./usr/share/doc/libtpms-dev/copyright
+    + ./usr/share/man/man3/TPMLIB_CancelCommand.3.gz
+    + ./usr/share/man/man3/TPMLIB_ChooseTPMVersion.3.gz
+    + ./usr/share/man/man3/TPMLIB_DecodeBlob.3.gz
+    + ./usr/share/man/man3/TPMLIB_GetInfo.3.gz
+    + ./usr/share/man/man3/TPMLIB_GetState.3.gz
+    + ./usr/share/man/man3/TPMLIB_GetTPMProperty.3.gz
+    + ./usr/share/man/man3/TPMLIB_GetVersion.3.gz
+    + ./usr/share/man/man3/TPMLIB_MainInit.3.gz
+    + ./usr/share/man/man3/TPMLIB_Process.3.gz
+    + ./usr/share/man/man3/TPMLIB_RegisterCallbacks.3.gz
+    + ./usr/share/man/man3/TPMLIB_SetBufferSize.3.gz
+    + ./usr/share/man/man3/TPMLIB_SetDebugFD.3.gz
+    + ./usr/share/man/man3/TPMLIB_SetDebugLevel.3.gz
+    + ./usr/share/man/man3/TPMLIB_SetDebugPrefix.3.gz
+    + ./usr/share/man/man3/TPMLIB_SetState.3.gz
+    + ./usr/share/man/man3/TPMLIB_Terminate.3.gz
+    + ./usr/share/man/man3/TPMLIB_ValidateState.3.gz
+    + ./usr/share/man/man3/TPMLIB_VolatileAll_Store.3.gz
+    + ./usr/share/man/man3/TPM_Free.3.gz
+    + ./usr/share/man/man3/TPM_IO_Hash_Data.3.gz
+    + ./usr/share/man/man3/TPM_IO_Hash_End.3.gz
+    + ./usr/share/man/man3/TPM_IO_Hash_Start.3.gz
+    + ./usr/share/man/man3/TPM_IO_TpmEstablished_Get.3.gz
+    + ./usr/share/man/man3/TPM_IO_TpmEstablished_Reset.3.gz
+    + ./usr/share/man/man3/TPM_Malloc.3.gz
+    + ./usr/share/man/man3/TPM_Realloc.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libtpms.so
+=== summary ===
+added_packages: 8
+added_files: 127
+conflict_files: 0
+added: libcbor0.10 0.10.2-1.2ubuntu2 loong64
+added: libcbor-dev 0.10.2-1.2ubuntu2 loong64
+added: libargon2-1 0~20190702+dfsg-4build1 loong64
+added: libargon2-dev 0~20190702+dfsg-4build1 loong64
+added: libpopt0 1.19+dfsg-1ubuntu0.1 loong64
+added: libpopt-dev 1.19+dfsg-1ubuntu0.1 loong64
+added: libtpms0 0.9.3-0ubuntu4.24.04.1 loong64
+added: libtpms-dev 0.9.3-0ubuntu4.24.04.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:34:36+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/json-c/libjson-c5_0.17-1build1_loong64.deb
+  package: libjson-c5 0.17-1build1 (loong64)
+  sha256: 57cb7d40ce8e262695f7e668cab02eb42ebe04c287a77e539d0baf1c184299eb
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libjson-c.so.5.3.0
+    + ./usr/share/doc/libjson-c5/changelog.Debian.gz
+    + ./usr/share/doc/libjson-c5/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libjson-c.so.5
+deb: data/processed/w3-build/json-c/libjson-c-dev_0.17-1build1_loong64.deb
+  package: libjson-c-dev 0.17-1build1 (loong64)
+  sha256: 0e89989260d93e2410196690fb257071d5503966d0cc91aab2ae1d1cb3a08ea4
+  new_files: 24 conflicts: 0
+    + ./usr/include/json-c/arraylist.h
+    + ./usr/include/json-c/debug.h
+    + ./usr/include/json-c/json.h
+    + ./usr/include/json-c/json_c_version.h
+    + ./usr/include/json-c/json_config.h
+    + ./usr/include/json-c/json_inttypes.h
+    + ./usr/include/json-c/json_object.h
+    + ./usr/include/json-c/json_object_iterator.h
+    + ./usr/include/json-c/json_patch.h
+    + ./usr/include/json-c/json_pointer.h
+    + ./usr/include/json-c/json_tokener.h
+    + ./usr/include/json-c/json_types.h
+    + ./usr/include/json-c/json_util.h
+    + ./usr/include/json-c/json_visit.h
+    + ./usr/include/json-c/linkhash.h
+    + ./usr/include/json-c/printbuf.h
+    + ./usr/lib/loongarch64-linux-gnu/cmake/json-c/json-c-config.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/json-c/json-c-targets-none.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/json-c/json-c-targets.cmake
+    + ./usr/lib/loongarch64-linux-gnu/libjson-c.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/json-c.pc
+    + ./usr/share/doc/libjson-c-dev/changelog.Debian.gz
+    + ./usr/share/doc/libjson-c-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libjson-c.so
+deb: data/processed/w3-build/libssh/libssh-4_0.10.6-2ubuntu0.6_loong64.deb
+  package: libssh-4 0.10.6-2ubuntu0.6 (loong64)
+  sha256: a663a447cfa2234e9862d3299e43735b95f1ea5fc94270a60c899b18cc32aba0
+  new_files: 6 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libssh.so.4.9.6
+    + ./usr/share/doc/libssh-4/README.Debian
+    + ./usr/share/doc/libssh-4/changelog.Debian.gz
+    + ./usr/share/doc/libssh-4/copyright
+    + ./usr/share/lintian/overrides/libssh-4
+    + ./usr/lib/loongarch64-linux-gnu/libssh.so.4
+deb: data/processed/w3-build/libssh/libssh-dev_0.10.6-2ubuntu0.6_loong64.deb
+  package: libssh-dev 0.10.6-2ubuntu0.6 (loong64)
+  sha256: 14190ae9c970dab457c528b236a36517049028932d478eab0a3e70cba2edf184
+  new_files: 16 conflicts: 0
+    + ./usr/include/libssh/callbacks.h
+    + ./usr/include/libssh/legacy.h
+    + ./usr/include/libssh/libssh.h
+    + ./usr/include/libssh/libssh_version.h
+    + ./usr/include/libssh/libsshpp.hpp
+    + ./usr/include/libssh/server.h
+    + ./usr/include/libssh/sftp.h
+    + ./usr/include/libssh/ssh2.h
+    + ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config-none.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config-version.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config.cmake
+    + ./usr/lib/loongarch64-linux-gnu/libssh.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libssh.pc
+    + ./usr/share/doc/libssh-dev/changelog.Debian.gz
+    + ./usr/share/doc/libssh-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libssh.so
+deb: data/processed/w3-build/libssh/libssh-gcrypt-4_0.10.6-2ubuntu0.6_loong64.deb
+  package: libssh-gcrypt-4 0.10.6-2ubuntu0.6 (loong64)
+  sha256: 584824248628a2715bd1ba46436b9d55f4b3fb0feb12ad297bb9a9f95fa93c72
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libssh-gcrypt.so.4.9.6
+    + ./usr/share/doc/libssh-gcrypt-4/changelog.Debian.gz
+    + ./usr/share/doc/libssh-gcrypt-4/copyright
+    + ./usr/share/lintian/overrides/libssh-gcrypt-4
+    + ./usr/lib/loongarch64-linux-gnu/libssh-gcrypt.so.4
+deb: data/processed/w3-build/libssh/libssh-gcrypt-dev_0.10.6-2ubuntu0.6_loong64.deb
+  package: libssh-gcrypt-dev 0.10.6-2ubuntu0.6 (loong64)
+  sha256: e8d71337fd71272c56d67ac1f352b673cb615ae70f63ec51927389b059b40f32
+  new_files: 2 conflicts: 14
+  conflicts:
+    ./usr/include/libssh/callbacks.h
+    ./usr/include/libssh/legacy.h
+    ./usr/include/libssh/libssh.h
+    ./usr/include/libssh/libssh_version.h
+    ./usr/include/libssh/libsshpp.hpp
+    ./usr/include/libssh/server.h
+    ./usr/include/libssh/sftp.h
+    ./usr/include/libssh/ssh2.h
+    ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config-none.cmake
+    ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config-version.cmake
+    ./usr/lib/loongarch64-linux-gnu/cmake/libssh/libssh-config.cmake
+    ./usr/lib/loongarch64-linux-gnu/libssh.a
+    ./usr/lib/loongarch64-linux-gnu/pkgconfig/libssh.pc
+    ./usr/lib/loongarch64-linux-gnu/libssh.so
+REFUSING to overwrite existing files; not extracting data/processed/w3-build/libssh/libssh-gcrypt-dev_0.10.6-2ubuntu0.6_loong64.deb
+=== summary ===
+added_packages: 5
+added_files: 55
+conflict_files: 14
+added: libjson-c5 0.17-1build1 loong64
+added: libjson-c-dev 0.17-1build1 loong64
+added: libssh-4 0.10.6-2ubuntu0.6 loong64
+added: libssh-dev 0.10.6-2ubuntu0.6 loong64
+added: libssh-gcrypt-4 0.10.6-2ubuntu0.6 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:37:13+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libfido2/libfido2-1_1.14.0-1build3_loong64.deb
+  package: libfido2-1 1.14.0-1build3 (loong64)
+  sha256: 8d635dfa0dbc1002546a75d27a1f7aa5fa23a82a6f3844762ff3b3923ad55368
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libfido2.so.1.14.0
+    + ./usr/share/doc/libfido2-1/changelog.Debian.gz
+    + ./usr/share/doc/libfido2-1/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libfido2.so.1
+deb: data/processed/w3-build/libfido2/libfido2-dev_1.14.0-1build3_loong64.deb
+  package: libfido2-dev 1.14.0-1build3 (loong64)
+  sha256: 656e1e55f3bb24da6d96cb052edb69925d2a40a3efa11465e9cb26c56a8b773d
+  new_files: 15 conflicts: 0
+    + ./usr/include/fido/bio.h
+    + ./usr/include/fido/config.h
+    + ./usr/include/fido/credman.h
+    + ./usr/include/fido/eddsa.h
+    + ./usr/include/fido/err.h
+    + ./usr/include/fido/es256.h
+    + ./usr/include/fido/es384.h
+    + ./usr/include/fido/param.h
+    + ./usr/include/fido/rs256.h
+    + ./usr/include/fido/types.h
+    + ./usr/include/fido.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libfido2.pc
+    + ./usr/share/doc/libfido2-dev/changelog.Debian.gz
+    + ./usr/share/doc/libfido2-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libfido2.so
+=== summary ===
+added_packages: 2
+added_files: 19
+conflict_files: 0
+added: libfido2-1 1.14.0-1build3 loong64
+added: libfido2-dev 1.14.0-1build3 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:42:54+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/curl/libcurl4t64_8.5.0-2ubuntu10.17_loong64.deb
+  package: libcurl4t64 8.5.0-2ubuntu10.17 (loong64)
+  sha256: 9222340988e3036ec3ae09ac6c362dda2cff3aabdd4f7eff6f726736565ac605
+  new_files: 6 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libcurl.so.4.8.0
+    + ./usr/share/doc/libcurl4t64/changelog.Debian.gz
+    + ./usr/share/doc/libcurl4t64/changelog.gz
+    + ./usr/share/doc/libcurl4t64/copyright
+    + ./usr/share/lintian/overrides/libcurl4t64
+    + ./usr/lib/loongarch64-linux-gnu/libcurl.so.4
+deb: data/processed/w3-build/curl/libcurl4-openssl-dev_8.5.0-2ubuntu10.17_loong64.deb
+  package: libcurl4-openssl-dev 8.5.0-2ubuntu10.17 (loong64)
+  sha256: 8e407801da54fb3dc8e9f13f5c2d03111ce14829c4de1fb9cef0f9150a8f1684
+  new_files: 20 conflicts: 0
+    + ./usr/bin/curl-config
+    + ./usr/include/loongarch64-linux-gnu/curl/curl.h
+    + ./usr/include/loongarch64-linux-gnu/curl/curlver.h
+    + ./usr/include/loongarch64-linux-gnu/curl/easy.h
+    + ./usr/include/loongarch64-linux-gnu/curl/header.h
+    + ./usr/include/loongarch64-linux-gnu/curl/mprintf.h
+    + ./usr/include/loongarch64-linux-gnu/curl/multi.h
+    + ./usr/include/loongarch64-linux-gnu/curl/options.h
+    + ./usr/include/loongarch64-linux-gnu/curl/stdcheaders.h
+    + ./usr/include/loongarch64-linux-gnu/curl/system.h
+    + ./usr/include/loongarch64-linux-gnu/curl/typecheck-gcc.h
+    + ./usr/include/loongarch64-linux-gnu/curl/urlapi.h
+    + ./usr/include/loongarch64-linux-gnu/curl/websockets.h
+    + ./usr/lib/loongarch64-linux-gnu/libcurl.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libcurl.pc
+    + ./usr/share/aclocal/libcurl.m4
+    + ./usr/share/doc/libcurl4-openssl-dev/changelog.Debian.gz
+    + ./usr/share/doc/libcurl4-openssl-dev/changelog.gz
+    + ./usr/share/doc/libcurl4-openssl-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libcurl.so
+=== summary ===
+added_packages: 2
+added_files: 26
+conflict_files: 0
+added: libcurl4t64 8.5.0-2ubuntu10.17 loong64
+added: libcurl4-openssl-dev 8.5.0-2ubuntu10.17 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:46:21+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/cmocka/libcmocka0_1.1.7-3_loong64.deb
+  package: libcmocka0 1.1.7-3 (loong64)
+  sha256: 0f23f109b3a33fbea4ac7a7f81e27909eb595f5489c5c0bfbd880fb7445d4130
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libcmocka.so.0.8.0
+    + ./usr/share/doc/libcmocka0/changelog.Debian.gz
+    + ./usr/share/doc/libcmocka0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libcmocka.so.0
+deb: data/processed/w3-build/cmocka/libcmocka-dev_1.1.7-3_loong64.deb
+  package: libcmocka-dev 1.1.7-3 (loong64)
+  sha256: 55910685570dba783691d7aba6c0f0245f669e2e2631e71fd58924bc22e528b8
+  new_files: 13 conflicts: 0
+    + ./usr/include/cmocka.h
+    + ./usr/include/cmocka_pbc.h
+    + ./usr/include/cmockery/cmockery.h
+    + ./usr/include/cmockery/pbc.h
+    + ./usr/lib/loongarch64-linux-gnu/cmake/cmocka/cmocka-config-version.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/cmocka/cmocka-config.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/cmocka/cmocka-targets-none.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/cmocka/cmocka-targets.cmake
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/cmocka.pc
+    + ./usr/share/doc/libcmocka-dev/changelog.Debian.gz
+    + ./usr/share/doc/libcmocka-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libcmocka.so
+    + ./usr/lib/loongarch64-linux-gnu/libcmockery.so
+=== summary ===
+added_packages: 2
+added_files: 17
+conflict_files: 0
+added: libcmocka0 1.1.7-3 loong64
+added: libcmocka-dev 1.1.7-3 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:47:58+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/tpm2-tss/libtss2-dev_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-dev 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 33f0fc2e47fd671e9e806cc6e8f5faf2e190a5ae21de779992414e3c5f42f5ee
+  new_files: 47 conflicts: 0
+    + ./usr/include/tss2/tss2_common.h
+    + ./usr/include/tss2/tss2_esys.h
+    + ./usr/include/tss2/tss2_fapi.h
+    + ./usr/include/tss2/tss2_mu.h
+    + ./usr/include/tss2/tss2_policy.h
+    + ./usr/include/tss2/tss2_rc.h
+    + ./usr/include/tss2/tss2_sys.h
+    + ./usr/include/tss2/tss2_tcti.h
+    + ./usr/include/tss2/tss2_tcti_cmd.h
+    + ./usr/include/tss2/tss2_tcti_device.h
+    + ./usr/include/tss2/tss2_tcti_libtpms.h
+    + ./usr/include/tss2/tss2_tcti_mssim.h
+    + ./usr/include/tss2/tss2_tcti_pcap.h
+    + ./usr/include/tss2/tss2_tcti_spi_helper.h
+    + ./usr/include/tss2/tss2_tcti_swtpm.h
+    + ./usr/include/tss2/tss2_tctildr.h
+    + ./usr/include/tss2/tss2_tpm2_types.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-esys.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-fapi.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-mu.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-policy.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-rc.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-sys.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-cmd.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-device.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-libtpms.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-mssim.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-pcap.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-spi-helper.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tcti-swtpm.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/tss2-tctildr.pc
+    + ./usr/share/doc/libtss2-dev/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-esys.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-fapi.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-mu.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-policy.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-rc.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-sys.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-cmd.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-device.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-libtpms.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-mssim.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-pcap.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-spi-helper.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-swtpm.so
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tctildr.so
+deb: data/processed/w3-build/tpm2-tss/libtss2-esys-3.0.2-0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-esys-3.0.2-0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 294dec42a673d44c490650a52bb4f63667e4b97589526a40536b553ccbadb218
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-esys.so.0.0.1
+    + ./usr/share/doc/libtss2-esys-3.0.2-0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-esys-3.0.2-0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-esys-3.0.2-0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-esys.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-fapi1t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-fapi1t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: c9e1a820143cd5a532687c7c12c2982150ce8bb2764270d00bfe55573904f951
+  new_files: 9 conflicts: 0
+    + ./etc/tpm2-tss/fapi-config.json
+    + ./etc/tpm2-tss/fapi-profiles/P_ECCP256SHA256.json
+    + ./etc/tpm2-tss/fapi-profiles/P_RSA2048SHA256.json
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-fapi.so.1.0.0
+    + ./usr/lib/tmpfiles.d/tpm2-tss-fapi.conf
+    + ./usr/share/doc/libtss2-fapi1t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-fapi1t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-fapi1t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-fapi.so.1
+deb: data/processed/w3-build/tpm2-tss/libtss2-mu-4.0.1-0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-mu-4.0.1-0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 25a7018eb7c1db64a47ffec2989683b0081c54d3f1849f79ede02073de5333e2
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-mu.so.0.0.1
+    + ./usr/share/doc/libtss2-mu-4.0.1-0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-mu-4.0.1-0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-mu-4.0.1-0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-mu.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-policy0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-policy0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 137840413d9ca317fca7c96d80f8bf6de185ac446f497110e9b22cbfb97c7382
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-policy.so.0.0.0
+    + ./usr/share/doc/libtss2-policy0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-policy0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-policy0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-policy.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-rc0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-rc0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 6a6b0b9c8ec8dba6eff79c289e2753eb3c7282f8ac07d448def018f7b5a3dccb
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-rc.so.0.0.0
+    + ./usr/share/doc/libtss2-rc0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-rc0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-rc0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-rc.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-sys1t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-sys1t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 50aec57aa99eb0715e8ebd6197381551fa1e4cb3250c0ed9fefd3360c2f3f90b
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-sys.so.1.0.1
+    + ./usr/share/doc/libtss2-sys1t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-sys1t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-sys1t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-sys.so.1
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-cmd0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-cmd0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 0f8b90bc6948c4d938045ba2ef1cf3a2d17046eb612169ec8cfcf99e7fa872de
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-cmd.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-cmd0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-cmd0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-cmd0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-cmd.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-device0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-device0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: acb69627fd8ab3e0c72d013769d5f6acfda1aa2187b4de866eeff3750f445eb6
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-device.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-device0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-device0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-device0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-device.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tctildr0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tctildr0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: ff004204a76220432955150180f95399e3a0c30b873ca5f5ae56e89eed908cad
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tctildr.so.0.0.0
+    + ./usr/share/doc/libtss2-tctildr0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tctildr0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tctildr0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tctildr.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-libtpms0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-libtpms0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 8ae09828ab3f5525e1f2e73ec059cfe7dbd906ec2c8633c264f9b12b7833f9e5
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-libtpms.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-libtpms0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-libtpms0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-libtpms0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-libtpms.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-mssim0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-mssim0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 5668c3ba36b909c3416ef1511652c0dfb6f72c30007aca6c43598861b33ca25a
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-mssim.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-mssim0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-mssim0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-mssim0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-mssim.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-pcap0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-pcap0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 4150e5015603bdd50210f358b81e2e261117ecdae2fe3460b31e219ceda2293f
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-pcap.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-pcap0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-pcap0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-pcap0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-pcap.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-spi-helper0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-spi-helper0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 2de46a1b2d17e70029391edeb67c4289176ca0f70186c5d31bc895abb3a95af1
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-spi-helper.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-spi-helper0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-spi-helper0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-spi-helper0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-spi-helper.so.0
+deb: data/processed/w3-build/tpm2-tss/libtss2-tcti-swtpm0t64_4.0.1-7.1ubuntu5.1_loong64.deb
+  package: libtss2-tcti-swtpm0t64 4.0.1-7.1ubuntu5.1 (loong64)
+  sha256: 1625f3a10a9c32b8366382fdef097227fd67d82a9cd276e257ab0aa5a8b91474
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-swtpm.so.0.0.0
+    + ./usr/share/doc/libtss2-tcti-swtpm0t64/changelog.Debian.gz
+    + ./usr/share/doc/libtss2-tcti-swtpm0t64/copyright
+    + ./usr/share/lintian/overrides/libtss2-tcti-swtpm0t64
+    + ./usr/lib/loongarch64-linux-gnu/libtss2-tcti-swtpm.so.0
+=== summary ===
+added_packages: 15
+added_files: 121
+conflict_files: 0
+added: libtss2-dev 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-esys-3.0.2-0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-fapi1t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-mu-4.0.1-0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-policy0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-rc0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-sys1t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-cmd0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-device0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tctildr0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-libtpms0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-mssim0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-pcap0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-spi-helper0t64 4.0.1-7.1ubuntu5.1 loong64
+added: libtss2-tcti-swtpm0t64 4.0.1-7.1ubuntu5.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:49:28+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libaio/libaio1t64_0.3.113-6build1.1_loong64.deb
+  package: libaio1t64 0.3.113-6build1.1 (loong64)
+  sha256: 597b73bc11d2dfc483facb3b601444a917b5c3101f5a7bbe7b295ae9ba743285
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libaio.so.1t64.0.2
+    + ./usr/share/doc/libaio1t64/changelog.Debian.gz
+    + ./usr/share/doc/libaio1t64/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libaio.so.1t64
+deb: data/processed/w3-build/libaio/libaio-dev_0.3.113-6build1.1_loong64.deb
+  package: libaio-dev 0.3.113-6build1.1 (loong64)
+  sha256: 6e7148efabf815000590f7af19e98c1970d7b16a6479a1853894897f41e59438
+  new_files: 5 conflicts: 0
+    + ./usr/include/libaio.h
+    + ./usr/lib/loongarch64-linux-gnu/libaio.a
+    + ./usr/share/doc/libaio-dev/changelog.Debian.gz
+    + ./usr/share/doc/libaio-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libaio.so
+=== summary ===
+added_packages: 2
+added_files: 9
+conflict_files: 0
+added: libaio1t64 0.3.113-6build1.1 loong64
+added: libaio-dev 0.3.113-6build1.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:50:17+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/systemd/systemd-dev_255.4-1ubuntu8.19_all.deb
+  package: systemd-dev 255.4-1ubuntu8.19 (all)
+  sha256: 125fae3dd6351636965957bb18be826f6a3ddfeaa107c40235bcd4f5af5c5d98
+  new_files: 42 conflicts: 0
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.LogControl1.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.hostname1.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.locale1.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.login1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.login1.Seat.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.login1.Session.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.login1.User.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.machine1.Image.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.machine1.Machine.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.machine1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.DHCPServer.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.DHCPv4Client.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.DHCPv6Client.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.Link.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.network1.Network.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.oom1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.portable1.Image.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.portable1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.resolve1.DnssdService.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.resolve1.Link.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.resolve1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Automount.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Device.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Job.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Manager.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Mount.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Path.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Scope.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Service.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Slice.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Socket.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Swap.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Target.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Timer.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.systemd1.Unit.xml
+    + ./usr/share/dbus-1/interfaces/org.freedesktop.timedate1.xml
+    + ./usr/share/doc/systemd-dev/NEWS.Debian.gz
+    + ./usr/share/doc/systemd-dev/changelog.Debian.gz
+    + ./usr/share/doc/systemd-dev/copyright
+    + ./usr/share/pkgconfig/systemd.pc
+    + ./usr/share/pkgconfig/udev.pc
+=== summary ===
+added_packages: 1
+added_files: 42
+conflict_files: 0
+added: systemd-dev 255.4-1ubuntu8.19 all
+=== add-w3-sysroot-debs 2026-12-27T21:53:54+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/lvm2/libdevmapper1.02.1_1.02.185-3ubuntu3.2_loong64.deb
+  package: libdevmapper1.02.1 2:1.02.185-3ubuntu3.2 (loong64)
+  sha256: bb1a917f66baa9ffd8fc7a283267974758c83e7801d2f86f8c65e6c606ad05c1
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libdevmapper.so.1.02.1
+    + ./usr/share/doc/libdevmapper1.02.1/changelog.Debian.gz
+    + ./usr/share/doc/libdevmapper1.02.1/copyright
+deb: data/processed/w3-build/lvm2/libdevmapper-dev_1.02.185-3ubuntu3.2_loong64.deb
+  package: libdevmapper-dev 2:1.02.185-3ubuntu3.2 (loong64)
+  sha256: 81a9f28a10c3ce3e88c2c10380712e7d08a6312b92d4013f80c5fc93e21711c1
+  new_files: 8 conflicts: 0
+    + ./usr/include/libdevmapper-event.h
+    + ./usr/include/libdevmapper.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/devmapper-event.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/devmapper.pc
+    + ./usr/share/doc/libdevmapper-dev/changelog.Debian.gz
+    + ./usr/share/doc/libdevmapper-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libdevmapper-event.so
+    + ./usr/lib/loongarch64-linux-gnu/libdevmapper.so
+deb: data/processed/w3-build/lvm2/libdevmapper-event1.02.1_1.02.185-3ubuntu3.2_loong64.deb
+  package: libdevmapper-event1.02.1 2:1.02.185-3ubuntu3.2 (loong64)
+  sha256: 4504524dd1f8ca68ee48715eb5e259a933e0ac3cdb33070fa448aadf7f7ac3ba
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libdevmapper-event.so.1.02.1
+    + ./usr/share/doc/libdevmapper-event1.02.1/changelog.Debian.gz
+    + ./usr/share/doc/libdevmapper-event1.02.1/copyright
+deb: data/processed/w3-build/lvm2/liblvm2cmd2.03_2.03.16-3ubuntu3.2_loong64.deb
+  package: liblvm2cmd2.03 2.03.16-3ubuntu3.2 (loong64)
+  sha256: 40542f8e8a7f95a0af78cb5695cb1a52ff3209444f018a52e926e53bf29ba8a2
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/liblvm2cmd.so.2.03
+    + ./usr/share/doc/liblvm2cmd2.03/changelog.Debian.gz
+    + ./usr/share/doc/liblvm2cmd2.03/copyright
+deb: data/processed/w3-build/lvm2/liblvm2-dev_2.03.16-3ubuntu3.2_loong64.deb
+  package: liblvm2-dev 2.03.16-3ubuntu3.2 (loong64)
+  sha256: 86afe2563d761862d7ddb5f7c5ef8477041b138954eae07f27c256665e620c38
+  new_files: 4 conflicts: 0
+    + ./usr/include/lvm2cmd.h
+    + ./usr/share/doc/liblvm2-dev/changelog.Debian.gz
+    + ./usr/share/doc/liblvm2-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/liblvm2cmd.so
+=== summary ===
+added_packages: 5
+added_files: 21
+conflict_files: 0
+added: libdevmapper1.02.1 2:1.02.185-3ubuntu3.2 loong64
+added: libdevmapper-dev 2:1.02.185-3ubuntu3.2 loong64
+added: libdevmapper-event1.02.1 2:1.02.185-3ubuntu3.2 loong64
+added: liblvm2cmd2.03 2.03.16-3ubuntu3.2 loong64
+added: liblvm2-dev 2.03.16-3ubuntu3.2 loong64
+=== add-w3-sysroot-debs 2026-12-27T21:58:13+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/cryptsetup/libcryptsetup12_2.7.0-1ubuntu4.2_loong64.deb
+  package: libcryptsetup12 2:2.7.0-1ubuntu4.2 (loong64)
+  sha256: 40258b0f2e4a6ee53243abcf07f156dab6d08cefac04acb7e4313035b825e173
+  new_files: 7 conflicts: 0
+    + ./lib/loongarch64-linux-gnu/libcryptsetup.so.12.10.0
+    + ./usr/share/bug/libcryptsetup12
+    + ./usr/share/doc/libcryptsetup12/NEWS.Debian.gz
+    + ./usr/share/doc/libcryptsetup12/changelog.Debian.gz
+    + ./usr/share/doc/libcryptsetup12/copyright
+    + ./usr/share/lintian/overrides/libcryptsetup12
+    + ./lib/loongarch64-linux-gnu/libcryptsetup.so.12
+deb: data/processed/w3-build/cryptsetup/libcryptsetup-dev_2.7.0-1ubuntu4.2_loong64.deb
+  package: libcryptsetup-dev 2:2.7.0-1ubuntu4.2 (loong64)
+  sha256: 7615aec744de629151a0baf741ad5bc0e4ed1f1a70d43179941cbfda8bb38886
+  new_files: 7 conflicts: 0
+    + ./usr/include/libcryptsetup.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libcryptsetup.pc
+    + ./usr/share/bug/libcryptsetup-dev
+    + ./usr/share/doc/libcryptsetup-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libcryptsetup-dev/changelog.Debian.gz
+    + ./usr/share/doc/libcryptsetup-dev/copyright
+    + ./lib/loongarch64-linux-gnu/libcryptsetup.so
+=== summary ===
+added_packages: 2
+added_files: 14
+conflict_files: 0
+added: libcryptsetup12 2:2.7.0-1ubuntu4.2 loong64
+added: libcryptsetup-dev 2:2.7.0-1ubuntu4.2 loong64
+=== T53 append-only repair: libpng-dev manpage (2026-12-27T22:04:30+08:00) ===
+supersedes libpng staging recorded at 2026-12-27T21:23:27+08:00 (both debs rebuilt; old libpng-dev sha256 dd422cf11439a5355b14d7561aca0e9590576240fe39673a4a861b3d95cfb8fa, old libpng16-16t64 sha256 d48c8ee11632df5b169eaa4e7fefeb11addf2be9d0feb6c18b39cf4523033a4c4)
+new_deb: data/processed/w3-build/libpng1.6/libpng-dev_1.6.43-5ubuntu0.7_loong64.deb sha256=723db54b632606296cf6ba597e7e491013135e4134945275cc454a200caaf413
+new_deb: data/processed/w3-build/libpng1.6/libpng16-16t64_1.6.43-5ubuntu0.7_loong64.deb sha256=d731eae2cf1f39aee1138c41651b305ab02a9407ce3c33037f9b172f865e4c32
+reason: original build used default DEB_BUILD_PROFILES/DEB_BUILD_OPTIONS with nodoc; dh_installman skips in nodoc mode, so debian/libpng-dev.links left a dangling libpng-config.1.gz -> libpng16-config.1.gz. Rebuilt with DEB_BUILD_PROFILES=nocheck DEB_BUILD_OPTIONS=nocheck (log reports/work/w3-extra-libpng1.6-nonodoc.log, rc=0).
+existing_staged_files_identical=yes (26 files from old debs re-checked byte-identical against new debs)
+newly added file (append-only):
+    + ./usr/share/man/man1/libpng16-config.1.gz

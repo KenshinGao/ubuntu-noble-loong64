@@ -1,0 +1,27 @@
+=== target mpfr4 artifacts
+2026-12-26T15:01:23Z
+log: reports/work/toolchain-w2-target-mpfr4-retry3.log
+data/processed/w2-build/target-libs/mpfr4/libmpfr6_4.2.1-1build1.1_loong64.deb
+data/processed/w2-build/target-libs/mpfr4/libmpfr-dev_4.2.1-1build1.1_loong64.deb
+data/processed/w2-build/target-libs/mpfr4/libmpfr-doc_4.2.1-1build1.1_all.deb
+
+fbb7e5524e17ab1076b2edb4fbb8da340a51a601baad5a32e352c0ba610e5e50  data/processed/w2-build/target-libs/mpfr4/libmpfr6_4.2.1-1build1.1_loong64.deb
+751de8757d61542eb0695b0f135d7ca4fbe5c5d2bb2a7ab13ea3e519e7986d14  data/processed/w2-build/target-libs/mpfr4/libmpfr-dev_4.2.1-1build1.1_loong64.deb
+d8f2ca70b9d797097f7d02fd744f38fafa8444d6d732c9e8d6d44af18b435d47  data/processed/w2-build/target-libs/mpfr4/libmpfr-doc_4.2.1-1build1.1_all.deb
+
+libmpfr6_4.2.1-1build1.1_loong64.deb: Package: libmpfr6 Version: 4.2.1-1build1.1 Architecture: loong64 
+libmpfr-dev_4.2.1-1build1.1_loong64.deb: Package: libmpfr-dev Version: 4.2.1-1build1.1 Architecture: loong64 
+libmpfr-doc_4.2.1-1build1.1_all.deb: Package: libmpfr-doc Version: 4.2.1-1build1.1 Architecture: all 
+
+=== target isl artifacts
+2026-12-26T15:01:23Z
+log: reports/work/toolchain-w2-target-isl-retry.log
+data/processed/w2-build/target-libs/isl/libisl23_0.26-3build1.1_loong64.deb
+data/processed/w2-build/target-libs/isl/libisl-dev_0.26-3build1.1_loong64.deb
+
+1fc73e9210ad2134b81fade6b5096fadd6e5e598cebcd257b43344f82e459392  data/processed/w2-build/target-libs/isl/libisl23_0.26-3build1.1_loong64.deb
+a220c372f2e192ea997f5ebf96aaf15938938dbe063f7ca60e8b792e61dab0e9  data/processed/w2-build/target-libs/isl/libisl-dev_0.26-3build1.1_loong64.deb
+
+libisl23_0.26-3build1.1_loong64.deb: Package: libisl23 Version: 0.26-3build1.1 Architecture: loong64 
+libisl-dev_0.26-3build1.1_loong64.deb: Package: libisl-dev Version: 0.26-3build1.1 Architecture: loong64 
+

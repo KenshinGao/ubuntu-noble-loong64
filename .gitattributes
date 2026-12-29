@@ -1,0 +1,6 @@
+*.patch -whitespace
+*.diff -whitespace
+*.log -whitespace
+*.csv -whitespace
+*.tsv -whitespace
+scripts/release/templates/*.in -whitespace

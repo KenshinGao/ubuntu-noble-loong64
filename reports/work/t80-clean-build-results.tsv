@@ -1,0 +1,2 @@
+source	source_version	check_rc	check_arch_only_rc	build_rc	result	include_style	artifacts	missing_build_deps	log	notes
+sed	4.9-2build1	0	0	0	SUCCESS	isystem	data/processed/m3-t80-clean/sed/sed_4.9-2build1_loong64.deb		reports/work/t80-clean-sed.log	fresh dpkg-source -x; explicit target CC/CXX; no -d; T69 merged target status

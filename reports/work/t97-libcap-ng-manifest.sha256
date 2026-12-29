@@ -1,0 +1,14 @@
+e32eb8c08fbd08971e743c81917abe374d837f1e211dbf3c1f4277344406912f  patches/libcap-ng-t97/build-options.tsv
+6ea8f0aa261bed196c5e5dad152ef698d3ff0cdbc43d3a979310a30e45b00eca  reports/work/m3-libcap-ng-config-report.md
+866932b0ad3df199f2f0b01af0c4667fb652f39f2015cf275289ecff7ad7c9a6  reports/work/t97-clean-libcap-ng.log
+0577df761f9a669e60ca5b896a6849e5bf7961e2826a49ba7ace6e126759ea6e  reports/work/t97-libcap-ng-builds-manifest.tsv
+79f7c1be9e4c8e4848260cce435f6798c7e7443bc7b8ccf93d59adcd2da6592c  reports/work/t97-libcap-ng-clean-artifacts.sha256
+7c256fb43d13066d655075b59434b9d15c019ecc020206486d08ddbc53943733  reports/work/t97-libcap-ng-clean-artifacts-verify.log
+50ffc6377d003c857e9e730c3a2a7b4901b07d83c7eab841184f2569a0230267  reports/work/t97-libcap-ng-ddebs-manifest.tsv
+43e2f25e0a2500ebf0cd4534cc48ef6f727e5ea8f7d0e3fd03e0de034053fcb0  reports/work/t97-libcap-ng-results.tsv
+e1ce87cd17b253034d59815d27fa986784abc9af66958e5b44277d6c3e2e572d  reports/work/t97-libcap-ng-summary.json
+e36b7650c307c22df6a50c5c0dd4bb3819ae2bc406c51dfe3218164f3d0b2f4b  reports/work/t97-libcap-ng-t62-closure-evidence.log
+a25d171b1c77bfec73afca7d616407b05de23d0d51f048cb1445764d18b343db  reports/work/t97-libcap-ng-t62-config-evidence.log
+1d59b4334bf1d685b7e50136788992accfb9e99cfc658fc48f47ffe8593ee667  reports/work/t97-libcap-ng-verifier.log
+460e75cd690397934daec5562a8ebd304107e868ea1c50c619fa753aaa8b214c  scripts/test/m3-clean-build-t97-libcap-ng.sh
+c6fe91b7e2029e227c2f7e7007a3451d1d17390aa975b8ca0aff3122730a1ea0  scripts/test/m3-verify-t97-libcap-ng.py

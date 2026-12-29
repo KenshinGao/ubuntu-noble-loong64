@@ -1,0 +1,28 @@
+T92 downstream Build-Depends recheck (no build; no -d)
+temporary admin: host + T69 target + T83 + T86 + T88 + T89 sqlite3 + T91 + T92 successful debs
+target sysroot read-only; no host package installs
+
+== bluez
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev
+
+== libical3
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen
+
+== alsa-lib
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native doxygen graphviz
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native
+
+== python-docutils
+full: rc=0 (satisfied)
+-A: rc=0 (satisfied)
+
+== python-roman
+full: rc=0 (satisfied)
+-A: rc=0 (satisfied)
+
+== python3.12
+full: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev systemtap-sdt-dev python3-sphinx python3-docs-theme
+-B: rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev systemtap-sdt-dev
+

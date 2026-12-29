@@ -1,0 +1,62 @@
+T72 commands (provenance audit + governed zlib clean rebuild)
+============================================================
+Build host only. No host packages installed; no QEMU/SSH/BMC/kexec; no
+git/docs edits; no writes to T62/T67b/T70/T64-attempt4/T59/T52/T53/T58,
+canonical target-sysroot/target-shlibs, or T69/T71 outputs.
+
+Provenance audit:
+  python3 scripts/test/m3-provenance-audit.py
+  -> reports/work/t72-provenance-audit.log
+     reports/work/t72-provenance-summary.json
+     reports/work/t72-provenance-audit.tsv            (81 sources)
+     reports/work/t72-provenance-modified-files.tsv   (854 modified + 39 missing)
+     reports/work/t72-provenance-added-debian-files.tsv (170 bounded added files)
+     reports/work/t72-provenance-local-patches.tsv    (51 patch/mirror rows)
+     reports/work/t72-provenance-diffs/*.diff
+  For each of 81 T62 source packages:
+    dpkg-source --no-check -x <T67b/T62 dsc> <temp>/src
+    compare SHA256/type of every dsc-origin file with actual T62 build tree
+    compare debian/rules and write unified diffs under t72-provenance-diffs/
+    compare debian/patches and local patch files/touched paths
+    bounded added-file scan excludes build/package staging trees; records
+    patch-series additions, local-patch new files, top-level debian files,
+    and patch-like artifacts.
+  No source dsc/tree was modified; temp extraction dirs were removed.
+
+Zlib patch governance:
+  Canonical patch: patches/zlib/0001-bootstrap-cross-minizip.patch
+  SHA256: 3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7
+  Legacy copy (retained, identical):
+    scripts/bootstrap/patches/zlib-bootstrap-cross-minizip.patch
+  Rationale: fresh dsc's contrib/minizip configure lacks CC/--host/--build
+  and target rpath-link; the W2 build tree had this local rule modification
+  to make minizip use the cross compiler/linker and produce the
+  contrib/minizip/.libs/minizip expected by debian/rules.
+
+Patched zlib clean build (fresh dsc + explicit patch, no -d):
+  bash scripts/test/m3-clean-build-patched.sh \
+    zlib patches/zlib/0001-bootstrap-cross-minizip.patch
+  # Internally:
+  #   dpkg-source --no-check -x <dsc> data/processed/m3-t72-clean/zlib/src
+  #   cd .../src && patch -p1 --batch --forward \
+  #     < patches/zlib/0001-bootstrap-cross-minizip.patch   # patch_rc=0
+  #   dpkg-checkbuilddeps --admindir=<temp host+T69-target status> \
+  #     -a loong64 -P nocheck,nodoc debian/control             # check_rc=0
+  #   dpkg-buildpackage --admindir=<temp host+T69-target status> \
+  #     -a loong64 -b -uc -us -j2                              # build_rc=0
+  # Environment: explicit CC=loongarch64-linux-gnu-gcc,
+  # CXX=loongarch64-linux-gnu-g++; TARGET_SYSROOT read-only;
+  # profiles/options nocheck nodoc; no host installs.
+  # Log: reports/work/t72-clean-zlib.log
+  # Outputs: data/processed/m3-t72-clean/zlib/*.deb (5 debs)
+
+Verification:
+  python3 scripts/test/m3-verify-t72-clean-builds.py
+  -> reports/work/t72-clean-build-verify.log
+     reports/work/t72-clean-build-results.tsv
+     reports/work/t72-clean-builds-manifest.tsv
+     reports/work/t72-clean-build-summary.json
+  Result: patch_rc=0 check_rc=0 build_rc=0; 5 debs; zlib1g matches T62
+  (file list/shlibs yes; not byte-identical; control Depends libc6 vs
+  libc6:loong64); 4 ELF files all LoongArch (0 foreign); 1 T62 match +
+  4 extras. No adoption into T62/T70/attempt4.

@@ -1,0 +1,52 @@
+gpgv: Signature made Tue 10 Nov 2026 07:50:45 AM CST
+gpgv:                using RSA key 3BE11453128B12B520E77C1312BEDA39A1E77042
+gpgv:                issuer "dgadomski@ubuntu.com"
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for data/raw/w3/gnupg2/gnupg2_2.4.4-2ubuntu17.7.dsc: no acceptable signature found
+dpkg-source: info: extracting gnupg2 in data/processed/w3-build/gnupg2/src
+dpkg-source: info: unpacking gnupg2_2.4.4.orig.tar.bz2
+dpkg-source: info: unpacking gnupg2_2.4.4-2ubuntu17.7.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying debian-packaging/avoid-beta-warning.patch
+dpkg-source: info: applying debian-packaging/avoid-regenerating-defsincdate-use-shipped-file.patch
+dpkg-source: info: applying debian-packaging/keep-systemd-support.patch
+dpkg-source: info: applying debian-packaging/keyboxd-systemd-support.patch
+dpkg-source: info: applying block-ptrace-on-secret-daemons/Avoid-simple-memory-dumps-via-ptrace.patch
+dpkg-source: info: applying dirmngr-idling/dirmngr-hkp-Avoid-potential-race-condition-when-some.patch
+dpkg-source: info: applying dirmngr-idling/dirmngr-Avoid-need-for-hkp-housekeeping.patch
+dpkg-source: info: applying dirmngr-idling/dirmngr-Avoid-automatically-checking-upstream-swdb.patch
+dpkg-source: info: applying from-master/gpg-default-to-3072-bit-keys.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0001-agent-Add-agent_kick_the_loop-function.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0001-agent-Use-a-thread-to-monitor-socket-takeover.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0002-agent-Fix-the-handling-of-socket-takeover.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0003-agent-Recover-support-CHECK_OWN_SOCKET_INTERVAL-0.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0004-agent-Have-a-thread-monitoring-parent-PID-and-homedi.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0005-agent-Better-interaction-between-main-loop-and-cache.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0006-agent-Introduce-management-of-timer-to-expire-cache-.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0007-agent-Fix-the-previous-commit.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0008-agent-Fix-timer-list-management.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0009-agent-Fix-sock_inotify_fd-handling.patch
+dpkg-source: info: applying from-master/gpg-agent-idling/0010-agent-Fix-timer-round-up-check-when-inserting-an-ent.patch
+dpkg-source: info: applying update-defaults/gpg-Default-to-SHA-512-for-all-signature-types-on-RS.patch
+dpkg-source: info: applying update-defaults/gpg-Prefer-SHA-512-and-SHA-384-in-personal-digest.patch
+dpkg-source: info: applying import-merge-without-userid/tests-add-test-cases-for-import-without-uid.patch
+dpkg-source: info: applying import-merge-without-userid/gpg-allow-import-of-previously-known-keys-even-without-UI.patch
+dpkg-source: info: applying import-merge-without-userid/gpg-accept-subkeys-with-a-good-revocation-but-no-self-sig.patch
+dpkg-source: info: applying dirmngr-Only-use-SKS-pool-CA-for-SKS-pool.patch
+dpkg-source: info: applying Use-hkps-keys.openpgp.org-as-the-default-keyserver.patch
+dpkg-source: info: applying gpg-drop-import-clean-from-default-keyserver-import-optio.patch
+dpkg-source: info: applying spelling-fixes.diff
+dpkg-source: info: applying add-option-assert-pubkey_algo.patch
+dpkg-source: info: applying no-keyboxd.patch
+dpkg-source: info: applying CVE-2025-30258-1.patch
+dpkg-source: info: applying CVE-2025-30258-2.patch
+dpkg-source: info: applying CVE-2025-30258-3.patch
+dpkg-source: info: applying CVE-2025-30258-4.patch
+dpkg-source: info: applying CVE-2025-30258-5.patch
+dpkg-source: info: applying fix-key-validity-regression-due-to-CVE-2025-30258.patch
+dpkg-source: info: applying CVE-2025-68973.patch
+dpkg-source: info: applying CVE-2026-57062.patch
+dpkg-source: info: applying lp2173093-1-gpg-allow-no-crc24-checksum-in-armor.patch
+dpkg-source: info: applying lp2173093-2-gpg-fix-handling-with-no-crc-armor.patch
+dpkg-source: info: applying lp2173093-3-gpg-fix-armored-input-parsing.patch
+dpkg-source: info: applying lp2173093-4-gpg-fix-armor-parsing-when-no-crc-is-found.patch

@@ -1,0 +1,9 @@
+# T94 attempt4 preservation
+preserved_from=data/processed/release-final/ubuntu-24.04-live-server-loong64
+preserved_at=data/processed/release-final-t70-attempt4/ubuntu-24.04-live-server-loong64
+attempt4_iso_sha256=cfad5212fe3c8ae8caa98d01e391b806162097ce77a833c58ded953b6a8844d0
+attempt4_bundle_sha256=c1bedf0ca1865811d88af6fae70264b1f1356210f4cfc927f0ca7cbe8e6e8b93
+source_rootfs=data/processed/release-t94-src-rootfs/ubuntu-24.04-live-server-loong64/rootfs
+source_rootfs_files=6228
+attempt4_tree_bytes=1425414300
+free_after=772243079168

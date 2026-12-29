@@ -1,0 +1,8 @@
+# M4 QEMU run tag=install timeout=700s
+# date: 2026-12-27T18:03:23+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive if=none\,id=cd0\,media=cdrom\,file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso\,format=raw -device virtio-scsi-pci\,id=scsi0 -device scsi-cd\,drive=cd0\,bus=scsi0.0 -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio
+# M4 QEMU run tag=install timeout=700s
+# date: 2026-12-27T18:17:44+08:00
+# qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+# args: -machine virt -cpu la464 -m 2G -smp 1 -accel tcg -nographic -no-reboot -nic none -bios /data/dsh/ubuntu-loongarch64/data/processed/tools/firmware/qemu-efi/usr/share/qemu-efi-loongarch64/QEMU_EFI.fd -drive if=none\,id=cd0\,media=cdrom\,file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso\,format=raw -device virtio-scsi-pci\,id=scsi0 -device scsi-cd\,drive=cd0\,bus=scsi0.0 -drive file=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-qemu-target.img\,format=raw\,if=virtio

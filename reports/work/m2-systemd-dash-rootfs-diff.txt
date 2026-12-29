@@ -1,0 +1,27 @@
+# rootfs diff (no symlink following)
+# old: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48
+# new: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-t48-dashpie
+# added=3 removed=5 changed=5
+REMOVED etc/systemd/system/chrony.service.d: dir mode=00755
+REMOVED etc/systemd/system/chrony.service.d/10-t55-direct-chronyd.conf: file mode=00644 size=193 sha256=f7539a0b0e54bf4b3e1d521e5d4e211d21b460a2593d9080f6e05c746a4b6004
+REMOVED etc/systemd/system/m2-systemd-dpkg-smoke.service: file mode=00644 size=432 sha256=dd3ad85e3c419504008b464752b83766b4972c89fa0088bfd639e4c14984b2a5
+REMOVED etc/systemd/system/multi-user.target.wants/m2-systemd-dpkg-smoke.service: symlink mode=00777 target=../m2-systemd-dpkg-smoke.service
+REMOVED usr/local/sbin/m2-systemd-dpkg-smoke.sh: file mode=00755 size=11491 sha256=408b761f78a96a514e6c40060a6d8aa3f1051a5e6e5705e910724c1a9d07102f
+ADDED   etc/systemd/system/m2-systemd-dash-smoke.service: file mode=00644 size=424 sha256=0e6b924f33a78d7d08a32137d568d6780fde846ea3a176379b3cadd28828b38c
+ADDED   etc/systemd/system/multi-user.target.wants/m2-systemd-dash-smoke.service: symlink mode=00777 target=../m2-systemd-dash-smoke.service
+ADDED   usr/local/sbin/m2-systemd-dash-smoke.sh: file mode=00755 size=12486 sha256=53b2e964ce19e679bce288b97c8e4cc308e9dfce6934967f4668d311ee9d62ca
+CHANGED usr/bin/dash
+  old: file mode=00755 size=134888 sha256=23c408c8662d8893e3b5a259e4ce54d1662e503bed3323fc5c00e510bcdd3818
+  new: file mode=00755 size=134984 sha256=2c58d3dba15652f4ac5a88ed04f25962444ba8565a7ce1ee0dd1a7f036543e27
+CHANGED var/lib/dpkg/info/dash.md5sums
+  old: file mode=00644 size=437 sha256=7505836e3767670963911563e40c9f74e927440460b64f05c84c24b8151361fb
+  new: file mode=00644 size=437 sha256=926b04b372e71ff5f45b27aba95a521fae06caf2c471478a6b414a50d3ae8d88
+CHANGED var/lib/dpkg/status
+  old: file mode=00644 size=124893 sha256=a5d96af34280e1b53039640f695e835fff2d00649025bbb223cfc9e245790d4e
+  new: file mode=00644 size=124885 sha256=4ba296a12e83763a00fc204323ae82444de384fbf857e5aa91f332ffe1ead3f6
+CHANGED var/lib/dpkg/status-old
+  old: file mode=00644 size=122149 sha256=9dd71a1dfcaf6ccb0f96d6c8fe6bb2e1d8b54a89619ff7be619bcaca83ccc5ba
+  new: file mode=00644 size=124893 sha256=a5d96af34280e1b53039640f695e835fff2d00649025bbb223cfc9e245790d4e
+CHANGED var/log/dpkg.log
+  old: file mode=00644 size=63169 sha256=0a852f06bc2b5881b7ae387426247214ca8445e50b10cc523acfa295e0d2cedc
+  new: file mode=00644 size=64057 sha256=ad47f603eba405b9cf74700dfc0adaccf73dcf2b38859b6b268196a26a834c00

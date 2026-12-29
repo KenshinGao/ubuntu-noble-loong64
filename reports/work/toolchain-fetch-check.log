@@ -1,0 +1,14 @@
+OK binutils_2.42.orig.tar.xz
+OK binutils_2.42-4ubuntu2.12.debian.tar.xz
+OK binutils_2.42-4ubuntu2.12.dsc
+OK gcc-13_13.3.0.orig.tar.gz
+OK gcc-13_13.3.0-6ubuntu2~24.04.2.debian.tar.xz
+OK gcc-13_13.3.0-6ubuntu2~24.04.2.dsc
+OK gcc-14_14.2.0.orig.tar.gz
+OK gcc-14_14.2.0-4ubuntu2~24.04.2.debian.tar.xz
+OK gcc-14_14.2.0-4ubuntu2~24.04.2.dsc
+OK glibc_2.39.orig.tar.xz
+OK glibc_2.39.orig.tar.xz.asc
+OK glibc_2.39-0ubuntu8.14.debian.tar.xz
+OK glibc_2.39-0ubuntu8.14.dsc
+RESULT: PASS (/data/dsh/ubuntu-loongarch64/data/raw/w2)

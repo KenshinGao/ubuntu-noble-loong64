@@ -1,0 +1,12 @@
+linux-loong (6.8.0-163.163.1) noble; urgency=medium
+
+  * Initial M1 loong64 kernel packaging skeleton, derived from Ubuntu Noble
+    linux 6.8.0-163.163 and the linux-riscv packaging pattern.
+  * M1 config: CONFIG_MODULE_SIG and CONFIG_SECURITY_LOCKDOWN_LSM disabled
+    per ADR 0002; no Canonical certificates embedded.
+
+  [ Ubuntu: 6.8.0-163.163 ]
+
+  * Noble update: see the Ubuntu linux changelog for the full list.
+
+ -- Noble Loong64 project <noble-loong64@localhost>  Sat, 26 Dec 2026 00:00:00 +0800

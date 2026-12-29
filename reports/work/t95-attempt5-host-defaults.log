@@ -1,0 +1,13 @@
+# T95 attempt5 host script defaults check (not executed; no SSH)
+script=scripts/test/m4c-release-qemu-host.sh
+bash_n_rc=0
+mode=755
+sha256=b147c966500d2c5af9789f88bf8707bae3e09d393e78fa40a3fc8be35ad4da3c
+8:# Env: M4C_HOST_DIR (default /home/m1-vm/m4c-release-attempt5)
+15:REMOTE_DIR="${M4C_HOST_DIR:-/home/m1-vm/m4c-release-attempt5}"
+20:BUNDLE="${M4C_HOST_BUNDLE:-$REPO/reports/work/m4c-release-host-bundle-attempt5.tar.gz}"
+21:LOG="$REPO/reports/work/m4c-release-host-attempt5.log"
+23:REMOTE_LOGS_TAR="$REPO/reports/work/m4c-release-host-logs-attempt5.tar.gz"
+60:REMOTE_DIR=$1; QEMU=$2
+attempt4_old_copy_sha256=e4fb12ee7309f6748329930c96832b278d9a0bdd51131010fd3c4777b6cf88ab
+host_run_performed=no (test host OFF; SSH/BMC/kexec not used)

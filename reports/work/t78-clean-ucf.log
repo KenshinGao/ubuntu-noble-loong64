@@ -1,0 +1,129 @@
+# T78 clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:11:54+08:00
+source: ucf
+source_version: 3.0043+nmu1
+dsc: data/raw/w3/ucf/ucf_3.0043+nmu1.dsc
+dsc_sha256: 5ef70fa7a58cd3f162932661453a1e9d21d749b47a1aa84198f7c4cd9eac20ee
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting ucf in /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src
+dpkg-source: info: unpacking ucf_3.0043+nmu1.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package ucf
+dpkg-buildpackage: info: source version 3.0043+nmu1
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Arnaud Rebillout <arnaudr@kali.org>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_auto_clean
+	make -j2 distclean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+nothing to do for clean
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+   dh_clean
+ debian/rules build
+dh build
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+   dh_auto_build
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+sh -n  ucf
+sh -n  ucfr
+perl -wc ucfq
+ucfq syntax OK
+sh -n  debian/ucf.preinst
+sh -n  debian/ucf.postinst
+sh -n  debian/ucf.postrm
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+dh: command-omitted: The call to "dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary
+dh binary
+   dh_testroot
+   dh_prep
+   dh_auto_install --destdir=debian/ucf/
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf AM_UPDATE_INFO_DIR=no "INSTALL=install --strip-program=true"
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/bin
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/etc
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man5
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/var/lib/ucf
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/ucf
+/usr/bin/install -p -d -o root -g root -m 755   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples
+/usr/bin/install -p    -o root -g root -m 755  ucf               /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/bin
+/usr/bin/install -p    -o root -g root -m 644     ucf.1             /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1
+gzip -9fq           /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1/ucf.1
+/usr/bin/install -p    -o root -g root -m 755  ucfr              /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/bin
+/usr/bin/install -p    -o root -g root -m 644     ucfr.1            /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1
+gzip -9fq           /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1/ucfr.1
+/usr/bin/install -p    -o root -g root -m 755  ucfq              /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/bin
+/usr/bin/install -p    -o root -g root -m 644     ucfq.1            /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1
+gzip -9fq           /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1/ucfq.1
+/usr/bin/install -p    -o root -g root -m 755  lcf               /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/bin
+/usr/bin/install -p    -o root -g root -m 644     lcf.1             /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1
+gzip -9fq           /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man1/lcf.1
+/usr/bin/install -p    -o root -g root -m 644     ucf.conf.5        /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man5
+gzip -9fq           /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/man//man5/ucf.conf.5
+/usr/bin/install -p    -o root -g root -m 644     ucf.conf          /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/etc
+/usr/bin/install -p    -o root -g root -m 755  ucf_helper_functions.sh /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/ucf
+/usr/bin/install -p    -o root -g root -m 644     debian/changelog  /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/changelog
+gzip -9frq          /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf
+/usr/bin/install -p    -o root -g root -m 644     debian/copyright  /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/copyright
+/usr/bin/install -p    -o root -g root -m 644     examples/postinst /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples/
+/usr/bin/install -p    -o root -g root -m 644     examples/postrm   /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples/
+cp -a               examples/ucf_helper_functions /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples/
+chown -R root:root /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples/ucf_helper_functions
+chmod -R ugo+r      /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src/debian/ucf/usr/share/doc/ucf/examples/ucf_helper_functions
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/src'
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_installdebconf
+   dh_lintian
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_installdeb
+   dh_gencontrol
+dpkg-gencontrol: warning: package ucf: substitution variable ${perl:Depends} unused, but is defined
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'ucf' in '../ucf_3.0043+nmu1_all.deb'.
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t78-clean-admin.ktoPQ9 -O../ucf_3.0043+nmu1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../ucf_3.0043+nmu1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 56466 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/ucf_3.0043+nmu1_all.deb
+-rw-r--r-- 1 root root  6334 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/ucf_3.0043+nmu1_loong64.buildinfo
+-rw-r--r-- 1 root root  1956 Dec 28 04:11 /data/dsh/ubuntu-loongarch64/data/processed/m3-t78-clean/ucf/ucf_3.0043+nmu1_loong64.changes
+
+T78_CLEAN_BUILD source=ucf dsc_version=3.0043+nmu1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

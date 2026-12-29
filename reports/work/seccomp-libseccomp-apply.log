@@ -1,0 +1,11 @@
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying python_Fix_distutils_DeprecationWarning.patch
+dpkg-source: info: applying python_single_version_externally_managed.patch
+dpkg-source: info: applying syscalls_update_to_Linux_v6.0.patch
+dpkg-source: info: applying tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+dpkg-source: info: applying arch_Add_64-bit_LoongArch_support.patch
+dpkg-source: info: applying tests_Add_64-bit_LoongArch_support.patch
+dpkg-source: info: applying doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+dpkg-source: info: applying tests_Fix_wrong_syscall-error_in_test_29.patch
+dpkg-source: info: applying tests_only_use_bogus_syscall_numbers_in_test_29.patch
+dpkg-source: info: applying syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch

@@ -1,0 +1,20 @@
+Description: use CPPFLAGS/CFLAGS/LDFLAGS in the Berkeley DB configure probe
+ The check_berkeley_db probe invokes the cross compiler with only
+ `-I./include`, so it cannot see the target sysroot's db_185.h / libdb.so
+ and incorrectly reports "Berkeley DB: no" during the cross build, leaving
+ sbin/arpd unbuilt (dh_install then fails).  Use the build flags already
+ exported by dpkg-buildflags.
+Forwarded: not-needed
+Author: Noble Loong64 project (m2-chrony-runtime)
+
+--- a/configure
++++ b/configure
+@@ -433,7 +433,7 @@
+ 	return 0;
+ }
+ EOF
+-    if $CC -I$INCLUDE -o $TMPDIR/dbtest $TMPDIR/dbtest.c -ldb >/dev/null 2>&1; then
++    if $CC $CPPFLAGS $CFLAGS -I$INCLUDE -o $TMPDIR/dbtest $TMPDIR/dbtest.c $LDFLAGS -ldb >/dev/null 2>&1; then
+ 	echo "HAVE_BERKELEY_DB:=y" >>$CONFIG
+ 	echo "yes"
+     else

@@ -1,0 +1,540 @@
+gpgv: Signature made Sat 05 Dec 2026 01:06:05 AM CST
+gpgv:                using RSA key DBACA8CC694BBD8F0F2E64BD0BE76EF9F3A3884C
+gpgv:                issuer "chrisa.oikonomou@canonical.com"
+gpgv: Can't check signature: No public key
+dpkg-source: warning: cannot verify inline signature for /data/dsh/ubuntu-loongarch64/data/raw/w3/dpkg/dpkg_1.22.6ubuntu6.7.dsc: no acceptable signature found
+dpkg-source: info: extracting dpkg in /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src
+dpkg-source: info: unpacking dpkg_1.22.6ubuntu6.7.tar.xz
+===== BUILD dpkg 1.22.6ubuntu6.7 =====
+dpkg-buildpackage: info: source package dpkg
+dpkg-buildpackage: info: source version 1.22.6ubuntu6.7
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Chrisa Oikonomou <chrisa.oikonomou@canonical.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean --builddirectory=build-tree
+   dh_auto_clean -O--builddirectory=build-tree
+   dh_autoreconf_clean -O--builddirectory=build-tree
+   dh_clean -O--builddirectory=build-tree
+ debian/rules binary
+dh binary --builddirectory=build-tree
+   dh_update_autotools_config -O--builddirectory=build-tree
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   dh_autoreconf -O--builddirectory=build-tree
+autopoint: using AM_GNU_GETTEXT_REQUIRE_VERSION instead of AM_GNU_GETTEXT_VERSION
+Copying file dselect/po/Makevars.template
+Copying file po/Makevars.template
+Copying file scripts/po/Makevars.template
+libtoolize: putting auxiliary files in AC_CONFIG_AUX_DIR, 'build-aux'.
+libtoolize: copying file 'build-aux/ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:20: installing 'build-aux/compile'
+configure.ac:22: installing 'build-aux/missing'
+dselect/Makefile.am: installing 'build-aux/depcomp'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_auto_configure -- \
+	--with-libselinux \
+	ASFLAGS="" ASFLAGS_FOR_BUILD="" CFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " CFLAGS_FOR_BUILD="-g -O2" CPPFLAGS="-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" CPPFLAGS_FOR_BUILD="" CXXFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " CXXFLAGS_FOR_BUILD="-g -O2" DFLAGS="-frelease" DFLAGS_FOR_BUILD="-frelease" FCFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" FCFLAGS_FOR_BUILD="-g -O2" FFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" FFLAGS_FOR_BUILD="-g -O2" LDFLAGS="-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu" LDFLAGS_FOR_BUILD="" OBJCFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" OBJCFLAGS_FOR_BUILD="-g -O2" OBJCXXFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" OBJCXXFLAGS_FOR_BUILD="-g -O2" RUSTFLAGS="" RUSTFLAGS_FOR_BUILD=""  \
+	--libexecdir=\${exec_prefix}/lib \
+	--with-devlibdir=\${prefix}/lib/loongarch64-linux-gnu \
+	--with-libz \
+	--with-liblzma \
+	--with-libzstd \
+	--with-libbz2 \
+	# EOL
+	cd build-tree && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-libselinux ASFLAGS= ASFLAGS_FOR_BUILD= "CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " "CFLAGS_FOR_BUILD=-g -O2" "CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" CPPFLAGS_FOR_BUILD= "CXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " "CXXFLAGS_FOR_BUILD=-g -O2" DFLAGS=-frelease DFLAGS_FOR_BUILD=-frelease "FCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "FCFLAGS_FOR_BUILD=-g -O2" "FFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "FFLAGS_FOR_BUILD=-g -O2" "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu" LDFLAGS_FOR_BUILD= "OBJCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "OBJCFLAGS_FOR_BUILD=-g -O2" "OBJCXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "OBJCXXFLAGS_FOR_BUILD=-g -O2" RUSTFLAGS= RUSTFLAGS_FOR_BUILD= --libexecdir=\${exec_prefix}/lib --with-devlibdir=\${prefix}/lib/loongarch64-linux-gnu --with-libz --with-liblzma --with-libzstd --with-libbz2
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... no
+configure: error: in `/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree':
+configure: error: C compiler cannot create executables
+See `config.log' for more details
+	cd build-tree && tail -v -n \+0 config.log
+==> config.log <==
+This file contains any messages produced by compilers while
+running configure, to aid debugging if configure makes a mistake.
+
+It was created by dpkg configure 1.22.6, which was
+generated by GNU Autoconf 2.71.  Invocation command line was
+
+  $ ../configure --build=x86_64-linux-gnu --prefix=/usr '--includedir=${prefix}/include' '--mandir=${prefix}/share/man' '--infodir=${prefix}/share/info' --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules '--libdir=${prefix}/lib/loongarch64-linux-gnu' --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-libselinux ASFLAGS= ASFLAGS_FOR_BUILD= 'CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter ' 'CFLAGS_FOR_BUILD=-g -O2' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu' CPPFLAGS_FOR_BUILD= 'CXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter ' 'CXXFLAGS_FOR_BUILD=-g -O2' DFLAGS=-frelease DFLAGS_FOR_BUILD=-frelease 'FCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7' 'FCFLAGS_FOR_BUILD=-g -O2' 'FFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7' 'FFLAGS_FOR_BUILD=-g -O2' 'LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu' LDFLAGS_FOR_BUILD= 'OBJCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7' 'OBJCFLAGS_FOR_BUILD=-g -O2' 'OBJCXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7' 'OBJCXXFLAGS_FOR_BUILD=-g -O2' RUSTFLAGS= RUSTFLAGS_FOR_BUILD= '--libexecdir=${exec_prefix}/lib' '--with-devlibdir=${prefix}/lib/loongarch64-linux-gnu' --with-libz --with-liblzma --with-libzstd --with-libbz2
+
+## --------- ##
+## Platform. ##
+## --------- ##
+
+hostname = homeserver
+uname -m = x86_64
+uname -r = 6.8.0-124-generic
+uname -s = Linux
+uname -v = #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026
+
+/usr/bin/uname -p = x86_64
+/bin/uname -X     = unknown
+
+/bin/arch              = x86_64
+/usr/bin/arch -k       = unknown
+/usr/convex/getsysinfo = unknown
+/usr/bin/hostinfo      = unknown
+/bin/machine           = unknown
+/usr/bin/oslevel       = unknown
+/bin/universe          = unknown
+
+PATH: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/
+PATH: /root/.nvm/versions/node/v24.24.0/bin/
+PATH: /usr/local/sbin/
+PATH: /usr/local/bin/
+PATH: /usr/sbin/
+PATH: /usr/bin/
+PATH: /sbin/
+PATH: /bin/
+PATH: /usr/games/
+PATH: /usr/local/games/
+PATH: /snap/bin/
+
+
+## ----------- ##
+## Core tests. ##
+## ----------- ##
+
+configure:3524: looking for aux files: ltmain.sh ar-lib config.guess config.sub config.rpath missing install-sh compile
+configure:3537:  trying ../build-aux/
+configure:3566:   ../build-aux/ltmain.sh found
+configure:3566:   ../build-aux/ar-lib found
+configure:3566:   ../build-aux/config.guess found
+configure:3566:   ../build-aux/config.sub found
+configure:3566:   ../build-aux/config.rpath found
+configure:3566:   ../build-aux/missing found
+configure:3548:   ../build-aux/install-sh found
+configure:3566:   ../build-aux/compile found
+configure:3737: checking for loongarch64-linux-gnu-gcc
+configure:3758: found /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-gcc
+configure:3769: result: loongarch64-linux-gnu-gcc
+configure:4167: checking for C compiler version
+configure:4176: loongarch64-linux-gnu-gcc --version >&5
+loongarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+configure:4187: $? = 0
+configure:4176: loongarch64-linux-gnu-gcc -v >&5
+Using built-in specs.
+COLLECT_GCC=loongarch64-linux-gnu-gcc
+COLLECT_LTO_WRAPPER=/usr/libexec/gcc-cross/loongarch64-linux-gnu/13/lto-wrapper
+Target: loongarch64-linux-gnu
+Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,c++,fortran,objc,obj-c++ --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --with-sysroot=/ --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libsanitizer --disable-libquadmath --disable-libquadmath-support --enable-plugin --with-system-zlib --enable-multiarch --disable-werror --with-abi=lp64d --disable-multilib --enable-checking=release --build=x86_64-linux-gnu --host=x86_64-linux-gnu --target=loongarch64-linux-gnu --program-prefix=loongarch64-linux-gnu- --includedir=/usr/loongarch64-linux-gnu/include --with-build-config=bootstrap-lto-lean --enable-link-serialization=2
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04) 
+configure:4187: $? = 0
+configure:4176: loongarch64-linux-gnu-gcc -V >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-V'
+loongarch64-linux-gnu-gcc: fatal error: no input files
+compilation terminated.
+configure:4187: $? = 1
+configure:4176: loongarch64-linux-gnu-gcc -qversion >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-qversion'; did you mean '--version'?
+loongarch64-linux-gnu-gcc: fatal error: no input files
+compilation terminated.
+configure:4187: $? = 1
+configure:4176: loongarch64-linux-gnu-gcc -version >&5
+loongarch64-linux-gnu-gcc: error: unrecognized command-line option '-version'
+loongarch64-linux-gnu-gcc: fatal error: no input files
+compilation terminated.
+configure:4187: $? = 1
+configure:4207: checking whether the C compiler works
+configure:4229: loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter  -Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu conftest.c  >&5
+/usr/lib/gcc-cross/loongarch64-linux-gnu/13/../../../../loongarch64-linux-gnu/bin/ld: cannot find /lib/loongarch64-linux-gnu/libc.so.6: No such file or directory
+/usr/lib/gcc-cross/loongarch64-linux-gnu/13/../../../../loongarch64-linux-gnu/bin/ld: cannot find /usr/lib/loongarch64-linux-gnu/libc_nonshared.a: No such file or directory
+/usr/lib/gcc-cross/loongarch64-linux-gnu/13/../../../../loongarch64-linux-gnu/bin/ld: cannot find /lib64/ld-linux-loongarch-lp64d.so.1: No such file or directory
+collect2: error: ld returned 1 exit status
+configure:4233: $? = 1
+configure:4273: result: no
+configure: failed program was:
+| /* confdefs.h */
+| #define PACKAGE_NAME "dpkg"
+| #define PACKAGE_TARNAME "dpkg"
+| #define PACKAGE_VERSION "1.22.6"
+| #define PACKAGE_STRING "dpkg 1.22.6"
+| #define PACKAGE_BUGREPORT "debian-dpkg@lists.debian.org"
+| #define PACKAGE_URL "https://wiki.debian.org/Teams/Dpkg"
+| /* end confdefs.h.  */
+| 
+| int
+| main (void)
+| {
+| 
+|   ;
+|   return 0;
+| }
+configure:4278: error: in `/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree':
+configure:4280: error: C compiler cannot create executables
+See `config.log' for more details
+
+## ---------------- ##
+## Cache variables. ##
+## ---------------- ##
+
+ac_cv_env_BZ2_LIBS_set=
+ac_cv_env_BZ2_LIBS_value=
+ac_cv_env_CCC_set=
+ac_cv_env_CCC_value=
+ac_cv_env_CC_set=
+ac_cv_env_CC_value=
+ac_cv_env_CFLAGS_set=set
+ac_cv_env_CFLAGS_value='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter '
+ac_cv_env_CPPFLAGS_set=set
+ac_cv_env_CPPFLAGS_value='-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu'
+ac_cv_env_CPP_set=
+ac_cv_env_CPP_value=
+ac_cv_env_CURSES_LIBS_set=
+ac_cv_env_CURSES_LIBS_value=
+ac_cv_env_CXXCPP_set=
+ac_cv_env_CXXCPP_value=
+ac_cv_env_CXXFLAGS_set=set
+ac_cv_env_CXXFLAGS_value='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter '
+ac_cv_env_CXX_set=
+ac_cv_env_CXX_value=
+ac_cv_env_DPKG_PAGER_set=
+ac_cv_env_DPKG_PAGER_value=
+ac_cv_env_DPKG_SHELL_set=
+ac_cv_env_DPKG_SHELL_value=
+ac_cv_env_KVM_LIBS_set=
+ac_cv_env_KVM_LIBS_value=
+ac_cv_env_LDFLAGS_set=set
+ac_cv_env_LDFLAGS_value='-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu'
+ac_cv_env_LIBS_set=
+ac_cv_env_LIBS_value=
+ac_cv_env_LT_SYS_LIBRARY_PATH_set=
+ac_cv_env_LT_SYS_LIBRARY_PATH_value=
+ac_cv_env_LZMA_LIBS_set=
+ac_cv_env_LZMA_LIBS_value=
+ac_cv_env_MD_LIBS_set=
+ac_cv_env_MD_LIBS_value=
+ac_cv_env_PATCH_set=
+ac_cv_env_PATCH_value=
+ac_cv_env_PERL_LIBDIR_set=
+ac_cv_env_PERL_LIBDIR_value=
+ac_cv_env_PERL_set=
+ac_cv_env_PERL_value=
+ac_cv_env_PKG_CONFIG_LIBDIR_set=
+ac_cv_env_PKG_CONFIG_LIBDIR_value=
+ac_cv_env_PKG_CONFIG_PATH_set=
+ac_cv_env_PKG_CONFIG_PATH_value=
+ac_cv_env_PKG_CONFIG_set=
+ac_cv_env_PKG_CONFIG_value=
+ac_cv_env_PO4A_set=
+ac_cv_env_PO4A_value=
+ac_cv_env_POD2MAN_set=
+ac_cv_env_POD2MAN_value=
+ac_cv_env_PS_LIBS_set=
+ac_cv_env_PS_LIBS_value=
+ac_cv_env_RT_LIBS_set=
+ac_cv_env_RT_LIBS_value=
+ac_cv_env_SELINUX_CFLAGS_set=
+ac_cv_env_SELINUX_CFLAGS_value=
+ac_cv_env_SELINUX_LIBS_set=
+ac_cv_env_SELINUX_LIBS_value=
+ac_cv_env_SOCKET_LIBS_set=
+ac_cv_env_SOCKET_LIBS_value=
+ac_cv_env_TAR_set=
+ac_cv_env_TAR_value=
+ac_cv_env_ZSTD_LIBS_set=
+ac_cv_env_ZSTD_LIBS_value=
+ac_cv_env_Z_LIBS_set=
+ac_cv_env_Z_LIBS_value=
+ac_cv_env_Z_NG_LIBS_set=
+ac_cv_env_Z_NG_LIBS_value=
+ac_cv_env_build_alias_set=set
+ac_cv_env_build_alias_value=x86_64-linux-gnu
+ac_cv_env_host_alias_set=set
+ac_cv_env_host_alias_value=loongarch64-linux-gnu
+ac_cv_env_target_alias_set=
+ac_cv_env_target_alias_value=
+ac_cv_prog_CC=loongarch64-linux-gnu-gcc
+
+## ----------------- ##
+## Output variables. ##
+## ----------------- ##
+
+ACLOCAL=''
+AMDEPBACKSLASH=''
+AMDEP_FALSE=''
+AMDEP_TRUE=''
+AMTAR=''
+AM_BACKSLASH=''
+AM_DEFAULT_V=''
+AM_DEFAULT_VERBOSITY=''
+AM_V=''
+AR=''
+AUTOCONF=''
+AUTOHEADER=''
+AUTOM4TE=''
+AUTOMAKE=''
+AWK=''
+BUILD_DEVEL_DOCS=''
+BUILD_DSELECT_FALSE=''
+BUILD_DSELECT_TRUE=''
+BUILD_POD_DOC_FALSE=''
+BUILD_POD_DOC_TRUE=''
+BUILD_START_STOP_DAEMON_FALSE=''
+BUILD_START_STOP_DAEMON_TRUE=''
+BUILD_UPDATE_ALTERNATIVES_FALSE=''
+BUILD_UPDATE_ALTERNATIVES_TRUE=''
+BZ2_LIBS=''
+CC='loongarch64-linux-gnu-gcc'
+CCDEPMODE=''
+CFLAGS='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter '
+COVERAGE_ENABLED_FALSE=''
+COVERAGE_ENABLED_TRUE=''
+CPP=''
+CPPFLAGS='-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu'
+CSCOPE=''
+CTAGS=''
+CURSES_LIBS=''
+CXX=''
+CXXCPP=''
+CXXDEPMODE=''
+CXXFLAGS='-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter '
+CYGPATH_W=''
+DEB_DEFAULT_COMPRESSOR=''
+DEFS=''
+DEPDIR=''
+DLLTOOL=''
+DOXYGEN=''
+DPKG_DEFAULT_PAGER=''
+DPKG_DEFAULT_SHELL=''
+DPKG_PAGER=''
+DPKG_SHELL=''
+DSYMUTIL=''
+DUMPBIN=''
+ECHO_C=''
+ECHO_N='-n'
+ECHO_T=''
+EGREP=''
+ETAGS=''
+EXEEXT=''
+FGREP=''
+FILECMD=''
+GCOV=''
+GETTEXT_MACRO_VERSION=''
+GMSGFMT=''
+GMSGFMT_015=''
+GREP=''
+HAVE_ALPHASORT_FALSE=''
+HAVE_ALPHASORT_TRUE=''
+HAVE_ASPRINTF_FALSE=''
+HAVE_ASPRINTF_TRUE=''
+HAVE_C99_SNPRINTF_FALSE=''
+HAVE_C99_SNPRINTF_TRUE=''
+HAVE_DOT=''
+HAVE_GETOPT_FALSE=''
+HAVE_GETOPT_LONG_FALSE=''
+HAVE_GETOPT_LONG_TRUE=''
+HAVE_GETOPT_TRUE=''
+HAVE_LINKER_AS_NEEDED_FALSE=''
+HAVE_LINKER_AS_NEEDED_TRUE=''
+HAVE_LINKER_VERSION_SCRIPT_FALSE=''
+HAVE_LINKER_VERSION_SCRIPT_TRUE=''
+HAVE_OBSTACK_FREE_FALSE=''
+HAVE_OBSTACK_FREE_TRUE=''
+HAVE_SCANDIR_FALSE=''
+HAVE_SCANDIR_TRUE=''
+HAVE_STRCHRNUL_FALSE=''
+HAVE_STRCHRNUL_TRUE=''
+HAVE_STRERROR_FALSE=''
+HAVE_STRERROR_TRUE=''
+HAVE_STRNDUP_FALSE=''
+HAVE_STRNDUP_TRUE=''
+HAVE_STRNLEN_FALSE=''
+HAVE_STRNLEN_TRUE=''
+HAVE_STRSIGNAL_FALSE=''
+HAVE_STRSIGNAL_TRUE=''
+HAVE_SYS_ERRLIST_FALSE=''
+HAVE_SYS_ERRLIST_TRUE=''
+HAVE_UNSETENV_FALSE=''
+HAVE_UNSETENV_TRUE=''
+INSTALL_DATA=''
+INSTALL_PROGRAM=''
+INSTALL_SCRIPT=''
+INSTALL_STRIP_PROGRAM=''
+INTLLIBS=''
+INTL_MACOSX_LIBS=''
+KVM_LIBS=''
+LCOV=''
+LCOV_GENHTML=''
+LD=''
+LDFLAGS='-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu'
+LIBICONV=''
+LIBINTL=''
+LIBOBJS=''
+LIBS=''
+LIBTOOL=''
+LIPO=''
+LN_S=''
+LTLIBICONV=''
+LTLIBINTL=''
+LTLIBOBJS=''
+LT_SYS_LIBRARY_PATH=''
+LZMA_LIBS=''
+MAKEINFO=''
+MANIFEST_TOOL=''
+MD_LIBS=''
+MKDIR_P=''
+MSGFMT=''
+MSGMERGE=''
+MSGMERGE_FOR_MSGFMT_OPTION=''
+NM=''
+NMEDIT=''
+OBJDUMP=''
+OBJEXT=''
+OTOOL64=''
+OTOOL=''
+PACKAGE=''
+PACKAGE_BUGREPORT='debian-dpkg@lists.debian.org'
+PACKAGE_BUG_WEB='https://bugs.debian.org/src:dpkg'
+PACKAGE_COPYRIGHT_HOLDER='Dpkg Developers'
+PACKAGE_CPAN_NAME='Dpkg'
+PACKAGE_DIST_IS_RELEASE='1'
+PACKAGE_DIST_IS_RELEASE_FALSE='#'
+PACKAGE_DIST_IS_RELEASE_TRUE=''
+PACKAGE_NAME='dpkg'
+PACKAGE_RELEASE_DATE=''
+PACKAGE_STRING='dpkg 1.22.6'
+PACKAGE_TARNAME='dpkg'
+PACKAGE_URL='https://wiki.debian.org/Teams/Dpkg'
+PACKAGE_VCS_TYPE='git'
+PACKAGE_VCS_URL='https://git.dpkg.org/git/dpkg/dpkg.git'
+PACKAGE_VCS_WEB='https://git.dpkg.org/cgit/dpkg/dpkg.git'
+PACKAGE_VERSION='1.22.6'
+PATCH=''
+PATH_SEPARATOR=':'
+PERL=''
+PERL_COVER=''
+PERL_COVERAGE=''
+PERL_LIBDIR=''
+PERL_MIN_VERSION=''
+PKG_CONFIG=''
+PKG_CONFIG_LIBDIR=''
+PKG_CONFIG_PATH=''
+PO4A=''
+POD2MAN=''
+POSUB=''
+PS_LIBS=''
+RANLIB=''
+RT_LIBS=''
+SED=''
+SELINUX_CFLAGS=''
+SELINUX_LIBS=''
+SET_MAKE=''
+SHELL='/bin/sh'
+SOCKET_LIBS=''
+STRIP=''
+TAR=''
+USE_NLS=''
+USE_PO4A=''
+USE_UNICODE=''
+VERSION=''
+WITH_LIBSELINUX_FALSE=''
+WITH_LIBSELINUX_TRUE=''
+XGETTEXT=''
+XGETTEXT_015=''
+XGETTEXT_EXTRA_OPTIONS=''
+ZSTD_LIBS=''
+Z_LIBS=''
+Z_NG_LIBS=''
+ac_ct_AR=''
+ac_ct_CC=''
+ac_ct_CXX=''
+ac_ct_DUMPBIN=''
+aclocaldir=''
+admindir=''
+am__EXEEXT_FALSE=''
+am__EXEEXT_TRUE=''
+am__fastdepCC_FALSE=''
+am__fastdepCC_TRUE=''
+am__fastdepCXX_FALSE=''
+am__fastdepCXX_TRUE=''
+am__include=''
+am__isrc=''
+am__leading_dot=''
+am__nodep=''
+am__quote=''
+am__tar=''
+am__untar=''
+backupsdir=''
+bashcompletionsdir=''
+bindir='${exec_prefix}/bin'
+build='x86_64-linux-gnu'
+build_alias='x86_64-linux-gnu'
+build_cpu=''
+build_os=''
+build_vendor=''
+datadir='${datarootdir}'
+datarootdir='${prefix}/share'
+devlibdir=''
+docdir='${datarootdir}/doc/${PACKAGE_TARNAME}'
+docspecdir=''
+dvidir='${docdir}'
+exec_prefix='NONE'
+host='loongarch64-linux-gnu'
+host_alias='loongarch64-linux-gnu'
+host_cpu=''
+host_os=''
+host_vendor=''
+htmldir='${docdir}'
+includedir='${prefix}/include'
+infodir='${prefix}/share/info'
+install_sh=''
+libdir='${prefix}/lib/loongarch64-linux-gnu'
+libexecdir='${exec_prefix}/lib'
+localedir='${datarootdir}/locale'
+localstatedir='/var'
+logdir=''
+mandir='${prefix}/share/man'
+methodsdir=''
+mkdir_p=''
+oldincludedir='/usr/include'
+pdfdir='${docdir}'
+perllibdir=''
+pkgconfdir=''
+pkgconfigdir=''
+polkitactionsdir=''
+prefix='/usr'
+program_transform_name='s,x,x,'
+psdir='${docdir}'
+runstatedir='/run'
+sbindir='${exec_prefix}/sbin'
+sharedstatedir='${prefix}/com'
+sysconfdir='/etc'
+target_alias=''
+zshcompletionsdir=''
+
+## ----------- ##
+## confdefs.h. ##
+## ----------- ##
+
+/* confdefs.h */
+#define PACKAGE_NAME "dpkg"
+#define PACKAGE_TARNAME "dpkg"
+#define PACKAGE_VERSION "1.22.6"
+#define PACKAGE_STRING "dpkg 1.22.6"
+#define PACKAGE_BUGREPORT "debian-dpkg@lists.debian.org"
+#define PACKAGE_URL "https://wiki.debian.org/Teams/Dpkg"
+
+configure: exit 77
+dh_auto_configure: error: cd build-tree && ../configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-libselinux ASFLAGS= ASFLAGS_FOR_BUILD= "CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " "CFLAGS_FOR_BUILD=-g -O2" "CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" CPPFLAGS_FOR_BUILD= "CXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7 -Wall -Wextra -Wno-missing-field-initializers -Wno-nonnull-compare -Wno-unused-parameter " "CXXFLAGS_FOR_BUILD=-g -O2" DFLAGS=-frelease DFLAGS_FOR_BUILD=-frelease "FCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "FCFLAGS_FOR_BUILD=-g -O2" "FFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "FFLAGS_FOR_BUILD=-g -O2" "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu" LDFLAGS_FOR_BUILD= "OBJCFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "OBJCFLAGS_FOR_BUILD=-g -O2" "OBJCXXFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src=/usr/src/dpkg-1.22.6ubuntu6.7" "OBJCXXFLAGS_FOR_BUILD=-g -O2" RUSTFLAGS= RUSTFLAGS_FOR_BUILD= --libexecdir=\${exec_prefix}/lib --with-devlibdir=\${prefix}/lib/loongarch64-linux-gnu --with-libz --with-liblzma --with-libzstd --with-libbz2 returned exit code 77
+make[1]: *** [debian/rules:52: override_dh_auto_configure] Error 255
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+make: *** [debian/rules:49: binary] Error 2
+dpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2
+===== EXIT dpkg rc=2 =====

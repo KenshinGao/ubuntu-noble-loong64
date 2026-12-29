@@ -1,0 +1,5 @@
+# M1-baremetal kexec host return wait (2026-12-27)
+wait=60 attempts x (sleep 3 + ssh timeout 6)
+host_up=0
+direct_probe: ssh: connect to host 192.0.2.133 port 9999: No route to host; ping 0/2; ip neigh INCOMPLETE
+note: host requires physical Reset/power-cycle; see reports/work/m1-baremetal-post-probe.log

@@ -1,0 +1,115 @@
+# T10 inputs: real loong64 artifacts produced by the W2 binutils build (lead)
+# and the T9 libseccomp build (seccomp-systemd-eng).
+#
+# This manifest is read-only input for scripts/build/t10_record.py.  No builds
+# are executed and no host packages are installed by T10.
+schema: buildfarm-t10-inputs/v1
+metadata:
+  task: T10
+  date: "2026-12-26"
+  scope: "evidence backfill for already-built artifacts; no builds, no host changes"
+  checksum_note: >-
+    The artifact checksum files were produced by the build owners and are
+    verified again by t10_record.py before any provenance record is written.
+entries:
+  - source: binutils
+    version: 2.42-4ubuntu2.12
+    source_dir: data/raw/work/buildfarm/sources/binutils_2.42-4ubuntu2.12
+    artifact_dir: data/processed/w2-build/binutils
+    checksum_file: reports/work/toolchain-w2-binutils-artifacts.sha256
+    host_role: amd64-cross
+    attempts: 4
+    commands:
+      - argv:
+          - bash
+          - scripts/bootstrap/build-w2.sh
+          - --execute
+          - --only
+          - binutils
+          - --jobs
+          - "4"
+        log: reports/work/toolchain-w2-binutils-retry3.log
+        exit_code: 0
+        cwd: "."
+        env:
+          PATH: "reports/work/toolchain-cross-bin:$PATH"
+          DEB_BUILD_PROFILES: "nocheck nodoc"
+          DEB_BUILD_OPTIONS: "nocheck nodoc"
+        started_at: "2026-12-26T14:39:21Z"
+        finished_at: "2026-12-26T14:46:41Z"
+        time_note: >-
+          approximate: started_at = previous attempt log mtime (retry2),
+          finished_at = this log mtime (retry3); the log itself has no timestamps.
+          Inner command executed by the wrapper:
+          dpkg-buildpackage -a loong64 -d -b -uc -us -j4
+    extra_logs:
+      - reports/work/toolchain-w2-binutils-artifacts.log
+      - reports/work/toolchain-w2-binutils-qemu-check.log
+    extra_artifacts:
+      - data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.changes
+      - data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.buildinfo
+    verification_evidence:
+      - >-
+        T10: 20 .deb (17 loong64 + 3 all) produced by lead's W2 build; SHA256
+        re-verified against reports/work/toolchain-w2-binutils-artifacts.sha256.
+      - >-
+        qemu smoke: as/ld/readelf 2.42 ran under qemu-loongarch64-static -L
+        (reports/work/toolchain-w2-binutils-qemu-check.log); smoke evidence
+        only, not L2/L3.
+    notes: >-
+      T10 evidence backfill: L1 only (loong64 .deb produced). Build executed by
+      lead via scripts/bootstrap/build-w2.sh; 4 attempts (3 failed, 1 success).
+      Bootstrap deviations: dpkg-buildpackage -d, jansson disabled, bundled zlib
+      and no zstd, cross shlibdeps wrapper; see docs/work/toolchain.md 4.4.1.
+  - source: libseccomp
+    version: 2.5.5-1ubuntu3.1
+    source_dir: data/raw/work/buildfarm/sources/libseccomp_2.5.5-1ubuntu3.1
+    artifact_dir: data/processed/libseccomp-build
+    checksum_file: reports/work/seccomp-libseccomp-artifacts.sha256
+    host_role: amd64-cross
+    attempts: 2
+    commands:
+      - argv:
+          - dpkg-buildpackage
+          - -b
+          - -a
+          - loong64
+          - -d
+          - -uc
+          - -us
+          - -j4
+        log: reports/work/seccomp-libseccomp-build.log
+        exit_code: 0
+        cwd: data/processed/libseccomp-build/libseccomp-2.5.5
+        env:
+          DEB_BUILD_PROFILES: nopython
+          DEB_BUILD_OPTIONS: nocheck
+          CC: loongarch64-linux-gnu-gcc-13
+          CXX: loongarch64-linux-gnu-g++-13
+          PATH: "data/raw/work/libseccomp/t9-bin:$PATH"
+        started_at: "2026-12-26T14:35:54Z"
+        finished_at: "2026-12-26T14:38:02Z"
+        time_note: >-
+          started_at from the log header (date: 2026-12-26T14:35:54+00:00);
+          finished_at = log file mtime. Build-env workarounds: unversioned cross
+          gcc/g++/cpp symlinks in data/raw/work/libseccomp/t9-bin and a
+          dh_shlibdeps wrapper adding -l/usr/loongarch64-linux-gnu/lib.
+    extra_logs:
+      - reports/work/seccomp-libseccomp-qemu-smoke.log
+      - reports/work/seccomp-libseccomp-static-apply.log
+      - reports/work/seccomp-libseccomp-static-verify.log
+    extra_artifacts: []
+    verification_evidence:
+      - >-
+        T10: 3 loong64 .deb (libseccomp2, libseccomp-dev, seccomp) and 2 loong64
+        .ddeb produced by the T9 build; SHA256 re-verified against
+        reports/work/seccomp-libseccomp-artifacts.sha256.
+      - >-
+        qemu-user smoke of scmp_sys_resolver and a rule_add/PFC test
+        (reports/work/seccomp-libseccomp-qemu-smoke.log); smoke evidence only,
+        not L2/L3.
+    notes: >-
+      T10 evidence backfill: L1 only. Built with the 8-patch loong64 series
+      (patches/libseccomp/series.ubuntu) on Ubuntu Noble 2.5.5-1ubuntu3.1;
+      2 attempts (attempt 1 failed, attempt 2 succeeded). DEB_BUILD_PROFILES=nopython,
+      DEB_BUILD_OPTIONS=nocheck; tests were not run in the cross build.

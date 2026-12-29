@@ -1,0 +1,65 @@
+M4C_T94_PHASE=auto-target
+target=/data/dsh/ubuntu-loongarch64/data/processed/release-t95-test/auto-target.img
+verify_service=absent (expected; VERIFY=0 install)
+target_serial_input=none (no credentials; observe boot/console only)
+seen_login=1 failed=0
+log=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-boot.log
+CHECK_OK target boot reached login prompt
+CHECK_OK present(re): Booting.*Ubuntu Server
+CHECK_OK line[Kernel command line:] contains: root=PARTUUID=
+CHECK_OK line[Kernel command line:] absent: ubuntu.autoinstall
+CHECK_OK present: Run /sbin/init
+CHECK_OK present: systemd[1]:
+CHECK_OK present: Reached target multi-user.target
+CHECK_OK present: ubuntu-server login:
+CHECK_OK present: Started chrony.service
+CHECK_OK absent: UBUNTU_TARGET_
+CHECK_OK absent: UBUNTU_INSTALLER_
+CHECK_OK absent: Kernel panic
+CHECK_OK absent: Failed to start
+CHECK_OK absent: Failed with result
+inspection=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt
+CHECK_OK DPKG_PACKAGE_COUNT=140
+CHECK_OK DPKG_INSTALLED_STATUS_COUNT=140
+CHECK_OK DPKG_OTHER_STATUS_COUNT=0
+CHECK_OK DPKG_STATUS_MATCHES_RELEASE=yes
+CHECK_OK FSTAB_ROOT_LINE=yes
+CHECK_OK FSTAB_ESP_PRESENT=no
+CHECK_OK GRUB_MENU_UBUNTU_SERVER=yes
+CHECK_OK GRUB_ROOT_PARTUUID=yes
+CHECK_OK GRUB_INITRD_PRESENT=no
+CHECK_OK CHRONY_DROPIN_DIR_PRESENT=absent
+CHECK_OK VERIFY_SERVICE_PRESENT=absent
+CHECK_OK VERIFY_TIMER_PRESENT=absent
+CHECK_OK VERIFY_SERVICE_WANT_PRESENT=absent
+CHECK_OK VERIFY_TIMER_WANT_PRESENT=absent
+CHECK_OK VERIFY_PAYLOAD_PRESENT=absent
+CHECK_OK INSTALLER_PAYLOAD_PRESENT=absent
+CHECK_OK INSTALLER_UNIT_PRESENT=absent
+CHECK_OK INSTALLER_WANT_PRESENT=absent
+CHECK_OK TARGET_BASE_FILES_VERSION=13ubuntu10
+CHECK_OK TARGET_BASE_FILES_STATUS=install ok installed
+CHECK_OK TARGET_BASE_FILES_INSTALLED_SIZE=423
+CHECK_OK TARGET_LOCALE_CHECK_MACHINE=258
+CHECK_OK TARGET_LOCALE_CHECK_SHA256=37fab5452a998298332e47d701608dd24a688e9e9b225aaf79be472ef1ff555b
+CHECK_OK TARGET_LOCALE_CHECK_LOONGARCH=yes
+CHECK_OK TARGET_LOCALE_CHECK_MATCHES_RELEASE=yes
+CHECK_OK TARGET_REPO_BASE_FILES_POOL_SHA256=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+CHECK_OK TARGET_REPO_BASE_FILES_POOL_MATCHES_CLEAN=yes
+CHECK_OK TARGET_REPO_PACKAGES_BASE_FILES_SHA256=2c01360b1cc3fb25ede62f190b8cf4253cf9b9183e7feda2868f2713db9f7f6f
+CHECK_OK TARGET_REPO_BASE_FILES_PACKAGES_MATCHES_CLEAN=yes
+CHECK_OK TARGET_REPO_PACKAGES_MATCHES_RELEASE=yes
+CHECK_OK TARGET_REPO_INRELEASE_SIGNATURE=good
+CHECK_OK TARGET_REPO_INRELEASE_MATCHES_RELEASE=yes
+CHECK_OK TARGET_RDUMP_OK=yes
+CHECK_OK TARGET_FOREIGN_ELF_COUNT=0
+CHECK_FAIL TARGET_HOSTNAME expected=ubuntu-server (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_OS_PRETTY expected=Ubuntu 24.04 LTS (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_ISSUE_UBUNTU expected=yes (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_REPO_RELEASE_DESCRIPTION expected=Ubuntu 24.04 LTS loong64 APT archive (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_REPO_RELEASE_DESCRIPTION_NO_LOCAL expected=yes (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_INTERNAL_LABEL_PATH_COUNT expected=0 (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+CHECK_FAIL TARGET_INTERNAL_LABEL_CONTENT_COUNT expected=0 (file=/data/dsh/ubuntu-loongarch64/reports/work/t95-attempt5-paths/t94-installer-paths-auto-target-inspection.txt)
+DPKG_AUDIT_NOTE=offline dpkg status inspection only; no console credentials and no product test service added
+checks_failed=7
+M4C_T94_AUTO_TARGET_FAIL

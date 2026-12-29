@@ -1,0 +1,42 @@
+# final release QEMU test on Loongson test host
+date_utc=2026-12-27T16:58:17Z
+host_arch=loongarch64 host_kernel=5.10.0-60.116.0.143.oe2203.loongarch64
+qemu=/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+artifacts:
+-rw-r--r-- 1 root root 2.0M Dec 28 00:51 /home/m1-vm/m4c-release/bundle/test/ubuntu-autoinstall-flag.img
+-rw-r--r-- 1 root root 128M Dec 28 00:51 /home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64.iso
+-rw-r--r-- 1 root root  64M Dec 28 00:51 /home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64-target-esp.img
+bundle manifest:
+ubuntu-24.04-live-server-loong64.iso: OK
+ubuntu-24.04-live-server-loong64.esp.img: OK
+ubuntu-24.04-live-server-loong64.initrd: OK
+ubuntu-24.04-live-server-loong64-target-esp.img: OK
+test/ubuntu-autoinstall-flag.img: OK
+scripts/test/m4c-release-qemu.sh: OK
+QEMU_EFI.fd: OK
+
+########## HOST install phase
+M4C_QEMU_PHASE=install
+iso=/home/m1-vm/m4c-release/bundle/ubuntu-24.04-live-server-loong64.iso sha256=5a21673ac3c2a84d0c3b33cbadf006f04bc9dccd4d79025cc8c852240a2c36d3
+target_image=/home/m1-vm/m4c-release/target.img flag_image=/home/m1-vm/m4c-release/bundle/test/ubuntu-autoinstall-flag.img
+found=0 failed=0
+CHECK_FAIL UBUNTU_INSTALLER_START missing
+CHECK_FAIL UBUNTU_INSTALLER_MODE does not contain auto got=
+CHECK_FAIL UBUNTU_INSTALLER_VERIFY expected=1 got=
+CHECK_FAIL UBUNTU_INSTALLER_TARGET expected=/dev/vda got=
+CHECK_FAIL UBUNTU_INSTALLER_PARTITIONS_OK missing
+CHECK_FAIL UBUNTU_INSTALLER_ESP_WRITTEN missing
+CHECK_FAIL UBUNTU_INSTALLER_ROOT_FS_WRITTEN missing
+CHECK_FAIL UBUNTU_INSTALLER_ROOTFS_COPIED missing
+CHECK_FAIL UBUNTU_INSTALLER_FINALIZE_OK missing
+CHECK_FAIL UBUNTU_INSTALLER_VERIFY_SERVICE_INSTALLED expected=yes got=
+CHECK_FAIL UBUNTU_INSTALLER_LIVE_APT_UPDATE_RC expected=0 got=
+CHECK_FAIL UBUNTU_INSTALLER_LIVE_APT_REINSTALL_RC expected=0 got=
+CHECK_FAIL UBUNTU_INSTALLER_ROOTFS_UMOUNTED missing
+CHECK_FAIL UBUNTU_INSTALLER_DONE missing
+CHECK_FAIL phase status found=0 failed=0
+checks_failed=15
+M4C_RELEASE_INSTALL_FAIL
+M4C_RELEASE_QEMU_FAIL

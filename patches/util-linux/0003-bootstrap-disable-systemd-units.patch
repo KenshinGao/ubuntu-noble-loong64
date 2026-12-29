@@ -1,0 +1,11 @@
+--- a/debian/util-linux.install
++++ b/debian/util-linux.install
+@@ -6,8 +6,6 @@
+ [linux-any] sbin/mkswap usr/sbin/
+ [!linux-any] debian/tmp/sbin/mkswap => /usr/sbin/mkswap.linux
+ # weekly fstrim only available on linux
+-[linux-any] ${deb_systemdsystemunitdir}/fstrim.timer
+-[linux-any] ${deb_systemdsystemunitdir}/fstrim.service
+ bin/findmnt usr/bin/
+ bin/more usr/bin/                                              [linux-any]
+ bin/mountpoint usr/bin/

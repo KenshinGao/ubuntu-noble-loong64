@@ -1,0 +1,286 @@
+# T81 arch-only clean build (no -d, -isystem target headers)
+date: 2026-12-28T04:31:33+08:00
+source: bzip2
+source_version: 1.0.8-5.1ubuntu0.1
+dsc: data/raw/w3/bzip2/bzip2_1.0.8-5.1ubuntu0.1.dsc
+dsc_sha256: 87d782671790af480ab3c3b258885ad2c239e41772e0116ceda6446c493f9dd4
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+systemduserunitdir_env=
+CROSS_COMPILE_env=<unset>
+series: none
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -B -uc -us -j2 (no -d; arch-only)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting bzip2 in /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src
+dpkg-source: info: unpacking bzip2_1.0.8.orig.tar.gz
+dpkg-source: info: unpacking bzip2_1.0.8-5.1ubuntu0.1.debian.tar.bz2
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 10-bzip2.1.patch
+dpkg-source: info: applying 20-legacy.patch
+dpkg-source: info: applying xml-manual-escape.diff
+dpkg-source: info: applying help-option.diff
+dpkg-source: info: applying makefile.diff
+dpkg-source: info: applying bzip2recover-race-open-output.diff
+dpkg-source: info: applying 40-bzdiff-l.patch
+dpkg-source: info: applying CVE-2026-42250.patch
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: docbook-xml docbook2x xsltproc
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, arch-only binary -B) ==
+dpkg-buildpackage: info: source package bzip2
+dpkg-buildpackage: info: source version 1.0.8-5.1ubuntu0.1
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Shishir Subedi <shishir.subedi@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-source: info: using options from src/debian/source/options: --compression=bzip2 --compression-level=9
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+# dh_auto_clean calls `make distclean' which removes manual.{html,ps,pdf},
+# so we'd need to rebuild them.  Call `make clean' instead.
+[ -f Makefile ] && /usr/bin/make clean
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+rm -f *.o *.sho libbz2.a libbz2.so* bzip2 bzip2recover \
+sample1.rb2 sample2.rb2 sample3.rb2 \
+sample1.tst sample2.tst sample3.tst
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   dh_clean
+ debian/rules build-arch
+dh build-arch
+   dh_update_autotools_config -a
+   dh_autoreconf -a
+   dh_auto_configure -a
+   debian/rules override_dh_auto_build-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+dh_auto_build -- libbz2.a bzip2 bzip2recover \
+  'CC=loongarch64-linux-gnu-gcc' 'CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline' 'CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64' 'LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu'
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc libbz2.a bzip2 bzip2recover CC=loongarch64-linux-gnu-gcc "CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline" "CPPFLAGS=-Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64" "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu"
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o blocksort.o -c blocksort.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o huffman.o -c huffman.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o crctable.o -c crctable.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o randtable.o -c randtable.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o compress.o -c compress.c
+In function ‘mainSimpleSort’,
+    inlined from ‘mainQSort3’ at blocksort.c:651:10,
+    inlined from ‘mainSort’ at blocksort.c:897:19:
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:514:18: note: called from here
+  514 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  515 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  516 |                  ) ) {
+      |                  ~
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:528:18: note: called from here
+  528 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  529 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  530 |                  ) ) {
+      |                  ~
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:542:18: note: called from here
+  542 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  543 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  544 |                  ) ) {
+      |                  ~
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o decompress.o -c decompress.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o bzlib.o -c bzlib.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o blocksort.sho -c blocksort.c
+In function ‘mainSimpleSort’,
+    inlined from ‘mainQSort3’ at blocksort.c:651:10,
+    inlined from ‘mainSort’ at blocksort.c:897:19:
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:514:18: note: called from here
+  514 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  515 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  516 |                  ) ) {
+      |                  ~
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:528:18: note: called from here
+  528 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  529 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  530 |                  ) ) {
+      |                  ~
+blocksort.c:347:6: warning: inlining failed in call to ‘mainGtU’: --param max-inline-insns-single limit reached [-Winline]
+  347 | Bool mainGtU ( UInt32  i1,
+      |      ^~~~~~~
+blocksort.c:542:18: note: called from here
+  542 |          while ( mainGtU (
+      |                  ^~~~~~~~~
+  543 |                     ptr[j-h]+d, v+d, block, quadrant, nblock, budget
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  544 |                  ) ) {
+      |                  ~
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o huffman.sho -c huffman.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o crctable.sho -c crctable.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o randtable.sho -c randtable.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o compress.sho -c compress.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o decompress.sho -c decompress.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -fPIC -o bzlib.sho -c bzlib.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o bzip2.o -c bzip2.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -o bzip2recover.o -c bzip2recover.c
+bzip2.c: In function ‘applySavedFileAttrToOutputFile’:
+bzip2.c:1073:11: warning: ignoring return value of ‘fchown’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+ 1073 |    (void) fchown ( fd, fileMetaInfo.st_uid, fileMetaInfo.st_gid );
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+rm -f libbz2.a
+ar cq libbz2.a blocksort.o huffman.o crctable.o randtable.o compress.o decompress.o bzlib.o
+ranlib libbz2.a
+loongarch64-linux-gnu-gcc -o libbz2.so.1.0.4 -shared -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu \
+  -Wl,-soname,libbz2.so.1.0 blocksort.sho huffman.sho crctable.sho randtable.sho compress.sho decompress.sho bzlib.sho -lc
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o bzip2recover bzip2recover.o
+ln -sf libbz2.so.1.0.4 libbz2.so.1.0
+ln -sf libbz2.so.1.0 libbz2.so
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src=/usr/src/bzip2-1.0.8-5.1ubuntu0.1 -Wall -Winline -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_REENTRANT -D_FILE_OFFSET_BITS=64 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o bzip2 bzip2.o -L. -lbz2
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary-arch
+dh binary-arch
+   dh_testroot -a
+   dh_prep -a
+   debian/rules override_dh_auto_install-arch
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+dh_auto_install -- PREFIX=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp AM_UPDATE_INFO_DIR=no "INSTALL=install --strip-program=true" PREFIX=/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+if ( test ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin ) ; then mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin ; fi
+if ( test ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/lib ) ; then mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/lib ; fi
+if ( test ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man ) ; then mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man ; fi
+if ( test ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1 ) ; then mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1 ; fi
+if ( test ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/include ) ; then mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/include ; fi
+cp -f bzip2 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2
+ln /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bunzip2
+ln /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzcat
+cp -f bzip2recover /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2recover
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bunzip2
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzcat
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzip2recover
+cp -f bzip2.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzip2.1
+cp -f bzlib.h /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/include
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/include/bzlib.h
+cp -fa libbz2.a libbz2.so* /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/lib
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/lib/libbz2.a
+cp -f bzgrep /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzgrep
+ln -s -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzgrep /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzegrep
+ln -s -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzgrep /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzfgrep
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzgrep
+cp -f bzmore /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzmore
+ln -s -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzmore /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzless
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzmore
+cp -f bzdiff /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzdiff
+ln -s -f /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzdiff /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzcmp
+chmod a+x /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/bin/bzdiff
+cp -f bzgrep.1 bzmore.1 bzdiff.1 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzgrep.1
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzmore.1
+chmod a+r /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzdiff.1
+echo ".so man1/bzgrep.1" > /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzegrep.1
+echo ".so man1/bzgrep.1" > /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzfgrep.1
+echo ".so man1/bzmore.1" > /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzless.1
+echo ".so man1/bzdiff.1" > /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src/debian/tmp/usr/man/man1/bzcmp.1
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   debian/rules override_dh_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+dh_install -plibbz2-1.0 usr/lib/libbz2.so.* usr/lib/loongarch64-linux-gnu
+dh_install -plibbz2-dev usr/lib/libbz2.a usr/lib/loongarch64-linux-gnu
+dh_install --remaining-packages
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   debian/rules override_dh_installdocs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+dh_installdocs -plibbz2-dev --link-doc=libbz2-1.0
+dh_installdocs --remaining-packages
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   dh_installchangelogs -a
+   dh_installman -a
+   dh_installinfo -a
+   dh_perl -a
+   debian/rules override_dh_link
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+# This isn't the soname, and nothing should be looking for this file,
+# but leave it alone for now
+dh_link -plibbz2-1.0 usr/lib/loongarch64-linux-gnu/libbz2.so.1.0.4 \
+                     usr/lib/loongarch64-linux-gnu/libbz2.so.1
+dh_link -plibbz2-dev usr/lib/loongarch64-linux-gnu/libbz2.so.1.0 \
+                     usr/lib/loongarch64-linux-gnu/libbz2.so
+dh_link --remaining-packages
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   debian/rules override_dh_missing
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+dh_missing --fail-missing
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/src'
+   dh_dwz -a
+   dh_strip -a
+debugedit: debian/bzip2/usr/bin/bzcat: Unknown DWARF DW_FORM_0x1f20
+66fccab9d6c87f0f01f32da036b5968c2f4b347c
+e13390ace75fd806e1b35f56a66f62c1b7ae11f6
+debugedit: debian/bzip2/usr/bin/bzip2recover: Unknown DWARF DW_FORM_0x1f21
+6d48a420ec44d09b08f88c6b39e1f79cd4c6f426
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'libbz2-1.0' in '../libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb'.
+dpkg-deb: building package 'bzip2' in '../bzip2_1.0.8-5.1ubuntu0.1_loong64.deb'.
+dpkg-deb: building package 'bzip2-dbgsym' in 'debian/.debhelper/scratch-space/build-bzip2/bzip2-dbgsym_1.0.8-5.1ubuntu0.1_loong64.deb'.
+dpkg-deb: building package 'libbz2-1.0-dbgsym' in 'debian/.debhelper/scratch-space/build-libbz2-1.0/libbz2-1.0-dbgsym_1.0.8-5.1ubuntu0.1_loong64.deb'.
+	Renaming bzip2-dbgsym_1.0.8-5.1ubuntu0.1_loong64.deb to bzip2-dbgsym_1.0.8-5.1ubuntu0.1_loong64.ddeb
+	Renaming libbz2-1.0-dbgsym_1.0.8-5.1ubuntu0.1_loong64.deb to libbz2-1.0-dbgsym_1.0.8-5.1ubuntu0.1_loong64.ddeb
+dpkg-deb: building package 'libbz2-dev' in '../libbz2-dev_1.0.8-5.1ubuntu0.1_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t81-clean-admin.ZxxWB1 -O../bzip2_1.0.8-5.1ubuntu0.1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../bzip2_1.0.8-5.1ubuntu0.1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-source: info: using options from src/debian/source/options: --compression=bzip2 --compression-level=9
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  7618 Dec 28 04:31 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/bzip2_1.0.8-5.1ubuntu0.1_loong64.buildinfo
+-rw-r--r-- 1 root root  2810 Dec 28 04:31 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/bzip2_1.0.8-5.1ubuntu0.1_loong64.changes
+-rw-r--r-- 1 root root 25490 Dec 28 04:31 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/bzip2_1.0.8-5.1ubuntu0.1_loong64.deb
+-rw-r--r-- 1 root root 38038 Dec 28 04:31 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb
+-rw-r--r-- 1 root root 83410 Dec 28 04:31 /data/dsh/ubuntu-loongarch64/data/processed/m3-t81-clean/bzip2/libbz2-dev_1.0.8-5.1ubuntu0.1_loong64.deb
+
+T81_CLEAN_BUILD source=bzip2 dsc_version=1.0.8-5.1ubuntu0.1 check_rc=1 check_arch_only_rc=0 build_rc=0 include_style=isystem

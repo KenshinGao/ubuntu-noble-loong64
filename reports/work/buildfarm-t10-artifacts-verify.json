@@ -1,0 +1,570 @@
+{
+  "schema": "buildfarm-t10-artifacts-verify/v1",
+  "generated_at": "2026-12-26T15:02:03Z",
+  "entries": [
+    {
+      "source": "binutils",
+      "version": "2.42-4ubuntu2.12",
+      "checksum_file": "reports/work/toolchain-w2-binutils-artifacts.sha256",
+      "files": [
+        {
+          "name": "binutils_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "d9d1c135b3f1b2abcd44f293c25288ee8ccf7f0f550128d65cd891812c38060b",
+          "path": "data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "d9d1c135b3f1b2abcd44f293c25288ee8ccf7f0f550128d65cd891812c38060b",
+          "size": 83238,
+          "ok": true
+        },
+        {
+          "name": "binutils-common_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "b63b4ada0aad852ab30a5a14c8f2d7782c147b79f79371253cf792caa4bbbbac",
+          "path": "data/processed/w2-build/binutils/binutils-common_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "b63b4ada0aad852ab30a5a14c8f2d7782c147b79f79371253cf792caa4bbbbac",
+          "size": 2613180,
+          "ok": true
+        },
+        {
+          "name": "binutils-dev_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "c6659ebd161c8de0ac0a24799f5ce855662161ff294811acb96600240984d505",
+          "path": "data/processed/w2-build/binutils/binutils-dev_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "c6659ebd161c8de0ac0a24799f5ce855662161ff294811acb96600240984d505",
+          "size": 10842382,
+          "ok": true
+        },
+        {
+          "name": "binutils-doc_2.42-4ubuntu2.12_all.deb",
+          "expected_sha256": "467db63c95838ebe70000d5651860ab2930f4ae7f148bb6da61c9fce9f7ed7ec",
+          "path": "data/processed/w2-build/binutils/binutils-doc_2.42-4ubuntu2.12_all.deb",
+          "sha256": "467db63c95838ebe70000d5651860ab2930f4ae7f148bb6da61c9fce9f7ed7ec",
+          "size": 812098,
+          "ok": true
+        },
+        {
+          "name": "binutils-for-build_2.42-4ubuntu2.12_all.deb",
+          "expected_sha256": "5b0f9a9013d6091ff5f9f2ef908c238d17f68759eedcefce4759eb745e56d523",
+          "path": "data/processed/w2-build/binutils/binutils-for-build_2.42-4ubuntu2.12_all.deb",
+          "sha256": "5b0f9a9013d6091ff5f9f2ef908c238d17f68759eedcefce4759eb745e56d523",
+          "size": 926,
+          "ok": true
+        },
+        {
+          "name": "binutils-for-host_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "140a82b11e642a38ae4ceece01bfa63807f940133cb3a6344695e3a6e94fd62f",
+          "path": "data/processed/w2-build/binutils/binutils-for-host_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "140a82b11e642a38ae4ceece01bfa63807f940133cb3a6344695e3a6e94fd62f",
+          "size": 954,
+          "ok": true
+        },
+        {
+          "name": "binutils-loongarch64-linux-gnu_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "2e3cd328a9ca0f762ed02677fe9bb9f470caf20b69a520aafe26b95398a4c93b",
+          "path": "data/processed/w2-build/binutils/binutils-loongarch64-linux-gnu_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "2e3cd328a9ca0f762ed02677fe9bb9f470caf20b69a520aafe26b95398a4c93b",
+          "size": 838300,
+          "ok": true
+        },
+        {
+          "name": "binutils-loongarch64-linux-gnu-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "ddc81565c6c04e58657c6f48aaae4843f4f3dd995020f83ef4028996ab659e19",
+          "path": "data/processed/w2-build/binutils/binutils-loongarch64-linux-gnu-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "ddc81565c6c04e58657c6f48aaae4843f4f3dd995020f83ef4028996ab659e19",
+          "size": 3337970,
+          "ok": true
+        },
+        {
+          "name": "binutils-multiarch_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "5461f03efe1a59a95e518f98befc7676d05da2710d0f4a19208dc64ba17bcd46",
+          "path": "data/processed/w2-build/binutils/binutils-multiarch_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "5461f03efe1a59a95e518f98befc7676d05da2710d0f4a19208dc64ba17bcd46",
+          "size": 2514334,
+          "ok": true
+        },
+        {
+          "name": "binutils-multiarch-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "f35d1a1e58a2dde24208961eacc4846fecd8522a931591b9ea3dbb774bd140a1",
+          "path": "data/processed/w2-build/binutils/binutils-multiarch-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "f35d1a1e58a2dde24208961eacc4846fecd8522a931591b9ea3dbb774bd140a1",
+          "size": 7434766,
+          "ok": true
+        },
+        {
+          "name": "binutils-multiarch-dev_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "43906615a2bbbca619455999b1e8b2b4dbecb1a7030b045ee486cca2cd85310b",
+          "path": "data/processed/w2-build/binutils/binutils-multiarch-dev_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "43906615a2bbbca619455999b1e8b2b4dbecb1a7030b045ee486cca2cd85310b",
+          "size": 1332,
+          "ok": true
+        },
+        {
+          "name": "binutils-source_2.42-4ubuntu2.12_all.deb",
+          "expected_sha256": "4b46ffd0a09dd87ac6566a902409e4b04b4cadefb405653ef67b43fa4c57ea23",
+          "path": "data/processed/w2-build/binutils/binutils-source_2.42-4ubuntu2.12_all.deb",
+          "sha256": "4b46ffd0a09dd87ac6566a902409e4b04b4cadefb405653ef67b43fa4c57ea23",
+          "size": 26476870,
+          "ok": true
+        },
+        {
+          "name": "libbinutils_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "51422b06a12dc2d8c7b7164213ecc0c7dc68bf31709ae7bd237ff2fb43df44fc",
+          "path": "data/processed/w2-build/binutils/libbinutils_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "51422b06a12dc2d8c7b7164213ecc0c7dc68bf31709ae7bd237ff2fb43df44fc",
+          "size": 495428,
+          "ok": true
+        },
+        {
+          "name": "libbinutils-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "13151117794acb3f22b43c1e9870aae3520d9f3f810c3548ba6f30bccfec2234",
+          "path": "data/processed/w2-build/binutils/libbinutils-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "13151117794acb3f22b43c1e9870aae3520d9f3f810c3548ba6f30bccfec2234",
+          "size": 1377714,
+          "ok": true
+        },
+        {
+          "name": "libctf0_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "02ccc7c2cdc8e7c19ae5ffe1f33c02f16de81126679d565d6d229f11d42dd285",
+          "path": "data/processed/w2-build/binutils/libctf0_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "02ccc7c2cdc8e7c19ae5ffe1f33c02f16de81126679d565d6d229f11d42dd285",
+          "size": 89140,
+          "ok": true
+        },
+        {
+          "name": "libctf0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "5f88183b0d632b2d129f355501dddb6b2ee0e5b50a89842b44bd1cd33e2d293d",
+          "path": "data/processed/w2-build/binutils/libctf0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "5f88183b0d632b2d129f355501dddb6b2ee0e5b50a89842b44bd1cd33e2d293d",
+          "size": 305676,
+          "ok": true
+        },
+        {
+          "name": "libctf-nobfd0_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "ca6a9c4bac21112bcb00c68f4082e5896e0ea1e73a53f005ea6018cdf8dbbd7d",
+          "path": "data/processed/w2-build/binutils/libctf-nobfd0_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "ca6a9c4bac21112bcb00c68f4082e5896e0ea1e73a53f005ea6018cdf8dbbd7d",
+          "size": 202568,
+          "ok": true
+        },
+        {
+          "name": "libctf-nobfd0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "86c614fba2dcd23be35acd23c1ab410cee4c1fc2b66f8992cd5a125aa74df017",
+          "path": "data/processed/w2-build/binutils/libctf-nobfd0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "86c614fba2dcd23be35acd23c1ab410cee4c1fc2b66f8992cd5a125aa74df017",
+          "size": 355800,
+          "ok": true
+        },
+        {
+          "name": "libsframe1_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "4b18fffa57d1156ff4473f19418f9af9ed1daef2272ed25f336273e8185cd4d4",
+          "path": "data/processed/w2-build/binutils/libsframe1_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "4b18fffa57d1156ff4473f19418f9af9ed1daef2272ed25f336273e8185cd4d4",
+          "size": 92582,
+          "ok": true
+        },
+        {
+          "name": "libsframe1-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "expected_sha256": "b10db7ff876e871b8266d81f94d3b1c61ce36346333391087343379b4df86ca9",
+          "path": "data/processed/w2-build/binutils/libsframe1-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "sha256": "b10db7ff876e871b8266d81f94d3b1c61ce36346333391087343379b4df86ca9",
+          "size": 31144,
+          "ok": true
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "unlisted_binary_packages": [],
+      "summary": {
+        "listed": 20,
+        "verified": 20,
+        "missing": 0,
+        "mismatched": 0,
+        "unlisted_binary_packages": 0
+      },
+      "artifacts": [
+        {
+          "path": "data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "d9d1c135b3f1b2abcd44f293c25288ee8ccf7f0f550128d65cd891812c38060b",
+          "size": 83238,
+          "package": "binutils",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-common_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-common_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "b63b4ada0aad852ab30a5a14c8f2d7782c147b79f79371253cf792caa4bbbbac",
+          "size": 2613180,
+          "package": "binutils-common",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-dev_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-dev_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "c6659ebd161c8de0ac0a24799f5ce855662161ff294811acb96600240984d505",
+          "size": 10842382,
+          "package": "binutils-dev",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-doc_2.42-4ubuntu2.12_all.deb",
+          "name": "binutils-doc_2.42-4ubuntu2.12_all.deb",
+          "type": "deb",
+          "sha256": "467db63c95838ebe70000d5651860ab2930f4ae7f148bb6da61c9fce9f7ed7ec",
+          "size": 812098,
+          "package": "binutils-doc",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "all",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-for-build_2.42-4ubuntu2.12_all.deb",
+          "name": "binutils-for-build_2.42-4ubuntu2.12_all.deb",
+          "type": "deb",
+          "sha256": "5b0f9a9013d6091ff5f9f2ef908c238d17f68759eedcefce4759eb745e56d523",
+          "size": 926,
+          "package": "binutils-for-build",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "all",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-for-host_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-for-host_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "140a82b11e642a38ae4ceece01bfa63807f940133cb3a6344695e3a6e94fd62f",
+          "size": 954,
+          "package": "binutils-for-host",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-loongarch64-linux-gnu_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-loongarch64-linux-gnu_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "2e3cd328a9ca0f762ed02677fe9bb9f470caf20b69a520aafe26b95398a4c93b",
+          "size": 838300,
+          "package": "binutils-loongarch64-linux-gnu",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-loongarch64-linux-gnu-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-loongarch64-linux-gnu-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "ddc81565c6c04e58657c6f48aaae4843f4f3dd995020f83ef4028996ab659e19",
+          "size": 3337970,
+          "package": "binutils-loongarch64-linux-gnu-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-multiarch_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-multiarch_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "5461f03efe1a59a95e518f98befc7676d05da2710d0f4a19208dc64ba17bcd46",
+          "size": 2514334,
+          "package": "binutils-multiarch",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-multiarch-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-multiarch-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "f35d1a1e58a2dde24208961eacc4846fecd8522a931591b9ea3dbb774bd140a1",
+          "size": 7434766,
+          "package": "binutils-multiarch-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-multiarch-dev_2.42-4ubuntu2.12_loong64.deb",
+          "name": "binutils-multiarch-dev_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "43906615a2bbbca619455999b1e8b2b4dbecb1a7030b045ee486cca2cd85310b",
+          "size": 1332,
+          "package": "binutils-multiarch-dev",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils-source_2.42-4ubuntu2.12_all.deb",
+          "name": "binutils-source_2.42-4ubuntu2.12_all.deb",
+          "type": "deb",
+          "sha256": "4b46ffd0a09dd87ac6566a902409e4b04b4cadefb405653ef67b43fa4c57ea23",
+          "size": 26476870,
+          "package": "binutils-source",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "all",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libbinutils_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libbinutils_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "51422b06a12dc2d8c7b7164213ecc0c7dc68bf31709ae7bd237ff2fb43df44fc",
+          "size": 495428,
+          "package": "libbinutils",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libbinutils-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libbinutils-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "13151117794acb3f22b43c1e9870aae3520d9f3f810c3548ba6f30bccfec2234",
+          "size": 1377714,
+          "package": "libbinutils-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libctf0_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libctf0_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "02ccc7c2cdc8e7c19ae5ffe1f33c02f16de81126679d565d6d229f11d42dd285",
+          "size": 89140,
+          "package": "libctf0",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libctf0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libctf0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "5f88183b0d632b2d129f355501dddb6b2ee0e5b50a89842b44bd1cd33e2d293d",
+          "size": 305676,
+          "package": "libctf0-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libctf-nobfd0_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libctf-nobfd0_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "ca6a9c4bac21112bcb00c68f4082e5896e0ea1e73a53f005ea6018cdf8dbbd7d",
+          "size": 202568,
+          "package": "libctf-nobfd0",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libctf-nobfd0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libctf-nobfd0-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "86c614fba2dcd23be35acd23c1ab410cee4c1fc2b66f8992cd5a125aa74df017",
+          "size": 355800,
+          "package": "libctf-nobfd0-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libsframe1_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libsframe1_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "4b18fffa57d1156ff4473f19418f9af9ed1daef2272ed25f336273e8185cd4d4",
+          "size": 92582,
+          "package": "libsframe1",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/libsframe1-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "name": "libsframe1-dbg_2.42-4ubuntu2.12_loong64.deb",
+          "type": "deb",
+          "sha256": "b10db7ff876e871b8266d81f94d3b1c61ce36346333391087343379b4df86ca9",
+          "size": 31144,
+          "package": "libsframe1-dbg",
+          "version": "2.42-4ubuntu2.12",
+          "architecture": "loong64",
+          "source": "binutils"
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.changes",
+          "name": "binutils_2.42-4ubuntu2.12_loong64.changes",
+          "type": "changes",
+          "sha256": "74b5a6b10de8c0c78fffd749811a67cb68e835a0c5d7c6a805769eff4ea1a6df",
+          "size": 9241
+        },
+        {
+          "path": "data/processed/w2-build/binutils/binutils_2.42-4ubuntu2.12_loong64.buildinfo",
+          "name": "binutils_2.42-4ubuntu2.12_loong64.buildinfo",
+          "type": "buildinfo",
+          "sha256": "335b05f2a42b07598190e3092ac116c0006ce58c9cda26611a39a8f092ad9733",
+          "size": 12963
+        }
+      ]
+    },
+    {
+      "source": "libseccomp",
+      "version": "2.5.5-1ubuntu3.1",
+      "checksum_file": "reports/work/seccomp-libseccomp-artifacts.sha256",
+      "files": [
+        {
+          "name": "libseccomp2_2.5.5-1ubuntu3.1_loong64.deb",
+          "expected_sha256": "538f21fa8a77d141308fae62bcb1afa316068091cb617bfe6401a8d6b2b49a81",
+          "path": "data/processed/libseccomp-build/libseccomp2_2.5.5-1ubuntu3.1_loong64.deb",
+          "sha256": "538f21fa8a77d141308fae62bcb1afa316068091cb617bfe6401a8d6b2b49a81",
+          "size": 54300,
+          "ok": true
+        },
+        {
+          "name": "libseccomp-dev_2.5.5-1ubuntu3.1_loong64.deb",
+          "expected_sha256": "973699ecacc465ce8f0aebb9358f5b30d01dc2ec36ceb3a64a275cfbe5e6f02e",
+          "path": "data/processed/libseccomp-build/libseccomp-dev_2.5.5-1ubuntu3.1_loong64.deb",
+          "sha256": "973699ecacc465ce8f0aebb9358f5b30d01dc2ec36ceb3a64a275cfbe5e6f02e",
+          "size": 166900,
+          "ok": true
+        },
+        {
+          "name": "seccomp_2.5.5-1ubuntu3.1_loong64.deb",
+          "expected_sha256": "c8ae60c40656056e8acf954eab68bd67c96b277b3893ab1f0aaf9061fd96845e",
+          "path": "data/processed/libseccomp-build/seccomp_2.5.5-1ubuntu3.1_loong64.deb",
+          "sha256": "c8ae60c40656056e8acf954eab68bd67c96b277b3893ab1f0aaf9061fd96845e",
+          "size": 9378,
+          "ok": true
+        },
+        {
+          "name": "libseccomp2-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "expected_sha256": "243bc9a97ff9ad58c24b88aedc873b9bc2b44779de9d8544c704be6273ee4718",
+          "path": "data/processed/libseccomp-build/libseccomp2-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "sha256": "243bc9a97ff9ad58c24b88aedc873b9bc2b44779de9d8544c704be6273ee4718",
+          "size": 93968,
+          "ok": true
+        },
+        {
+          "name": "seccomp-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "expected_sha256": "cbb4409f82f79d6f78b019c3ea5da4ebf4a03958a6f5c88282403c5a8fe3e6f5",
+          "path": "data/processed/libseccomp-build/seccomp-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "sha256": "cbb4409f82f79d6f78b019c3ea5da4ebf4a03958a6f5c88282403c5a8fe3e6f5",
+          "size": 5568,
+          "ok": true
+        },
+        {
+          "name": "libseccomp_2.5.5-1ubuntu3.1_loong64.changes",
+          "expected_sha256": "aa3ec6a4ed853984a9b30931657ba62cd2a79ec6ab4a852f835712fa2210901a",
+          "path": "data/processed/libseccomp-build/libseccomp_2.5.5-1ubuntu3.1_loong64.changes",
+          "sha256": "aa3ec6a4ed853984a9b30931657ba62cd2a79ec6ab4a852f835712fa2210901a",
+          "size": 2711,
+          "ok": true
+        },
+        {
+          "name": "libseccomp_2.5.5-1ubuntu3.1_loong64.buildinfo",
+          "expected_sha256": "23dac17ee4c584c7791babdc20addb620d905059016b210eacc7f48f4781ad5b",
+          "path": "data/processed/libseccomp-build/libseccomp_2.5.5-1ubuntu3.1_loong64.buildinfo",
+          "sha256": "23dac17ee4c584c7791babdc20addb620d905059016b210eacc7f48f4781ad5b",
+          "size": 7484,
+          "ok": true
+        }
+      ],
+      "missing": [],
+      "mismatched": [],
+      "unlisted_binary_packages": [],
+      "summary": {
+        "listed": 7,
+        "verified": 7,
+        "missing": 0,
+        "mismatched": 0,
+        "unlisted_binary_packages": 0
+      },
+      "artifacts": [
+        {
+          "path": "data/processed/libseccomp-build/libseccomp2_2.5.5-1ubuntu3.1_loong64.deb",
+          "name": "libseccomp2_2.5.5-1ubuntu3.1_loong64.deb",
+          "type": "deb",
+          "sha256": "538f21fa8a77d141308fae62bcb1afa316068091cb617bfe6401a8d6b2b49a81",
+          "size": 54300,
+          "package": "libseccomp2",
+          "version": "2.5.5-1ubuntu3.1",
+          "architecture": "loong64",
+          "source": "libseccomp"
+        },
+        {
+          "path": "data/processed/libseccomp-build/libseccomp-dev_2.5.5-1ubuntu3.1_loong64.deb",
+          "name": "libseccomp-dev_2.5.5-1ubuntu3.1_loong64.deb",
+          "type": "deb",
+          "sha256": "973699ecacc465ce8f0aebb9358f5b30d01dc2ec36ceb3a64a275cfbe5e6f02e",
+          "size": 166900,
+          "package": "libseccomp-dev",
+          "version": "2.5.5-1ubuntu3.1",
+          "architecture": "loong64",
+          "source": "libseccomp"
+        },
+        {
+          "path": "data/processed/libseccomp-build/seccomp_2.5.5-1ubuntu3.1_loong64.deb",
+          "name": "seccomp_2.5.5-1ubuntu3.1_loong64.deb",
+          "type": "deb",
+          "sha256": "c8ae60c40656056e8acf954eab68bd67c96b277b3893ab1f0aaf9061fd96845e",
+          "size": 9378,
+          "package": "seccomp",
+          "version": "2.5.5-1ubuntu3.1",
+          "architecture": "loong64",
+          "source": "libseccomp"
+        },
+        {
+          "path": "data/processed/libseccomp-build/libseccomp2-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "name": "libseccomp2-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "type": "ddeb",
+          "sha256": "243bc9a97ff9ad58c24b88aedc873b9bc2b44779de9d8544c704be6273ee4718",
+          "size": 93968,
+          "package": "libseccomp2-dbgsym",
+          "version": "2.5.5-1ubuntu3.1",
+          "architecture": "loong64",
+          "source": "libseccomp"
+        },
+        {
+          "path": "data/processed/libseccomp-build/seccomp-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "name": "seccomp-dbgsym_2.5.5-1ubuntu3.1_loong64.ddeb",
+          "type": "ddeb",
+          "sha256": "cbb4409f82f79d6f78b019c3ea5da4ebf4a03958a6f5c88282403c5a8fe3e6f5",
+          "size": 5568,
+          "package": "seccomp-dbgsym",
+          "version": "2.5.5-1ubuntu3.1",
+          "architecture": "loong64",
+          "source": "libseccomp"
+        },
+        {
+          "path": "data/processed/libseccomp-build/libseccomp_2.5.5-1ubuntu3.1_loong64.changes",
+          "name": "libseccomp_2.5.5-1ubuntu3.1_loong64.changes",
+          "type": "changes",
+          "sha256": "aa3ec6a4ed853984a9b30931657ba62cd2a79ec6ab4a852f835712fa2210901a",
+          "size": 2711
+        },
+        {
+          "path": "data/processed/libseccomp-build/libseccomp_2.5.5-1ubuntu3.1_loong64.buildinfo",
+          "name": "libseccomp_2.5.5-1ubuntu3.1_loong64.buildinfo",
+          "type": "buildinfo",
+          "sha256": "23dac17ee4c584c7791babdc20addb620d905059016b210eacc7f48f4781ad5b",
+          "size": 7484
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "packages": 2,
+    "checksum_files": 27,
+    "verified": 27,
+    "missing": 0,
+    "mismatched": 0
+  }
+}

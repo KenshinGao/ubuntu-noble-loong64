@@ -1,0 +1,65 @@
+dpkg-buildpackage: info: source package libcap2
+dpkg-buildpackage: info: source version 1:2.66-5ubuntu2.4
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Marc Deslauriers <marc.deslauriers@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+dh_auto_clean -- prefix=/usr FORCELINKPAM=no GOLANG=no
+	make -j4 distclean prefix=/usr FORCELINKPAM=no GOLANG=no
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+rm -f *~ core
+make -C libcap clean
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+rm -f *~ core
+rm -f cap_alloc.o cap_proc.o cap_extint.o cap_flag.o cap_text.o cap_file.o libcap.so* libcap.a libcap.pc
+rm -f ../psx/psx.o libpsx.so* libpsx.a libpsx.pc
+rm -f cap_names.h cap_names.list.h _makenames _caps_output.gperf cap_test
+rm -f include/sys/psx_syscall.h
+rm -f cap_magic.o psx_magic.o empty loader.txt
+cd include/sys && rm -f *~ core
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make -C pam_cap clean
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+rm -f *.o *.so testlink lazylink.so test_pam_cap pam_cap_linkopts *~
+rm -f LIBCAP
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+make -C tests clean
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/tests'
+rm -f psx_test libcap_psx_test libcap_launch_test uns_test *~
+rm -f libcap_launch_test libcap_psx_launch_test core noop
+rm -f exploit noexploit exploit.o
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/tests'
+make -C progs clean
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/progs'
+rm -f *~ core
+rm -f *.o getpcaps getcap setcap privileged ping hack.sh compare-cap uns_test
+rm -f capsh tcapsh* capshdoc.*.cf
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/progs'
+make -C doc clean
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/doc'
+rm -f *~ core
+rm -rf html
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/doc'
+CONFIRM Go package cap has right version dependency on cap/psx:
+for x in $(find . -name go.mod); do grep -F -v "module" $x | grep -F "kernel.org/pub/linux/libs/security/libcap" > /dev/null || continue ; grep -F "v1.2.66" $x  > /dev/null && continue ; echo "$x is not updated. Try running: ./gomods.sh v1.2.66" ; exit 1 ; done
+ALL go.mod files updated
+Confirm headers export current version
+grep -F "#define LIBCAP_MAJOR 2" libcap/include/sys/capability.h
+#define LIBCAP_MAJOR 2
+grep -F "#define LIBCAP_MINOR 66" libcap/include/sys/capability.h
+#define LIBCAP_MINOR 66
+Now validate that everything is checked in to a clean tree..
+test -z "$(test -x /usr/bin/git && git status --ignored -s)"
+make[2]: *** [Makefile:44: distclean] Error 1
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+dh_auto_clean: error: make -j4 distclean prefix=/usr FORCELINKPAM=no GOLANG=no returned exit code 2
+make[1]: *** [debian/rules:40: override_dh_auto_clean] Error 255
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+make: *** [debian/rules:36: clean] Error 2
+dpkg-buildpackage: error: debian/rules clean subprocess returned exit status 2
+EXIT=2

@@ -1,0 +1,51 @@
+{
+  "attempts": [
+    {
+      "artifacts": [
+        "data/processed/m3-t69-clean/acl/acl_2.3.2-1build1.1_loong64.deb",
+        "data/processed/m3-t69-clean/acl/libacl1-dev_2.3.2-1build1.1_loong64.deb",
+        "data/processed/m3-t69-clean/acl/libacl1_2.3.2-1build1.1_loong64.deb"
+      ],
+      "build_rc": 0,
+      "check_rc": 0,
+      "missing_build_deps": "",
+      "result": "SUCCESS",
+      "source": "acl"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t69-clean/dash/ash_0.5.12-6ubuntu5_all.deb",
+        "data/processed/m3-t69-clean/dash/dash_0.5.12-6ubuntu5_loong64.deb"
+      ],
+      "build_rc": 0,
+      "check_rc": 0,
+      "missing_build_deps": "",
+      "result": "SUCCESS",
+      "source": "dash"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.deb",
+        "data/processed/m3-t69-clean/base-files/motd-news-config_13ubuntu10_all.deb"
+      ],
+      "build_rc": 0,
+      "check_rc": 0,
+      "missing_build_deps": "",
+      "result": "SUCCESS",
+      "source": "base-files"
+    },
+    {
+      "artifacts": [],
+      "build_rc": 3,
+      "check_rc": 1,
+      "missing_build_deps": "asciidoctor dh-apparmor pps-tools",
+      "result": "BLOCKED_BUILD_DEPS",
+      "source": "chrony"
+    }
+  ],
+  "blocked_build_deps": 1,
+  "byte_identical": 1,
+  "clean_debs": 7,
+  "matched_t62": 4,
+  "successes": 3
+}

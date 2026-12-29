@@ -1,0 +1,12 @@
++ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export LC_ALL=C DEBIAN_FRONTEND=noninteractive
++ /usr/sbin/pam-auth-update --package --force
++ rc=0
++ echo pam_auth_update_rc=0
+pam_auth_update_rc=0
++ ls -l /etc/pam.d/common-account /etc/pam.d/common-auth /etc/pam.d/common-password /etc/pam.d/common-session /etc/pam.d/common-session-noninteractive
+-rw-r--r-- 1 root root 1174 Dec 27 11:10 /etc/pam.d/common-account
+-rw-r--r-- 1 root root 1196 Dec 27 11:10 /etc/pam.d/common-auth
+-rw-r--r-- 1 root root 1592 Dec 27 11:10 /etc/pam.d/common-password
+-rw-r--r-- 1 root root 1364 Dec 27 11:10 /etc/pam.d/common-session
+-rw-r--r-- 1 root root 1405 Dec 27 11:10 /etc/pam.d/common-session-noninteractive

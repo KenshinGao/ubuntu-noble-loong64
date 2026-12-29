@@ -1,0 +1,78 @@
+T69 clean-build commands (no -d) — exact evidence
+=================================================
+All commands ran on the build host only. No host packages were installed, no
+SSH/BMC/kexec/QEMU was used, and no accepted/T52/T59/T64/T62/T67b/T68 artifact
+was modified. Output root: data/processed/m3-t69-clean/.
+
+Environment shared by acl/dash/base-files/chrony attempts:
+  PATH="$PWD/reports/work/toolchain-cross-bin:$PATH"
+  TARGET_SYSROOT="$PWD/data/processed/w3-build/target-sysroot"
+  DEB_BUILD_PROFILES="nocheck nodoc"
+  DEB_BUILD_OPTIONS="nocheck nodoc"
+  DEB_CPPFLAGS_APPEND="-I$TARGET_SYSROOT/usr/include -I$TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+  DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  QEMU_LD_PREFIX=/usr/loongarch64-linux-gnu
+  # plus a temporary dpkg admin directory containing host status plus the
+  # reconstructed target-sysroot 221-package status (target package names
+  # shadow host names; --admindir is passed to dpkg-checkbuilddeps and
+  # dpkg-buildpackage). No target sysroot or host dpkg DB was modified.
+
+1. acl (success)
+  dsc: data/raw/w3/acl/acl_2.3.2-1build1.1.dsc
+  fresh extract: dpkg-source -x data/raw/w3/acl/acl_2.3.2-1build1.1.dsc data/processed/m3-t69-clean/acl/src
+  build-dep check: (cd data/processed/m3-t69-clean/acl/src && \
+    dpkg-checkbuilddeps --admindir=<temp> -a loong64 -P nocheck,nodoc debian/control)
+    -> check_rc=0
+  build: (cd data/processed/m3-t69-clean/acl/src && \
+    dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2)
+    -> build_rc=0, no -d.  Log: reports/work/t69-clean-acl.log
+  outputs: acl_2.3.2-1build1.1_loong64.deb, libacl1_2.3.2-1build1.1_loong64.deb,
+           libacl1-dev_2.3.2-1build1.1_loong64.deb
+
+2. dash (success; byte-identical to T57 reference)
+  dsc: data/raw/w3/dash/dash_0.5.12-6ubuntu5.dsc
+  extra env: DEB_CFLAGS_APPEND=-fPIE
+             DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu -pie"
+  fresh extract + build-dep check -> check_rc=0
+  build: (cd data/processed/m3-t69-clean/dash/src && \
+    dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2)
+    -> build_rc=0, no -d.  Log: reports/work/t69-clean-dash.log
+  outputs: dash_0.5.12-6ubuntu5_loong64.deb (SHA256 identical to
+           data/processed/m2-t57/dash/dash_0.5.12-6ubuntu5_loong64.deb),
+           ash_0.5.12-6ubuntu5_all.deb (extra; not in T62 closure)
+
+3. base-files (success after explicit target CC/CXX; first attempt failed)
+  dsc: data/raw/w3/base-files/base-files_13ubuntu10.dsc
+  first attempt: same environment but make default CC=cc produced an x86-64
+    usr/bin/locale-check; dh_strip failed:
+    "loongarch64-linux-gnu-objcopy: Unable to recognise the format ...";
+    preserved as data/processed/m3-t69-clean/base-files-hostcc-failed and
+    reports/work/t69-clean-base-files-hostcc-failed.log (build_rc=2).
+  final attempt also exported:
+    CC=loongarch64-linux-gnu-gcc
+    CXX=loongarch64-linux-gnu-g++
+  command: bash scripts/test/m3-clean-build.sh base-files
+  (internally: fresh dpkg-source -x; dpkg-checkbuilddeps --admindir=<temp>
+   -a loong64 -P nocheck,nodoc -> check_rc=0; dpkg-buildpackage --admindir=<temp>
+   -a loong64 -b -uc -us -j2 -> build_rc=0, no -d)
+  Log: reports/work/t69-clean-base-files.log
+  outputs: base-files_13ubuntu10_loong64.deb, motd-news-config_13ubuntu10_all.deb
+  Important comparison: T62 reference base-files contains an x86-64
+  ./usr/bin/locale-check; clean target-CC rebuild contains LoongArch
+  ./usr/bin/locale-check.
+
+4. chrony (blocked at Build-Depends; no -d build started)
+  dsc: data/raw/w3/chrony/chrony_4.5-1ubuntu4.2.dsc
+  build-dep check -> check_rc=1
+    Unmet build dependencies: asciidoctor dh-apparmor pps-tools
+  dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+    -> build_rc=3; no debs. Log: reports/work/t69-clean-chrony.log
+  dh-apparmor is present as a workspace-extracted all deb under
+  data/processed/w3-build/chrony/tools/; asciidoctor and pps-tools are not
+  available in the reconstructed host+target status.
+
+Audit commands:
+  python3 scripts/test/m3-clean-build-audit.py
+  python3 scripts/test/m3-closure-elf-audit.py
+  python3 scripts/test/m3-verify-clean-builds.py
+  bash scripts/test/m3-clean-build.sh <source> [outroot]

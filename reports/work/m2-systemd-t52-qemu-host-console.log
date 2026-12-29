@@ -1,0 +1,40 @@
+
+Authorized users only. All activities may be monitored and reported.
+# M2 T49 systemd QEMU TCG smoke
+date: 2026-12-27T20:18:02+08:00
+qemu: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel: /home/m1-vm/artifacts/vmlinux
+initramfs: /home/m1-vm/m2-systemd-t52/m2-systemd-t52-initramfs.cpio.gz
+mem: 2G smp: 1 timeout: 420s
+QEMU emulator version 9.1.0
+
+qemu_rc=0
+kernel_panic=no
+M2_SYSTEMD_PID1_COMM=systemd
+M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+M2_SYSTEMD_DBUS_SOCKET=yes
+M2_SYSTEMD_DBUS_SERVICE_STATE=active
+M2_SYSTEMD_DBUS_SOCKET_STATE=active
+M2_SYSTEMD_UDEV_STATE=active
+M2_SYSTEMD_MODULES_LOAD_STATE=active
+M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+M2_SYSTEMD_JOURNALD_STATE=active
+M2_SYSTEMD_SYSUSERS_STATE=active
+M2_SYSTEMD_TMPFILES_STATE=active
+M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+M2_SYSTEMD_KMOD_BINARY=yes
+M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+M2_SYSTEMD_KMOD_VERSION=kmod version 31
+M2_SYSTEMD_MESSAGEBUS_USER=yes
+M2_SYSTEMD_DBUS_PING_OK=yes
+M2_SYSTEMD_DBUS_ID=fe724e7a829fe9259a95aadb6ad0f82c
+failed_units_summary:
+
+M2_SYSTEMD_QEMU_SMOKE_START_FOUND=yes
+M2_SYSTEMD_QEMU_DONE_FOUND=yes
+core_markers_ok=1
+dbus_markers_ok=1
+kmod_markers_ok=1
+M2_SYSTEMD_QEMU_OK

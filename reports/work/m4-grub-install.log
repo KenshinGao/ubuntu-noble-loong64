@@ -1,0 +1,135 @@
+make  install-recursive
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'
+Making install in grub-core/lib/gnulib
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make  install-recursive
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[5]: Nothing to be done for 'install-exec-am'.
+make[5]: Nothing to be done for 'install-data-am'.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core/lib/gnulib'
+Making install in .
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/bin'
+  /usr/bin/install -c grub-mkimage grub-mkrelpath grub-script-check grub-editenv grub-mkpasswd-pbkdf2 grub-fstest grub-mkfont grub-mklayout grub-mkrescue grub-mkstandalone grub-mknetdir grub-menulst2cfg grub-syslinux2cfg grub-glue-efi grub-render-label grub-file '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/bin'
+ /usr/bin/install -c grub-kbdcomp '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/sbin'
+  /usr/bin/install -c grub-mkdevicemap grub-probe grub-bios-setup grub-sparc64-setup grub-ofpathname grub-macbless grub-install '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/sbin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/sbin'
+ /usr/bin/install -c grub-mkconfig grub-set-default grub-reboot '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/sbin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/grub.d'
+ /usr/bin/install -c -m 644 ../grub-2.12/util/grub.d/README '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/grub.d'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/grub.d'
+ /usr/bin/install -c 00_header 10_linux 10_linux_zfs 20_linux_xen 25_bli 30_os-prober 30_uefi-firmware 40_custom 41_custom '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/grub.d'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/man/man1'
+ /usr/bin/install -c -m 644 grub-mkimage.1 grub-mkrelpath.1 grub-script-check.1 grub-editenv.1 grub-mkpasswd-pbkdf2.1 grub-fstest.1 grub-mkfont.1 grub-mklayout.1 grub-mkrescue.1 grub-mkstandalone.1 grub-mknetdir.1 grub-menulst2cfg.1 grub-syslinux2cfg.1 grub-glue-efi.1 grub-render-label.1 grub-file.1 grub-kbdcomp.1 '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/man/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/man/man8'
+ /usr/bin/install -c -m 644 grub-mkdevicemap.8 grub-probe.8 grub-bios-setup.8 grub-sparc64-setup.8 grub-ofpathname.8 grub-macbless.8 grub-install.8 grub-mkconfig.8 grub-set-default.8 grub-reboot.8 '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/man/man8'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 config.h '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/grub'
+ /usr/bin/install -c -m 644 grub-mkconfig_lib '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/grub'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/systemd/system'
+ /usr/bin/install -c -m 644 ../grub-2.12/grub-initrd-fallback.service '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/systemd/system'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'
+Making install in grub-core
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+make  install-am
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 kernel.img gdb_helper.py gdb_grub fs.lst command.lst partmap.lst terminal.lst fdt.lst parttool.lst video.lst crypto.lst moddep.lst disk.mod trig.mod regexp.mod acpi.mod lsacpi.mod lsefisystab.mod lssal.mod lsefimmap.mod lsefi.mod efifwsetup.mod efitextmode.mod blocklist.mod boot.mod cat.mod cmp.mod configfile.mod date.mod echo.mod eval.mod extcmd.mod gptsync.mod halt.mod reboot.mod hashsum.mod pgp.mod help.mod hexdump.mod keystatus.mod '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 loadenv.mod ls.mod lsmmap.mod memrw.mod minicmd.mod parttool.mod password.mod password_pbkdf2.mod probe.mod read.mod search.mod search_fs_file.mod search_fs_uuid.mod search_label.mod sleep.mod smbios.mod terminal.mod test.mod true.mod videoinfo.mod videotest.mod xnu_uuid.mod dm_nv.mod loopback.mod cryptodisk.mod plainmount.mod json.mod afsplitter.mod luks.mod luks2.mod geli.mod lvm.mod ldm.mod mdraid09.mod mdraid09_be.mod mdraid1x.mod diskfilter.mod raid5rec.mod raid6rec.mod scsi.mod '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 memdisk.mod font.mod procfs.mod affs.mod afs.mod bfs.mod zstd.mod btrfs.mod archelp.mod cbfs.mod cpio.mod cpio_be.mod newc.mod odc.mod ext2.mod fat.mod exfat.mod f2fs.mod fshelp.mod hfs.mod hfsplus.mod hfspluscomp.mod iso9660.mod jfs.mod minix.mod minix2.mod minix3.mod minix_be.mod minix2_be.mod minix3_be.mod nilfs2.mod ntfs.mod ntfscomp.mod reiserfs.mod romfs.mod sfs.mod squash4.mod tar.mod udf.mod ufs1.mod '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 ufs1_be.mod ufs2.mod xfs.mod zfs.mod zfscrypt.mod zfsinfo.mod macbless.mod gettext.mod gfxmenu.mod hello.mod gzio.mod offsetio.mod bufio.mod elf.mod crypto.mod pbkdf2.mod datetime.mod setjmp.mod linux.mod peimage.mod fdt.mod macho.mod chain.mod mmap.mod normal.mod part_acorn.mod part_amiga.mod part_apple.mod part_gpt.mod part_msdos.mod part_sun.mod part_plan.mod part_dvh.mod part_bsd.mod part_sunpc.mod part_dfly.mod msdospart.mod gfxterm.mod gfxterm_background.mod serial.mod '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 terminfo.mod functional_test.mod exfctest.mod strtoull_test.mod setjmp_test.mod signature_test.mod sleep_test.mod xnu_uuid_test.mod pbkdf2_test.mod div.mod div_test.mod mul_test.mod shift_test.mod cmp_test.mod ctz_test.mod bswap_test.mod videotest_checksum.mod gfxterm_menu.mod cmdline_cat_test.mod bitmap.mod bitmap_scale.mod efi_gop.mod jpeg.mod png.mod tga.mod video_fb.mod video.mod video_colors.mod datehook.mod net.mod tftp.mod http.mod efinet.mod syslinuxcfg.mod test_blockarg.mod xzio.mod lzopio.mod testload.mod priority_queue.mod time.mod '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/install -c -m 644 adler32.mod crc64.mod mpi.mod all_video.mod testspeed.mod tpm.mod tr.mod progress.mod file.mod bli.mod gcry_arcfour.mod gcry_blowfish.mod gcry_camellia.mod gcry_cast5.mod gcry_crc.mod gcry_des.mod gcry_dsa.mod gcry_idea.mod gcry_md4.mod gcry_md5.mod gcry_rfc2268.mod gcry_rijndael.mod gcry_rmd160.mod gcry_rsa.mod gcry_seed.mod gcry_serpent.mod gcry_sha1.mod gcry_sha256.mod gcry_sha512.mod gcry_tiger.mod gcry_twofish.mod gcry_whirlpool.mod modinfo.sh '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+  /usr/bin/install -c disk.module trig.module regexp.module acpi.module lsacpi.module lsefisystab.module lssal.module lsefimmap.module lsefi.module efifwsetup.module efitextmode.module blocklist.module boot.module cat.module cmp.module configfile.module date.module echo.module eval.module extcmd.module gptsync.module halt.module reboot.module hashsum.module pgp.module help.module hexdump.module keystatus.module loadenv.module ls.module lsmmap.module memrw.module minicmd.module parttool.module password.module password_pbkdf2.module probe.module read.module search.module search_fs_file.module search_fs_uuid.module search_label.module sleep.module smbios.module terminal.module test.module true.module videoinfo.module videotest.module xnu_uuid.module dm_nv.module loopback.module cryptodisk.module plainmount.module json.module afsplitter.module luks.module luks2.module geli.module lvm.module ldm.module mdraid09.module mdraid09_be.module mdraid1x.module diskfilter.module raid5rec.module raid6rec.module scsi.module memdisk.module font.module procfs.module affs.module afs.module bfs.module zstd.module btrfs.module archelp.module cbfs.module cpio.module cpio_be.module newc.module odc.module ext2.module fat.module exfat.module f2fs.module fshelp.module hfs.module hfsplus.module hfspluscomp.module iso9660.module jfs.module minix.module minix2.module minix3.module minix_be.module minix2_be.module minix3_be.module nilfs2.module ntfs.module ntfscomp.module reiserfs.module romfs.module sfs.module squash4.module tar.module udf.module ufs1.module ufs1_be.module ufs2.module xfs.module zfs.module zfscrypt.module zfsinfo.module macbless.module gettext.module gfxmenu.module hello.module gzio.module offsetio.module bufio.module elf.module crypto.module pbkdf2.module datetime.module setjmp.module linux.module peimage.module fdt.module macho.module chain.module mmap.module normal.module part_acorn.module part_amiga.module part_apple.module part_gpt.module part_msdos.module part_sun.module part_plan.module part_dvh.module part_bsd.module part_sunpc.module part_dfly.module msdospart.module gfxterm.module gfxterm_background.module serial.module terminfo.module functional_test.module exfctest.module strtoull_test.module setjmp_test.module signature_test.module sleep_test.module xnu_uuid_test.module pbkdf2_test.module div.module div_test.module mul_test.module shift_test.module cmp_test.module ctz_test.module bswap_test.module videotest_checksum.module gfxterm_menu.module cmdline_cat_test.module bitmap.module bitmap_scale.module efi_gop.module jpeg.module png.module tga.module video_fb.module video.module video_colors.module datehook.module net.module tftp.module http.module efinet.module syslinuxcfg.module test_blockarg.module xzio.module lzopio.module testload.module priority_queue.module time.module adler32.module crc64.module mpi.module all_video.module testspeed.module tpm.module tr.module progress.module file.module bli.module gcry_arcfour.module gcry_blowfish.module gcry_camellia.module gcry_cast5.module gcry_crc.module gcry_des.module gcry_dsa.module gcry_idea.module gcry_md4.module gcry_md5.module gcry_rfc2268.module gcry_rijndael.module gcry_rmd160.module gcry_rsa.module gcry_seed.module gcry_serpent.module gcry_sha1.module gcry_sha256.module gcry_sha512.module gcry_tiger.module gcry_twofish.module gcry_whirlpool.module kernel.exec '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/lib/grub/loongarch64-efi'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core'
+Making install in po
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/po'
+installing ../../grub-2.12/po/ast.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ast/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ca.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ca/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/da.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/da/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/de/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/de@hebrew.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/de@hebrew/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/de_CH.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/de_CH/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@arabic.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@arabic/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@cyrillic.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@cyrillic/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@greek.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@greek/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@hebrew.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@hebrew/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@piglatin.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@piglatin/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/en@quot.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/en@quot/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/eo.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/eo/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/es/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/fi.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/fi/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/fr/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/gl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/gl/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/he.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/he/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/hr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/hr/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/hu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/hu/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/id.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/id/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/it.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/it/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ja.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ja/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ka.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ka/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ko.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ko/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/lg.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/lg/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/lt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/lt/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/nb.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/nb/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/nl/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/pa.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/pa/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/pl/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/pt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/pt/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/pt_BR.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/pt_BR/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ro.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ro/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/ru.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/ru/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/sl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/sl/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/sr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/sr/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/sv/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/tr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/tr/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/uk.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/uk/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/vi.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/vi/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/zh_CN.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/zh_CN/LC_MESSAGES/grub.mo
+installing ../../grub-2.12/po/zh_TW.gmo as /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/locale/zh_TW/LC_MESSAGES/grub.mo
+if test "grub" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot swiss.sed Rules-swiss piglatin.sed en@piglatin.header insert-header.sin Rules-piglatin Makevars.template; do \
+    /usr/bin/install -c -m 644 ../../grub-2.12/po/$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/po'
+Making install in docs
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/docs'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/docs'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info'
+ /usr/bin/install -c -m 644 ../../grub-2.12/docs/grub.info ../../grub-2.12/docs/grub.info-1 ../../grub-2.12/docs/grub.info-2 ../../grub-2.12/docs/grub-dev.info '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info'
+ install-info --info-dir='/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info' '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info/grub.info'
+ install-info --info-dir='/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info' '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/share/info/grub-dev.info'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/docs'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/docs'
+Making install in util/bash-completion.d
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/util/bash-completion.d'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/util/bash-completion.d'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/bash_completion.d'
+ /usr/bin/install -c -m 644 grub '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/stage-install/usr/etc/bash_completion.d'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/util/bash-completion.d'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/util/bash-completion.d'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi'

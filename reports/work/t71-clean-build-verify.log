@@ -1,0 +1,94 @@
+{
+  "attempts": [
+    {
+      "artifacts": [],
+      "attempt": "1",
+      "build_rc": 2,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-zlib.log",
+      "result": "FAILED_BUILD",
+      "source": "zlib"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t71-clean/gmp/libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb",
+        "data/processed/m3-t71-clean/gmp/libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb",
+        "data/processed/m3-t71-clean/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb",
+        "data/processed/m3-t71-clean/gmp/libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb",
+        "data/processed/m3-t71-clean/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb"
+      ],
+      "attempt": "1",
+      "build_rc": 0,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-gmp.log",
+      "result": "SUCCESS",
+      "source": "gmp"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t71-clean/attr/attr_2.5.2-1ubuntu0.1_loong64.deb",
+        "data/processed/m3-t71-clean/attr/libattr1-dev_2.5.2-1ubuntu0.1_loong64.deb",
+        "data/processed/m3-t71-clean/attr/libattr1_2.5.2-1ubuntu0.1_loong64.deb"
+      ],
+      "attempt": "1",
+      "build_rc": 0,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-attr.log",
+      "result": "SUCCESS",
+      "source": "attr"
+    },
+    {
+      "artifacts": [],
+      "attempt": "1",
+      "build_rc": 2,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-libbsd.log",
+      "result": "FAILED_BUILD",
+      "source": "libbsd"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t71-clean/libbsd-isystem2/libbsd-dev_0.12.1-1build1.1_loong64.deb",
+        "data/processed/m3-t71-clean/libbsd-isystem2/libbsd0_0.12.1-1build1.1_loong64.deb"
+      ],
+      "attempt": "2-isystem",
+      "build_rc": 0,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-libbsd-isystem2.log",
+      "result": "SUCCESS",
+      "source": "libbsd"
+    },
+    {
+      "artifacts": [
+        "data/processed/m3-t71-clean/diffutils/diffutils-doc_3.10-1ubuntu0.1_all.deb",
+        "data/processed/m3-t71-clean/diffutils/diffutils_3.10-1ubuntu0.1_loong64.deb"
+      ],
+      "attempt": "1",
+      "build_rc": 0,
+      "check_rc": 0,
+      "log": "reports/work/t71-clean-diffutils.log",
+      "result": "SUCCESS",
+      "source": "diffutils"
+    }
+  ],
+  "blocked_build_dep_attempts": 0,
+  "byte_identical": 1,
+  "clean_debs": 12,
+  "extras": 7,
+  "failed_attempts": 2,
+  "matched_t62": 5,
+  "selected_sources": [
+    "attr",
+    "diffutils",
+    "gmp",
+    "libbsd",
+    "zlib"
+  ],
+  "successful_attempts": 4,
+  "successful_sources": [
+    "attr",
+    "diffutils",
+    "gmp",
+    "libbsd"
+  ]
+}

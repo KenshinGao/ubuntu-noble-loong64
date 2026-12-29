@@ -1,0 +1,40 @@
+--- stat /etc/os-release
+debugfs 1.47.0 (5-Feb-2023)
+Inode: 187   Type: symlink    Mode:  0777   Flags: 0x0
+Generation: 3432899584    Version: 0x00000000:00000003
+User:     0   Group:     0   Project:     0   Size: 21
+File ACL: 0
+Links: 1   Blockcount: 0
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b315da9:01fe6ef0 -- Mon Dec 28 02:49:13 2026
+ atime: 0x6b315da0:8c30ac00 -- Mon Dec 28 02:49:04 2026
+ mtime: 0x66266133:00000000 -- Mon Apr 22 21:08:03 2024
+crtime: 0x6b315da9:010a4af0 -- Mon Dec 28 02:49:13 2026
+Size of extra inode fields: 32
+Inode checksum: 0x80db647d
+Fast link dest: "../usr/lib/os-release"
+--- /usr/lib/os-release
+PRETTY_NAME="Ubuntu 24.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+--- /etc/apt/sources.list.d/ubuntu.sources
+Types: deb
+URIs: file:///var/lib/ubuntu-apt/repo
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg
+--- /etc/hostname
+ubuntu-server
+--- /etc/issue
+Ubuntu 24.04 LTS \n \l
+

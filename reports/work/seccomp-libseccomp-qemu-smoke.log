@@ -1,0 +1,44 @@
+# T9 libseccomp loong64 .deb qemu-user smoke
+date: 2026-12-26T14:36:34+00:00
+QEMU_LD_PREFIX=/usr/loongarch64-linux-gnu
+LD_LIBRARY_PATH=/tmp/t9-deb-extract/usr/lib/loongarch64-linux-gnu (extracted libseccomp2 .deb)
+tool: /tmp/t9-deb-extract-seccomp/usr/bin/scmp_sys_resolver (extracted seccomp .deb)
+
+fstat        80
+newfstatat   79
+openat       56
+read         63
+write        64
+clone3       435
+statx        291
+
+native (no -a) under qemu:
+fstat        80
+
+=== rule_add / PFC test against extracted libseccomp-dev (static libseccomp.a) ===
+date: 2026-12-26T14:36:48+00:00
+source: /tmp/t9_la_rule_test.c; headers from libseccomp-dev .deb; libseccomp.a from libseccomp-dev .deb
+compiler: loongarch64-linux-gnu-gcc-13
+#
+# pseudo filter code start
+#
+# filter for arch loongarch64 (3221225730)
+if ($arch == 3221225730)
+  # filter for syscall "fstat" (80) [priority: 65535]
+  if ($syscall == 80)
+    action KILL;
+  # filter for syscall "newfstatat" (79) [priority: 65535]
+  if ($syscall == 79)
+    action KILL;
+  # default action
+  action ALLOW;
+# invalid architecture action
+action KILL;
+#
+# pseudo filter code end
+#
+arch_remove=0 arch_add=0
+resolve fstat=80 newfstatat=79
+rule_add fstat=0
+rule_add newfstatat=0
+exit=0

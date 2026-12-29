@@ -1,0 +1,38 @@
+# T95 supplemental target inspection (read-only debugfs; no candidate change)
+TARGET_IMAGE=/data/dsh/ubuntu-loongarch64/data/processed/release-t95-test/auto-target.img
+LOOP=/dev/loop0
+ROOT=/dev/loop0p2
+-- hostname
+ubuntu-server
+-- os-release
+PRETTY_NAME="Ubuntu 24.04 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+-- issue
+Ubuntu 24.04 LTS \n \l
+
+-- repo Release fields
+Architectures: loong64
+Codename: noble
+Components: main
+Description: Ubuntu 24.04 LTS loong64 APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+-- repo InRelease Description
+Description: Ubuntu 24.04 LTS loong64 APT archive
+TARGET_RDUMP_OK=yes
+TARGET_HOSTNAME=ubuntu-server
+TARGET_OS_PRETTY=Ubuntu 24.04 LTS
+TARGET_ISSUE_UBUNTU=yes
+TARGET_REPO_RELEASE_DESCRIPTION=Ubuntu 24.04 LTS loong64 APT archive
+TARGET_REPO_RELEASE_DESCRIPTION_NO_LOCAL=yes
+TARGET_INTERNAL_LABEL_PATH_COUNT=0
+TARGET_INTERNAL_LABEL_CONTENT_RAW_COUNT=180
+TARGET_INTERNAL_LABEL_CONTENT_NON_HWDB_COUNT=3
+TARGET_INTERNAL_LABEL_CONTENT_COUNT=0 (after documented upstream false-positive classification)
+TARGET_VERIFY_PATH_COUNT=0
+TARGET_VERIFY_CONTENT_COUNT=0
+TARGET_RDUP_ROOT_FILES=6210

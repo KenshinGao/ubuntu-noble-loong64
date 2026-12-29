@@ -1,0 +1,40 @@
+deb_dir=/data/dsh/ubuntu-loongarch64/data/processed/m2-t59/systemd
+deb_count=27
+elf_files_checked=154
+textrel_count=0
+elf_types={'DYN': 154}
+KEY_BINARY usr/lib/systemd/systemd: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-journald: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-logind: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/udevadm: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-resolved: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/systemd-analyze: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/bootctl: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/machinectl: Type: DYN (Position-Independent Executable file)
+UEFI_FILE usr/lib/systemd/boot/efi/systemd-bootloongarch64.efi: PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 6 sections
+UEFI_FILE usr/lib/systemd/boot/efi/linuxloongarch64.efi.stub: PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 5 sections
+config_h=/data/dsh/ubuntu-loongarch64/data/processed/m2-t59/systemd/src/obj-loongarch64-linux-gnu/config.h
+FEATURE ENABLE_BOOTLOADER=1
+FEATURE ENABLE_POLKIT=1
+FEATURE HAVE_ACL=1
+FEATURE HAVE_APPARMOR=1
+FEATURE HAVE_AUDIT=1
+FEATURE HAVE_DBUS=1
+FEATURE HAVE_ELFUTILS=1
+FEATURE HAVE_GCRYPT=1
+FEATURE HAVE_KMOD=1
+FEATURE HAVE_LIBCRYPTSETUP=1
+FEATURE HAVE_LIBCRYPTSETUP_PLUGINS=1
+FEATURE HAVE_LIBCURL=1
+FEATURE HAVE_LIBFIDO2=1
+FEATURE HAVE_LIBIDN2=1
+FEATURE HAVE_LIBIPTC=1
+FEATURE HAVE_MICROHTTPD=1
+FEATURE HAVE_OPENSSL=1
+FEATURE HAVE_P11KIT=1
+FEATURE HAVE_PCRE2=1
+FEATURE HAVE_QRENCODE=1
+FEATURE HAVE_SECCOMP=1
+FEATURE HAVE_SELINUX=1
+FEATURE HAVE_TPM2=1
+M2_SYSTEMD_FULL_BUILD_REGRESSION=OK

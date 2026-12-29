@@ -1,0 +1,139 @@
+# T69 clean build (no -d)
+date: 2026-12-28T02:23:41+08:00
+source: base-files
+source_version: 13ubuntu10
+dsc: data/raw/w3/base-files/base-files_13ubuntu10.dsc
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting base-files in /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src
+dpkg-source: info: unpacking base-files_13ubuntu10.tar.xz
+
+== dpkg-checkbuilddeps (no -d; host+target status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-buildpackage (no -d, clean) ==
+dpkg-buildpackage: info: source package base-files
+dpkg-buildpackage: info: source version 13ubuntu10
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Utkarsh Gupta <utkarsh@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules build
+dh build
+   dh_update_autotools_config
+   dh_autoreconf
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src=/usr/src/base-files-13ubuntu10 -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o locale-check locale-check.c
+sh debian/check-md5sum-etc profile
+sed -e "s/#VENDORFILE#/ubuntu/g" debian/postinst.in > debian/postinst
+set -e; { \
+	echo "# Triggers for creating multilib aliasing symlinks on demand"; \
+	for d in lib32  libo32 libx32; do \
+		echo "interest-noawait $d"; \
+	done; \
+} > debian/triggers
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary
+dh binary
+   dh_testroot
+   dh_prep
+   dh_installdirs
+   debian/rules execute_after_dh_installdirs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_installdirs usr/bin usr/lib usr/sbin usr/lib64
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+install -p -m 644 etc/*      debian/base-files/etc
+install -p -m 755 motd/*     debian/base-files/etc/update-motd.d
+install -p -m 644 debian/motd-news.service debian/base-files/usr/lib/systemd/system/
+install -p -m 644 debian/motd-news.timer debian/base-files/usr/lib/systemd/system/
+install -p -m 644 licenses/* debian/base-files/usr/share/common-licenses
+install -p -m 644 origins/*  debian/base-files/etc/dpkg/origins
+install -p -m 644 share/*    debian/base-files/usr/share/base-files
+mkdir debian/base-files/usr/share/pixmaps
+install -p -m 644 logos/*    debian/base-files/usr/share/pixmaps
+install -p -m 644 share/*    debian/base-files/usr/share/
+install -p -m 644 profile.d/* debian/base-files/etc/profile.d
+install -p -m 755 locale-check debian/base-files/usr/bin
+sed -e "s&#OSNAME#&"GNU/`uname | sed -e 's/GNU\///'`"&g" share/motd     > debian/base-files/usr/share/base-files/motd
+sed -e "s&#OSNAME#&"GNU/`uname | sed -e 's/GNU\///'`"&g" share/info.dir > debian/base-files/usr/share/base-files/info.dir
+sed -e "s&#OSNAME#&"GNU/`uname | sed -e 's/GNU\///'`"&g" etc/issue      > debian/base-files/etc/issue
+sed -e "s&#OSNAME#&"GNU/`uname | sed -e 's/GNU\///'`"&g" etc/issue.net  > debian/base-files/etc/issue.net
+sed -e "s&#OSNAME#&"GNU/`uname | sed -e 's/GNU\///'`"&g" etc/os-release > debian/base-files/etc/os-release
+mv debian/base-files/etc/os-release debian/base-files/usr/lib/os-release
+ln -s ../usr/lib/os-release debian/base-files/etc/os-release
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   dh_install
+   dh_installdocs
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_installchangelogs --no-trim
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   dh_installman
+   debian/rules override_dh_installsystemd
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_installsystemd -pbase-files motd-news.timer
+dh_installsystemd -pbase-files motd-news.service
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   dh_lintian
+   dh_perl
+   debian/rules override_dh_link
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_link -X os-release
+# We want these links to be relative, so we cannot use dh_link.
+ln -s usr/bin debian/base-files/bin && ln -s usr/lib debian/base-files/lib && ln -s usr/sbin debian/base-files/sbin && ln -s usr/lib64 debian/base-files/lib64 && :
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   dh_strip_nondeterminism
+   debian/rules override_dh_compress
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_compress -X README
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   debian/rules override_dh_fixperms
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+dh_fixperms
+cd debian/base-files && chown root:staff   var/local
+cd debian/base-files && chmod 755  `find . -type d`
+cd debian/base-files && chmod 1777 `cat ../1777-dirs`
+cd debian/base-files && chmod 2775 `cat ../2775-dirs`
+cd debian/base-files && chmod 700 root
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/src'
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+0e5782ef020522bade5ecb346763a08ebc94353f
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+dpkg-gencontrol: warning: Depends field of package motd-news-config: substitution variable ${shlibs:Depends} used, but is not defined
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'base-files' in '../base-files_13ubuntu10_loong64.deb'.
+dpkg-deb: building package 'motd-news-config' in '../motd-news-config_13ubuntu10_all.deb'.
+dpkg-deb: building package 'base-files-dbgsym' in 'debian/.debhelper/scratch-space/build-base-files/base-files-dbgsym_13ubuntu10_loong64.deb'.
+	Renaming base-files-dbgsym_13ubuntu10_loong64.deb to base-files-dbgsym_13ubuntu10_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t69-clean-admin.pPg1dH -O../base-files_13ubuntu10_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../base-files_13ubuntu10_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   6960 Dec 28 02:23 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.buildinfo
+-rw-r--r-- 1 root root   1864 Dec 28 02:23 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.changes
+-rw-r--r-- 1 root root 102286 Dec 28 02:23 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.deb
+-rw-r--r-- 1 root root  35334 Dec 28 02:23 /data/dsh/ubuntu-loongarch64/data/processed/m3-t69-clean/base-files/motd-news-config_13ubuntu10_all.deb
+
+T69_CLEAN_BUILD source=base-files dsc_version=13ubuntu10 check_rc=0 build_rc=0

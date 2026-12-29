@@ -1,0 +1,61 @@
+T85 governed rule-source verification and zlib clean build
+==========================================================
+Build host only. No host package installs; no SSH/BMC/kexec; no host QEMU;
+no git/docs edits; no candidate/repo/rootfs/ISO changes. T53/T58 target
+sysroot and canonical target-sysroot/shlibs were read-only. T62/T67b/T69-T84
+outputs were not modified.
+
+Selection:
+  T72 rules_diff sources = 19.
+  Existing explicit series before T85: apt, gnupg2, sed.
+  zlib had the canonical patch but no series/manifest; it was the only
+  ungoverned T72 rule source whose full and arch-only Build-Depends passed
+  under the T83 temp admin. All other ungoverned sources are blocked.
+
+New governed files for zlib (existing patch preserved):
+  patches/zlib/series
+  patches/zlib/manifest.tsv
+  patches/zlib/unused-patches.tsv
+  existing patches/zlib/0001-bootstrap-cross-minizip.patch unchanged
+  patch SHA256 3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7
+  legacy scripts/bootstrap/patches/zlib-bootstrap-cross-minizip.patch is a
+  byte-identical unused duplicate; recorded separately; not applied.
+  series SHA256 4a2835d9111cfadc041df15a032e1a46313eac4a06d971289e2fe48ad4f5c30b
+  patched debian/rules SHA256
+  ab4fecfd63cd03c00cc1bb8282d571517420068a6eb99ade007cc77348b3dc78
+
+Build:
+  bash scripts/test/m3-clean-build-t85-series.sh \
+    zlib data/processed/m3-t85-clean patches/zlib/series
+  -> log reports/work/t85-clean-zlib.log
+  Fresh dsc; governed series; T83 temp admin with five available deps;
+  explicit target CC/CXX; target -isystem/-L/-Wl,-rpath-link;
+  profiles nocheck,nodoc; dpkg-buildpackage -a loong64 -B -uc -us -j2;
+  no -d, no -nc.
+  Observed: patch_apply_rc=0, check_rc=0, check_arch_only_rc=0, build_rc=0.
+
+Verification:
+  python3 scripts/test/m3-verify-t85-clean-builds.py
+  -> reports/work/t85-clean-builds-manifest.tsv
+     reports/work/t85-clean-build-results.tsv
+     reports/work/t85-clean-build-summary.json
+  Result: zlib SUCCESS; 5 clean debs; 1 T62 match; 4 extras; 0 byte-identical
+  vs T62; 4 ELF all LoongArch; 0 foreign; include style isystem.
+  zlib1g: file list same; shlibs same; control difference Depends only
+  (clean libc6 vs reference libc6:loong64); not byte-identical.
+  All 5 T85 .deb files are byte-identical to the corresponding T72 clean
+  zlib outputs. Three .ddeb dbgsym side artifacts are outside the closure.
+
+Outputs:
+  data/processed/m3-t85-clean/zlib/
+    libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+    libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+    minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+    zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+    zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+
+Cumulative effect:
+  No new clean source (zlib was already clean from T72); cumulative candidate
+  counts remain 47/81 sources, 56/140 T62 matches, 127 clean debs, 71 extras,
+  28 byte-identical. T72 rule governance: 4/19 governed (apt, gnupg2, sed,
+  zlib); 15/19 ungoverned and all blocked under the T83 admin.

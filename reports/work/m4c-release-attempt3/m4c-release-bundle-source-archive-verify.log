@@ -1,0 +1,25 @@
+# source archive extraction/verification
+asset=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/ubuntu-24.04-live-server-loong64-source-repo.tar.zst
+extract_dir=/tmp/m4c-t68-repo.gqpiDR
+extract_rc=0
+extracted_files=404
+extracted_bytes=375525648
+=== T67b repo/ subset checksum check ===
+subset_checksum_rc=0
+subset_ok=404
+subset_entries=404
+=== signatures on extracted repo ===
+inrelease_rc=0
+gpgv: Signature made Mon 28 Dec 2026 01:52:53 AM CST
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+release_rc=0
+gpgv: Signature made Mon 28 Dec 2026 01:52:53 AM CST
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+=== Release SHA256 check for Sources and Sources.gz ===
+main/source/Sources actual=2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f release=2993a212a91c6987826ee705caba9c2a79cc3bdaf1d4ae9f6ced0905171ae00f match=yes
+main/source/Sources.gz actual=63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71 release=63c7d91f709a56d1c49f3a64084913a0c99ec6049fe2efda200004a81ee39c71 match=yes
+source_packages= 81
+=== archive member scan for internal labels/service names ===
+archive_verification_done=yes

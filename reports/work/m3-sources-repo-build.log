@@ -1,0 +1,89 @@
+# T67b source-enabled release APT repo build
+date: 2026-12-28T01:52:50+08:00
+outroot: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release
+t62_root: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo
+repo_dir: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo
+key_home_gitignored_path: /data/dsh/ubuntu-loongarch64/.secrets/ubuntu-noble-loong64-archive-gnupg
+private_key_outside_repo: yes
+
+== source resolution (bounded local search; no fabrication) ==
+bounded_dsc_files=114 parsed_ok=114 parse_errors=0
+inventory_rows=82 resolved_rows=82 unique_sources=81 pool_files=257 pool_bytes=328404317 missing=0
+
+== signing key and T62 public keyrings ==
+signing_key_fpr=03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+signing_key_matches_t62=yes
+passphrase_file_present=yes (content never logged)
+
+== copy T62 repository and public keys (T62 original untouched) ==
+t62_debs=140 copied_debs=140
+old_release_removed_from_copy=yes
+
+== stage 257 source pool files (81 .dsc + referenced tarballs/signatures) ==
+source_pool_files_copied=257 present=0 total_bytes=328404317
+
+== generate Sources / Sources.gz ==
+expected_unique_source_count=81 actual_Sources_stanzas=81
+Sources_printf_bytes=256081
+Sources_gz_bytes=75006
+
+== generate formal Release (Origin Ubuntu / Label Ubuntu 24.04 LTS loong64 / no local) ==
+Architectures: loong64
+Codename: noble
+Components: main
+Description: Ubuntu 24.04 LTS loong64 APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+
+== sign InRelease and Release.gpg with T62 project key ==
+
+== gpgv verification (T62 public keyring) ==
+gpgv: Signature made Mon 28 Dec 2026 01:52:53 AM CST
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+gpgv: Signature made Mon 28 Dec 2026 01:52:53 AM CST
+gpgv:                using RSA key 03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+gpgv: Good signature from "Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>"
+
+== release metadata checker ==
+APT_CHECK_OK: Origin=Ubuntu
+APT_CHECK_OK: Label=Ubuntu 24.04 LTS loong64
+APT_CHECK_OK: Suite=noble
+APT_CHECK_OK: Codename=noble
+APT_CHECK_OK: Architectures=loong64
+APT_CHECK_OK: Components=main
+APT_CHECK_OK: no internal-only token in metadata header
+metadata_file=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo/dists/noble/Release
+expected Origin=Ubuntu Label='Ubuntu' or 'Ubuntu 24.04 LTS loong64' Suite=noble Codename=noble Arch=loong64
+RELEASE_APT_METADATA_OK
+APT_CHECK_OK: Origin=Ubuntu
+APT_CHECK_OK: Label=Ubuntu 24.04 LTS loong64
+APT_CHECK_OK: Suite=noble
+APT_CHECK_OK: Codename=noble
+APT_CHECK_OK: Architectures=loong64
+APT_CHECK_OK: Components=main
+APT_CHECK_OK: no internal-only token in metadata header
+metadata_file=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo/dists/noble/InRelease
+expected Origin=Ubuntu Label='Ubuntu' or 'Ubuntu 24.04 LTS loong64' Suite=noble Codename=noble Arch=loong64
+RELEASE_APT_METADATA_OK
+
+== internal integrity verification ==
+OK: Release MD5Sum covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA1 covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA256 covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA512 covers binary Packages/Packages.gz and Sources/Sources.gz
+SOURCES_REPO_VERIFY_OK
+
+== convenience top-level symlinks for the new repo root ==
+created: /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/dists -> repo/dists, /data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/pool -> repo/pool
+
+== SHA256SUMS for the new tree (T62 manifest style; includes signature-verify.log) ==
+sha256sums_entries=411
+
+T67B_SOURCES_REPO_BUILD_OK
+report_repo=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release
+repo_dir=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo
+build_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-repo-build.log
+metadata_check_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-metadata-check.log
+integrity_log=/data/dsh/ubuntu-loongarch64/reports/work/m3-sources-integrity.log

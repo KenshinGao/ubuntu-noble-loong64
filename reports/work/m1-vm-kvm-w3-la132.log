@@ -1,0 +1,22 @@
+# M1-vm boot on Loongson openEuler host (dedicated VM; host root not modified)
+date_utc=2026-12-27T07:12:46Z
+host_kernel=5.10.0-60.116.0.143.oe2203.loongarch64
+host_arch=loongarch64
+qemu=/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+kernel=/home/m1-vm/artifacts/vmlinux
+initrd=/home/m1-vm/artifacts/w3-initramfs.cpio.gz
+cpu=la132 accel=kvm mem=2G smp=1 timeout_s=30
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+qemu_sha256=6a6217f8a370aa62033d5b3fe914f2d79a83788658f1e6171d6118e5fd0da7dc
+kvm_device=crw-rw---- 1 root kvm 10, 232 Dec 27 15:12 /dev/kvm
+qemu-system-loongarch64: Failed to put registers after init: No such device or address
+qemu_exit_before_marker_rc=1
+W3_INIT_START_FOUND=no
+W3_SHELL_OK_FOUND=no
+W3_INIT_DONE_FOUND=no
+--- ssh stderr (banner/errors) ---
+
+Authorized users only. All activities may be monitored and reported.
+ssh_rc=0
+M1_VM_KVM_W3_FAILED

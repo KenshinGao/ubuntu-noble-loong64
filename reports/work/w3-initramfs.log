@@ -1,0 +1,65 @@
+# W3 initramfs build
+date: 2026-12-27T01:55:34+08:00
+bootroot: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/w3-initramfs.cpio.gz
+
+# W3 rootfs assembly
+date: 2026-12-27T01:55:34+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+with_gcc: 0
+
+extract: base-files_13ubuntu10_loong64.deb
+extract: base-passwd_3.6.3build1_loong64.deb
+extract: dash_0.5.12-6ubuntu5_loong64.deb
+extract: bash_5.2.21-2ubuntu4_loong64.deb
+extract: coreutils_9.4-3ubuntu6.3_loong64.deb
+extract: dpkg_1.22.6ubuntu6.7_loong64.deb
+extract: diffutils_3.10-1ubuntu0.1_loong64.deb
+extract: findutils_4.9.0-5build1_loong64.deb
+extract: debianutils_5.17build1_loong64.deb
+extract: hostname_3.23+nmu2ubuntu2_loong64.deb
+extract: mawk_1.3.4.20240123-1build1_loong64.deb
+extract: grep_3.11-4build1_loong64.deb
+extract: gzip_1.12-1ubuntu3_loong64.deb
+extract: sed_4.9-2build1_loong64.deb
+extract: tar_1.35+dfsg-3build1_loong64.deb
+extract: ncurses-base_6.4+20240113-1ubuntu2.2_all.deb
+extract: ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb
+extract: libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb
+extract: libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb
+extract: libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb
+extract: libacl1_2.3.2-1build1.1_loong64.deb
+extract: libattr1_2.5.2-1ubuntu0.1_loong64.deb
+extract: libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb
+extract: bzip2_1.0.8-5.1ubuntu0.1_loong64.deb
+extract: attr_2.5.2-1ubuntu0.1_loong64.deb
+extract: acl_2.3.2-1build1.1_loong64.deb
+extract: libcap2_2.66-5ubuntu2.4_loong64.deb
+extract: libcap2-bin_2.66-5ubuntu2.4_loong64.deb
+extract: libcrypt1_4.4.36-4build1_loong64.deb
+extract: libmd0_1.1.0-2build1.1_loong64.deb
+extract: libselinux1_3.5-2ubuntu2.1_loong64.deb
+extract: libsepol2_3.5-2build1_loong64.deb
+extract: libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb
+extract: libpcre2-8-0_10.42-4ubuntu2_loong64.deb
+extract: liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+extract: xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+extract: libc6_2.39-0ubuntu8.14_loong64.deb
+extract: libc-bin_2.39-0ubuntu8.14_loong64.deb
+extract: libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+extract: libmpfr6_4.2.1-1build1.1_loong64.deb
+extract: libmpc3_1.3.1-1build1.1_loong64.deb
+extract: libisl23_0.26-3build1.1_loong64.deb
+extract: zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+
+rootfs size: 70M
+assembled: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-boot
+NOTE: packages were extracted with dpkg-deb -x; no maintainer scripts or dpkg database were populated.
+
+## compile static init
+/data/dsh/ubuntu-loongarch64/data/processed/w3-build/w3-init: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=7c9ef29e88a279da1895b952016ecdd78c27fd0d, for GNU/Linux 5.19.0, not stripped
+
+## build initramfs
+-rw-r--r-- 1 root root 27M Dec 27 01:55 /data/dsh/ubuntu-loongarch64/data/processed/w3-initramfs.cpio.gz
+sha256: 54fee75d33846bb8b542ccade44a168137507b17b9a6d56b63fc6a31843774ed
+DONE

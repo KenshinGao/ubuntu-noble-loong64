@@ -1,0 +1,26 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -37,7 +37,7 @@
+ 
+ configure_options = \
+ 	-Dgir_dir_prefix=lib/${DEB_HOST_MULTIARCH} \
+-	-Dcairo=enabled \
++	-Dcairo=disabled \
+ 	-Ddoctool=enabled \
+ 	-Dpython=python3 \
+ 	$(NULL)
+@@ -162,6 +162,14 @@
+ execute_before_dh_python3:
+ 	dh_python3 /usr/lib/$(DEB_HOST_MULTIARCH)/gobject-introspection/giscanner/
+ 
++execute_after_dh_install:
++	cd debian/gobject-introspection-bin/usr/lib/$(DEB_HOST_MULTIARCH)/gobject-introspection/giscanner && \
++		for so in _giscanner*.so; do \
++			if [ -e "$$so" ]; then \
++				ln -sf "$$so" "_giscanner.cpython-312-$(DEB_HOST_MULTIARCH).so"; \
++			fi; \
++		done
++
+ override_dh_gencontrol: debian/extra-substvars
+ 	dh_gencontrol -- -Tdebian/extra-substvars
+ 

@@ -1,0 +1,59 @@
+T84 governed apt clean-build commands
+=====================================
+Build host only. No host installs; no SSH/BMC/kexec; no host QEMU; no git/docs
+edits; no candidate/repo/rootfs/ISO changes. T53/T58 target sysroot and
+canonical target-sysroot/shlibs were read-only. T69-T83 outputs and T62/T67b
+artifacts were not modified.
+
+Governed apt series (new files; existing patch and README preserved):
+  patches/apt/series                   -> 0001-cross-cmake-bootstrap.patch
+  patches/apt/manifest.tsv             -> patch SHA256, resulting rules SHA256
+  patches/apt/unused-patches.tsv       -> legacy duplicate report
+  existing patches/apt/0001-cross-cmake-bootstrap.patch unchanged
+  SHA256 f0338f3e7a6acd35e2b5f09ca5137a53f6c4da332032fc167829c8f32fb2f510
+  legacy reports/work/apt-cross-patch.diff preserved; unused duplicate of
+  0001 (same SHA), recorded in unused-patches.tsv; not applied.
+
+Fresh patch verification:
+  dpkg-source --no-check -x data/raw/w3/apt/apt_2.8.4ubuntu0.1.dsc <tmp>/src
+  patch -p1 --dry-run --batch --forward < patches/apt/0001-cross-cmake-bootstrap.patch
+  patch -p1 --batch --forward < patches/apt/0001-cross-cmake-bootstrap.patch
+  -> dry-run rc0, apply rc0, patched debian/rules SHA256
+     d9d023e708995aa5ce98af2d079cebb76338ff345b25ff637a45ce61311c9e39
+     (identical to T62 build-tree debian/rules)
+
+Build:
+  bash scripts/test/m3-clean-build-t84-apt.sh \
+    apt data/processed/m3-t84-clean patches/apt/series
+  -> log reports/work/t84-clean-apt.log
+  Uses fresh dsc, governed series, T83 merged temp admin with:
+    libdb-dev, libdb++-dev, triehash, gpgrt-tools, python3-pyelftools
+  PATH includes reports/work/toolchain-cross-bin and
+    data/processed/m2-tools/triehash/usr/bin
+  Explicit CC=loongarch64-linux-gnu-gcc,
+           CXX=loongarch64-linux-gnu-g++
+  DEB_CPPFLAGS_APPEND / DEB_LDFLAGS_APPEND with target -isystem/-L/-rpath-link
+  profiles nocheck,nodoc
+  dpkg-buildpackage --admindir=<temp> -a loong64 -B -uc -us -j2
+  no -d, no -nc; no fallback.
+  Observed: patch_apply_rc=0, check_rc=0, check_arch_only_rc=0, build_rc=0.
+
+Verification:
+  python3 scripts/test/m3-verify-t84-apt.py
+  -> reports/work/t84-clean-builds-manifest.tsv
+     reports/work/t84-clean-build-results.tsv
+     reports/work/t84-clean-build-summary.json
+  Result: apt SUCCESS; 4 clean debs; 4 T62 matches; 0 extras; 4 byte-identical;
+  25 ELF files all LoongArch; 0 foreign ELF; include style isystem.
+  All 4 control diffs empty; file lists same; shlibs same.
+  T62 closure total 140; T84 matches 4/140; cumulative 56/140.
+  Also 3 dbgsym .ddeb side artifacts generated; all 3 are byte-identical to
+  the T62 ddebs but are outside the 140-package closure and not counted.
+
+Outputs:
+  data/processed/m3-t84-clean/apt/
+    apt_2.8.4ubuntu0.1_loong64.deb
+    apt-utils_2.8.4ubuntu0.1_loong64.deb
+    libapt-pkg6.0t64_2.8.4ubuntu0.1_loong64.deb
+    libapt-pkg-dev_2.8.4ubuntu0.1_loong64.deb
+    (plus 3 .ddeb dbgsym side artifacts)

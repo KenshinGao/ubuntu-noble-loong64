@@ -1,0 +1,165 @@
+dpkg-buildpackage: info: source package libcap2
+dpkg-buildpackage: info: source version 1:2.66-5ubuntu2.4
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Marc Deslauriers <marc.deslauriers@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+# See pam_cap/Makefile for FORCELINKPAM
+dh_auto_build -- \
+	prefix=/usr FORCELINKPAM=no GOLANG=no \
+	BUILD_CC=cc \
+	CROSS_COMPILE=loongarch64-linux-gnu- \
+	 \
+	DYNAMIC=yes \
+	SUDO=
+	make -j4 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc prefix=/usr FORCELINKPAM=no GOLANG=no BUILD_CC=cc CROSS_COMPILE=loongarch64-linux-gnu- DYNAMIC=yes SUDO=
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+make -C libcap all
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+sed -e 's,@prefix@,/usr,' \
+	-e 's,@exec_prefix@,/usr,' \
+	-e 's,@libdir@,/usr/lib64,' \
+	-e 's,@includedir@,/usr/include,' \
+	-e 's,@VERSION@,2.66,' \
+	-e 's,@deps@,,' \
+	libcap.pc.in >libcap.pc
+=> making cap_names.list.h from /data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi/linux/capability.h
+make libpsx.pc
+grep -E '^#define\s+CAP_([^\s]+)\s+[0-9]+\s*$' include/uapi/linux/capability.h | sed -e 's/^#define\s\+/{"/' -e 's/\s*$/},/' -e 's/\s\+/",/' -e 'y/ABCDEFGHIJKLMNOPQRSTUVWXYZ/abcdefghijklmnopqrstuvwxyz/' > cap_names.list.h
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+cc -O2 -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code  -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code  -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include _makenames.c -o _makenames
+(cat cap_names.header ; sed -e 's/[\{\}"]//g' -e 's/,$//' cap_names.list.h) | gperf --ignore-case --language=ANSI-C --readonly --null-strings --global-table --hash-function-name=__cap_hash_name --lookup-function-name="__cap_lookup_name" -c -t -m20  > _caps_output.gperf
+sed -e 's,@prefix@,/usr,' \
+	-e 's,@exec_prefix@,/usr,' \
+	-e 's,@libdir@,/usr/lib64,' \
+	-e 's,@includedir@,/usr/include,' \
+	-e 's,@VERSION@,2.66,' \
+	-e 's,@deps@,,' \
+	libpsx.pc.in >libpsx.pc
+sed -e 's/unsigned int len/size_t len/' -i _caps_output.gperf
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+./_makenames > cap_names.h
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c cap_alloc.c -o cap_alloc.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c cap_proc.c -o cap_proc.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c cap_extint.c -o cap_extint.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c cap_flag.c -o cap_flag.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -DINCLUDE_GPERF_OUTPUT='"_caps_output.gperf"' -c cap_text.c -o cap_text.o
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c cap_file.c -o cap_file.o
+loongarch64-linux-gnu-ar rcs libcap.a cap_alloc.o cap_proc.o cap_extint.o cap_flag.o cap_text.o cap_file.o
+loongarch64-linux-gnu-ranlib libcap.a
+make libcap.so
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+loongarch64-linux-gnu-gcc -o empty empty.c
+loongarch64-linux-gnu-objcopy --dump-section .interp=loader.txt empty /dev/null
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -DLIBRARY_VERSION=\"libcap-2.66\" -DSHARED_LOADER=\"/lib64/ld-linux-loongarch-lp64d.so.1\" -include ./libcap.h -c execable.c -o cap_magic.o
+loongarch64-linux-gnu-gcc -Wl,-x -shared -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wl,-z,relro -Wl,-z,now -Wl,-soname,libcap.so.2 -o libcap.so.2.66 cap_alloc.o cap_proc.o cap_extint.o cap_flag.o cap_text.o cap_file.o cap_magic.o -Wl,-e,__so_start
+ln -sf libcap.so.2.66 libcap.so.2
+ln -sf libcap.so.2 libcap.so
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libpsx.a
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -c ../psx/psx.c -o ../psx/psx.o
+rm -f include/sys/psx_syscall.h
+ln -s ../../../psx/psx_syscall.h include/sys/psx_syscall.h
+loongarch64-linux-gnu-ar rcs libpsx.a ../psx/psx.o
+loongarch64-linux-gnu-ranlib libpsx.a
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libpsx.so
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/../libcap/include -DLIBRARY_VERSION=\"libpsx-2.66\" -DSHARED_LOADER=\"/lib64/ld-linux-loongarch-lp64d.so.1\" -c psx_exec.c -o psx_magic.o
+loongarch64-linux-gnu-gcc -Wl,-x -shared -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wl,-z,relro -Wl,-z,now -Wl,-soname,libpsx.so.2 -o libpsx.so.2.66 ../psx/psx.o psx_magic.o -Wl,-e,__so_start -lpthread -Wl,-wrap,pthread_create
+ln -sf libpsx.so.2.66 libpsx.so.2
+ln -sf libpsx.so.2 libpsx.so
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make -C pam_cap all
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include  -c -o pam_cap.o pam_cap.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include -DLIBCAP_VERSION=\"libcap-2.66\" -DSHARED_LOADER=\"/lib64/ld-linux-loongarch-lp64d.so.1\" -c execable.c -o execable.o
+echo "-Wl,-e,__so_start" > pam_cap_linkopts
+make -C ../libcap all
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libpsx.pc
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make[5]: 'libpsx.pc' is up to date.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libcap.so
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make[5]: 'libcap.so' is up to date.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libpsx.a
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+pam_cap.c: In function ‘read_capabilities_for_user’:
+pam_cap.c:179:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+In file included from pam_cap.c:29:
+pam_cap.c:179:9: note: declared here
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:179:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:179:9: note: declared here
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:179:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:179:9: note: declared here
+  179 |         _pam_overwrite(g);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c: In function ‘pam_sm_authenticate’:
+pam_cap.c:415:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:415:9: note: declared here
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:415:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:415:9: note: declared here
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:415:9: warning: ‘__xx__’ is deprecated [-Wdeprecated-declarations]
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+pam_cap.c:415:9: note: declared here
+  415 |         _pam_overwrite(conf_caps);
+      |         ^~~~~~~~~~~~~~
+make[5]: 'libpsx.a' is up to date.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make libpsx.so
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make[5]: 'libpsx.so' is up to date.
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap'
+touch LIBCAP
+cat pam_cap_linkopts | xargs -e loongarch64-linux-gnu-gcc -Wl,-x -shared -Wl,-z,relro -Wl,-z,now -o pam_cap.so pam_cap.o execable.o -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap -lcap
+make testlink
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wdate-time -D_FORTIFY_SOURCE=3 -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include -Dlinux -D_LARGEFILE64_SOURCE -D_FILE_OFFSET_BITS=64 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include/uapi -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap/include  -c -o test.o test.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src=/usr/src/libcap2-1:2.66-5ubuntu2.4 -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wall -Wwrite-strings -Wpointer-arith -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wnested-externs -Winline -Wshadow -Wunreachable-code -fPIC -Wl,-z,relro -Wl,-z,now -o testlink test.o pam_cap.o -lpam -ldl -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap/../libcap -lcap
+/usr/lib/gcc-cross/loongarch64-linux-gnu/13/../../../../loongarch64-linux-gnu/bin/ld: cannot find -lpam: No such file or directory
+collect2: error: ld returned 1 exit status
+make[4]: *** [Makefile:75: testlink] Error 1
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+make[3]: *** [Makefile:14: all] Error 2
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src/pam_cap'
+make[2]: *** [Makefile:13: all] Error 2
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+dh_auto_build: error: make -j4 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc prefix=/usr FORCELINKPAM=no GOLANG=no BUILD_CC=cc CROSS_COMPILE=loongarch64-linux-gnu- DYNAMIC=yes SUDO= returned exit code 2
+make[1]: *** [debian/rules:45: override_dh_auto_build] Error 255
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/libcap2/src'
+make: *** [debian/rules:36: binary] Error 2
+dpkg-buildpackage: error: debian/rules binary subprocess returned exit status 2
+EXIT=2

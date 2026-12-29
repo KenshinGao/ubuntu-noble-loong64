@@ -1,0 +1,417 @@
+# M2 apt/gpgv installed-rootfs QEMU 9.1 TCG verification
+started: 2026-12-27T19:32:52+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+qemu_version: QEMU emulator version 9.1.0
+kernel: /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+kernel_sha256: 60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-chrony-t48-initramfs.cpio.gz
+initramfs_sha256: 88d1840d672f76382581bdb66d282287fa63b78ebdb4c10722e02ff916fc000b
+initramfs_bytes: 49975151
+cpu: la464 mem: 1024M smp: 1 timeout: 300s accel: tcg
+
+qemu_started_pid=3153637
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=ii ai=1
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x2c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000003aa0000-0x0000000007aa0000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03508000-0x0350bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000afffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/init panic=-1 
+[    0.000000] Dentry cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 5, 524288 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65280
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 867040K/1048576K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 181536K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000069] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000149] Constant clock source device register
+[    0.005756] Console: colour dummy device 80x25
+[    0.008173] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.008487] pid_max: default: 32768 minimum: 301
+[    0.009334] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.009536] Yama: becoming mindful.
+[    0.010841] VFS: Disk quotas dquot_6.6.0
+[    0.010985] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.011208] Mount-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.011233] Mountpoint-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.028931] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.029002] Invalid BIOS PPTT
+[    0.035794] rcu: Hierarchical SRCU implementation.
+[    0.035831] rcu: 	Max phase no-delay instances is 1000.
+[    0.037459] smp: Bringing up secondary CPUs ...
+[    0.038023] smp: Brought up 1 node, 1 CPU
+[    0.048619] devtmpfs: initialized
+[    0.057717] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.057813] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.059590] pinctrl core: initialized pinctrl subsystem
+[    0.064448] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.067048] audit: initializing netlink subsys (disabled)
+[    0.068417] audit: type=2000 audit(0.068:1): state=initialized audit_enabled=0 res=1
+[    0.071139] thermal_sys: Registered thermal governor 'step_wise'
+[    0.072163] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.081917] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.081951] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.196113] raid6: lasx     gen()  3739 MB/s
+[    0.264272] raid6: lsx      gen()  3257 MB/s
+[    0.332455] raid6: int64x8  gen()   971 MB/s
+[    0.400703] raid6: int64x4  gen()  2386 MB/s
+[    0.468921] raid6: int64x2  gen()  2506 MB/s
+[    0.537166] raid6: int64x1  gen()  2020 MB/s
+[    0.537237] raid6: using algorithm lasx gen() 3739 MB/s
+[    0.605405] raid6: .... xor() 2309 MB/s, rmw enabled
+[    0.605467] raid6: using lasx recovery algorithm
+[    0.606768] ACPI: Interpreter disabled.
+[    0.606932] iommu: Default domain type: Translated
+[    0.606960] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.607920] SCSI subsystem initialized
+[    0.609625] usbcore: registered new interface driver usbfs
+[    0.609870] usbcore: registered new interface driver hub
+[    0.609977] usbcore: registered new device driver usb
+[    0.610445] pps_core: LinuxPPS API ver. 1 registered
+[    0.610458] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.610507] PTP clock support registered
+[    0.612642] Advanced Linux Sound Architecture Driver Initialized.
+[    0.623634] vgaarb: loaded
+[    0.624768] clocksource: Switched to clocksource Constant
+[    0.628091] netfs: FS-Cache loaded
+[    0.629135] pnp: PnP ACPI: disabled
+[    0.641222] NET: Registered PF_INET protocol family
+[    0.642093] IP idents hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.646438] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.646604] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.646650] TCP established hash table entries: 8192 (order: 2, 65536 bytes, linear)
+[    0.646825] TCP bind hash table entries: 8192 (order: 4, 262144 bytes, linear)
+[    0.647019] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.648265] MPTCP token hash table entries: 1024 (order: 1, 24576 bytes, linear)
+[    0.648476] UDP hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.648867] UDP-Lite hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.649931] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.651461] RPC: Registered named UNIX socket transport module.
+[    0.651499] RPC: Registered udp transport module.
+[    0.651506] RPC: Registered tcp transport module.
+[    0.651513] RPC: Registered tcp-with-tls transport module.
+[    0.651519] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.651570] NET: Registered PF_XDP protocol family
+[    0.651732] PCI: CLS 0 bytes, default 64
+[    0.655039] Trying to unpack rootfs image as initramfs...
+[    0.659494] Initialise system trusted keyrings
+[    0.660972] workingset: timestamp_bits=40 max_order=16 bucket_order=0
+[    0.661116] zbud: loaded
+[    0.666110] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.667216] NFS: Registering the id_resolver key type
+[    0.667523] Key type id_resolver registered
+[    0.667550] Key type id_legacy registered
+[    0.667763] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.667966] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.674191] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.675674] 9p: Installing v9fs 9p2000 file system support
+[    0.681015] xor: measuring software checksum speed
+[    0.682160]    8regs           :  3075 MB/sec
+[    0.683329]    8regs_prefetch  :  2852 MB/sec
+[    0.684351]    32regs          :  3244 MB/sec
+[    0.688731]    32regs_prefetch :  2632 MB/sec
+[    0.689714]    lsx             :  3486 MB/sec
+[    0.690905]    lasx            :  2794 MB/sec
+[    0.690931] xor: using function: lsx (3486 MB/sec)
+[    0.690968] Key type asymmetric registered
+[    0.691000] Asymmetric key parser 'x509' registered
+[    2.354879] Freeing initrd memory: 48800K
+[    2.370059] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    2.370586] io scheduler mq-deadline registered
+[    2.370631] io scheduler kyber registered
+[    2.370755] io scheduler bfq registered
+[    2.380210] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    2.381058] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    2.381735] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    2.382063] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    2.382801] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    2.383961] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    2.384116] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    2.384182] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    2.384219] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    2.385517] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    2.388877] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    2.389070] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    2.389092] pci 0000:00:01.0: BAR 0 [io  size 0x0020]
+[    2.389157] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    2.389198] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    2.389270] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    2.391386] pci 0000:00:01.0: ROM [mem 0x40000000-0x4003ffff pref]: assigned
+[    2.391579] pci 0000:00:01.0: BAR 4 [mem 0x40040000-0x40043fff 64bit pref]: assigned
+[    2.391710] pci 0000:00:01.0: BAR 1 [mem 0x40044000-0x40044fff]: assigned
+[    2.391733] pci 0000:00:01.0: BAR 0 [io  0x4000-0x401f]: assigned
+[    2.395587] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    2.396096] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    2.402803] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    2.416096] printk: legacy console [ttyS0] disabled
+[    2.419108] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    2.420394] printk: legacy console [ttyS0] enabled
+[    2.472806] brd: module loaded
+[    2.483611] loop: module loaded
+[    2.485053] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    2.485477] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    2.485772] megasas: 07.727.03.00-rc1
+[    2.486122] mpt3sas version 43.100.00.00 loaded
+[    2.492778] e1000: Intel(R) PRO/1000 Network Driver
+[    2.492975] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.493211] e1000e: Intel(R) PRO/1000 Network Driver
+[    2.493358] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    2.493582] igb: Intel(R) Gigabit Ethernet Network Driver
+[    2.493738] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    2.493967] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    2.494141] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    2.496981] i8042: PNP: No PS/2 controller found.
+[    2.497171] i8042: Probing ports directly.
+[    2.498242] i8042: No controller found
+[    2.498989] mousedev: PS/2 mouse device common for all mice
+[    2.503782] loongson-rtc 100d0100.rtc: registered as rtc0
+[    2.504064] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    2.504420] i2c_dev: i2c /dev entries driver
+[    2.505637] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    2.506257] hid: raw HID events driver (C) Jiri Kosina
+[    2.506745] usbcore: registered new interface driver usbhid
+[    2.506913] usbhid: USB HID core driver
+[    2.509328] Initializing XFRM netlink socket
+[    2.509877] NET: Registered PF_INET6 protocol family
+[    2.516245] Segment Routing with IPv6
+[    2.516617] In-situ OAM (IOAM) with IPv6
+[    2.519247] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    2.521584] NET: Registered PF_PACKET protocol family
+[    2.521852] NET: Registered PF_KEY protocol family
+[    2.523326] NET: Registered PF_RDS protocol family
+[    2.523897] 9pnet: Installing 9P2000 support
+[    2.524237] Key type dns_resolver registered
+[    2.538938] registered taskstats version 1
+[    2.539931] Loading compiled-in X.509 certificates
+[    2.685168] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    2.698827] Btrfs loaded, zoned=yes, fsverity=no
+[    2.909263] clk: Disabling unused clocks
+[    2.909593] ALSA device list:
+[    2.909708]   No soundcards found.
+[    2.938550] Freeing unused kernel image (initmem) memory: 576K
+[    2.938894] This architecture does not have kernel memory protection.
+[    2.939191] Run /init as init process
+M2_APT_VM_INIT_START
+m2-apt-init: $ /bin/sh /m2-apt-verify.sh
+M2_APT_VERIFY_START
+M2_APT_VERIFY_KERNEL=Linux 6.8.12 loongarch64
+M2_APT_VERIFY_ARCH=loong64
+M2_APT_CHECK_OK=arch
+M2_APT_VERSION_dpkg=Debian 'dpkg' package management program version 1.22.6 (loong64).
+M2_APT_CHECK_OK=dpkg
+M2_APT_VERSION_apt=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt
+M2_APT_VERSION_apt_cache=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_cache
+M2_APT_VERSION_apt_get=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_get
+M2_APT_VERSION_gpgv=gpgv (GnuPG) 2.4.4
+M2_APT_CHECK_OK=gpgv
+M2_APT_CHECK_OK=file_apt
+M2_APT_CHECK_OK=file_apt_cache
+M2_APT_CHECK_OK=file_apt_get
+M2_APT_CHECK_OK=file_gpgv
+M2_APT_CHECK_OK=file_dpkg
+M2_APT_CHECK_OK=keyring_usr_share
+M2_APT_CHECK_OK=keyring_trusted_gpg_d
+M2_APT_CHECK_OK=apt_user
+M2_APT_CHECK_OK=dpkg_audit
+M2_APT_CHECK_OK=dpkg_clean
+M2_APT_EXPECTED_PACKAGES=100
+M2_APT_CHECK_OK=expected_file
+M2_APT_INSTALLED_PACKAGES=100
+M2_APT_CHECK_OK=package_count
+M2_APT_PACKAGE_CHECKED=100
+M2_APT_CHECK_OK=package_versions
+M2_APT_VERSION_chronyd=chronyd (chrony) version 4.5 (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+M2_APT_CHECK_OK=chronyd
+M2_APT_VERSION_chronyc=chronyc (chrony) version 4.5 (+READLINE +SECHASH +IPV6 -DEBUG)
+M2_APT_CHECK_OK=chronyc
+[   12.360832] random: crng init done
+M2_APT_VERSION_perl=version='5.38.2';
+M2_APT_CHECK_OK=perl
+M2_APT_VERSION_ip=ip utility, iproute2-6.1.0
+M2_APT_CHECK_OK=ip
+M2_APT_CHECK_OK=file_adduser
+M2_APT_CHECK_OK=file_useradd
+M2_APT_CHECK_OK=file_passwd
+M2_APT_CHECK_OK=file_ucf
+M2_APT_CHECK_OK=file_debconf
+M2_APT_CHECK_OK=file_dpkg_preconfigure
+M2_APT_CHECK_OK=file_debconf_frontend
+M2_APT_CHECK_OK=file_deb_systemd_helper
+M2_APT_CHECK_OK=file_update_rc_d
+M2_APT_CHECK_OK=file_invoke_rc_d
+M2_APT_CHECK_OK=file_nologin
+M2_APT_CHECK_OK=file_logger
+M2_APT_CHECK_OK=file_getopt
+M2_APT_CHECK_OK=file_pam_auth_update
+M2_APT_CHECK_OK=file_sensible_editor
+M2_APT_CHECK_OK=file_chrony_init_script
+M2_APT_CHECK_OK=file_debconf_confmodule
+M2_APT_CHECK_OK=file_lsb_init_functions
+M2_APT_CHECK_OK=file_chrony_config
+M2_APT_CHECK_OK=file_pam_common_auth
+M2_APT_CHECK_OK=file_pam_common_account
+M2_APT_CHECK_OK=file_pam_common_session
+M2_APT_CHECK_OK=file_pam_common_password
+M2_APT_CHECK_OK=file_pam_chfn
+M2_APT_CHECK_OK=pam_chfn_common_includes
+M2_APT_CHECK_OK=update_rc_d_help
+M2_APT_CHECK_OK=chrony_update_rc_d_links
+M2_APT_CHECK_OK=chrony_systemd_wants
+M2_APT_CHECK_OK=chrony_deb_systemd_helper_state
+M2_APT_CHECK_OK=chrony_passwd_entry
+M2_APT_CHECK_OK=chrony_group_entry
+M2_APT_CHECK_OK=perl_adduser_module
+M2_APT_CHECK_OK=chronyd_print_config
+M2_APT_APT_CACHE_POLICY_RC=0
+M2_APT_APT_CACHE_POLICY apt:
+M2_APT_APT_CACHE_POLICY   Installed: 2.8.4ubuntu0.1
+M2_APT_APT_CACHE_POLICY   Candidate: 2.8.4ubuntu0.1
+M2_APT_APT_CACHE_POLICY   Version table:
+M2_APT_APT_CACHE_POLICY  *** 2.8.4ubuntu0.1 100
+M2_APT_APT_CACHE_POLICY         100 /var/lib/dpkg/status
+M2_APT_CHECK_OK=apt_cache_policy
+M2_APT_VERIFY_FAILURES=0
+M2_APT_VERIFY_OK
+M2_APT_VERIFY_DONE
+m2-apt-init: system() status=0
+M2_APT_VM_INIT_TEST_EXIT=0
+M2_APT_VM_INIT_DONE
+[   13.319869] reboot: Power off not available: System halted instead
+[   13.321094] 
+[   13.321094] 
+[   13.321094] ** You can safely turn off the power now **
+[   13.321094] 
+qemu-system-loongarch64: terminating on signal 15 from pid 3153619 (bash)
+qemu_terminated_after_marker=yes
+qemu_rc=0
+finished: 2026-12-27T19:33:09+08:00
+wall_seconds=17
+
+--- verification summary (CR stripped) ---
+M2_APT_VM_INIT_START
+M2_APT_VERIFY_START
+M2_APT_CHECK_OK=arch
+M2_APT_VERSION_dpkg=Debian 'dpkg' package management program version 1.22.6 (loong64).
+M2_APT_CHECK_OK=dpkg
+M2_APT_VERSION_apt=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt
+M2_APT_VERSION_apt_cache=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_cache
+M2_APT_VERSION_apt_get=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_get
+M2_APT_VERSION_gpgv=gpgv (GnuPG) 2.4.4
+M2_APT_CHECK_OK=gpgv
+M2_APT_CHECK_OK=file_apt
+M2_APT_CHECK_OK=file_apt_cache
+M2_APT_CHECK_OK=file_apt_get
+M2_APT_CHECK_OK=file_gpgv
+M2_APT_CHECK_OK=file_dpkg
+M2_APT_CHECK_OK=keyring_usr_share
+M2_APT_CHECK_OK=keyring_trusted_gpg_d
+M2_APT_CHECK_OK=apt_user
+M2_APT_CHECK_OK=dpkg_audit
+M2_APT_CHECK_OK=dpkg_clean
+M2_APT_EXPECTED_PACKAGES=100
+M2_APT_CHECK_OK=expected_file
+M2_APT_INSTALLED_PACKAGES=100
+M2_APT_CHECK_OK=package_count
+M2_APT_PACKAGE_CHECKED=100
+M2_APT_CHECK_OK=package_versions
+M2_APT_VERSION_chronyd=chronyd (chrony) version 4.5 (+CMDMON +NTP +REFCLOCK +RTC +PRIVDROP +SCFILTER +SIGND +ASYNCDNS +NTS +SECHASH +IPV6 -DEBUG)
+M2_APT_CHECK_OK=chronyd
+M2_APT_VERSION_chronyc=chronyc (chrony) version 4.5 (+READLINE +SECHASH +IPV6 -DEBUG)
+M2_APT_CHECK_OK=chronyc
+M2_APT_VERSION_perl=version='5.38.2';
+M2_APT_CHECK_OK=perl
+M2_APT_VERSION_ip=ip utility, iproute2-6.1.0
+M2_APT_CHECK_OK=ip
+M2_APT_CHECK_OK=file_adduser
+M2_APT_CHECK_OK=file_useradd
+M2_APT_CHECK_OK=file_passwd
+M2_APT_CHECK_OK=file_ucf
+M2_APT_CHECK_OK=file_debconf
+M2_APT_CHECK_OK=file_dpkg_preconfigure
+M2_APT_CHECK_OK=file_debconf_frontend
+M2_APT_CHECK_OK=file_deb_systemd_helper
+M2_APT_CHECK_OK=file_update_rc_d
+M2_APT_CHECK_OK=file_invoke_rc_d
+M2_APT_CHECK_OK=file_nologin
+M2_APT_CHECK_OK=file_logger
+M2_APT_CHECK_OK=file_getopt
+M2_APT_CHECK_OK=file_pam_auth_update
+M2_APT_CHECK_OK=file_sensible_editor
+M2_APT_CHECK_OK=file_chrony_init_script
+M2_APT_CHECK_OK=file_debconf_confmodule
+M2_APT_CHECK_OK=file_lsb_init_functions
+M2_APT_CHECK_OK=file_chrony_config
+M2_APT_CHECK_OK=file_pam_common_auth
+M2_APT_CHECK_OK=file_pam_common_account
+M2_APT_CHECK_OK=file_pam_common_session
+M2_APT_CHECK_OK=file_pam_common_password
+M2_APT_CHECK_OK=file_pam_chfn
+M2_APT_CHECK_OK=pam_chfn_common_includes
+M2_APT_CHECK_OK=update_rc_d_help
+M2_APT_CHECK_OK=chrony_update_rc_d_links
+M2_APT_CHECK_OK=chrony_systemd_wants
+M2_APT_CHECK_OK=chrony_deb_systemd_helper_state
+M2_APT_CHECK_OK=chrony_passwd_entry
+M2_APT_CHECK_OK=chrony_group_entry
+M2_APT_CHECK_OK=perl_adduser_module
+M2_APT_CHECK_OK=chronyd_print_config
+M2_APT_CHECK_OK=apt_cache_policy
+M2_APT_VERIFY_FAILURES=0
+M2_APT_VERIFY_OK
+M2_APT_VERIFY_DONE
+M2_APT_VM_INIT_TEST_EXIT=0
+M2_APT_VM_INIT_DONE
+--- marker presence ---
+M2_APT_VM_INIT_START_FOUND=yes
+M2_APT_VERIFY_START_FOUND=yes
+M2_APT_VERIFY_DONE_FOUND=yes
+M2_APT_VERIFY_OK_FOUND=yes
+M2_APT_VERIFY_FAILED_FOUND=no
+M2_APT_VM_INIT_DONE_FOUND=yes
+M2_APT_QEMU_TCG_OK

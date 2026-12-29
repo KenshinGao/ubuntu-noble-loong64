@@ -1,0 +1,84 @@
+# T63 release-profile ISO/ESP build (internal build driver)
+mode=build
+
+## release profile
+UBUNTU_VERSION=24.04
+RELEASE_NAME=ubuntu-24.04-live-server-loong64
+ISO_NAME=ubuntu-24.04-live-server-loong64.iso
+ISO_VOLID=Ubuntu 24.04 LTS loong64
+RELEASE_HOSTNAME=ubuntu-server
+GRUB_MENU_TITLE=Try Ubuntu Server
+GRUB_MENU_ID=ubuntu-server
+INSTALLED_GRUB_MENU_TITLE=Ubuntu Server
+LOADER_ENTRY_TITLE=Ubuntu Server
+ESP_FAT_LABEL=UBUNTU
+EFI_FAT_LABEL=UBUNTU_EFI
+KERNEL_NAME=vmlinuz-6.8.0-163-generic
+INITRD_NAME=initrd.img
+APT_ORIGIN=Ubuntu
+APT_LABEL=Ubuntu 24.04 LTS loong64
+APT_SUITE=noble
+APT_CODENAME=noble
+APT_ARCH=loong64
+RELEASE_ROOTFS=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs
+RELEASE_ISO=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+RELEASE_PROFILE_OK
+
+## release config validation
+ROOTFS_INTERNAL_TOKEN_CHECK=clean
+ROOTFS_TASK_ID_CHECK=clean
+ROOTFS_FILENAME_CHECK=clean
+ROOTFS_HOSTNAME=ubuntu-server
+ROOTFS_HOSTS=ok
+ROOTFS_OS_RELEASE=ok
+ROOTFS_MACHINE_ID=empty
+CONFIG_TOKEN_CHECK=clean /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub.cfg
+CONFIG_TOKEN_CHECK=clean /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/config/loader.conf
+CONFIG_TOKEN_CHECK=clean /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/config/loader-entry.conf
+CONFIG_TOKEN_CHECK=clean /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub-installed.preview.cfg
+RELEASE_BRANDING_CHECK_OK
+
+## release output plan
+RELEASE_NAME=ubuntu-24.04-live-server-loong64
+ISO_NAME=ubuntu-24.04-live-server-loong64.iso
+ISO_VOLID=Ubuntu 24.04 LTS loong64
+RELEASE_ISO=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+RELEASE_ESP=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img
+RELEASE_ROOTFS=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs
+RELEASE_INITRD=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.initrd
+GRUB_MENU_TITLE=Try Ubuntu Server
+INSTALLED_GRUB_MENU_TITLE=Ubuntu Server
+RELEASE_HOSTNAME=ubuntu-server
+ESP_FAT_LABEL=UBUNTU
+EFI_FAT_LABEL=UBUNTU_EFI
+release_initrd_exists=yes
+rendered_configs=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/config
+
+## build release-profile ESP/ISO
+## release ESP (FAT32 256 MiB, label UBUNTU)
+esp_bytes=268435456
+esp_sha256=1c0f6aea5afb5258209d56c0f12d197d16fd400087c4d4e962c27ba1ef1ed14e
+## release ISO (ISO9660/El Torito EFI, volume label 'Ubuntu 24.04 LTS loong64')
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 315532800
+Drive current: -outdev 'stdio:/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/.iso.3754372.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  734g free
+xorriso : WARNING : -volid text problematic as automatic mount point name
+xorriso : WARNING : -volid text is too long for Joliet (24 > 16)
+xorriso : WARNING : -volid text does not comply to ISO 9660 / ECMA 119 rules
+Added to ISO image: directory '/'='/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/iso-tree'
+xorriso : UPDATE :      10 files added in 1 seconds
+xorriso : UPDATE :      10 files added in 1 seconds
+xorriso : UPDATE :  79.35% done
+ISO image produced: 65167 sectors
+Written to medium : 65167 sectors at LBA 0
+Writing to 'stdio:/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/.iso.3754372.iso' completed successfully.
+
+iso_bytes=133462016
+iso_sha256=cfad5212fe3c8ae8caa98d01e391b806162097ce77a833c58ded953b6a8844d0
+iso_volid_actual=
+RELEASE_ESP_BUILT=yes /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img
+RELEASE_ISO_BUILT=yes /data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso

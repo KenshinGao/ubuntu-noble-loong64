@@ -1,0 +1,52 @@
+# T88 dependency clean build
+date: 2026-12-28T05:36:45+08:00
+source: lynx
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/lynx/2.9.0rel.0-2build2/lynx_2.9.0rel.0-2build2.dsc
+dsc_sha256: 4f1f52516b67a274486f1dc824ad5ec957c23512316ce8eba58e4e6bc194c17e
+outdir: data/processed/m3-t88-builddeps/lynx
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting lynx in data/processed/m3-t88-builddeps/lynx/src
+dpkg-source: info: unpacking lynx_2.9.0rel.0.orig.tar.bz2
+dpkg-source: info: unpacking lynx_2.9.0rel.0-2build2.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying lynxcfg.patch
+dpkg-source: info: applying aboutlynx.patch
+dpkg-source: info: applying 21_do_not_strip_-g.diff
+dpkg-source: info: applying nested_tables.patch
+dpkg-source: info: applying 30_build_path_in_binary.diff
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: libbrotli-dev
+check_rc=1
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: libbrotli-dev
+mode_check_rc=1
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package lynx
+dpkg-buildpackage: info: source version 2.9.0rel.0-2build2
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by William Grant <wgrant@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-checkbuilddeps: error: Unmet build dependencies: libbrotli-dev
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+build_rc=3
+
+== outputs ==
+
+T88_BUILD_DEP source=lynx build_flag=-B check_rc=1 mode_check_rc=1 build_rc=3 include_style=isystem

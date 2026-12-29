@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -23,7 +23,7 @@
+ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+ 
+ ifeq ($(DEB_HOST_ARCH_OS),linux)
+-LINUX_CONFIGURE_EXTRA_FLAGS = --with-systemd --enable-libselinux
++LINUX_CONFIGURE_EXTRA_FLAGS = --without-systemd --enable-libselinux
+ endif
+ 
+ %:

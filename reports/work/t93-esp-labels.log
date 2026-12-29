@@ -1,0 +1,10 @@
+--- data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img
+UBUNTU
+fsck.fat 4.2 (2021-01-31)
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img: 10 files, 227147/516190 clusters
+--- data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img
+UBUNTU
+fsck.fat 4.2 (2021-01-31)
+data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img: 4 files, 516/32695 clusters
+--- ISO boot/grub/efi.img
+UBUNTU_EFI

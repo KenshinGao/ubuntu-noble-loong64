@@ -1,0 +1,8 @@
+# 仅用于“能编译/能解析 loongarch64 syscall”的最小实验集；
+# 不包含测试与 6.12 syscall 表更新，不推荐用于 systemd/chrony/apt 的 seccomp 构建。
+# Ubuntu libseccomp 2.5.5-1ubuntu3.1 现有补丁（保留）
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+# --- 追加 ---
+syscalls_update_to_Linux_v6.0.patch
+arch_Add_64-bit_LoongArch_support.patch

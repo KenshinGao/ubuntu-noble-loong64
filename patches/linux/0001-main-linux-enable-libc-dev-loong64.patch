@@ -1,0 +1,106 @@
+From: Noble Loong64 project <noble-loong64@localhost>
+Date: Sat, 26 Dec 2026 00:00:00 +0800
+Subject: [PATCH] main linux: enable linux-libc-dev for loong64 (M1, ADR 0002)
+
+Minimal changes to the Ubuntu Noble linux 6.8.0-163.163 source package so
+that the main linux source can build linux-libc-dev for loong64:
+
+- add loong64 to debian/control.d/linux-libc-dev.stub and to the generated
+  debian/control;
+- add gcc-13-loongarch64-linux-gnu [loong64] <cross> to GCC_BUILD_DEPENDS
+  and the generated debian/control;
+- add debian.master/rules.d/loong64.mk (build only linux-libc-dev and
+  arch-all packages; kernel images/modules are built by linux-loong);
+- add loong64 -> loongarch to debian/scripts/misc/kernelconfig.
+
+Apply from the top of an Ubuntu Noble linux 6.8.0-163.163 source tree with
+`patch -p1`.  This patch is a draft: it has only been verified by static
+file checks and patch application; no .deb has been built.
+
+---
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2026-12-26 13:43:24.553490525 +0000
++++ b/debian/control	2026-12-26 14:43:21.995461301 +0000
+@@ -6,7 +6,7 @@
+ Rules-Requires-Root: no
+ Standards-Version: 3.9.4.0
+ Build-Depends:
+- gcc-13, gcc-13-aarch64-linux-gnu [arm64] <cross>, gcc-13-arm-linux-gnueabihf [armhf] <cross>, gcc-13-powerpc64le-linux-gnu [ppc64el] <cross>, gcc-13-riscv64-linux-gnu [riscv64] <cross>, gcc-13-s390x-linux-gnu [s390x] <cross>, gcc-13-x86-64-linux-gnu [amd64] <cross>,
++ gcc-13, gcc-13-aarch64-linux-gnu [arm64] <cross>, gcc-13-arm-linux-gnueabihf [armhf] <cross>, gcc-13-loongarch64-linux-gnu [loong64] <cross>, gcc-13-powerpc64le-linux-gnu [ppc64el] <cross>, gcc-13-riscv64-linux-gnu [riscv64] <cross>, gcc-13-s390x-linux-gnu [s390x] <cross>, gcc-13-x86-64-linux-gnu [amd64] <cross>,
+  autoconf <!stage1>,
+  automake <!stage1>,
+  bc <!stage1>,
+@@ -101,7 +101,7 @@
+  You probably want to install linux-cloud-tools-6.8.0-163-<flavour>.
+ 
+ Package: linux-libc-dev
+-Architecture: amd64 armhf arm64 i386 ppc64el riscv64 s390x
++Architecture: amd64 armhf arm64 i386 loong64 ppc64el riscv64 s390x
+ Depends: ${misc:Depends}
+ Conflicts: linux-kernel-headers
+ Replaces: linux-kernel-headers
+diff -ruN a/debian/control.d/linux-libc-dev.stub b/debian/control.d/linux-libc-dev.stub
+--- a/debian/control.d/linux-libc-dev.stub	2026-12-26 13:43:24.553490525 +0000
++++ b/debian/control.d/linux-libc-dev.stub	2026-12-26 14:43:06.996752217 +0000
+@@ -1,5 +1,5 @@
+ Package: linux-libc-dev
+-Architecture: amd64 armhf arm64 i386 ppc64el riscv64 s390x
++Architecture: amd64 armhf arm64 i386 loong64 ppc64el riscv64 s390x
+ Depends: ${misc:Depends}
+ Conflicts: linux-kernel-headers
+ Replaces: linux-kernel-headers
+diff -ruN a/debian/rules.d/0-common-vars.mk b/debian/rules.d/0-common-vars.mk
+--- a/debian/rules.d/0-common-vars.mk	2026-12-26 13:43:24.555490466 +0000
++++ b/debian/rules.d/0-common-vars.mk	2026-12-26 14:43:07.035751460 +0000
+@@ -87,7 +87,7 @@
+ # $(DEBIAN)/rules.d/hooks.mk and $(DEBIAN)/rules.d/$(arch).mk files
+ #
+ export gcc?=gcc-13
+-GCC_BUILD_DEPENDS=\ $(gcc), $(gcc)-aarch64-linux-gnu [arm64] <cross>, $(gcc)-arm-linux-gnueabihf [armhf] <cross>, $(gcc)-powerpc64le-linux-gnu [ppc64el] <cross>, $(gcc)-riscv64-linux-gnu [riscv64] <cross>, $(gcc)-s390x-linux-gnu [s390x] <cross>, $(gcc)-x86-64-linux-gnu [amd64] <cross>,
++GCC_BUILD_DEPENDS=\ $(gcc), $(gcc)-aarch64-linux-gnu [arm64] <cross>, $(gcc)-arm-linux-gnueabihf [armhf] <cross>, $(gcc)-loongarch64-linux-gnu [loong64] <cross>, $(gcc)-powerpc64le-linux-gnu [ppc64el] <cross>, $(gcc)-riscv64-linux-gnu [riscv64] <cross>, $(gcc)-s390x-linux-gnu [s390x] <cross>, $(gcc)-x86-64-linux-gnu [amd64] <cross>,
+ 
+ abidir		:= $(CURDIR)/$(DEBIAN)/__abi.current/$(arch)
+ commonconfdir	:= $(CURDIR)/$(DEBIAN)/config
+diff -ruN a/debian/scripts/misc/kernelconfig b/debian/scripts/misc/kernelconfig
+--- a/debian/scripts/misc/kernelconfig	2026-12-26 13:43:24.557490408 +0000
++++ b/debian/scripts/misc/kernelconfig	2026-12-26 14:43:07.153749168 +0000
+@@ -62,6 +62,7 @@
+ 		arm64)   kern_arch="arm64" ;;
+ 		armhf)   kern_arch="arm" ;;
+ 		ppc64el) kern_arch="powerpc" ;;
++		loong64) kern_arch="loongarch" ;;
+ 		riscv64) kern_arch="riscv" ;;
+ 		s390x)   kern_arch="s390" ;;
+ 		*)       echo "WARNING: Unsupported architecture: ${arch}"
+diff -ruN a/debian.master/rules.d/loong64.mk b/debian.master/rules.d/loong64.mk
+--- a/debian.master/rules.d/loong64.mk	1970-01-01 00:00:00.000000000 +0000
++++ b/debian.master/rules.d/loong64.mk	2026-12-26 14:43:10.942675600 +0000
+@@ -0,0 +1,28 @@
++human_arch     = LoongArch
++build_arch     = loongarch
++defconfig      = loongson3_defconfig
++flavours       = generic
++build_image    = vmlinuz.efi
++kernel_file    = arch/$(build_arch)/boot/vmlinuz.efi
++install_file   = vmlinuz
++
++vdso           = vdso_install
++no_dumpfile    = true
++
++# ADR 0002: the main Ubuntu linux source only builds linux-libc-dev (and the
++# arch-all packages) for loong64.  Kernel images/modules come from the
++# separate linux-loong source package (debian.loong/).
++do_flavour_image_package  = false
++do_flavour_header_package = false
++do_common_headers_indep   = false
++do_extras_package         = false
++do_source_package         = false
++do_tools                  = false
++do_tools_common           = false
++do_tools_usbip            = false
++do_tools_cpupower         = false
++do_tools_perf             = false
++do_tools_perf_jvmti       = false
++do_tools_perf_python      = false
++do_tools_bpftool          = false
++do_dtbs                   = false

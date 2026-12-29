@@ -1,0 +1,70 @@
+T74 commands (second no-`-d` clean batch; standardized -isystem)
+==================================================================
+Build host only. No host package installs, no QEMU/SSH/BMC/kexec, no
+git/docs edits. T62/T67b/T70/T64-attempt4/T59/T52/T53/T58, canonical
+target-sysroot/shlibs, and T69/T71/T72/T73 outputs were not modified.
+
+Selected sources (all T69 merged -B and full satisfied; no local
+debian/rules patch in T72 audit):
+  grep       3.11-4build1
+  findutils  4.9.0-5build1
+  tar        1.35+dfsg-3build1
+  libevent   2.1.12-stable-9ubuntu2.3
+  libmnl     1.0.5-2build1
+
+Preflight (T69 merged host+target status, profile nocheck,nodoc):
+  for s in grep findutils tar libevent libmnl; do
+    (cd data/processed/w3-build/$s/src && \
+      dpkg-checkbuilddeps --admindir=<temp> -a loong64 \
+        -P nocheck,nodoc debian/control)
+  done
+  # all five rc=0
+
+For each source:
+  bash scripts/test/m3-clean-build-isystem.sh "$s"
+
+What the script does:
+  - fresh dpkg-source --no-check -x <T67b/T62 dsc> \
+      data/processed/m3-t74-clean/<source>/src
+  - temporary dpkg admin = host status with target names shadowed +
+      reports/work/t69-target-dpkg-status.txt (221 T69 target packages)
+    passed with --admindir; no canonical sysroot/shlibs writes
+  - full dpkg-checkbuilddeps and arch-only -B checks with
+      -a loong64 -P nocheck,nodoc; both rc=0 for all five
+  - explicit CC=loongarch64-linux-gnu-gcc
+             CXX=loongarch64-linux-gnu-g++
+  - DEB_BUILD_PROFILES="nocheck nodoc"
+    DEB_BUILD_OPTIONS="nocheck nodoc"
+  - standardized target headers:
+      DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include \
+        -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+      DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu \
+        -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  - dpkg-buildpackage --admindir=<temp> -a loong64 -b -uc -us -j2
+      (no -d, no -nc; -b full binary build)
+  - no host package installs; no canonical target sysroot/shlibs writes
+
+Result logs (all check_rc=0, check_arch_only_rc=0, build_rc=0,
+include_style=isystem, no -I fallback):
+  reports/work/t74-clean-grep.log
+  reports/work/t74-clean-findutils.log
+  reports/work/t74-clean-tar.log
+  reports/work/t74-clean-libevent.log
+  reports/work/t74-clean-libmnl.log
+
+Verification command:
+  python3 scripts/test/m3-verify-t74-clean-builds.py
+  -> reports/work/t74-clean-build-verify.log
+     reports/work/t74-clean-build-results.tsv
+     reports/work/t74-clean-builds-manifest.tsv
+     reports/work/t74-clean-build-summary.json
+
+Outputs under data/processed/m3-t74-clean/<source>/:
+  grep:       grep (1 deb)
+  findutils:  findutils, locate (2)
+  tar:        tar, tar-scripts (2)
+  libevent:   libevent-2.1-7t64, libevent-core-2.1-7t64, libevent-dev,
+              libevent-extra-2.1-7t64, libevent-openssl-2.1-7t64,
+              libevent-pthreads-2.1-7t64 (6)
+  libmnl:     libmnl0, libmnl-dev (2)
+  = 13 clean debs total; 5 T62 matches; 8 extras; no adoption.

@@ -1,0 +1,19 @@
+## installed target branding/finalization
+target_root=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/rootfs
+root_partuuid=00000000-0000-0000-0000-000000000000
+kernel_name=vmlinuz-6.8.0-163-generic
+would_set_hostname=ubuntu-server
+would_render /etc/hosts /etc/os-release /etc/issue /etc/issue.net
+would_set_empty /etc/machine-id
+CONFIG_TOKEN_CHECK=clean /tmp/tmp.nM8nCvlBR6
+RELEASE_BRANDING_CHECK_OK
+--- target GRUB preview ---
+set timeout=5
+set default=0
+set pager=0
+menuentry 'Ubuntu Server' --id ubuntu-server {
+  search --no-floppy --file --set=root /boot/vmlinuz-6.8.0-163-generic
+  linux /boot/vmlinuz-6.8.0-163-generic root=PARTUUID=00000000-0000-0000-0000-000000000000 ro console=tty0 console=ttyS0
+  boot
+}
+INSTALLED_ROOT_DRY_RUN_OK

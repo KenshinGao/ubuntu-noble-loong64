@@ -1,0 +1,73 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 11,
+  "elf_files": 9,
+  "extras": 5,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 6,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t81-clean/bzip2/bzip2_1.0.8-5.1ubuntu0.1_loong64.deb",
+        "data/processed/m3-t81-clean/bzip2/libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb",
+        "data/processed/m3-t81-clean/bzip2/libbz2-dev_1.0.8-5.1ubuntu0.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "bzip2"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t81-clean/gzip/gzip_1.12-1ubuntu3_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "gzip"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t81-clean/libgpg-error/gpgrt-tools_1.47-3build2.1_loong64.deb",
+        "data/processed/m3-t81-clean/libgpg-error/libgpg-error-dev_1.47-3build2.1_loong64.deb",
+        "data/processed/m3-t81-clean/libgpg-error/libgpg-error0_1.47-3build2.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libgpg-error"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t81-clean/libassuan/libassuan-dev_2.5.6-1build1_loong64.deb",
+        "data/processed/m3-t81-clean/libassuan/libassuan0_2.5.6-1build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libassuan"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 1,
+      "debs": [
+        "data/processed/m3-t81-clean/npth/libnpth0-dev_1.6-3.1build1_loong64.deb",
+        "data/processed/m3-t81-clean/npth/libnpth0t64_1.6-3.1build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "npth"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

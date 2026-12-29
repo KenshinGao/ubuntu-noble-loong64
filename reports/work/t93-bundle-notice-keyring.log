@@ -1,0 +1,8 @@
+notice hash=d68b6e61f53c3a0888fd121b223f11ece3f7d4243c3eb77df04d76cff9ae848c
+keyring fingerprint file=03F7A2D8763E521CF0ACC5626F7C350D82B3D60B
+keyring public UID:
+Ubuntu 24.04 LTS loong64 Local Archive Signing Key <local-archive@loong64.invalid>
+bundle internal-label hits=0
+keyring/notice Canonical mentions:
+11:IMPORTANT: This is a project/community signature. It is NOT a Canonical/Ubuntu
+13:not imply Canonical endorsement or support, Secure Boot certification, or an

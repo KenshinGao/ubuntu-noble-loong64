@@ -1,0 +1,17 @@
+missing_package	frequency_original	source_package	source_availability	target_status_sysroot	decision
+pkgconf	10	pkgconf	no source dsc	absent; host pkgconf amd64 Multi-Arch: same; target sysroot has no pkgconf	blocked
+libpython3-all-dev	5	python3-defaults	no source dsc	absent; target python3 absent; host native does not satisfy target	blocked
+python3-all-dev:any	5	python3-defaults	no source dsc	absent; target python3 absent; host native does not satisfy target	blocked
+libdb-dev	4	db-defaults	data/raw/w3/db-defaults	absent; target libdb5.3-dev present; db.h/db_185.h present	built T83
+autoconf-archive	3	autoconf-archive	no source dsc	absent; host not installed	blocked
+libldap2-dev	3	openldap	no source dsc	absent	blocked
+libkrb5-dev	2	krb5	no source dsc	absent	blocked
+dh-apparmor	2	apparmor	data/raw/w3/apparmor	absent; source build is recursive-blocked (pkgconf/autoconf-archive/libpython3)	blocked recursive
+libnghttp2-dev	2	nghttp2	no source dsc	absent	blocked
+systemtap-sdt-dev	2	systemtap	no source dsc	absent	blocked
+xsltproc	2	libxslt	no source dsc	absent	blocked
+triehash	1	triehash	data/raw/w3/triehash	absent; source available	built T83
+gpgrt-tools	1	libgpg-error	data/raw/w3/libgpg-error	absent; source available	acquired clean T81 artifact
+python3-pyelftools	1	python-pyelftools	data/raw/w3/python-pyelftools	absent; source preflight missing python3	acquired existing T62 artifact; not clean
+libsqlite3-dev	1	sqlite3	no source dsc	absent; host libsqlite3-dev amd64 only; target sysroot lacks sqlite3.h	blocked
+libusb-1.0-0-dev	1	libusb-1.0	no source dsc	absent; host not installed; target sysroot lacks libusb headers	blocked

@@ -1,0 +1,45 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -10,6 +10,36 @@
+ 
+ export CTEST_OUTPUT_ON_FAILURE=1
+ 
++# --- Noble Loong64 bootstrap: cross-build CMake settings -------------------
++include /usr/share/dpkg/architecture.mk
++
++ifneq ($(DEB_HOST_ARCH),$(DEB_BUILD_ARCH))
++ifeq ($(strip $(TARGET_SYSROOT)),)
++$(error TARGET_SYSROOT must be set for apt cross builds)
++endif
++CROSS_PKG_CONFIG := $(shell command -v loongarch64-linux-gnu-pkg-config 2>/dev/null)
++ifeq ($(strip $(CROSS_PKG_CONFIG)),)
++$(error loongarch64-linux-gnu-pkg-config not found in PATH)
++endif
++# Defer apt seccomp on loong64 for the M2 bootstrap (ADR 0003).  The target
++# sysroot has libseccomp-dev, so CMake would otherwise enable it even though
++# apt's Build-Depends architecture list excludes loong64.  Pass
++# APT_SECCOMP_FLAG= (empty) to opt back in once apt seccomp is re-enabled.
++APT_SECCOMP_FLAG ?= -DCMAKE_DISABLE_FIND_PACKAGE_SECCOMP=TRUE
++CROSS_CMAKE_FLAGS := \
++	-DCMAKE_FIND_ROOT_PATH=$(TARGET_SYSROOT) \
++	-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER \
++	-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY \
++	-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY \
++	-DCMAKE_FIND_ROOT_PATH_MODE_PACKAGE=ONLY \
++	-DPKG_CONFIG_EXECUTABLE=$(CROSS_PKG_CONFIG) \
++	$(APT_SECCOMP_FLAG)
++else
++CROSS_CMAKE_FLAGS :=
++endif
++# ---------------------------------------------------------------------------
++
++
+ 
+ ifneq ($(filter nocheck,$(DEB_BUILD_OPTIONS)),)
+ 	configure_test_flags = -DWITH_TESTS=OFF
+@@ -58,4 +88,4 @@
+ endif
+ 
+ override_dh_auto_configure-arch override_dh_auto_configure-indep:
+-	dh_auto_configure -- -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON $(configure_doc_flags) $(configure_test_flags)
++	dh_auto_configure -- -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON $(configure_doc_flags) $(configure_test_flags) $(CROSS_CMAKE_FLAGS)

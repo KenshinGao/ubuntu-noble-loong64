@@ -1,0 +1,842 @@
+InitializeExceptions,IrqEnabled = 0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03040002 I0
+PROGRESS CODE: V03040003 I0
+PROGRESS CODE: V03041001 I0
+PROGRESS CODE: V03051005 I0
+PROGRESS CODE: V02010000 I0
+PROGRESS CODE: V02011000 I0
+PROGRESS CODE: V02011001 I0
+PROGRESS CODE: V02010004 I0
+PROGRESS CODE: V02010004 I0
+PROGRESS CODE: V02010004 I0
+[2J[01;01H[=3h[2J[01;01HPROGRESS CODE: V01040001 I0
+PROGRESS CODE: V02010000 I0
+PROGRESS CODE: V03051007 I0
+PROGRESS CODE: V03051001 I0
+PROGRESS CODE: V03058000 I0
+BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+PROGRESS CODE: V03058001 I0
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40m[02;30HGNU GRUB  version 2.12
+
+[04;02H/----------------------------------------------------------------------------\[05;02H|[05;79H|[06;02H|[06;79H|[07;02H|[07;79H|[08;02H|[08;79H|[09;02H|[09;79H|[10;02H|[10;79H|[11;02H|[11;79H|[12;02H|[12;79H|[13;02H|[13;79H|[14;02H|[14;79H|[15;02H|[15;79H|[16;02H|[16;79H|[17;02H\----------------------------------------------------------------------------/[18;02H[19;02H     Use the ^ and v keys to select which entry is highlighted.          
+      Press enter to boot the selected OS, `e' to edit the commands       
+      before booting or `c' for a command-line. ESC to return previous    
+      menu.                                                               [05;80H [0m[30m[47m[05;03H*Ubuntu Noble loong64 live (M4 B2 QEMU milestone)                           [0m[37m[40m[05;78H[06;03H                                                                            [06;78H[07;03H                                                                            [07;78H[08;03H                                                                            [08;78H[09;03H                                                                            [09;78H[10;03H                                                                            [10;78H[11;03H                                                                            [11;78H[12;03H                                                                            [12;78H[13;03H                                                                            [13;78H[14;03H                                                                            [14;78H[15;03H                                                                            [15;78H[16;03H                                                                            [16;78H[16;80H [05;78H[23;01H   The highlighted entry will be executed automatically in 2s.                 [05;78H[23;01H   The highlighted entry will be executed automatically in 1s.                 [05;78H[23;01H   The highlighted entry will be executed automatically in 0s.                 [05;78H[0m[30m[40m[2J[01;01H[0m[37m[40m[0m[30m[40m[2J[01;01H[0m[37m[40m  Booting `Ubuntu Noble loong64 live (M4 B2 QEMU milestone)'
+
+M4_GRUB_LIVE_MENU_START
+M4_GRUB_LIVE_ROOT_SET
+M4_GRUB_LIVE_LINUX_OK
+M4_GRUB_LIVE_INITRD_OK
+EFI stub: Decompressing Linux Kernel...
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: Exiting boot services
+PROGRESS CODE: V03101019 I0
+[    0.000000] Linux version 6.8.0-163-generic (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #163.1 SMP PREEMPT_DYNAMIC Sat Dec 26 15:43:48 UTC 2026 (Ubuntu 6.8.0-163.163.1-generic 6.8.12)
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v2.7 by Debian distribution of EDK II
+[    0.000000] efi: SMBIOS=0xf1c0000 SMBIOS 3.0=0xdb50000 MEMATTR=0xe24d018 ACPI=0xdf2f000 ACPI 2.0=0xdf2f014 INITRD=0xdf21e98 MEMRESERVE=0xdf21c18 MEMMAP=0xdf24018 
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: RSDP 0x000000000DF2F014 000024 (v02 BOCHS )
+[    0.000000] ACPI: XSDT 0x000000000DF2E0E8 00004C (v01 BOCHS  BXPC     00000001      01000013)
+[    0.000000] ACPI: FACP 0x000000000DF2C000 00010C (v05 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: DSDT 0x000000000DF2D000 000C30 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: APIC 0x000000000DF2B000 00006C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: PPTT 0x000000000DF2A000 00004C (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: SRAT 0x000000000DF29000 000090 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] ACPI: MCFG 0x000000000DF28000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000] OF: fdt: No valid device tree found, continuing without
+[    0.000000] SRAT: PXM 0 -> CPU 0x00 -> Node 0
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x00000000-0x0fffffff]
+[    0.000000] ACPI: SRAT: Node 0 PXM 0 [mem 0x80000000-0xefffffff]
+[    0.000000] Node0: mem_type:4, mem_start:0x0, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x0, end_pfn:0x0, num_physpages:0x0
+[    0.000000] Node0: mem_type:7, mem_start:0x1000, mem_size:0xf000 Bytes
+[    0.000000]        start_pfn:0x0, end_pfn:0x4, num_physpages:0x3
+[    0.000000] Node0: mem_type:4, mem_start:0x10000, mem_size:0xa0000 Bytes
+[    0.000000]        start_pfn:0x4, end_pfn:0x2c, num_physpages:0x2b
+[    0.000000] Node0: mem_type:7, mem_start:0xb0000, mem_size:0x150000 Bytes
+[    0.000000]        start_pfn:0x2c, end_pfn:0x80, num_physpages:0x7f
+[    0.000000] Node0: mem_type:2, mem_start:0x200000, mem_size:0x1c80000 Bytes
+[    0.000000]        start_pfn:0x80, end_pfn:0x7a0, num_physpages:0x79f
+[    0.000000] Node0: mem_type:7, mem_start:0x1e80000, mem_size:0x9820000 Bytes
+[    0.000000]        start_pfn:0x7a0, end_pfn:0x2da8, num_physpages:0x2da7
+[    0.000000] Node0: mem_type:2, mem_start:0xb6a0000, mem_size:0x50000 Bytes
+[    0.000000]        start_pfn:0x2da8, end_pfn:0x2dbc, num_physpages:0x2dbb
+[    0.000000] Node0: mem_type:1, mem_start:0xb6f0000, mem_size:0xc0f000 Bytes
+[    0.000000]        start_pfn:0x2dbc, end_pfn:0x30bf, num_physpages:0x30be
+[    0.000000] Node0: mem_type:2, mem_start:0xc2ff000, mem_size:0xbcf000 Bytes
+[    0.000000]        start_pfn:0x30bf, end_pfn:0x33b3, num_physpages:0x33b1
+[    0.000000] Node0: mem_type:1, mem_start:0xcece000, mem_size:0x101000 Bytes
+[    0.000000]        start_pfn:0x33b3, end_pfn:0x33f3, num_physpages:0x33f1
+[    0.000000] Node0: mem_type:4, mem_start:0xcfcf000, mem_size:0x481000 Bytes
+[    0.000000]        start_pfn:0x33f3, end_pfn:0x3514, num_physpages:0x3511
+[    0.000000] Node0: mem_type:7, mem_start:0xd460000, mem_size:0x20000 Bytes
+[    0.000000]        start_pfn:0x3518, end_pfn:0x3520, num_physpages:0x3519
+[    0.000000] Node0: mem_type:3, mem_start:0xd480000, mem_size:0x4e0000 Bytes
+[    0.000000]        start_pfn:0x3520, end_pfn:0x3658, num_physpages:0x3651
+[    0.000000] Resvd: mem_type:6, mem_start:0xd960000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xd9b0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xda00000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xda50000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdaa0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdaf0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdb40000, mem_size:0x30000 Bytes
+[    0.000000] Node0: mem_type:3, mem_start:0xdb70000, mem_size:0x60000 Bytes
+[    0.000000]        start_pfn:0x36dc, end_pfn:0x36f4, num_physpages:0x3669
+[    0.000000] Resvd: mem_type:6, mem_start:0xdbd0000, mem_size:0xc0000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdc90000, mem_size:0x60000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xdcf0000, mem_size:0x8000 Bytes
+[    0.000000]        start_pfn:0x373c, end_pfn:0x373e, num_physpages:0x366b
+[    0.000000] Node0: mem_type:3, mem_start:0xdcf8000, mem_size:0x98000 Bytes
+[    0.000000]        start_pfn:0x373e, end_pfn:0x3764, num_physpages:0x3691
+[    0.000000] Resvd: mem_type:6, mem_start:0xdd90000, mem_size:0xa0000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xde30000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xde80000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xded0000, mem_size:0x50000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xdf20000, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c8, num_physpages:0x3691
+[    0.000000] Node0: mem_type:2, mem_start:0xdf21000, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c8, num_physpages:0x3691
+[    0.000000] Node0: mem_type:7, mem_start:0xdf22000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c8, end_pfn:0x37c9, num_physpages:0x3691
+[    0.000000] Node0: mem_type:9, mem_start:0xdf24000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c9, end_pfn:0x37c9, num_physpages:0x3691
+[    0.000000] Resvd: mem_type:9, mem_start:0xdf24000, mem_size:0x2000 Bytes
+[    0.000000] Node0: mem_type:2, mem_start:0xdf26000, mem_size:0x2000 Bytes
+[    0.000000]        start_pfn:0x37c9, end_pfn:0x37ca, num_physpages:0x3691
+[    0.000000] Node0: mem_type:9, mem_start:0xdf28000, mem_size:0x8000 Bytes
+[    0.000000]        start_pfn:0x37ca, end_pfn:0x37cc, num_physpages:0x3693
+[    0.000000] Resvd: mem_type:9, mem_start:0xdf28000, mem_size:0x8000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdf30000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xdf80000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xdfd0000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xe020000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xe070000, mem_size:0x50000 Bytes
+[    0.000000] Resvd: mem_type:5, mem_start:0xe0c0000, mem_size:0x50000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xe110000, mem_size:0x12e000 Bytes
+[    0.000000]        start_pfn:0x3844, end_pfn:0x388f, num_physpages:0x36de
+[    0.000000] Node0: mem_type:4, mem_start:0xe23e000, mem_size:0x10000 Bytes
+[    0.000000]        start_pfn:0x388f, end_pfn:0x3893, num_physpages:0x36e2
+[    0.000000] Node0: mem_type:7, mem_start:0xe24e000, mem_size:0x1000 Bytes
+[    0.000000]        start_pfn:0x3893, end_pfn:0x3893, num_physpages:0x36e2
+[    0.000000] Node0: mem_type:4, mem_start:0xe24f000, mem_size:0xdc1000 Bytes
+[    0.000000]        start_pfn:0x3893, end_pfn:0x3c04, num_physpages:0x3a52
+[    0.000000] Node0: mem_type:3, mem_start:0xf010000, mem_size:0x180000 Bytes
+[    0.000000]        start_pfn:0x3c04, end_pfn:0x3c64, num_physpages:0x3ab2
+[    0.000000] Resvd: mem_type:5, mem_start:0xf190000, mem_size:0x30000 Bytes
+[    0.000000] Resvd: mem_type:6, mem_start:0xf1c0000, mem_size:0x20000 Bytes
+[    0.000000] Node0: mem_type:7, mem_start:0xf1e0000, mem_size:0x24000 Bytes
+[    0.000000]        start_pfn:0x3c78, end_pfn:0x3c81, num_physpages:0x3abb
+[    0.000000] Node0: mem_type:4, mem_start:0xf204000, mem_size:0x21000 Bytes
+[    0.000000]        start_pfn:0x3c81, end_pfn:0x3c89, num_physpages:0x3ac3
+[    0.000000] Node0: mem_type:3, mem_start:0xf225000, mem_size:0x3c000 Bytes
+[    0.000000]        start_pfn:0x3c89, end_pfn:0x3c98, num_physpages:0x3ad2
+[    0.000000] Node0: mem_type:4, mem_start:0xf261000, mem_size:0xc5d000 Bytes
+[    0.000000]        start_pfn:0x3c98, end_pfn:0x3faf, num_physpages:0x3de9
+[    0.000000] Node0: mem_type:7, mem_start:0xfebe000, mem_size:0x10000 Bytes
+[    0.000000]        start_pfn:0x3faf, end_pfn:0x3fb3, num_physpages:0x3ded
+[    0.000000] Node0: mem_type:3, mem_start:0xfece000, mem_size:0x29000 Bytes
+[    0.000000]        start_pfn:0x3fb3, end_pfn:0x3fbd, num_physpages:0x3df7
+[    0.000000] Node0: mem_type:4, mem_start:0xfef7000, mem_size:0x109000 Bytes
+[    0.000000]        start_pfn:0x3fbd, end_pfn:0x4000, num_physpages:0x3e39
+[    0.000000] Node0: mem_type:7, mem_start:0x80000000, mem_size:0x6e000000 Bytes
+[    0.000000]        start_pfn:0x20000, end_pfn:0x3b800, num_physpages:0x1f639
+[    0.000000] Node0: mem_type:1, mem_start:0xee000000, mem_size:0x2000000 Bytes
+[    0.000000]        start_pfn:0x3b800, end_pfn:0x3c000, num_physpages:0x1fe39
+[    0.000000] Resvd: mem_type:11, mem_start:0x100d0000, mem_size:0x1000 Bytes
+[    0.000000] Resvd: mem_type:11, mem_start:0x100e0000, mem_size:0x1000 Bytes
+[    0.000000] Resvd: mem_type:11, mem_start:0x1d000000, mem_size:0x1000000 Bytes
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x3c000
+[    0.000000] SMBIOS 3.0.0 present.
+[    0.000000] DMI: QEMU QEMU Virtual Machine, BIOS 2025.02-8+deb13u1 11/08/2025
+[    0.000000] CpuClock = 2000000000
+[    0.000000] The BIOS Version: 2025.02-8+deb13u1
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000004520000-0x0000000008520000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03f88000-0x03f8bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000d44ffff]
+[    0.000000]   node   0: [mem 0x000000000d460000-0x000000000d95ffff]
+[    0.000000]   node   0: [mem 0x000000000db70000-0x000000000dbcffff]
+[    0.000000]   node   0: [mem 0x000000000dcf0000-0x000000000dd8ffff]
+[    0.000000]   node   0: [mem 0x000000000df20000-0x000000000df2ffff]
+[    0.000000]   node   0: [mem 0x000000000e110000-0x000000000f18ffff]
+[    0.000000]   node   0: [mem 0x000000000f1e0000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000efffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000efffffff]
+[    0.000000] On node 0, zone DMA32: 4 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 132 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 72 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 100 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 120 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 20 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic console=ttyS0,115200 earlycon m4.live.media=auto m4.autoinstall=1 m4.target=/dev/vdb
+[    0.000000] Dentry cache hash table entries: 262144 (order: 7, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 130113
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 1955904K/2089984K available (17280K kernel code, 4430K rwdata, 5448K rodata, 576K init, 1265K bss, 134080K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000071] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000118] Constant clock source device register
+[    0.003244] Console: colour dummy device 80x25
+[    0.006949] ACPI: Core revision 20230628
+[    0.010609] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.010920] pid_max: default: 32768 minimum: 301
+[    0.011854] LSM: initializing lsm=capability,yama,integrity
+[    0.012101] Yama: becoming mindful.
+[    0.013531] VFS: Disk quotas dquot_6.6.0
+[    0.013925] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.014212] Mount-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.014244] Mountpoint-cache hash table entries: 4096 (order: 1, 32768 bytes, linear)
+[    0.047831] rcu: Hierarchical SRCU implementation.
+[    0.047885] rcu: 	Max phase no-delay instances is 1000.
+[    0.049703] smp: Bringing up secondary CPUs ...
+[    0.050289] smp: Brought up 1 node, 1 CPU
+[    0.064139] devtmpfs: initialized
+[    0.072397] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.072503] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.074544] pinctrl core: initialized pinctrl subsystem
+[    0.080585] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.083578] audit: initializing netlink subsys (disabled)
+[    0.088056] audit: type=2000 audit(0.084:1): state=initialized audit_enabled=0 res=1
+[    0.088904] thermal_sys: Registered thermal governor 'step_wise'
+[    0.090256] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.099974] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.100012] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.240460] raid6: lasx     gen()  4316 MB/s
+[    0.308550] raid6: lsx      gen()  3249 MB/s
+[    0.376784] raid6: int64x8  gen()   865 MB/s
+[    0.445009] raid6: int64x4  gen()  2371 MB/s
+[    0.513261] raid6: int64x2  gen()  2501 MB/s
+[    0.581507] raid6: int64x1  gen()  2015 MB/s
+[    0.581558] raid6: using algorithm lasx gen() 4316 MB/s
+[    0.649948] raid6: .... xor() 2457 MB/s, rmw enabled
+[    0.650028] raid6: using lasx recovery algorithm
+[    0.652101] ACPI: Added _OSI(Module Device)
+[    0.652127] ACPI: Added _OSI(Processor Device)
+[    0.652132] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.661375] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.666411] ACPI: Interpreter enabled
+[    0.667520] ACPI: PM: (supports S0 S5)
+[    0.667574] ACPI: Using LPIC for interrupt routing
+[    0.667940] ACPI: MCFG table detected, 1 entries
+[    0.680538] ACPI: PCI: Interrupt link L000 configured for IRQ 80
+[    0.680628] ACPI: PCI: Interrupt link L001 configured for IRQ 81
+[    0.680669] ACPI: PCI: Interrupt link L002 configured for IRQ 82
+[    0.680707] ACPI: PCI: Interrupt link L003 configured for IRQ 83
+[    0.680995] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-7f])
+[    0.682985] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig Segments MSI HPX-Type3]
+[    0.683127] acpi PNP0A08:00: _OSC: not requesting OS control; OS requires [ExtendedConfig ASPM ClockPM MSI]
+[    0.687143] acpi PNP0A08:00: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    0.688049] ACPI: Remapped I/O 0x0000000018004000 to [io  0x0000-0xbfff window]
+[    0.690087] PCI host bridge to bus 0000:00
+[    0.690208] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff window]
+[    0.690232] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff window]
+[    0.690315] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    0.691671] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.694702] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.695405] pci 0000:00:01.0: BAR 0 [io  0x4080-0x40ff]
+[    0.695471] pci 0000:00:01.0: BAR 1 [mem 0x40009000-0x40009fff]
+[    0.695512] pci 0000:00:01.0: BAR 4 [mem 0x40004000-0x40007fff 64bit pref]
+[    0.696011] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.696409] pci 0000:00:02.0: BAR 0 [io  0x4000-0x407f]
+[    0.696436] pci 0000:00:02.0: BAR 1 [mem 0x40008000-0x40008fff]
+[    0.696446] pci 0000:00:02.0: BAR 4 [mem 0x40000000-0x40003fff 64bit pref]
+[    0.698020] pci 0000:00:01.0: BAR 4 [mem 0x40000000-0x40003fff 64bit pref]: assigned
+[    0.698252] pci 0000:00:02.0: BAR 4 [mem 0x40004000-0x40007fff 64bit pref]: assigned
+[    0.698298] pci 0000:00:01.0: BAR 1 [mem 0x40008000-0x40008fff]: assigned
+[    0.698310] pci 0000:00:02.0: BAR 1 [mem 0x40009000-0x40009fff]: assigned
+[    0.698329] pci 0000:00:01.0: BAR 0 [io  0x4000-0x407f]: assigned
+[    0.698628] pci 0000:00:02.0: BAR 0 [io  0x4080-0x40ff]: assigned
+[    0.701233] iommu: Default domain type: Translated
+[    0.701276] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.702342] SCSI subsystem initialized
+[    0.703605] ACPI: bus type USB registered
+[    0.703977] usbcore: registered new interface driver usbfs
+[    0.704226] usbcore: registered new interface driver hub
+[    0.704325] usbcore: registered new device driver usb
+[    0.704711] pps_core: LinuxPPS API ver. 1 registered
+[    0.704722] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.704768] PTP clock support registered
+[    0.706385] efivars: Registered efivars operations
+[    0.707595] Advanced Linux Sound Architecture Driver Initialized.
+[    0.718553] vgaarb: loaded
+[    0.719623] clocksource: Switched to clocksource Constant
+[    0.721565] netfs: FS-Cache loaded
+[    0.722918] pnp: PnP ACPI init
+[    0.726682] system 00:01: [mem 0x20000000-0x27ffffff window] could not be reserved
+[    0.727825] pnp: PnP ACPI: found 2 devices
+[    0.740009] NET: Registered PF_INET protocol family
+[    0.741283] IP idents hash table entries: 32768 (order: 4, 262144 bytes, linear)
+[    0.746639] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.746733] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.746774] TCP established hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.747001] TCP bind hash table entries: 16384 (order: 5, 524288 bytes, linear)
+[    0.747314] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.749023] MPTCP token hash table entries: 2048 (order: 2, 49152 bytes, linear)
+[    0.749258] UDP hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.749444] UDP-Lite hash table entries: 1024 (order: 1, 32768 bytes, linear)
+[    0.750633] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.752656] RPC: Registered named UNIX socket transport module.
+[    0.752698] RPC: Registered udp transport module.
+[    0.752706] RPC: Registered tcp transport module.
+[    0.752712] RPC: Registered tcp-with-tls transport module.
+[    0.752718] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.752770] NET: Registered PF_XDP protocol family
+[    0.752957] PCI: CLS 0 bytes, default 64
+[    0.753347] ACPI: bus type thunderbolt registered
+[    0.756652] Initialise system trusted keyrings
+[    0.759199] Trying to unpack rootfs image as initramfs...
+[    0.760199] workingset: timestamp_bits=40 max_order=17 bucket_order=0
+[    0.760335] zbud: loaded
+[    0.764447] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.765646] NFS: Registering the id_resolver key type
+[    0.766173] Key type id_resolver registered
+[    0.766210] Key type id_legacy registered
+[    0.766483] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.766694] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.772816] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.776194] 9p: Installing v9fs 9p2000 file system support
+[    0.777431] xor: measuring software checksum speed
+[    0.778557]    8regs           :  3085 MB/sec
+[    0.784262]    8regs_prefetch  :  2670 MB/sec
+[    0.785335]    32regs          :  3132 MB/sec
+[    0.786489]    32regs_prefetch :  2869 MB/sec
+[    0.796492]    lsx             :  1329 MB/sec
+[    0.797820]    lasx            :  2538 MB/sec
+[    0.797849] xor: using function: 32regs (3132 MB/sec)
+[    0.797884] Key type asymmetric registered
+[    0.797921] Asymmetric key parser 'x509' registered
+[    0.801810] Freeing initrd memory: 288K
+[    0.816196] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    0.816778] io scheduler mq-deadline registered
+[    0.816829] io scheduler kyber registered
+[    0.816953] io scheduler bfq registered
+[    0.823932] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    0.829015] input: Power Button as /devices/LNXSYSTM:00/PNP0C0C:00/input/input0
+[    0.829699] ACPI: button: Power Button [PWRB]
+[    0.833505] ACPI: \L001: Enabled at IRQ 81
+[    0.834342] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
+[    0.837437] ACPI: \L002: Enabled at IRQ 82
+[    0.837846] virtio-pci 0000:00:02.0: enabling device (0005 -> 0007)
+[    0.842940] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    0.867227] 00:00: ttyS0 at MMIO 0x1fe001e0 (irq = 20, base_baud = 115200) is a 16550A
+[    0.868605] printk: legacy console [ttyS0] enabled
+[    0.947312] brd: module loaded
+[    0.957866] loop: module loaded
+[    0.958835] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.964747] virtio_blk virtio0: [vda] 274432 512-byte logical blocks (141 MB/134 MiB)
+[    0.974819]  vda: vda1 vda2
+[    0.976519] virtio_blk virtio1: 1/0/0 default/read/poll queues
+[    0.977622] virtio_blk virtio1: [vdb] 4194304 512-byte logical blocks (2.15 GB/2.00 GiB)
+[    0.980970] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    0.981397] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    0.981684] megasas: 07.727.03.00-rc1
+[    0.982028] mpt3sas version 43.100.00.00 loaded
+[    0.985274] ACPI: bus type drm_connector registered
+[    0.989336] e1000: Intel(R) PRO/1000 Network Driver
+[    0.989524] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.989746] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.989887] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.990112] igb: Intel(R) Gigabit Ethernet Network Driver
+[    0.990275] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.990488] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    0.990657] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    0.993648] i8042: PNP: No PS/2 controller found.
+[    0.994481] mousedev: PS/2 mouse device common for all mice
+[    0.997588] rtc-efi rtc-efi.0: registered as rtc0
+[    0.998254] rtc-efi rtc-efi.0: setting system clock to 2026-12-27T10:15:49 UTC (1798366549)
+[    0.998839] i2c_dev: i2c /dev entries driver
+[    1.000043] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    1.000674] hid: raw HID events driver (C) Jiri Kosina
+[    1.001131] usbcore: registered new interface driver usbhid
+[    1.001305] usbhid: USB HID core driver
+[    1.003998] Initializing XFRM netlink socket
+[    1.004561] NET: Registered PF_INET6 protocol family
+[    1.010721] Segment Routing with IPv6
+[    1.011025] In-situ OAM (IOAM) with IPv6
+[    1.011973] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.014107] NET: Registered PF_PACKET protocol family
+[    1.014386] NET: Registered PF_KEY protocol family
+[    1.016008] NET: Registered PF_RDS protocol family
+[    1.016698] 9pnet: Installing 9P2000 support
+[    1.017034] Key type dns_resolver registered
+[    1.031594] registered taskstats version 1
+[    1.032793] Loading compiled-in X.509 certificates
+[    1.046135] Btrfs loaded, zoned=yes, fsverity=no
+[    1.394053] clk: Disabling unused clocks
+[    1.394441] ALSA device list:
+[    1.394558]   No soundcards found.
+[    1.425839] Freeing unused kernel image (initmem) memory: 576K
+[    1.426223] This architecture does not have kernel memory protection.
+[    1.426515] Run /init as init process
+M4_LIVE_INIT_START
+M4_LIVE_KERNEL=6.8.0-163-generic #163.1 SMP PREEMPT_DYNAMIC Sat Dec 26 15:43:48 UTC 2026 loongarch64
+M4_LIVE_CMDLINE=BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic console=ttyS0,115200 earlycon m4.live.media=auto m4.autoinstall=1 m4.target=/dev/vdb
+M4_LIVE_MODULE_LOADED=/modules/virtio_scsi.ko
+M4_LIVE_MEDIA_ARG=auto
+[    1.520404] Can't find a SQUASHFS superblock on vda
+[    1.531187] ISOFS: Unable to identify CD-ROM format.
+[    1.535267] Can't find a SQUASHFS superblock on vda1
+[    1.542880] ISOFS: Unable to identify CD-ROM format.
+m4-live-init: direct squashfs on /dev/vda2
+M4_LIVE_MEDIA=/dev/vda2
+M4_LIVE_SQUASHFS=/dev/vda2
+[    1.561920] overlayfs: "xino" feature enabled using 2 upper inode bits.
+M4_LIVE_OVERLAY=yes
+M4_LIVE_ROOT_READY
+M4_LIVE_INIT_OK
+M4_LIVE_BOOT_OK
+M4_LIVE_HOSTNAME=m4-live
+M4_LIVE_UNAME=Linux (none) 6.8.0-163-generic #163.1 SMP PREEMPT_DYNAMIC Sat Dec 26 15:43:48 UTC 2026 loongarch64 loongarch64 loongarch64 GNU/Linux
+M4_LIVE_CMDLINE=BOOT_IMAGE=/boot/vmlinuz-6.8.0-163-generic console=ttyS0,115200 earlycon m4.live.media=auto m4.autoinstall=1 m4.target=/dev/vdb
+M4_LIVE_MEDIA=/dev/vda2
+M4_LIVE_SQUASHFS=/dev/vda2
+M4_LIVE_OSREL=PRETTY_NAME="Ubuntu 24.04 LTS"
+M4_LIVE_OSREL=NAME="Ubuntu"
+M4_LIVE_OSREL=VERSION_ID="24.04"
+M4_LIVE_OSREL=VERSION="24.04 LTS (Noble Numbat)"
+M4_LIVE_OSREL=VERSION_CODENAME=noble
+M4_LIVE_OSREL=ID=ubuntu
+M4_LIVE_OSREL=ID_LIKE=debian
+M4_LIVE_OSREL=HOME_URL="https://www.ubuntu.com/"
+M4_LIVE_OSREL=SUPPORT_URL="https://help.ubuntu.com/"
+M4_LIVE_OSREL=BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+M4_LIVE_OSREL=PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+M4_LIVE_OSREL=UBUNTU_CODENAME=noble
+M4_LIVE_OSREL=LOGO=ubuntu-logo
+M4_LIVE_RWROOT=yes
+M4_LIVE_INSTALLER_PRESENT=yes
+M4_LIVE_AUTOINSTALL_START target=/dev/vdb
+M4_INSTALL_START target=/dev/vdb esp=/dev/vdb1 root=/dev/vdb2 sectors=4194304
+M4_INSTALL_LIVE_MEDIA=/dev/vda2
+M4_INSTALL_ESP_IMAGE=/m4/target-esp.img size=67108864
+[    6.090043]  vdb: vdb1 vdb2
+M4_INSTALL_SFDISK_RC=0
+M4_INSTALL_PARTITIONS_OK esp=/dev/vdb1 root=/dev/vdb2
+M4_INSTALL_ESP_WRITTEN
+M4_INSTALL_ROOT_UUID=829ca486-01de-11f2-b7ad-27bc581f77ef
+M4_INSTALL_ROOT_PARTUUID=d24f0dd5-bdb5-4088-9b1d-87dee5c81356
+M4_INSTALL_ESP_UUID=4D34-4553
+[   11.702225] EXT4-fs (vdb2): mounted filesystem 829ca486-01de-11f2-b7ad-27bc581f77ef r/w with ordered data mode. Quota mode: none.
+M4_INSTALL_PREEXTRACT_OK
+M4_INSTALL_MODULES=yes
+M4_INSTALL_CHROOT_DPKG_START
+M4_TARGET_DPKG_START
+M4_TARGET_DPKG_KERNEL=Linux 6.8.0-163-generic loongarch64
+M4_TARGET_DPKG_ARCH=loong64
+M4_TARGET_DPKG_PATH=/usr/sbin:/usr/bin:/sbin:/bin
+M4_TARGET_DPKG_INITIAL_STATUS_BYTES=0
+M4_TARGET_DPKG_LAYERS_BEGIN
+1	libc6	/m4/debs/libc6_2.39-0ubuntu8.14_loong64.deb
+2	libc-bin	/m4/debs/libc-bin_2.39-0ubuntu8.14_loong64.deb
+2	libcrypt1	/m4/debs/libcrypt1_4.4.36-4build1_loong64.deb
+2	libzstd1	/m4/debs/libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb
+2	liblzma5	/m4/debs/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+2	libbz2-1.0	/m4/debs/libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb
+2	libmd0	/m4/debs/libmd0_1.1.0-2build1.1_loong64.deb
+2	libpcre2-8-0	/m4/debs/libpcre2-8-0_10.42-4ubuntu2_loong64.deb
+2	libselinux1	/m4/debs/libselinux1_3.5-2ubuntu2.1_loong64.deb
+2	libsepol2	/m4/debs/libsepol2_3.5-2build1_loong64.deb
+2	libcap2	/m4/debs/libcap2_2.66-5ubuntu2.4_loong64.deb
+2	libacl1	/m4/debs/libacl1_2.3.2-1build1.1_loong64.deb
+2	libattr1	/m4/debs/libattr1_2.5.2-1ubuntu0.1_loong64.deb
+2	libtinfo6	/m4/debs/libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	libncursesw6	/m4/debs/libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	libncurses6	/m4/debs/libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb
+2	mawk	/m4/debs/mawk_1.3.4.20240123-1build1_loong64.deb
+2	tar	/m4/debs/tar_1.35+dfsg-3build1_loong64.deb
+2	debianutils	/m4/debs/debianutils_5.17build1_loong64.deb
+3	dpkg	/m4/debs/dpkg_1.22.6ubuntu6.7_loong64.deb
+3	base-passwd	/m4/debs/base-passwd_3.6.3build1_loong64.deb
+3	base-files	/m4/debs/base-files_13ubuntu10_loong64.deb
+3	ncurses-base	/m4/debs/ncurses-base_6.4+20240113-1ubuntu2.2_all.deb
+3	ncurses-bin	/m4/debs/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb
+4	dash	/m4/debs/dash_0.5.12-6ubuntu5_loong64.deb
+4	bash	/m4/debs/bash_5.2.21-2ubuntu4_loong64.deb
+4	coreutils	/m4/debs/coreutils_9.4-3ubuntu6.3_loong64.deb
+5	grep	/m4/debs/grep_3.11-4build1_loong64.deb
+5	gzip	/m4/debs/gzip_1.12-1ubuntu3_loong64.deb
+5	sed	/m4/debs/sed_4.9-2build1_loong64.deb
+5	diffutils	/m4/debs/diffutils_3.10-1ubuntu0.1_loong64.deb
+5	findutils	/m4/debs/findutils_4.9.0-5build1_loong64.deb
+5	hostname	/m4/debs/hostname_3.23+nmu2ubuntu2_loong64.deb
+5	xz-utils	/m4/debs/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+5	bzip2	/m4/debs/bzip2_1.0.8-5.1ubuntu0.1_loong64.deb
+5	libcap2-bin	/m4/debs/libcap2-bin_2.66-5ubuntu2.4_loong64.deb
+5	acl	/m4/debs/acl_2.3.2-1build1.1_loong64.deb
+5	attr	/m4/debs/attr_2.5.2-1ubuntu0.1_loong64.deb
+M4_TARGET_DPKG_LAYERS_END
+M4_TARGET_DPKG_LAYER_START layer=1 count=1
+Selecting previously unselected package libc6:loong64.
+(Reading database ... (Reading database ... 20%(Reading database ... 25%(Reading database ... 45%(Reading database ... 50%(Reading database ... 70%(Reading database ... 75%(Reading database ... 95%(Reading database ... 100%(Reading database ... 0 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc6:loong64 (2.39-0ubuntu8.14) ...
+Setting up libc6:loong64 (2.39-0ubuntu8.14) ...
+M4_TARGET_DPKG_LAYER_RC layer=1 rc=0
+M4_TARGET_DPKG_LAYER_OK layer=1
+M4_TARGET_DPKG_LAYER_INSTALLED layer=1 count=1
+M4_TARGET_DPKG_AUDIT_CLEAN label=layer=1
+M4_TARGET_DPKG_AUDIT_RC label=layer=1 rc=0
+M4_TARGET_DPKG_LAYER_START layer=2 count=18
+Selecting previously unselected package libc-bin.
+(Reading database ... (Reading database ... 10%(Reading database ... 25%(Reading database ... 35%(Reading database ... 50%(Reading database ... 60%(Reading database ... 75%(Reading database ... 85%(Reading database ... 100%(Reading database ... 298 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.14) ...
+Selecting previously unselected package libcrypt1:loong64.
+Preparing to unpack .../libcrypt1_4.4.36-4build1_loong64.deb ...
+Unpacking libcrypt1:loong64 (1:4.4.36-4build1) ...
+Selecting previously unselected package libzstd1:loong64.
+Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb ...
+Unpacking libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+Selecting previously unselected package liblzma5:loong64.
+Preparing to unpack .../liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+Selecting previously unselected package libbz2-1.0:loong64.
+Preparing to unpack .../libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb ...
+Unpacking libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package libmd0:loong64.
+Preparing to unpack .../libmd0_1.1.0-2build1.1_loong64.deb ...
+Unpacking libmd0:loong64 (1.1.0-2build1.1) ...
+Selecting previously unselected package libpcre2-8-0:loong64.
+Preparing to unpack .../libpcre2-8-0_10.42-4ubuntu2_loong64.deb ...
+Unpacking libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+Selecting previously unselected package libselinux1:loong64.
+Preparing to unpack .../libselinux1_3.5-2ubuntu2.1_loong64.deb ...
+Unpacking libselinux1:loong64 (3.5-2ubuntu2.1) ...
+Selecting previously unselected package libsepol2:loong64.
+Preparing to unpack .../libsepol2_3.5-2build1_loong64.deb ...
+Unpacking libsepol2:loong64 (3.5-2build1) ...
+Selecting previously unselected package libcap2:loong64.
+Preparing to unpack .../libcap2_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+Selecting previously unselected package libacl1:loong64.
+Preparing to unpack .../libacl1_2.3.2-1build1.1_loong64.deb ...
+Unpacking libacl1:loong64 (2.3.2-1build1.1) ...
+Selecting previously unselected package libattr1:loong64.
+Preparing to unpack .../libattr1_2.5.2-1ubuntu0.1_loong64.deb ...
+Unpacking libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+Selecting previously unselected package libtinfo6:loong64.
+Preparing to unpack .../libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libncursesw6:loong64.
+Preparing to unpack .../libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libncurses6:loong64.
+Preparing to unpack .../libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package mawk.
+Preparing to unpack .../mawk_1.3.4.20240123-1build1_loong64.deb ...
+Unpacking mawk (1.3.4.20240123-1build1) ...
+Selecting previously unselected package tar.
+Preparing to unpack .../tar_1.35+dfsg-3build1_loong64.deb ...
+Unpacking tar (1.35+dfsg-3build1) ...
+Selecting previously unselected package debianutils.
+Preparing to unpack .../debianutils_5.17build1_loong64.deb ...
+Unpacking debianutils (5.17build1) ...
+Setting up libc-bin (2.39-0ubuntu8.14) ...
+
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+Setting up libcrypt1:loong64 (1:4.4.36-4build1) ...
+Setting up libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+Setting up liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+Setting up libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+Setting up libmd0:loong64 (1.1.0-2build1.1) ...
+Setting up libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+Setting up libselinux1:loong64 (3.5-2ubuntu2.1) ...
+Setting up libsepol2:loong64 (3.5-2build1) ...
+Setting up libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+Setting up libacl1:loong64 (2.3.2-1build1.1) ...
+Setting up libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+Setting up libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up mawk (1.3.4.20240123-1build1) ...
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+Setting up tar (1.35+dfsg-3build1) ...
+update-alternatives: using /usr/sbin/rmt-tar to provide /usr/sbin/rmt (rmt) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man8/rmt.8.gz because associated file /usr/share/man/man8/rmt-tar.8.gz (of link group rmt) doesn't exist
+Setting up debianutils (5.17build1) ...
+update-alternatives: using /usr/bin/which.debianutils to provide /usr/bin/which (which) in auto mode
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M4_TARGET_DPKG_LAYER_RC layer=2 rc=0
+M4_TARGET_DPKG_LAYER_OK layer=2
+M4_TARGET_DPKG_LAYER_INSTALLED layer=2 count=19
+M4_TARGET_DPKG_AUDIT_CLEAN label=layer=2
+M4_TARGET_DPKG_AUDIT_RC label=layer=2 rc=0
+M4_TARGET_DPKG_LAYER_START layer=3 count=5
+Selecting previously unselected package dpkg.
+(Reading database ... (Reading database ... 10%(Reading database ... 15%(Reading database ... 25%(Reading database ... 30%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 60%(Reading database ... 65%(Reading database ... 75%(Reading database ... 80%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 671 files and directories currently installed.)
+Preparing to unpack .../dpkg_1.22.6ubuntu6.7_loong64.deb ...
+Unpacking dpkg (1.22.6ubuntu6.7) ...
+Selecting previously unselected package base-passwd.
+Preparing to unpack .../base-passwd_3.6.3build1_loong64.deb ...
+Unpacking base-passwd (3.6.3build1) ...
+Selecting previously unselected package base-files.
+Preparing to unpack .../base-files_13ubuntu10_loong64.deb ...
+Unpacking base-files (13ubuntu10) ...
+Selecting previously unselected package ncurses-base.
+Preparing to unpack .../ncurses-base_6.4+20240113-1ubuntu2.2_all.deb ...
+Unpacking ncurses-base (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package ncurses-bin.
+Preparing to unpack .../ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+Setting up dpkg (1.22.6ubuntu6.7) ...
+[1mdpkg[0m: [1;33mwarning[0m: This system uses merged-usr-via-aliased-dirs, going behind dpkg's
+[1mdpkg[0m: [1;33mwarning[0m: back, breaking its core assumptions. This can cause silent file
+[1mdpkg[0m: [1;33mwarning[0m: overwrites and disappearances, and its general tools misbehavior.
+[1mdpkg[0m: [1;33mwarning[0m: See <https://wiki.debian.org/Teams/Dpkg/FAQ#broken-usrmerge>.
+/var/lib/dpkg/info/dpkg.postinst: 91: deb-systemd-helper: not found
+/var/lib/dpkg/info/dpkg.postinst: 94: deb-systemd-helper: not found
+/var/lib/dpkg/info/dpkg.postinst: 101: deb-systemd-helper: not found
+Setting up base-passwd (3.6.3build1) ...
+Setting up base-files (13ubuntu10) ...
+/var/lib/dpkg/info/base-files.postinst: 149: deb-systemd-helper: not found
+/var/lib/dpkg/info/base-files.postinst: 152: deb-systemd-helper: not found
+/var/lib/dpkg/info/base-files.postinst: 159: deb-systemd-helper: not found
+Setting up ncurses-base (6.4+20240113-1ubuntu2.2) ...
+Setting up ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+M4_TARGET_DPKG_LAYER_RC layer=3 rc=0
+M4_TARGET_DPKG_LAYER_OK layer=3
+M4_TARGET_DPKG_LAYER_INSTALLED layer=3 count=24
+M4_TARGET_DPKG_AUDIT_CLEAN label=layer=3
+M4_TARGET_DPKG_AUDIT_RC label=layer=3 rc=0
+M4_TARGET_DPKG_LAYER_START layer=4 count=3
+Selecting previously unselected package dash.
+(Reading database ... (Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 1004 files and directories currently installed.)
+Preparing to unpack .../dash_0.5.12-6ubuntu5_loong64.deb ...
+Unpacking dash (0.5.12-6ubuntu5) ...
+Selecting previously unselected package bash.
+Preparing to unpack .../bash_5.2.21-2ubuntu4_loong64.deb ...
+Unpacking bash (5.2.21-2ubuntu4) ...
+Selecting previously unselected package coreutils.
+Preparing to unpack .../coreutils_9.4-3ubuntu6.3_loong64.deb ...
+Unpacking coreutils (9.4-3ubuntu6.3) ...
+Setting up dash (0.5.12-6ubuntu5) ...
+Setting up bash (5.2.21-2ubuntu4) ...
+update-alternatives: error: alternative path /usr/share/man/man7/bash-builtins.7.gz doesn't exist
+Setting up coreutils (9.4-3ubuntu6.3) ...
+Processing triggers for debianutils (5.17build1) ...
+M4_TARGET_DPKG_LAYER_RC layer=4 rc=0
+M4_TARGET_DPKG_LAYER_OK layer=4
+M4_TARGET_DPKG_LAYER_INSTALLED layer=4 count=27
+M4_TARGET_DPKG_AUDIT_CLEAN label=layer=4
+M4_TARGET_DPKG_AUDIT_RC label=layer=4 rc=0
+M4_TARGET_DPKG_LAYER_START layer=5 count=11
+Selecting previously unselected package grep.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 95%(Reading database ... 100%(Reading database ... 1454 files and directories currently installed.)
+Preparing to unpack .../grep_3.11-4build1_loong64.deb ...
+Unpacking grep (3.11-4build1) ...
+[   94.080034] random: crng init done
+Selecting previously unselected package gzip.
+Preparing to unpack .../gzip_1.12-1ubuntu3_loong64.deb ...
+Unpacking gzip (1.12-1ubuntu3) ...
+Selecting previously unselected package sed.
+Preparing to unpack .../sed_4.9-2build1_loong64.deb ...
+Unpacking sed (4.9-2build1) ...
+Selecting previously unselected package diffutils.
+Preparing to unpack .../diffutils_3.10-1ubuntu0.1_loong64.deb ...
+Unpacking diffutils (1:3.10-1ubuntu0.1) ...
+Selecting previously unselected package findutils.
+Preparing to unpack .../findutils_4.9.0-5build1_loong64.deb ...
+Unpacking findutils (4.9.0-5build1) ...
+Selecting previously unselected package hostname.
+Preparing to unpack .../hostname_3.23+nmu2ubuntu2_loong64.deb ...
+Unpacking hostname (3.23+nmu2ubuntu2) ...
+Selecting previously unselected package xz-utils.
+Preparing to unpack .../xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking xz-utils (5.6.1+really5.4.5-1ubuntu0.4) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../bzip2_1.0.8-5.1ubuntu0.1_loong64.deb ...
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package libcap2-bin.
+Preparing to unpack .../libcap2-bin_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2-bin (1:2.66-5ubuntu2.4) ...
+Selecting previously unselected package acl.
+Preparing to unpack .../acl_2.3.2-1build1.1_loong64.deb ...
+Unpacking acl (2.3.2-1build1.1) ...
+Selecting previously unselected package attr.
+Preparing to unpack .../attr_2.5.2-1ubuntu0.1_loong64.deb ...
+Unpacking attr (1:2.5.2-1ubuntu0.1) ...
+Setting up grep (3.11-4build1) ...
+Setting up gzip (1.12-1ubuntu3) ...
+Setting up sed (4.9-2build1) ...
+Setting up diffutils (1:3.10-1ubuntu0.1) ...
+Setting up findutils (4.9.0-5build1) ...
+Setting up hostname (3.23+nmu2ubuntu2) ...
+Setting up xz-utils (5.6.1+really5.4.5-1ubuntu0.4) ...
+update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+Setting up bzip2 (1.0.8-5.1ubuntu0.1) ...
+Setting up libcap2-bin (1:2.66-5ubuntu2.4) ...
+Setting up acl (2.3.2-1build1.1) ...
+Setting up attr (1:2.5.2-1ubuntu0.1) ...
+M4_TARGET_DPKG_LAYER_RC layer=5 rc=0
+M4_TARGET_DPKG_LAYER_OK layer=5
+M4_TARGET_DPKG_LAYER_INSTALLED layer=5 count=38
+M4_TARGET_DPKG_AUDIT_CLEAN label=layer=5
+M4_TARGET_DPKG_AUDIT_RC label=layer=5 rc=0
+M4_TARGET_DPKG_KEY_CHECKS_BEGIN
+M4_TARGET_DPKG_CHECK_OK cmd=/bin/sh -c 'echo M4_TARGET_SH_OK'
+M4_TARGET_DPKG_CHECK_OK cmd=/bin/bash -c 'echo M4_TARGET_BASH_OK'
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/bin/dpkg --version
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/bin/awk 'BEGIN { print "M4_TARGET_AWK_OK" }'
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/bin/tar --version
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/bin/grep --version
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/sbin/ldconfig --version
+M4_TARGET_DPKG_CHECK_OK cmd=/usr/bin/id -u
+M4_TARGET_DPKG_KEY_CHECKS_END
+M4_TARGET_DPKG_AUDIT_CLEAN label=final
+M4_TARGET_DPKG_AUDIT_RC label=final rc=0
+M4_TARGET_DPKG_EXPECTED_PACKAGES=38
+M4_TARGET_DPKG_INSTALLED_COUNT=38
+M4_TARGET_DPKG_FAILURES=0
+M4_TARGET_DPKG_OK
+M4_INSTALL_CHROOT_DPKG_RC=0
+M4_INSTALL_TARGET_GRUB_CFG=/boot/grub/grub.cfg
+M4_INSTALL_TARGET_KERNEL=/boot/vmlinuz-6.8.0-163-generic
+M4_INSTALL_TARGET_BOOTARG=root=PARTUUID=d24f0dd5-bdb5-4088-9b1d-87dee5c81356
+[  105.101996] EXT4-fs (vdb2): unmounting filesystem 829ca486-01de-11f2-b7ad-27bc581f77ef.
+M4_INSTALL_DONE
+M4_INSTALL_ROOT_UUID=829ca486-01de-11f2-b7ad-27bc581f77ef
+M4_INSTALL_ROOT_PARTUUID=d24f0dd5-bdb5-4088-9b1d-87dee5c81356
+M4_INSTALL_OK
+M4_LIVE_AUTOINSTALL_RC=0
+M4_LIVE_AUTOINSTALL_OK
+[  105.630147] ACPI: PM: Preparing to enter system sleep state S5
+[  105.633265] reboot: Power down

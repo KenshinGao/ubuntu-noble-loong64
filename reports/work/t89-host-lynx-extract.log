@@ -1,0 +1,9 @@
+dpkg-source: info: extracting lynx in data/processed/m3-t89-host-tools/lynx/src
+dpkg-source: info: unpacking lynx_2.9.0rel.0.orig.tar.bz2
+dpkg-source: info: unpacking lynx_2.9.0rel.0-2build2.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying lynxcfg.patch
+dpkg-source: info: applying aboutlynx.patch
+dpkg-source: info: applying 21_do_not_strip_-g.diff
+dpkg-source: info: applying nested_tables.patch
+dpkg-source: info: applying 30_build_path_in_binary.diff

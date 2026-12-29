@@ -1,0 +1,162 @@
+  acl has no source override entry
+  acl has no binary override entry either
+  adduser has no source override entry
+  adduser has no binary override entry either
+  apparmor has no source override entry
+  apparmor has no binary override entry either
+  apt has no source override entry
+  apt has no binary override entry either
+  argon2 has no source override entry
+  argon2 has no binary override entry either
+  attr has no source override entry
+  attr has no binary override entry either
+  audit has no source override entry
+  audit has no binary override entry either
+  base-files has no source override entry
+  base-files has no binary override entry either
+  base-passwd has no source override entry
+  base-passwd has no binary override entry either
+  bash has no source override entry
+  bash has no binary override entry either
+  bzip2 has no source override entry
+  bzip2 has no binary override entry either
+  chrony has no source override entry
+  chrony has no binary override entry either
+  coreutils has no source override entry
+  coreutils has no binary override entry either
+  cryptsetup has no source override entry
+  cryptsetup has no binary override entry either
+  curl has no source override entry
+  curl has no binary override entry either
+  dash has no source override entry
+  dash has no binary override entry either
+  db5.3 has no source override entry
+  db5.3 has no binary override entry either
+  dbus has no source override entry
+  dbus has no binary override entry either
+  debconf has no source override entry
+  debconf has no binary override entry either
+  debianutils has no source override entry
+  debianutils has no binary override entry either
+  diffutils has no source override entry
+  diffutils has no binary override entry either
+  dpkg has no source override entry
+  dpkg has no binary override entry either
+  expat has no source override entry
+  expat has no binary override entry either
+  findutils has no source override entry
+  findutils has no binary override entry either
+  gcc-14 has no source override entry
+  gcc-14 has no binary override entry either
+  glibc has no source override entry
+  glibc has no binary override entry either
+  gmp has no source override entry
+  gmp has no binary override entry either
+  gnupg2 has no source override entry
+  gnupg2 has no binary override entry either
+  gnutls28 has no source override entry
+  gnutls28 has no binary override entry either
+  grep has no source override entry
+  grep has no binary override entry either
+  gzip has no source override entry
+  gzip has no binary override entry either
+  hostname has no source override entry
+  hostname has no binary override entry either
+  init-system-helpers has no source override entry
+  init-system-helpers has no binary override entry either
+  iproute2 has no source override entry
+  iproute2 has no binary override entry either
+  json-c has no source override entry
+  json-c has no binary override entry either
+  kmod has no source override entry
+  kmod has no binary override entry either
+  lvm2 has no source override entry
+  lvm2 has no binary override entry either
+  lz4 has no source override entry
+  lz4 has no binary override entry either
+  libassuan has no source override entry
+  libassuan has no binary override entry either
+  libbsd has no source override entry
+  libbsd has no binary override entry either
+  libcap-ng has no source override entry
+  libcap-ng has no binary override entry either
+  libcap2 has no source override entry
+  libcap2 has no binary override entry either
+  libedit has no source override entry
+  libedit has no binary override entry either
+  libevent has no source override entry
+  libevent has no binary override entry either
+  libffi has no source override entry
+  libffi has no binary override entry either
+  libgcrypt20 has no source override entry
+  libgcrypt20 has no binary override entry either
+  libgpg-error has no source override entry
+  libgpg-error has no binary override entry either
+  libidn2 has no source override entry
+  libidn2 has no binary override entry either
+  libmd has no source override entry
+  libmd has no binary override entry either
+  libmicrohttpd has no source override entry
+  libmicrohttpd has no binary override entry either
+  libmnl has no source override entry
+  libmnl has no binary override entry either
+  libseccomp has no source override entry
+  libseccomp has no binary override entry either
+  libselinux has no source override entry
+  libselinux has no binary override entry either
+  libsepol has no source override entry
+  libsepol has no binary override entry either
+  libtasn1-6 has no source override entry
+  libtasn1-6 has no binary override entry either
+  libunistring has no source override entry
+  libunistring has no binary override entry either
+  libxcrypt has no source override entry
+  libxcrypt has no binary override entry either
+  libzstd has no source override entry
+  libzstd has no binary override entry either
+  mawk has no source override entry
+  mawk has no binary override entry either
+  ncurses has no source override entry
+  ncurses has no binary override entry either
+  nettle has no source override entry
+  nettle has no binary override entry either
+  npth has no source override entry
+  npth has no binary override entry either
+  openssl has no source override entry
+  openssl has no binary override entry either
+  p11-kit has no source override entry
+  p11-kit has no binary override entry either
+  pam has no source override entry
+  pam has no binary override entry either
+  pcre2 has no source override entry
+  pcre2 has no binary override entry either
+  perl has no source override entry
+  perl has no binary override entry either
+  sed has no source override entry
+  sed has no binary override entry either
+  sensible-utils has no source override entry
+  sensible-utils has no binary override entry either
+  shadow has no source override entry
+  shadow has no binary override entry either
+  systemd has no source override entry
+  systemd has no binary override entry either
+  sysvinit has no source override entry
+  sysvinit has no binary override entry either
+  tar has no source override entry
+  tar has no binary override entry either
+  tzdata has no source override entry
+  tzdata has no binary override entry either
+  ubuntu-keyring has no source override entry
+  ubuntu-keyring has no binary override entry either
+  ucf has no source override entry
+  ucf has no binary override entry either
+  unbound has no source override entry
+  unbound has no binary override entry either
+  util-linux has no source override entry
+  util-linux has no binary override entry either
+  xxhash has no source override entry
+  xxhash has no binary override entry either
+  xz-utils has no source override entry
+  xz-utils has no binary override entry either
+  zlib has no source override entry
+  zlib has no binary override entry either

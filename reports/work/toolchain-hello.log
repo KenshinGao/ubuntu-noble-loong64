@@ -1,0 +1,106 @@
++ date -u +%FT%TZ
+2026-12-26T13:39:42Z
++ echo '### toolchain versions'
+### toolchain versions
++ loongarch64-linux-gnu-gcc-13 --version
++ head -1
+loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
++ loongarch64-linux-gnu-gcc-14 --version
++ head -1
+loongarch64-linux-gnu-gcc-14 (Ubuntu 14.2.0-4ubuntu2~24.04) 14.2.0
++ loongarch64-linux-gnu-g++-13 --version
++ head -1
+loongarch64-linux-gnu-g++-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
++ loongarch64-linux-gnu-ld --version
++ head -1
+GNU ld (GNU Binutils for Ubuntu) 2.42
++ loongarch64-linux-gnu-gcc-13 -dumpmachine
+loongarch64-linux-gnu
++ loongarch64-linux-gnu-gcc-13 -print-sysroot
+/
++ qemu-loongarch64-static --version
++ head -1
+qemu-loongarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)
++ echo '### NOTE: unversioned loongarch64-linux-gnu-gcc is NOT provided by these Ubuntu packages; use -13/-14 suffix'
+### NOTE: unversioned loongarch64-linux-gnu-gcc is NOT provided by these Ubuntu packages; use -13/-14 suffix
++ command -v loongarch64-linux-gnu-gcc
++ echo 'loongarch64-linux-gnu-gcc: not found (expected)'
+loongarch64-linux-gnu-gcc: not found (expected)
++ echo '### static (gcc-13)'
+### static (gcc-13)
++ loongarch64-linux-gnu-gcc-13 -O2 -static -o reports/work/toolchain-hello-static reports/work/toolchain-hello.c
++ echo 'compile rc=0'
+compile rc=0
++ file reports/work/toolchain-hello-static
+reports/work/toolchain-hello-static: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=6e880d7d892704ac051a4f3f2b1c71f51b95b3f4, for GNU/Linux 5.19.0, not stripped
++ qemu-loongarch64-static reports/work/toolchain-hello-static
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
++ echo 'run rc=0'
+run rc=0
++ echo '### dynamic (gcc-13)'
+### dynamic (gcc-13)
++ loongarch64-linux-gnu-gcc-13 -O2 -o reports/work/toolchain-hello-dynamic reports/work/toolchain-hello.c
++ echo 'compile rc=0'
+compile rc=0
++ file reports/work/toolchain-hello-dynamic
+reports/work/toolchain-hello-dynamic: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=7323496e333f5b2afdeba45fee9fc168f4b334f1, for GNU/Linux 5.19.0, not stripped
++ readelf -l reports/work/toolchain-hello-dynamic
++ grep -A1 interpreter
+      [Requesting program interpreter: /lib64/ld-linux-loongarch-lp64d.so.1]
+  LOAD           0x0000000000000000 0x0000000120000000 0x0000000120000000
++ echo '--- direct execution on amd64 host (expected failure)'
+--- direct execution on amd64 host (expected failure)
++ ./reports/work/toolchain-hello-dynamic
+loongarch64-binfmt-P: Could not open '/lib64/ld-linux-loongarch-lp64d.so.1': No such file or directory
++ echo 'direct exec rc=255'
+direct exec rc=255
++ echo '--- qemu without sysroot (expected failure)'
+--- qemu without sysroot (expected failure)
++ qemu-loongarch64-static reports/work/toolchain-hello-dynamic
+qemu-loongarch64-static: Could not open '/lib64/ld-linux-loongarch-lp64d.so.1': No such file or directory
++ echo 'qemu default rc=255'
+qemu default rc=255
++ echo '--- qemu with cross sysroot'
+--- qemu with cross sysroot
++ qemu-loongarch64-static -L /usr/loongarch64-linux-gnu reports/work/toolchain-hello-dynamic
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
++ echo 'run rc=0'
+run rc=0
++ echo '### static (gcc-14)'
+### static (gcc-14)
++ loongarch64-linux-gnu-gcc-14 -O2 -static -o reports/work/toolchain-hello-static-gcc14 reports/work/toolchain-hello.c
++ echo 'compile rc=0'
+compile rc=0
++ qemu-loongarch64-static reports/work/toolchain-hello-static-gcc14
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
++ echo 'run rc=0'
+run rc=0
++ echo '### dynamic C++ (g++-13)'
+### dynamic C++ (g++-13)
++ cat
++ loongarch64-linux-gnu-g++-13 -O2 -static -o reports/work/toolchain-hello-cxx-static reports/work/toolchain-hello.cc
++ echo 'compile rc=0'
+compile rc=0
++ qemu-loongarch64-static reports/work/toolchain-hello-cxx-static
+hello from LoongArch64 C++
++ echo 'run rc=0'
+run rc=0
++ echo '### sha256'
+### sha256
++ sha256sum reports/work/toolchain-hello-static reports/work/toolchain-hello-dynamic reports/work/toolchain-hello-static-gcc14 reports/work/toolchain-hello-cxx-static
+685ba985ebeffb1419dd7e6ee51241bc5881daea4fe01f578dfa7c58b6051c77  reports/work/toolchain-hello-static
+700af8de71e7268fcf279558184b5604a331260a7b2921aed91f9da3d444377b  reports/work/toolchain-hello-dynamic
+564df38dd94871e4123d3b54a8d87a59e5bae4805cef546e18177d5d8cc55eb3  reports/work/toolchain-hello-static-gcc14
+b4c8e806fca6cc0fb1488e3e62551e31dd89496ece685522dd1788a54f31f2c0  reports/work/toolchain-hello-cxx-static
+### direct execution of static hello via binfmt
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
+rc=0
+### binfmt handler
+enabled
+interpreter /usr/libexec/qemu-binfmt/loongarch64-binfmt-P
+flags: POF
+offset 0
+magic 7f454c4602010100000000000000000002000201
+mask fffffffffffffffc00fffffffffffffffeffffff
+### binfmt config file
+:qemu-loongarch64:M::\x7fELF\x02\x01\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x02\x00\x02\x01:\xff\xff\xff\xff\xff\xff\xff\xfc\x00\xff\xff\xff\xff\xff\xff\xff\xfe\xff\xff\xff:/usr/libexec/qemu-binfmt/loongarch64-binfmt-P:OPF

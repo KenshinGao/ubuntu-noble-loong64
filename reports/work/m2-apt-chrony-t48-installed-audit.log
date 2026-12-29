@@ -1,0 +1,50 @@
+# M2 apt/gpgv installed-rootfs audit
+date: 2026-12-27T19:30:39.318585+08:00
+rootfs: data/processed/m2-apt-chrony-t48-rootfs
+manifest: reports/work/m2-apt-chrony-t48-install-manifest.csv
+status_bytes: 97365
+manifest_packages: 100
+installed_packages_in_status: 100
+
+## dpkg database
+missing_packages: 0 []
+extra_installed_packages: 0 []
+non_installed_statuses: 0 []
+version_mismatches: 0 []
+
+## package file set
+manifest_package_files: 5579
+existing_manifest_package_files: 5570
+missing_manifest_package_files: 9
+  MISSING_FILE base-files usr/share/doc/base-files/FAQ
+  MISSING_FILE bzip2 usr/share/man/man1/bunzip2.1.gz
+  MISSING_FILE bzip2 usr/share/man/man1/bzcat.1.gz
+  MISSING_FILE bzip2 usr/share/man/man1/bzip2recover.1.gz
+  MISSING_FILE perl-base usr/share/man/man1/perl5.38.2.1
+  MISSING_FILE libpam-runtime usr/share/man/man7/pam.7.gz
+  MISSING_FILE adduser usr/share/man/man8/addgroup.8.gz
+  MISSING_FILE adduser usr/share/man/man8/delgroup.8.gz
+  MISSING_FILE adduser usr/share/man/man8/deluser.local.8.gz
+
+## ELF NEEDED closure
+elf_files_scanned: 719
+covered_sonames: 2770
+unresolved_needed_sonames: 0
+
+## key package versions
+dpkg: 1.22.6ubuntu6.7 (loong64)
+libc6: 2.39-0ubuntu8.14 (loong64)
+gcc-14-base: 14.2.0-4ubuntu2~24.04.2 (loong64)
+libgcc-s1: 14.2.0-4ubuntu2~24.04.2 (loong64)
+libstdc++6: 14.2.0-4ubuntu2~24.04.2 (loong64)
+gpgv: 2.4.4-2ubuntu17.7 (loong64)
+ubuntu-keyring: 2023.11.28.1 (all)
+libapt-pkg6.0t64: 2.8.4ubuntu0.1 (loong64)
+apt: 2.8.4ubuntu0.1 (loong64)
+apt-utils: 2.8.4ubuntu0.1 (loong64)
+libapt-pkg-dev: 2.8.4ubuntu0.1 (loong64)
+libgnutls30t64: 3.8.3-1.1ubuntu3.6 (loong64)
+libsystemd0: 255.4-1ubuntu8.19 (loong64)
+
+## result
+result: PASS

@@ -1,0 +1,23 @@
+# M2 closure qemu-user chroot test
+date: 2026-12-27T18:44:45+08:00
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+qemu: /usr/bin/qemu-loongarch64-static
+
+M2_CLOSURE_CHROOT_START
+This is perl 5, version 38, subversion 2 (v5.38.2) built for loongarch64-linux-gnu-thread-multi
+perl_arch=v5.38.2
+M2_PERL_OK
+M2_ADDUSER_PERL_MODULE_OK
+M2_USERADD_OK
+M2_PASSWD_OK
+M2_CHAGE_OK
+M2_UPDATE_RCD_OK
+M2_DEBCONF_OK
+M2_LSB_INIT_FUNCTIONS_OK
+M2_SENSIBLE_UTILS_OK
+M2_CHRONYD_OK
+M2_CHRONYC_OK
+M2_IPROUTE2_OK
+Debian 'dpkg' package management program version 1.22.6 (loong64).
+M2_CLOSURE_CHROOT_OK
+chroot_rc=0

@@ -1,0 +1,1251 @@
+=== add-w3-sysroot-debs 2026-12-27T16:30:45+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w2-build/target-libs/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+  package: libgmp10 2:6.3.0+dfsg-2ubuntu6.1 (loong64)
+  sha256: 4dc2fa7d65bc9b5082e7f4f62239b02dd2da8433367a0be813e368bb7f39d1e6
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgmp.so.10.5.0
+    + ./usr/share/doc/libgmp10/README.Debian
+    + ./usr/share/doc/libgmp10/changelog.Debian.gz
+    + ./usr/share/doc/libgmp10/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libgmp.so.10
+deb: data/processed/w2-build/target-libs/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+  package: libgmpxx4ldbl 2:6.3.0+dfsg-2ubuntu6.1 (loong64)
+  sha256: f4aeeadc681ca291e24ef57b83d5207ad608ef6755c98c10be6183ffae73af9e
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgmpxx.so.4.7.0
+    + ./usr/share/doc/libgmpxx4ldbl/changelog.Debian.gz
+    + ./usr/share/doc/libgmpxx4ldbl/copyright
+    + ./usr/share/lintian/overrides/libgmpxx4ldbl
+    + ./usr/lib/loongarch64-linux-gnu/libgmpxx.so.4
+deb: data/processed/w2-build/target-libs/mpfr4/libmpfr6_4.2.1-1build1.1_loong64.deb
+  package: libmpfr6 4.2.1-1build1.1 (loong64)
+  sha256: fbb7e5524e17ab1076b2edb4fbb8da340a51a601baad5a32e352c0ba610e5e50
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libmpfr.so.6.2.1
+    + ./usr/share/doc/libmpfr6/changelog.Debian.gz
+    + ./usr/share/doc/libmpfr6/changelog.gz
+    + ./usr/share/doc/libmpfr6/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libmpfr.so.6
+deb: data/processed/w2-build/target-libs/mpclib3/libmpc3_1.3.1-1build1.1_loong64.deb
+  package: libmpc3 1.3.1-1build1.1 (loong64)
+  sha256: 7533c026335eaa74b5f11934693e931b6e8f4a04bd3ff437dec96eca3f4803ad
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libmpc.so.3.3.1
+    + ./usr/share/doc/libmpc3/changelog.Debian.gz
+    + ./usr/share/doc/libmpc3/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libmpc.so.3
+deb: data/processed/w2-build/target-libs/isl/libisl23_0.26-3build1.1_loong64.deb
+  package: libisl23 0.26-3build1.1 (loong64)
+  sha256: 1fc73e9210ad2134b81fade6b5096fadd6e5e598cebcd257b43344f82e459392
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libisl.so.23.3.0
+    + ./usr/share/doc/libisl23/changelog.Debian.gz
+    + ./usr/share/doc/libisl23/copyright
+    + ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/libisl.so.23.3.0-gdb.py
+    + ./usr/lib/loongarch64-linux-gnu/libisl.so.23
+deb: data/processed/w2-build/target-libs/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+  package: zlib1g 1:1.3.dfsg-3.1ubuntu2.3 (loong64)
+  sha256: 3eff63658026746ec914e133c16f1991f82be948526f8af94c630f51d43ee3ee
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libz.so.1.3
+    + ./usr/share/doc/zlib1g/changelog.Debian.gz
+    + ./usr/share/doc/zlib1g/changelog.gz
+    + ./usr/share/doc/zlib1g/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libz.so.1
+deb: data/processed/w2-build/target-libs/zlib/libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+  package: libminizip1t64 1:1.3.dfsg-3.1ubuntu2.3 (loong64)
+  sha256: 4211630841d63f933f82da3f260cc9ea176c49658cffa4908f5aac1cf3f4b5f8
+  new_files: 6 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libminizip.so.1.0.0
+    + ./usr/share/doc/libminizip1t64/changelog.Debian.gz
+    + ./usr/share/doc/libminizip1t64/changelog.gz
+    + ./usr/share/doc/libminizip1t64/copyright
+    + ./usr/share/lintian/overrides/libminizip1t64
+    + ./usr/lib/loongarch64-linux-gnu/libminizip.so.1
+deb: data/processed/w3-build/systemd/libsystemd0_255.4-1ubuntu8.19_loong64.deb
+  package: libsystemd0 255.4-1ubuntu8.19 (loong64)
+  sha256: e811609d9b454d0cfe28505c67d4786fc5c3ad423c503910f5214950405914fc
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libsystemd.so.0.38.0
+    + ./usr/share/doc/libsystemd0/NEWS.Debian.gz
+    + ./usr/share/doc/libsystemd0/changelog.Debian.gz
+    + ./usr/share/doc/libsystemd0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libsystemd.so.0
+deb: data/processed/w3-build/systemd/libsystemd-dev_255.4-1ubuntu8.19_loong64.deb
+  package: libsystemd-dev 255.4-1ubuntu8.19 (loong64)
+  sha256: 4d369b0fa311d59ae5c83f110a43fc3c01f52bbfcf76bc51a4d7410fb14cd058
+  new_files: 20 conflicts: 0
+    + ./usr/include/systemd/_sd-common.h
+    + ./usr/include/systemd/sd-bus-protocol.h
+    + ./usr/include/systemd/sd-bus-vtable.h
+    + ./usr/include/systemd/sd-bus.h
+    + ./usr/include/systemd/sd-daemon.h
+    + ./usr/include/systemd/sd-device.h
+    + ./usr/include/systemd/sd-event.h
+    + ./usr/include/systemd/sd-gpt.h
+    + ./usr/include/systemd/sd-hwdb.h
+    + ./usr/include/systemd/sd-id128.h
+    + ./usr/include/systemd/sd-journal.h
+    + ./usr/include/systemd/sd-login.h
+    + ./usr/include/systemd/sd-messages.h
+    + ./usr/include/systemd/sd-path.h
+    + ./usr/lib/loongarch64-linux-gnu/libsystemd.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libsystemd.pc
+    + ./usr/share/doc/libsystemd-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libsystemd-dev/changelog.Debian.gz
+    + ./usr/share/doc/libsystemd-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libsystemd.so
+deb: data/processed/w3-build/systemd/libudev1_255.4-1ubuntu8.19_loong64.deb
+  package: libudev1 255.4-1ubuntu8.19 (loong64)
+  sha256: 8113a0a431d5ed697d20a344c5886ad094723e48aa03381e140718322ae42fc2
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libudev.so.1.7.8
+    + ./usr/share/doc/libudev1/NEWS.Debian.gz
+    + ./usr/share/doc/libudev1/changelog.Debian.gz
+    + ./usr/share/doc/libudev1/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libudev.so.1
+deb: data/processed/w3-build/systemd/libudev-dev_255.4-1ubuntu8.19_loong64.deb
+  package: libudev-dev 255.4-1ubuntu8.19 (loong64)
+  sha256: 36b20bdf2cb61230848390b9580e121ec3ccff38508c4aab31ff7218847dffd3
+  new_files: 6 conflicts: 0
+    + ./usr/include/libudev.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libudev.pc
+    + ./usr/share/doc/libudev-dev/NEWS.Debian.gz
+    + ./usr/share/doc/libudev-dev/changelog.Debian.gz
+    + ./usr/share/doc/libudev-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libudev.so
+=== summary ===
+added_packages: 11
+added_files: 71
+conflict_files: 0
+added: libgmp10 2:6.3.0+dfsg-2ubuntu6.1 loong64
+added: libgmpxx4ldbl 2:6.3.0+dfsg-2ubuntu6.1 loong64
+added: libmpfr6 4.2.1-1build1.1 loong64
+added: libmpc3 1.3.1-1build1.1 loong64
+added: libisl23 0.26-3build1.1 loong64
+added: zlib1g 1:1.3.dfsg-3.1ubuntu2.3 loong64
+added: libminizip1t64 1:1.3.dfsg-3.1ubuntu2.3 loong64
+added: libsystemd0 255.4-1ubuntu8.19 loong64
+added: libsystemd-dev 255.4-1ubuntu8.19 loong64
+added: libudev1 255.4-1ubuntu8.19 loong64
+added: libudev-dev 255.4-1ubuntu8.19 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:32:55+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libunistring/libunistring5_1.1-2build1.1_loong64.deb
+  package: libunistring5 1.1-2build1.1 (loong64)
+  sha256: dbbb1df9cb346f507df81e7a3afa60e81217c71700812a4a07944446f75b639e
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libunistring.so.5.0.0
+    + ./usr/share/doc/libunistring5/changelog.Debian.gz
+    + ./usr/share/doc/libunistring5/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libunistring.so.5
+deb: data/processed/w3-build/libunistring/libunistring-dev_1.1-2build1.1_loong64.deb
+  package: libunistring-dev 1.1-2build1.1 (loong64)
+  sha256: 8d26ec7bfeb3139124960133c6044eff5277a0f332c4ad222befddcad71121ae
+  new_files: 48 conflicts: 0
+    + ./usr/include/unicase.h
+    + ./usr/include/uniconv.h
+    + ./usr/include/unictype.h
+    + ./usr/include/unigbrk.h
+    + ./usr/include/unilbrk.h
+    + ./usr/include/uniname.h
+    + ./usr/include/uninorm.h
+    + ./usr/include/unistdio.h
+    + ./usr/include/unistr.h
+    + ./usr/include/unistring/cdefs.h
+    + ./usr/include/unistring/iconveh.h
+    + ./usr/include/unistring/inline.h
+    + ./usr/include/unistring/localcharset.h
+    + ./usr/include/unistring/stdbool.h
+    + ./usr/include/unistring/stdint.h
+    + ./usr/include/unistring/version.h
+    + ./usr/include/unistring/woe32dll.h
+    + ./usr/include/unitypes.h
+    + ./usr/include/uniwbrk.h
+    + ./usr/include/uniwidth.h
+    + ./usr/lib/loongarch64-linux-gnu/libunistring.a
+    + ./usr/share/doc/libunistring-dev/changelog.Debian.gz
+    + ./usr/share/doc/libunistring-dev/copyright
+    + ./usr/share/doc/libunistring-dev/html/libunistring_1.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_10.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_11.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_12.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_13.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_14.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_15.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_16.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_17.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_18.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_19.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_2.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_20.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_21.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_22.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_3.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_4.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_5.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_6.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_7.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_8.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_9.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_abt.html
+    + ./usr/share/doc/libunistring-dev/html/libunistring_toc.html
+    + ./usr/lib/loongarch64-linux-gnu/libunistring.so
+=== summary ===
+added_packages: 2
+added_files: 52
+conflict_files: 0
+added: libunistring5 1.1-2build1.1 loong64
+added: libunistring-dev 1.1-2build1.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:33:39+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libidn2/libidn2-0_2.3.7-2build1.1_loong64.deb
+  package: libidn2-0 2.3.7-2build1.1 (loong64)
+  sha256: cb24b47cd1da0a9eb71aa3ea64344e6b33e4b89355a040f364c0d3d7e708418e
+  new_files: 30 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libidn2.so.0.4.0
+    + ./usr/share/doc/libidn2-0/changelog.Debian.gz
+    + ./usr/share/doc/libidn2-0/copyright
+    + ./usr/share/lintian/overrides/libidn2-0
+    + ./usr/share/locale/cs/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/da/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/de/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/eo/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/es/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/fi/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/fr/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/fur/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/hr/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/hu/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/id/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/it/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/ja/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/ka/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/ko/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/nl/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/pl/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/pt_BR/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/ro/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/ru/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/sr/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/sv/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/uk/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/vi/LC_MESSAGES/libidn2.mo
+    + ./usr/share/locale/zh_CN/LC_MESSAGES/libidn2.mo
+    + ./usr/lib/loongarch64-linux-gnu/libidn2.so.0
+deb: data/processed/w3-build/libidn2/libidn2-dev_2.3.7-2build1.1_loong64.deb
+  package: libidn2-dev 2.3.7-2build1.1 (loong64)
+  sha256: fddef9cfe4f7365ca13fcff6618681cab25facd64e2ba8f56d419f65bf8d5709
+  new_files: 25 conflicts: 0
+    + ./usr/include/idn2.h
+    + ./usr/lib/loongarch64-linux-gnu/libidn2.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libidn2.pc
+    + ./usr/share/doc/libidn2-dev/changelog.Debian.gz
+    + ./usr/share/doc/libidn2-dev/copyright
+    + ./usr/share/man/man3/idn2_check_version.3.gz
+    + ./usr/share/man/man3/idn2_free.3.gz
+    + ./usr/share/man/man3/idn2_lookup_u8.3.gz
+    + ./usr/share/man/man3/idn2_lookup_ul.3.gz
+    + ./usr/share/man/man3/idn2_register_u8.3.gz
+    + ./usr/share/man/man3/idn2_register_ul.3.gz
+    + ./usr/share/man/man3/idn2_strerror.3.gz
+    + ./usr/share/man/man3/idn2_strerror_name.3.gz
+    + ./usr/share/man/man3/idn2_to_ascii_4i.3.gz
+    + ./usr/share/man/man3/idn2_to_ascii_4i2.3.gz
+    + ./usr/share/man/man3/idn2_to_ascii_4z.3.gz
+    + ./usr/share/man/man3/idn2_to_ascii_8z.3.gz
+    + ./usr/share/man/man3/idn2_to_ascii_lz.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_44i.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_4z4z.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_8z4z.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_8z8z.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_8zlz.3.gz
+    + ./usr/share/man/man3/idn2_to_unicode_lzlz.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libidn2.so
+=== summary ===
+added_packages: 2
+added_files: 55
+conflict_files: 0
+added: libidn2-0 2.3.7-2build1.1 loong64
+added: libidn2-dev 2.3.7-2build1.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:34:18+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libtasn1-6/libtasn1-6_4.19.0-3ubuntu0.24.04.2_loong64.deb
+  package: libtasn1-6 4.19.0-3ubuntu0.24.04.2 (loong64)
+  sha256: f3421cbe6dca92f6c8b24d148d2aeb9ca2cbd74f6316ecc9aea7d86b1e509121
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libtasn1.so.6.6.3
+    + ./usr/share/doc/libtasn1-6/changelog.Debian.gz
+    + ./usr/share/doc/libtasn1-6/changelog.gz
+    + ./usr/share/doc/libtasn1-6/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libtasn1.so.6
+deb: data/processed/w3-build/libtasn1-6/libtasn1-6-dev_4.19.0-3ubuntu0.24.04.2_loong64.deb
+  package: libtasn1-6-dev 4.19.0-3ubuntu0.24.04.2 (loong64)
+  sha256: 673ba750678c89d91bbb997364ecbeb0886f8d980f57b4f5ea870b5fd045d035
+  new_files: 48 conflicts: 0
+    + ./usr/include/libtasn1.h
+    + ./usr/lib/loongarch64-linux-gnu/libtasn1.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libtasn1.pc
+    + ./usr/share/doc/libtasn1-6-dev/changelog.Debian.gz
+    + ./usr/share/doc/libtasn1-6-dev/changelog.gz
+    + ./usr/share/doc/libtasn1-6-dev/copyright
+    + ./usr/share/man/man3/asn1_array2tree.3.gz
+    + ./usr/share/man/man3/asn1_bit_der.3.gz
+    + ./usr/share/man/man3/asn1_check_version.3.gz
+    + ./usr/share/man/man3/asn1_copy_node.3.gz
+    + ./usr/share/man/man3/asn1_create_element.3.gz
+    + ./usr/share/man/man3/asn1_decode_simple_ber.3.gz
+    + ./usr/share/man/man3/asn1_decode_simple_der.3.gz
+    + ./usr/share/man/man3/asn1_delete_element.3.gz
+    + ./usr/share/man/man3/asn1_delete_structure.3.gz
+    + ./usr/share/man/man3/asn1_delete_structure2.3.gz
+    + ./usr/share/man/man3/asn1_der_coding.3.gz
+    + ./usr/share/man/man3/asn1_der_decoding.3.gz
+    + ./usr/share/man/man3/asn1_der_decoding2.3.gz
+    + ./usr/share/man/man3/asn1_der_decoding_element.3.gz
+    + ./usr/share/man/man3/asn1_der_decoding_startEnd.3.gz
+    + ./usr/share/man/man3/asn1_dup_node.3.gz
+    + ./usr/share/man/man3/asn1_encode_simple_der.3.gz
+    + ./usr/share/man/man3/asn1_expand_any_defined_by.3.gz
+    + ./usr/share/man/man3/asn1_expand_octet_string.3.gz
+    + ./usr/share/man/man3/asn1_find_node.3.gz
+    + ./usr/share/man/man3/asn1_find_structure_from_oid.3.gz
+    + ./usr/share/man/man3/asn1_get_bit_der.3.gz
+    + ./usr/share/man/man3/asn1_get_length_ber.3.gz
+    + ./usr/share/man/man3/asn1_get_length_der.3.gz
+    + ./usr/share/man/man3/asn1_get_object_id_der.3.gz
+    + ./usr/share/man/man3/asn1_get_octet_der.3.gz
+    + ./usr/share/man/man3/asn1_get_tag_der.3.gz
+    + ./usr/share/man/man3/asn1_length_der.3.gz
+    + ./usr/share/man/man3/asn1_number_of_elements.3.gz
+    + ./usr/share/man/man3/asn1_object_id_der.3.gz
+    + ./usr/share/man/man3/asn1_octet_der.3.gz
+    + ./usr/share/man/man3/asn1_parser2array.3.gz
+    + ./usr/share/man/man3/asn1_parser2tree.3.gz
+    + ./usr/share/man/man3/asn1_perror.3.gz
+    + ./usr/share/man/man3/asn1_print_structure.3.gz
+    + ./usr/share/man/man3/asn1_read_node_value.3.gz
+    + ./usr/share/man/man3/asn1_read_tag.3.gz
+    + ./usr/share/man/man3/asn1_read_value.3.gz
+    + ./usr/share/man/man3/asn1_read_value_type.3.gz
+    + ./usr/share/man/man3/asn1_strerror.3.gz
+    + ./usr/share/man/man3/asn1_write_value.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libtasn1.so
+=== summary ===
+added_packages: 2
+added_files: 53
+conflict_files: 0
+added: libtasn1-6 4.19.0-3ubuntu0.24.04.2 loong64
+added: libtasn1-6-dev 4.19.0-3ubuntu0.24.04.2 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:37:30+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libbsd/libbsd0_0.12.1-1build1.1_loong64.deb
+  package: libbsd0 0.12.1-1build1.1 (loong64)
+  sha256: 7c6d83eb351faac6554655fdf06bb21621b06401e44d6aabe492fd8742405963
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libbsd.so.0.12.1
+    + ./usr/share/doc/libbsd0/changelog.Debian.gz
+    + ./usr/share/doc/libbsd0/copyright
+    + ./usr/share/lintian/overrides/libbsd0
+    + ./usr/lib/loongarch64-linux-gnu/libbsd.so.0
+deb: data/processed/w3-build/libbsd/libbsd-dev_0.12.1-1build1.1_loong64.deb
+  package: libbsd-dev 0.12.1-1build1.1 (loong64)
+  sha256: 8dded6e5c07b70e85988cb85c45181a51f62f0d6d7e5930af4fb389407da9336
+  new_files: 273 conflicts: 0
+    + ./usr/include/loongarch64-linux-gnu/bsd/bitstring.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/bsd.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/err.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/getopt.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/grp.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/inttypes.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/libutil.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/md5.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/netinet/ip_icmp.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/nlist.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/pwd.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/readpassphrase.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/stdio.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/stdlib.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/string.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/stringlist.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/bitstring.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/cdefs.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/endian.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/param.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/poll.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/queue.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/time.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/sys/tree.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/timeconv.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/unistd.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/vis.h
+    + ./usr/include/loongarch64-linux-gnu/bsd/wchar.h
+    + ./usr/lib/loongarch64-linux-gnu/libbsd-ctor.a
+    + ./usr/lib/loongarch64-linux-gnu/libbsd.a
+    + ./usr/lib/loongarch64-linux-gnu/libbsd.so
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libbsd-ctor.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libbsd-overlay.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libbsd.pc
+    + ./usr/share/doc/libbsd-dev/changelog.Debian.gz
+    + ./usr/share/doc/libbsd-dev/copyright
+    + ./usr/share/man/man3/LIST_CLASS_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/LIST_CLASS_HEAD.3bsd.gz
+    + ./usr/share/man/man3/LIST_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/LIST_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/LIST_FIRST.3bsd.gz
+    + ./usr/share/man/man3/LIST_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/LIST_FOREACH_FROM.3bsd.gz
+    + ./usr/share/man/man3/LIST_FOREACH_FROM_SAFE.3bsd.gz
+    + ./usr/share/man/man3/LIST_FOREACH_SAFE.3bsd.gz
+    + ./usr/share/man/man3/LIST_HEAD.3bsd.gz
+    + ./usr/share/man/man3/LIST_HEAD_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/LIST_INIT.3bsd.gz
+    + ./usr/share/man/man3/LIST_INSERT_AFTER.3bsd.gz
+    + ./usr/share/man/man3/LIST_INSERT_BEFORE.3bsd.gz
+    + ./usr/share/man/man3/LIST_INSERT_HEAD.3bsd.gz
+    + ./usr/share/man/man3/LIST_NEXT.3bsd.gz
+    + ./usr/share/man/man3/LIST_PREV.3bsd.gz
+    + ./usr/share/man/man3/LIST_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/LIST_SWAP.3bsd.gz
+    + ./usr/share/man/man3/RB_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/RB_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/RB_FIND.3bsd.gz
+    + ./usr/share/man/man3/RB_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/RB_FOREACH_REVERSE.3bsd.gz
+    + ./usr/share/man/man3/RB_GENERATE.3bsd.gz
+    + ./usr/share/man/man3/RB_GENERATE_STATIC.3bsd.gz
+    + ./usr/share/man/man3/RB_HEAD.3bsd.gz
+    + ./usr/share/man/man3/RB_INIT.3bsd.gz
+    + ./usr/share/man/man3/RB_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/RB_INSERT.3bsd.gz
+    + ./usr/share/man/man3/RB_LEFT.3bsd.gz
+    + ./usr/share/man/man3/RB_MAX.3bsd.gz
+    + ./usr/share/man/man3/RB_MIN.3bsd.gz
+    + ./usr/share/man/man3/RB_NEXT.3bsd.gz
+    + ./usr/share/man/man3/RB_NFIND.3bsd.gz
+    + ./usr/share/man/man3/RB_PARENT.3bsd.gz
+    + ./usr/share/man/man3/RB_PREV.3bsd.gz
+    + ./usr/share/man/man3/RB_PROTOTYPE.3bsd.gz
+    + ./usr/share/man/man3/RB_PROTOTYPE_STATIC.3bsd.gz
+    + ./usr/share/man/man3/RB_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/RB_RIGHT.3bsd.gz
+    + ./usr/share/man/man3/RB_ROOT.3bsd.gz
+    + ./usr/share/man/man3/SLIST_CLASS_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/SLIST_CLASS_HEAD.3bsd.gz
+    + ./usr/share/man/man3/SLIST_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/SLIST_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/SLIST_FIRST.3bsd.gz
+    + ./usr/share/man/man3/SLIST_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/SLIST_FOREACH_FROM.3bsd.gz
+    + ./usr/share/man/man3/SLIST_FOREACH_FROM_SAFE.3bsd.gz
+    + ./usr/share/man/man3/SLIST_FOREACH_SAFE.3bsd.gz
+    + ./usr/share/man/man3/SLIST_HEAD.3bsd.gz
+    + ./usr/share/man/man3/SLIST_HEAD_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/SLIST_INIT.3bsd.gz
+    + ./usr/share/man/man3/SLIST_INSERT_AFTER.3bsd.gz
+    + ./usr/share/man/man3/SLIST_INSERT_HEAD.3bsd.gz
+    + ./usr/share/man/man3/SLIST_NEXT.3bsd.gz
+    + ./usr/share/man/man3/SLIST_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/SLIST_REMOVE_AFTER.3bsd.gz
+    + ./usr/share/man/man3/SLIST_REMOVE_HEAD.3bsd.gz
+    + ./usr/share/man/man3/SLIST_REMOVE_PREVPTR.3bsd.gz
+    + ./usr/share/man/man3/SLIST_SWAP.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_FIND.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_GENERATE.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_HEAD.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_INIT.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_INSERT.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_LEFT.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_MAX.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_MIN.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_NEXT.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_PROTOTYPE.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_RIGHT.3bsd.gz
+    + ./usr/share/man/man3/SPLAY_ROOT.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_CLASS_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_CLASS_HEAD.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_CONCAT.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_FIRST.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_FOREACH_FROM.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_FOREACH_FROM_SAFE.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_FOREACH_SAFE.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_HEAD.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_HEAD_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_INIT.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_INSERT_AFTER.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_INSERT_HEAD.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_INSERT_TAIL.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_LAST.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_NEXT.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_REMOVE_AFTER.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_REMOVE_HEAD.3bsd.gz
+    + ./usr/share/man/man3/STAILQ_SWAP.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_CLASS_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_CLASS_HEAD.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_CONCAT.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_EMPTY.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_ENTRY.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FIRST.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_FROM.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_FROM_SAFE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_REVERSE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_REVERSE_FROM.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_REVERSE_FROM_SAFE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_REVERSE_SAFE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_FOREACH_SAFE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_HEAD.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_HEAD_INITIALIZER.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_INIT.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_INSERT_AFTER.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_INSERT_BEFORE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_INSERT_HEAD.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_INSERT_TAIL.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_LAST.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_NEXT.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_PREV.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_REMOVE.3bsd.gz
+    + ./usr/share/man/man3/TAILQ_SWAP.3bsd.gz
+    + ./usr/share/man/man3/TIMESPEC_TO_TIMEVAL.3bsd.gz
+    + ./usr/share/man/man3/TIMEVAL_TO_TIMESPEC.3bsd.gz
+    + ./usr/share/man/man3/arc4random.3bsd.gz
+    + ./usr/share/man/man3/arc4random_addrandom.3bsd.gz
+    + ./usr/share/man/man3/arc4random_buf.3bsd.gz
+    + ./usr/share/man/man3/arc4random_stir.3bsd.gz
+    + ./usr/share/man/man3/arc4random_uniform.3bsd.gz
+    + ./usr/share/man/man3/be16dec.3bsd.gz
+    + ./usr/share/man/man3/be16enc.3bsd.gz
+    + ./usr/share/man/man3/be32dec.3bsd.gz
+    + ./usr/share/man/man3/be32enc.3bsd.gz
+    + ./usr/share/man/man3/be64dec.3bsd.gz
+    + ./usr/share/man/man3/be64enc.3bsd.gz
+    + ./usr/share/man/man3/bit_alloc.3bsd.gz
+    + ./usr/share/man/man3/bit_clear.3bsd.gz
+    + ./usr/share/man/man3/bit_decl.3bsd.gz
+    + ./usr/share/man/man3/bit_ffc.3bsd.gz
+    + ./usr/share/man/man3/bit_ffs.3bsd.gz
+    + ./usr/share/man/man3/bit_nclear.3bsd.gz
+    + ./usr/share/man/man3/bit_nset.3bsd.gz
+    + ./usr/share/man/man3/bit_set.3bsd.gz
+    + ./usr/share/man/man3/bit_test.3bsd.gz
+    + ./usr/share/man/man3/bitstr_size.3bsd.gz
+    + ./usr/share/man/man3/bitstring.3bsd.gz
+    + ./usr/share/man/man3/byteorder.3bsd.gz
+    + ./usr/share/man/man3/closefrom.3bsd.gz
+    + ./usr/share/man/man3/dehumanize_number.3bsd.gz
+    + ./usr/share/man/man3/errc.3bsd.gz
+    + ./usr/share/man/man3/expand_number.3bsd.gz
+    + ./usr/share/man/man3/explicit_bzero.3bsd.gz
+    + ./usr/share/man/man3/fgetln.3bsd.gz
+    + ./usr/share/man/man3/fgetwln.3bsd.gz
+    + ./usr/share/man/man3/flopen.3bsd.gz
+    + ./usr/share/man/man3/fmtcheck.3bsd.gz
+    + ./usr/share/man/man3/fparseln.3bsd.gz
+    + ./usr/share/man/man3/fpurge.3bsd.gz
+    + ./usr/share/man/man3/freezero.3bsd.gz
+    + ./usr/share/man/man3/funopen.3bsd.gz
+    + ./usr/share/man/man3/getbsize.3bsd.gz
+    + ./usr/share/man/man3/getmode.3bsd.gz
+    + ./usr/share/man/man3/getpeereid.3bsd.gz
+    + ./usr/share/man/man3/getprogname.3bsd.gz
+    + ./usr/share/man/man3/gid_from_group.3bsd.gz
+    + ./usr/share/man/man3/group_from_gid.3bsd.gz
+    + ./usr/share/man/man3/heapsort.3bsd.gz
+    + ./usr/share/man/man3/humanize_number.3bsd.gz
+    + ./usr/share/man/man3/le16dec.3bsd.gz
+    + ./usr/share/man/man3/le16enc.3bsd.gz
+    + ./usr/share/man/man3/le32dec.3bsd.gz
+    + ./usr/share/man/man3/le32enc.3bsd.gz
+    + ./usr/share/man/man3/le64dec.3bsd.gz
+    + ./usr/share/man/man3/le64enc.3bsd.gz
+    + ./usr/share/man/man3/md5.3bsd.gz
+    + ./usr/share/man/man3/mergesort.3bsd.gz
+    + ./usr/share/man/man3/nlist.3bsd.gz
+    + ./usr/share/man/man3/pidfile.3bsd.gz
+    + ./usr/share/man/man3/pidfile_close.3bsd.gz
+    + ./usr/share/man/man3/pidfile_open.3bsd.gz
+    + ./usr/share/man/man3/pidfile_remove.3bsd.gz
+    + ./usr/share/man/man3/pidfile_write.3bsd.gz
+    + ./usr/share/man/man3/pwcache.3bsd.gz
+    + ./usr/share/man/man3/queue.3bsd.gz
+    + ./usr/share/man/man3/radixsort.3bsd.gz
+    + ./usr/share/man/man3/readpassphrase.3bsd.gz
+    + ./usr/share/man/man3/reallocarray.3bsd.gz
+    + ./usr/share/man/man3/reallocf.3bsd.gz
+    + ./usr/share/man/man3/recallocarray.3bsd.gz
+    + ./usr/share/man/man3/setmode.3bsd.gz
+    + ./usr/share/man/man3/setproctitle.3bsd.gz
+    + ./usr/share/man/man3/setproctitle_init.3bsd.gz
+    + ./usr/share/man/man3/setprogname.3bsd.gz
+    + ./usr/share/man/man3/sl_add.3bsd.gz
+    + ./usr/share/man/man3/sl_delete.3bsd.gz
+    + ./usr/share/man/man3/sl_find.3bsd.gz
+    + ./usr/share/man/man3/sl_free.3bsd.gz
+    + ./usr/share/man/man3/sl_init.3bsd.gz
+    + ./usr/share/man/man3/sradixsort.3bsd.gz
+    + ./usr/share/man/man3/stringlist.3bsd.gz
+    + ./usr/share/man/man3/strlcat.3bsd.gz
+    + ./usr/share/man/man3/strlcpy.3bsd.gz
+    + ./usr/share/man/man3/strmode.3bsd.gz
+    + ./usr/share/man/man3/strnstr.3bsd.gz
+    + ./usr/share/man/man3/strnunvis.3bsd.gz
+    + ./usr/share/man/man3/strnvis.3bsd.gz
+    + ./usr/share/man/man3/strtoi.3bsd.gz
+    + ./usr/share/man/man3/strtonum.3bsd.gz
+    + ./usr/share/man/man3/strtou.3bsd.gz
+    + ./usr/share/man/man3/strunvis.3bsd.gz
+    + ./usr/share/man/man3/strvis.3bsd.gz
+    + ./usr/share/man/man3/strvisx.3bsd.gz
+    + ./usr/share/man/man3/timeradd.3bsd.gz
+    + ./usr/share/man/man3/timerclear.3bsd.gz
+    + ./usr/share/man/man3/timercmp.3bsd.gz
+    + ./usr/share/man/man3/timerisset.3bsd.gz
+    + ./usr/share/man/man3/timersub.3bsd.gz
+    + ./usr/share/man/man3/timespec.3bsd.gz
+    + ./usr/share/man/man3/timespecadd.3bsd.gz
+    + ./usr/share/man/man3/timespecclear.3bsd.gz
+    + ./usr/share/man/man3/timespeccmp.3bsd.gz
+    + ./usr/share/man/man3/timespecisset.3bsd.gz
+    + ./usr/share/man/man3/timespecsub.3bsd.gz
+    + ./usr/share/man/man3/timeval.3bsd.gz
+    + ./usr/share/man/man3/tree.3bsd.gz
+    + ./usr/share/man/man3/uid_from_user.3bsd.gz
+    + ./usr/share/man/man3/unvis.3bsd.gz
+    + ./usr/share/man/man3/user_from_uid.3bsd.gz
+    + ./usr/share/man/man3/vis.3bsd.gz
+    + ./usr/share/man/man3/wcslcat.3bsd.gz
+    + ./usr/share/man/man3/wcslcpy.3bsd.gz
+    + ./usr/share/man/man7/libbsd.7.gz
+=== summary ===
+added_packages: 2
+added_files: 278
+conflict_files: 0
+added: libbsd0 0.12.1-1build1.1 loong64
+added: libbsd-dev 0.12.1-1build1.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:39:07+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libedit/libedit2_3.1-20230828-1build1_loong64.deb
+  package: libedit2 3.1-20230828-1build1 (loong64)
+  sha256: c25b678257c75df780c84f477a10472aec107360c57e20927b0539fdfa6e1e31
+  new_files: 6 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libedit.so.2.0.72
+    + ./usr/share/doc/libedit2/TODO.Debian
+    + ./usr/share/doc/libedit2/changelog.Debian.gz
+    + ./usr/share/doc/libedit2/copyright
+    + ./usr/share/lintian/overrides/libedit2
+    + ./usr/lib/loongarch64-linux-gnu/libedit.so.2
+deb: data/processed/w3-build/libedit/libedit-dev_3.1-20230828-1build1_loong64.deb
+  package: libedit-dev 3.1-20230828-1build1 (loong64)
+  sha256: bf5dd4cdb975bace3f3c31962e7ab4873e398414bd59fc34050aea163c8aaa8e
+  new_files: 49 conflicts: 0
+    + ./usr/include/editline/readline.h
+    + ./usr/include/histedit.h
+    + ./usr/lib/loongarch64-linux-gnu/libedit.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libedit.pc
+    + ./usr/share/doc/libedit-dev/changelog.Debian.gz
+    + ./usr/share/doc/libedit-dev/copyright
+    + ./usr/share/man/man3/editline.3edit.gz
+    + ./usr/include/editline/history.h
+    + ./usr/lib/loongarch64-linux-gnu/libedit.so
+    + ./usr/share/man/man3/el_deletestr.3.gz
+    + ./usr/share/man/man3/el_end.3.gz
+    + ./usr/share/man/man3/el_get.3.gz
+    + ./usr/share/man/man3/el_getc.3.gz
+    + ./usr/share/man/man3/el_gets.3.gz
+    + ./usr/share/man/man3/el_init.3.gz
+    + ./usr/share/man/man3/el_init_fd.3.gz
+    + ./usr/share/man/man3/el_insertstr.3.gz
+    + ./usr/share/man/man3/el_line.3.gz
+    + ./usr/share/man/man3/el_parse.3.gz
+    + ./usr/share/man/man3/el_push.3.gz
+    + ./usr/share/man/man3/el_reset.3.gz
+    + ./usr/share/man/man3/el_resize.3.gz
+    + ./usr/share/man/man3/el_set.3.gz
+    + ./usr/share/man/man3/el_source.3.gz
+    + ./usr/share/man/man3/el_wdeletestr.3.gz
+    + ./usr/share/man/man3/el_wget.3.gz
+    + ./usr/share/man/man3/el_wgetc.3.gz
+    + ./usr/share/man/man3/el_wgets.3.gz
+    + ./usr/share/man/man3/el_winsertstr.3.gz
+    + ./usr/share/man/man3/el_wline.3.gz
+    + ./usr/share/man/man3/el_wparse.3.gz
+    + ./usr/share/man/man3/el_wpush.3.gz
+    + ./usr/share/man/man3/el_wset.3.gz
+    + ./usr/share/man/man3/history.3.gz
+    + ./usr/share/man/man3/history_end.3.gz
+    + ./usr/share/man/man3/history_init.3.gz
+    + ./usr/share/man/man3/history_w.3.gz
+    + ./usr/share/man/man3/history_wend.3.gz
+    + ./usr/share/man/man3/history_winit.3.gz
+    + ./usr/share/man/man3/tok_end.3.gz
+    + ./usr/share/man/man3/tok_init.3.gz
+    + ./usr/share/man/man3/tok_line.3.gz
+    + ./usr/share/man/man3/tok_reset.3.gz
+    + ./usr/share/man/man3/tok_str.3.gz
+    + ./usr/share/man/man3/tok_wend.3.gz
+    + ./usr/share/man/man3/tok_winit.3.gz
+    + ./usr/share/man/man3/tok_wline.3.gz
+    + ./usr/share/man/man3/tok_wreset.3.gz
+    + ./usr/share/man/man3/tok_wstr.3.gz
+=== summary ===
+added_packages: 2
+added_files: 55
+conflict_files: 0
+added: libedit2 3.1-20230828-1build1 loong64
+added: libedit-dev 3.1-20230828-1build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:39:34+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libffi/libffi8_3.4.6-1build1_loong64.deb
+  package: libffi8 3.4.6-1build1 (loong64)
+  sha256: 253d84d1db5c4db43c75cbdb0b7555d0c1d6bf048f3d7a2f2bd641ef136c1c05
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libffi.so.8.1.4
+    + ./usr/share/doc/libffi8/changelog.Debian.gz
+    + ./usr/share/doc/libffi8/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libffi.so.8
+deb: data/processed/w3-build/libffi/libffi-dev_3.4.6-1build1_loong64.deb
+  package: libffi-dev 3.4.6-1build1 (loong64)
+  sha256: 9aa5bb54038b4ddfc63bdf1c320f0729fd7a13eb06b92d88c9091037c02f26ac
+  new_files: 33 conflicts: 0
+    + ./usr/include/loongarch64-linux-gnu/ffi.h
+    + ./usr/include/loongarch64-linux-gnu/ffitarget.h
+    + ./usr/lib/loongarch64-linux-gnu/libffi.a
+    + ./usr/lib/loongarch64-linux-gnu/libffi_pic.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libffi.pc
+    + ./usr/share/doc/libffi8/README.md.gz
+    + ./usr/share/doc/libffi8/html/Arrays-Unions-Enums.html
+    + ./usr/share/doc/libffi8/html/Closure-Example.html
+    + ./usr/share/doc/libffi8/html/Complex-Type-Example.html
+    + ./usr/share/doc/libffi8/html/Complex.html
+    + ./usr/share/doc/libffi8/html/Index.html
+    + ./usr/share/doc/libffi8/html/Introduction.html
+    + ./usr/share/doc/libffi8/html/Memory-Usage.html
+    + ./usr/share/doc/libffi8/html/Missing-Features.html
+    + ./usr/share/doc/libffi8/html/Multiple-ABIs.html
+    + ./usr/share/doc/libffi8/html/Primitive-Types.html
+    + ./usr/share/doc/libffi8/html/Simple-Example.html
+    + ./usr/share/doc/libffi8/html/Size-and-Alignment.html
+    + ./usr/share/doc/libffi8/html/Structures.html
+    + ./usr/share/doc/libffi8/html/The-Basics.html
+    + ./usr/share/doc/libffi8/html/The-Closure-API.html
+    + ./usr/share/doc/libffi8/html/Thread-Safety.html
+    + ./usr/share/doc/libffi8/html/Type-Example.html
+    + ./usr/share/doc/libffi8/html/Types.html
+    + ./usr/share/doc/libffi8/html/Using-libffi.html
+    + ./usr/share/doc/libffi8/html/index.html
+    + ./usr/share/info/libffi.info.gz
+    + ./usr/share/man/man3/ffi.3.gz
+    + ./usr/share/man/man3/ffi_call.3.gz
+    + ./usr/share/man/man3/ffi_prep_cif.3.gz
+    + ./usr/share/man/man3/ffi_prep_cif_var.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libffi.so
+    + ./usr/share/doc/libffi-dev
+=== summary ===
+added_packages: 2
+added_files: 37
+conflict_files: 0
+added: libffi8 3.4.6-1build1 loong64
+added: libffi-dev 3.4.6-1build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:40:03+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/nettle/libnettle8t64_3.9.1-2.2build1.1_loong64.deb
+  package: libnettle8t64 3.9.1-2.2build1.1 (loong64)
+  sha256: 56b2567aca031994f913c892af6f0d9f13597f2b3f5a1904fe3e158b1f982879
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libnettle.so.8.8
+    + ./usr/share/doc/libnettle8t64/changelog.Debian.gz
+    + ./usr/share/doc/libnettle8t64/copyright
+    + ./usr/share/lintian/overrides/libnettle8t64
+    + ./usr/lib/loongarch64-linux-gnu/libnettle.so.8
+deb: data/processed/w3-build/nettle/libhogweed6t64_3.9.1-2.2build1.1_loong64.deb
+  package: libhogweed6t64 3.9.1-2.2build1.1 (loong64)
+  sha256: 15bac51951d8689e155735e4a8b40708b7868ecabef563164395213018bad32c
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libhogweed.so.6.8
+    + ./usr/share/doc/libhogweed6t64/changelog.Debian.gz
+    + ./usr/share/doc/libhogweed6t64/copyright
+    + ./usr/share/lintian/overrides/libhogweed6t64
+    + ./usr/lib/loongarch64-linux-gnu/libhogweed.so.6
+deb: data/processed/w3-build/nettle/nettle-dev_3.9.1-2.2build1.1_loong64.deb
+  package: nettle-dev 3.9.1-2.2build1.1 (loong64)
+  sha256: d1034292ed5a681ea50b489f88c4eb2a13668ba26f87be2cb307b7d953139ea2
+  new_files: 80 conflicts: 0
+    + ./usr/include/nettle/aes.h
+    + ./usr/include/nettle/arcfour.h
+    + ./usr/include/nettle/arctwo.h
+    + ./usr/include/nettle/asn1.h
+    + ./usr/include/nettle/balloon.h
+    + ./usr/include/nettle/base16.h
+    + ./usr/include/nettle/base64.h
+    + ./usr/include/nettle/bignum.h
+    + ./usr/include/nettle/blowfish.h
+    + ./usr/include/nettle/buffer.h
+    + ./usr/include/nettle/camellia.h
+    + ./usr/include/nettle/cast128.h
+    + ./usr/include/nettle/cbc.h
+    + ./usr/include/nettle/ccm.h
+    + ./usr/include/nettle/cfb.h
+    + ./usr/include/nettle/chacha-poly1305.h
+    + ./usr/include/nettle/chacha.h
+    + ./usr/include/nettle/cmac.h
+    + ./usr/include/nettle/ctr.h
+    + ./usr/include/nettle/curve25519.h
+    + ./usr/include/nettle/curve448.h
+    + ./usr/include/nettle/des.h
+    + ./usr/include/nettle/dsa-compat.h
+    + ./usr/include/nettle/dsa.h
+    + ./usr/include/nettle/eax.h
+    + ./usr/include/nettle/ecc-curve.h
+    + ./usr/include/nettle/ecc.h
+    + ./usr/include/nettle/ecdsa.h
+    + ./usr/include/nettle/eddsa.h
+    + ./usr/include/nettle/gcm.h
+    + ./usr/include/nettle/gostdsa.h
+    + ./usr/include/nettle/gosthash94.h
+    + ./usr/include/nettle/hkdf.h
+    + ./usr/include/nettle/hmac.h
+    + ./usr/include/nettle/knuth-lfib.h
+    + ./usr/include/nettle/macros.h
+    + ./usr/include/nettle/md2.h
+    + ./usr/include/nettle/md4.h
+    + ./usr/include/nettle/md5-compat.h
+    + ./usr/include/nettle/md5.h
+    + ./usr/include/nettle/memops.h
+    + ./usr/include/nettle/memxor.h
+    + ./usr/include/nettle/nettle-meta.h
+    + ./usr/include/nettle/nettle-types.h
+    + ./usr/include/nettle/nist-keywrap.h
+    + ./usr/include/nettle/ocb.h
+    + ./usr/include/nettle/pbkdf2.h
+    + ./usr/include/nettle/pgp.h
+    + ./usr/include/nettle/pkcs1.h
+    + ./usr/include/nettle/poly1305.h
+    + ./usr/include/nettle/pss-mgf1.h
+    + ./usr/include/nettle/pss.h
+    + ./usr/include/nettle/realloc.h
+    + ./usr/include/nettle/ripemd160.h
+    + ./usr/include/nettle/rsa.h
+    + ./usr/include/nettle/salsa20.h
+    + ./usr/include/nettle/serpent.h
+    + ./usr/include/nettle/sexp.h
+    + ./usr/include/nettle/sha.h
+    + ./usr/include/nettle/sha1.h
+    + ./usr/include/nettle/sha2.h
+    + ./usr/include/nettle/sha3.h
+    + ./usr/include/nettle/siv-cmac.h
+    + ./usr/include/nettle/siv-gcm.h
+    + ./usr/include/nettle/sm3.h
+    + ./usr/include/nettle/sm4.h
+    + ./usr/include/nettle/streebog.h
+    + ./usr/include/nettle/twofish.h
+    + ./usr/include/nettle/umac.h
+    + ./usr/include/nettle/version.h
+    + ./usr/include/nettle/xts.h
+    + ./usr/include/nettle/yarrow.h
+    + ./usr/lib/loongarch64-linux-gnu/libhogweed.a
+    + ./usr/lib/loongarch64-linux-gnu/libnettle.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/hogweed.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/nettle.pc
+    + ./usr/share/doc/nettle-dev/changelog.Debian.gz
+    + ./usr/share/doc/nettle-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libhogweed.so
+    + ./usr/lib/loongarch64-linux-gnu/libnettle.so
+=== summary ===
+added_packages: 3
+added_files: 90
+conflict_files: 0
+added: libnettle8t64 3.9.1-2.2build1.1 loong64
+added: libhogweed6t64 3.9.1-2.2build1.1 loong64
+added: nettle-dev 3.9.1-2.2build1.1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:43:18+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/expat/libexpat1_2.6.1-2ubuntu0.10_loong64.deb
+  package: libexpat1 2.6.1-2ubuntu0.10 (loong64)
+  sha256: 082ea76af9a7f4d08516b40ba96e31fe3e8af294368eed739b95cedfd0d4db13
+  new_files: 8 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libexpat.so.1.9.1
+    + ./usr/lib/loongarch64-linux-gnu/libexpatw.so.1.9.1
+    + ./usr/share/doc/libexpat1/AUTHORS
+    + ./usr/share/doc/libexpat1/changelog.Debian.gz
+    + ./usr/share/doc/libexpat1/changelog.gz
+    + ./usr/share/doc/libexpat1/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libexpat.so.1
+    + ./usr/lib/loongarch64-linux-gnu/libexpatw.so.1
+deb: data/processed/w3-build/expat/libexpat1-dev_2.6.1-2ubuntu0.10_loong64.deb
+  package: libexpat1-dev 2.6.1-2ubuntu0.10 (loong64)
+  sha256: f75a5f8174e6f7e2c3aadb53462d6945f74cf55602779e9ba56bbca681cc3b92
+  new_files: 26 conflicts: 0
+    + ./usr/include/expat.h
+    + ./usr/include/expat_external.h
+    + ./usr/include/loongarch64-linux-gnu/expat_config.h
+    + ./usr/lib/loongarch64-linux-gnu/cmake/expat-2.6.1/expat-config-version.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/expat-2.6.1/expat-config.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/expat-2.6.1/expat-noconfig.cmake
+    + ./usr/lib/loongarch64-linux-gnu/cmake/expat-2.6.1/expat.cmake
+    + ./usr/lib/loongarch64-linux-gnu/libexpat.a
+    + ./usr/lib/loongarch64-linux-gnu/libexpatw.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/expat.pc
+    + ./usr/share/aclocal/expat.m4
+    + ./usr/share/doc/libexpat1-dev/TODO.Debian
+    + ./usr/share/doc/libexpat1-dev/changelog.Debian.gz
+    + ./usr/share/doc/libexpat1-dev/changelog.gz
+    + ./usr/share/doc/libexpat1-dev/copyright
+    + ./usr/share/doc/libexpat1-dev/examples/element_declarations.c
+    + ./usr/share/doc/libexpat1-dev/examples/elements.c
+    + ./usr/share/doc/libexpat1-dev/examples/outline.c
+    + ./usr/share/doc/libexpat1-dev/expat.html/ok.min.css
+    + ./usr/share/doc/libexpat1-dev/expat.html/reference.html
+    + ./usr/share/doc/libexpat1-dev/expat.html/style.css
+    + ./usr/share/doc/libexpat1-dev/expat.html/xmlwf.xml.gz
+    + ./usr/share/doc-base/libexpat1-dev.expat
+    + ./usr/lib/loongarch64-linux-gnu/libexpat.so
+    + ./usr/lib/loongarch64-linux-gnu/libexpatw.so
+    + ./usr/share/doc/libexpat1-dev/expat.html/index.html
+=== summary ===
+added_packages: 2
+added_files: 34
+conflict_files: 0
+added: libexpat1 2.6.1-2ubuntu0.10 loong64
+added: libexpat1-dev 2.6.1-2ubuntu0.10 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:44:05+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libevent/libevent-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-2.1-7t64 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: fcfdd63cf84aafc4e0055c259e0c3c46033ab7adc6b4d2143d934e4fe9d5333d
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libevent-2.1.so.7.0.1
+    + ./usr/share/doc/libevent-2.1-7t64/changelog.Debian.gz
+    + ./usr/share/doc/libevent-2.1-7t64/copyright
+    + ./usr/share/lintian/overrides/libevent-2.1-7t64
+    + ./usr/lib/loongarch64-linux-gnu/libevent-2.1.so.7
+deb: data/processed/w3-build/libevent/libevent-core-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-core-2.1-7t64 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: ce1f3a8d8c38c0a2fb2d70a45f054f2a173b691a95ed530377de22cf3eaaa4dd
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libevent_core-2.1.so.7.0.1
+    + ./usr/share/doc/libevent-core-2.1-7t64/changelog.Debian.gz
+    + ./usr/share/doc/libevent-core-2.1-7t64/copyright
+    + ./usr/share/lintian/overrides/libevent-core-2.1-7t64
+    + ./usr/lib/loongarch64-linux-gnu/libevent_core-2.1.so.7
+deb: data/processed/w3-build/libevent/libevent-extra-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-extra-2.1-7t64 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: 097e4292901c032f897eb44485bd461c4439b1f880b6847db8db68037dc1fcf5
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libevent_extra-2.1.so.7.0.1
+    + ./usr/share/doc/libevent-extra-2.1-7t64/changelog.Debian.gz
+    + ./usr/share/doc/libevent-extra-2.1-7t64/copyright
+    + ./usr/share/lintian/overrides/libevent-extra-2.1-7t64
+    + ./usr/lib/loongarch64-linux-gnu/libevent_extra-2.1.so.7
+deb: data/processed/w3-build/libevent/libevent-pthreads-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-pthreads-2.1-7t64 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: 76ba6005262d5ae96b522b85c959884817c2167255e2e9bed88c35b276c512bd
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libevent_pthreads-2.1.so.7.0.1
+    + ./usr/share/doc/libevent-pthreads-2.1-7t64/changelog.Debian.gz
+    + ./usr/share/doc/libevent-pthreads-2.1-7t64/copyright
+    + ./usr/share/lintian/overrides/libevent-pthreads-2.1-7t64
+    + ./usr/lib/loongarch64-linux-gnu/libevent_pthreads-2.1.so.7
+deb: data/processed/w3-build/libevent/libevent-openssl-2.1-7t64_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-openssl-2.1-7t64 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: 7dbc4df76c03039788582c6e72d47545767b2a8359c598a5d9792627d14aaa06
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libevent_openssl-2.1.so.7.0.1
+    + ./usr/share/doc/libevent-openssl-2.1-7t64/changelog.Debian.gz
+    + ./usr/share/doc/libevent-openssl-2.1-7t64/copyright
+    + ./usr/share/lintian/overrides/libevent-openssl-2.1-7t64
+    + ./usr/lib/loongarch64-linux-gnu/libevent_openssl-2.1.so.7
+deb: data/processed/w3-build/libevent/libevent-dev_2.1.12-stable-9ubuntu2.3_loong64.deb
+  package: libevent-dev 2.1.12-stable-9ubuntu2.3 (loong64)
+  sha256: dcdf36e1dcc2a96bee1830f6f19efceb98562675b395906f3dfbf3685d52551b
+  new_files: 49 conflicts: 0
+    + ./usr/include/evdns.h
+    + ./usr/include/event.h
+    + ./usr/include/event2/buffer.h
+    + ./usr/include/event2/buffer_compat.h
+    + ./usr/include/event2/bufferevent.h
+    + ./usr/include/event2/bufferevent_compat.h
+    + ./usr/include/event2/bufferevent_ssl.h
+    + ./usr/include/event2/bufferevent_struct.h
+    + ./usr/include/event2/dns.h
+    + ./usr/include/event2/dns_compat.h
+    + ./usr/include/event2/dns_struct.h
+    + ./usr/include/event2/event-config.h
+    + ./usr/include/event2/event.h
+    + ./usr/include/event2/event_compat.h
+    + ./usr/include/event2/event_struct.h
+    + ./usr/include/event2/http.h
+    + ./usr/include/event2/http_compat.h
+    + ./usr/include/event2/http_struct.h
+    + ./usr/include/event2/keyvalq_struct.h
+    + ./usr/include/event2/listener.h
+    + ./usr/include/event2/rpc.h
+    + ./usr/include/event2/rpc_compat.h
+    + ./usr/include/event2/rpc_struct.h
+    + ./usr/include/event2/tag.h
+    + ./usr/include/event2/tag_compat.h
+    + ./usr/include/event2/thread.h
+    + ./usr/include/event2/util.h
+    + ./usr/include/event2/visibility.h
+    + ./usr/include/evhttp.h
+    + ./usr/include/evrpc.h
+    + ./usr/include/evutil.h
+    + ./usr/lib/loongarch64-linux-gnu/libevent.a
+    + ./usr/lib/loongarch64-linux-gnu/libevent_core.a
+    + ./usr/lib/loongarch64-linux-gnu/libevent_extra.a
+    + ./usr/lib/loongarch64-linux-gnu/libevent_openssl.a
+    + ./usr/lib/loongarch64-linux-gnu/libevent_pthreads.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libevent.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libevent_core.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libevent_extra.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libevent_openssl.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libevent_pthreads.pc
+    + ./usr/share/doc/libevent-dev/TODO.Debian
+    + ./usr/share/doc/libevent-dev/changelog.Debian.gz
+    + ./usr/share/doc/libevent-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libevent.so
+    + ./usr/lib/loongarch64-linux-gnu/libevent_core.so
+    + ./usr/lib/loongarch64-linux-gnu/libevent_extra.so
+    + ./usr/lib/loongarch64-linux-gnu/libevent_openssl.so
+    + ./usr/lib/loongarch64-linux-gnu/libevent_pthreads.so
+=== summary ===
+added_packages: 6
+added_files: 74
+conflict_files: 0
+added: libevent-2.1-7t64 2.1.12-stable-9ubuntu2.3 loong64
+added: libevent-core-2.1-7t64 2.1.12-stable-9ubuntu2.3 loong64
+added: libevent-extra-2.1-7t64 2.1.12-stable-9ubuntu2.3 loong64
+added: libevent-pthreads-2.1-7t64 2.1.12-stable-9ubuntu2.3 loong64
+added: libevent-openssl-2.1-7t64 2.1.12-stable-9ubuntu2.3 loong64
+added: libevent-dev 2.1.12-stable-9ubuntu2.3 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:44:21+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/xxhash/libxxhash0_0.8.2-2build1_loong64.deb
+  package: libxxhash0 0.8.2-2build1 (loong64)
+  sha256: c53e60db5fe98c7f92aa907ec489c99e7e24249f3757890caf1d7511843dc3cd
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libxxhash.so.0.8.2
+    + ./usr/share/doc/libxxhash0/changelog.Debian.gz
+    + ./usr/share/doc/libxxhash0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libxxhash.so.0
+deb: data/processed/w3-build/xxhash/libxxhash-dev_0.8.2-2build1_loong64.deb
+  package: libxxhash-dev 0.8.2-2build1 (loong64)
+  sha256: aac1900b5b4810626acd80e550c426ae73d4000a6187d3384848b283935f021e
+  new_files: 8 conflicts: 0
+    + ./usr/include/xxh3.h
+    + ./usr/include/xxhash.h
+    + ./usr/lib/loongarch64-linux-gnu/libxxhash.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libxxhash.pc
+    + ./usr/share/doc/libxxhash-dev/changelog.Debian.gz
+    + ./usr/share/doc/libxxhash-dev/copyright
+    + ./usr/share/doc/libxxhash-dev/xxhash_spec.md.gz
+    + ./usr/lib/loongarch64-linux-gnu/libxxhash.so
+=== summary ===
+added_packages: 2
+added_files: 12
+conflict_files: 0
+added: libxxhash0 0.8.2-2build1 loong64
+added: libxxhash-dev 0.8.2-2build1 loong64
+=== add-w3-sysroot-debs 2026-12-27T16:46:22+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/p11-kit/libp11-kit0_0.25.3-4ubuntu2.2_loong64.deb
+  package: libp11-kit0 0.25.3-4ubuntu2.2 (loong64)
+  sha256: fe2dcf7900c4364ae52160bc526e87833fe6f3046c012fffa08cc6fb5f627749
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libp11-kit.so.0.3.1
+    + ./usr/share/doc/libp11-kit0/changelog.Debian.gz
+    + ./usr/share/doc/libp11-kit0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libp11-kit.so.0
+deb: data/processed/w3-build/p11-kit/libp11-kit-dev_0.25.3-4ubuntu2.2_loong64.deb
+  package: libp11-kit-dev 0.25.3-4ubuntu2.2 (loong64)
+  sha256: f5999fdd1b56db73f9aeac8b23836b85037ee0fda9917489b597203ccc65e568
+  new_files: 12 conflicts: 0
+    + ./usr/include/p11-kit-1/p11-kit/deprecated.h
+    + ./usr/include/p11-kit-1/p11-kit/iter.h
+    + ./usr/include/p11-kit-1/p11-kit/p11-kit.h
+    + ./usr/include/p11-kit-1/p11-kit/pin.h
+    + ./usr/include/p11-kit-1/p11-kit/pkcs11.h
+    + ./usr/include/p11-kit-1/p11-kit/pkcs11x.h
+    + ./usr/include/p11-kit-1/p11-kit/remote.h
+    + ./usr/include/p11-kit-1/p11-kit/uri.h
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/p11-kit-1.pc
+    + ./usr/share/doc/libp11-kit-dev/changelog.Debian.gz
+    + ./usr/share/doc/libp11-kit-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libp11-kit.so
+=== summary ===
+added_packages: 2
+added_files: 16
+conflict_files: 0
+added: libp11-kit0 0.25.3-4ubuntu2.2 loong64
+added: libp11-kit-dev 0.25.3-4ubuntu2.2 loong64
+=== add-w3-sysroot-debs 2026-12-27T17:05:43+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/unbound/libunbound8_1.19.2-1ubuntu3.12_loong64.deb
+  package: libunbound8 1.19.2-1ubuntu3.12 (loong64)
+  sha256: 563993ce53b3c2c1d1da21f98b5e22c160996297501a0283131b83d3e7605a6b
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libunbound.so.8.1.25
+    + ./usr/share/doc/libunbound8/changelog.Debian.gz
+    + ./usr/share/doc/libunbound8/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libunbound.so.8
+deb: data/processed/w3-build/unbound/libunbound-dev_1.19.2-1ubuntu3.12_loong64.deb
+  package: libunbound-dev 1.19.2-1ubuntu3.12 (loong64)
+  sha256: 7da0d4035cdf3646f21f7a479db16e79d3e03c19a3c6347aa8a8cd427d069a38
+  new_files: 38 conflicts: 0
+    + ./usr/include/unbound-event.h
+    + ./usr/include/unbound.h
+    + ./usr/lib/loongarch64-linux-gnu/libunbound.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libunbound.pc
+    + ./usr/share/doc/libunbound-dev/changelog.Debian.gz
+    + ./usr/share/doc/libunbound-dev/copyright
+    + ./usr/share/man/man3/libunbound.3.gz
+    + ./usr/share/man/man3/ub_cancel.3.gz
+    + ./usr/share/man/man3/ub_ctx.3.gz
+    + ./usr/share/man/man3/ub_ctx_add_ta.3.gz
+    + ./usr/share/man/man3/ub_ctx_add_ta_file.3.gz
+    + ./usr/share/man/man3/ub_ctx_async.3.gz
+    + ./usr/share/man/man3/ub_ctx_config.3.gz
+    + ./usr/share/man/man3/ub_ctx_create.3.gz
+    + ./usr/share/man/man3/ub_ctx_data_add.3.gz
+    + ./usr/share/man/man3/ub_ctx_data_remove.3.gz
+    + ./usr/share/man/man3/ub_ctx_debuglevel.3.gz
+    + ./usr/share/man/man3/ub_ctx_debugout.3.gz
+    + ./usr/share/man/man3/ub_ctx_delete.3.gz
+    + ./usr/share/man/man3/ub_ctx_get_option.3.gz
+    + ./usr/share/man/man3/ub_ctx_hosts.3.gz
+    + ./usr/share/man/man3/ub_ctx_print_local_zones.3.gz
+    + ./usr/share/man/man3/ub_ctx_resolvconf.3.gz
+    + ./usr/share/man/man3/ub_ctx_set_fwd.3.gz
+    + ./usr/share/man/man3/ub_ctx_set_option.3.gz
+    + ./usr/share/man/man3/ub_ctx_trustedkeys.3.gz
+    + ./usr/share/man/man3/ub_ctx_zone_add.3.gz
+    + ./usr/share/man/man3/ub_ctx_zone_remove.3.gz
+    + ./usr/share/man/man3/ub_fd.3.gz
+    + ./usr/share/man/man3/ub_poll.3.gz
+    + ./usr/share/man/man3/ub_process.3.gz
+    + ./usr/share/man/man3/ub_resolve.3.gz
+    + ./usr/share/man/man3/ub_resolve_async.3.gz
+    + ./usr/share/man/man3/ub_resolve_free.3.gz
+    + ./usr/share/man/man3/ub_result.3.gz
+    + ./usr/share/man/man3/ub_strerror.3.gz
+    + ./usr/share/man/man3/ub_wait.3.gz
+    + ./usr/lib/loongarch64-linux-gnu/libunbound.so
+=== summary ===
+added_packages: 2
+added_files: 42
+conflict_files: 0
+added: libunbound8 1.19.2-1ubuntu3.12 loong64
+added: libunbound-dev 1.19.2-1ubuntu3.12 loong64
+=== add-w3-sysroot-debs 2026-12-27T17:09:13+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/gnutls28/libgnutls30t64_3.8.3-1.1ubuntu3.6_loong64.deb
+  package: libgnutls30t64 3.8.3-1.1ubuntu3.6 (loong64)
+  sha256: b20bd267a0dac4ef12ff1f32c0db9c2b4903c5ef639c7dffdcf69a0f15da6b94
+  new_files: 24 conflicts: 0
+    + ./etc/gnutls/config
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls.so.30.37.1
+    + ./usr/share/doc/libgnutls30t64/changelog.Debian.gz
+    + ./usr/share/doc/libgnutls30t64/copyright
+    + ./usr/share/lintian/overrides/libgnutls30t64
+    + ./usr/share/locale/cs/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/de/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/eo/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/es/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/fi/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/fr/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/it/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/ka/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/ms/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/nl/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/pl/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/pt_BR/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/ro/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/sr/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/sv/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/uk/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/vi/LC_MESSAGES/gnutls30.mo
+    + ./usr/share/locale/zh_CN/LC_MESSAGES/gnutls30.mo
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls.so.30
+deb: data/processed/w3-build/gnutls28/libgnutls28-dev_3.8.3-1.1ubuntu3.6_loong64.deb
+  package: libgnutls28-dev 3.8.3-1.1ubuntu3.6 (loong64)
+  sha256: 47cebf97c13eb05f02d32eb46202edffb68400da0e09582edb2f246f59c5d176
+  new_files: 30 conflicts: 0
+    + ./usr/include/gnutls/abstract.h
+    + ./usr/include/gnutls/compat.h
+    + ./usr/include/gnutls/crypto.h
+    + ./usr/include/gnutls/dane.h
+    + ./usr/include/gnutls/dtls.h
+    + ./usr/include/gnutls/gnutls.h
+    + ./usr/include/gnutls/gnutlsxx.h
+    + ./usr/include/gnutls/ocsp.h
+    + ./usr/include/gnutls/openpgp.h
+    + ./usr/include/gnutls/openssl.h
+    + ./usr/include/gnutls/pkcs11.h
+    + ./usr/include/gnutls/pkcs12.h
+    + ./usr/include/gnutls/pkcs7.h
+    + ./usr/include/gnutls/self-test.h
+    + ./usr/include/gnutls/socket.h
+    + ./usr/include/gnutls/system-keys.h
+    + ./usr/include/gnutls/tpm.h
+    + ./usr/include/gnutls/urls.h
+    + ./usr/include/gnutls/x509-ext.h
+    + ./usr/include/gnutls/x509.h
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-dane.a
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-openssl.a
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gnutls-dane.pc
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/gnutls.pc
+    + ./usr/share/doc/libgnutls28-dev/changelog.Debian.gz
+    + ./usr/share/doc/libgnutls28-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-dane.so
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-openssl.so
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls.so
+deb: data/processed/w3-build/gnutls28/libgnutls-dane0t64_3.8.3-1.1ubuntu3.6_loong64.deb
+  package: libgnutls-dane0t64 3.8.3-1.1ubuntu3.6 (loong64)
+  sha256: b24cbdd204e372212db9cbe67680ab4a6ea336f6ec065f51695530dbf5db6c33
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-dane.so.0.4.1
+    + ./usr/share/doc/libgnutls-dane0t64/changelog.Debian.gz
+    + ./usr/share/doc/libgnutls-dane0t64/copyright
+    + ./usr/share/lintian/overrides/libgnutls-dane0t64
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-dane.so.0
+deb: data/processed/w3-build/gnutls28/libgnutls-openssl27t64_3.8.3-1.1ubuntu3.6_loong64.deb
+  package: libgnutls-openssl27t64 3.8.3-1.1ubuntu3.6 (loong64)
+  sha256: 8b336ae9d452a11c66ceaa05448021ab32aaf0e7de8678fbfb48c6c5e1faa795
+  new_files: 5 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-openssl.so.27.0.2
+    + ./usr/share/doc/libgnutls-openssl27t64/changelog.Debian.gz
+    + ./usr/share/doc/libgnutls-openssl27t64/copyright
+    + ./usr/share/lintian/overrides/libgnutls-openssl27t64
+    + ./usr/lib/loongarch64-linux-gnu/libgnutls-openssl.so.27
+=== summary ===
+added_packages: 4
+added_files: 64
+conflict_files: 0
+added: libgnutls30t64 3.8.3-1.1ubuntu3.6 loong64
+added: libgnutls28-dev 3.8.3-1.1ubuntu3.6 loong64
+added: libgnutls-dane0t64 3.8.3-1.1ubuntu3.6 loong64
+added: libgnutls-openssl27t64 3.8.3-1.1ubuntu3.6 loong64

@@ -1,0 +1,6 @@
+requested_source_repo=data/processed/repo-release-t70/A5
+requested_path_absent=yes
+ls: cannot access '/data/dsh/ubuntu-loongarch64/data/processed/repo-release-t70/A5': No such file or directory
+fallback_source_repo=data/processed/ubuntu-noble-loong64-apt-repo-release-t70/repo
+fallback_release_repo_root=data/processed/ubuntu-noble-loong64-apt-repo-release-t70
+reason=only available repo-release-t70 source repo; clean T69 base-files and formal Description

@@ -1,0 +1,61 @@
+M2_SYSTEMD_UEFI_T61_MODE=grub-esp
+date: 2026-12-27T23:20:59+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+QEMU emulator version 9.1.0
+artifact_firmware_sha256=9984779e662c2009f2740ed2e85f586e4c6ac6de7dea63986a09e74c76af2443 path=/data/dsh/ubuntu-loongarch64/data/processed/m4-grub/firmware-built/QEMU_EFI.fd
+artifact_image_sha256=79ce0cacd0616e8d710c84814a7fa512d39599c084adb44b7b6d7c02d60a4601 path=/data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-uefi-t61/grub-esp.img
+artifact_kernel_sha256=f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb path=/data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-uefi-t61/boot/vmlinuz-6.8.0-163-generic
+artifact_initrd_sha256=ad452161b7df5b9be4d5540a4377db8711c2e2712c864bc35183c4cb628c0b81 path=/data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-uefi-t61/boot/initrd.img
+qemu_wait_rc=0 qemu_rc=0 marker_found=1 kernel_panic=0 timeout=900s
+kernel_panic_after_norm=0
+== systemd PID1 / state ==
+CHECK_OK M2_SYSTEMD_PID1_COMM=systemd
+CHECK_OK M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+CHECK_OK M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+CHECK_OK M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+CHECK_OK M2_SYSTEMD_IS_SYSTEM_RUNNING_FINAL=running
+CHECK_OK M2_SYSTEMD_DPKG_FAILED_UNIT_COUNT=0
+CHECK_OK M2_SYSTEMD_DBUS_SOCKET=yes
+CHECK_OK M2_SYSTEMD_DBUS_PING_OK=yes
+== real dpkg 140/140 ==
+CHECK_OK M2_SYSTEMD_DPKG_PACKAGE_COUNT=140
+CHECK_OK M2_SYSTEMD_DPKG_INSTALLED=140
+CHECK_OK M2_SYSTEMD_DPKG_EXPECTED=140
+CHECK_OK M2_SYSTEMD_DPKG_COUNTS_OK=yes
+CHECK_OK M2_SYSTEMD_DPKG_PACKAGE_LIST=exact
+CHECK_OK M2_SYSTEMD_DPKG_AUDIT=clean
+CHECK_OK M2_SYSTEMD_DPKG_CRC=clean
+== stock chrony active, no drop-in, MDWX=yes ==
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_STATUS=install ok installed
+CHECK_OK M2_SYSTEMD_DASH_NO_CHRONY_DROPINS=yes
+CHECK_OK M2_SYSTEMD_DASH_NO_T55_DROPIN=yes
+CHECK_OK M2_SYSTEMD_DASH_CHRONY_STOCK_WRAPPER=yes
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_MDWX=yes
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_ENABLED=enabled
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_BOOT_STATE=active
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_SERVICE_STATE=active
+CHECK_OK M2_SYSTEMD_DPKG_CHRONY_START_RC=0
+== UEFI / systemd-boot files ==
+CHECK_OK M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_FILE=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_LINUX_EFI_STUB_FILE=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_BOOT_EFI_FILES=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_BOOTCTL_BIN=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_PACKAGE=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_SYSTEMD_BOOT_EFI_PACKAGE=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_SYSTEMD_CONTAINER_PACKAGE=yes
+CHECK_OK M2_SYSTEMD_UEFI_T60_SYSTEMD_COREDUMP_PACKAGE=yes
+== GRUB chain markers ==
+CHECK_OK M2_SYSTEMD_UEFI_T61_GRUB_MENU_START
+CHECK_OK M2_SYSTEMD_UEFI_T61_GRUB_ROOT_SET
+CHECK_OK M2_SYSTEMD_UEFI_T61_GRUB_LINUX_OK
+CHECK_OK M2_SYSTEMD_UEFI_T61_GRUB_INITRD_OK
+CHECK_OK M2_SYSTEMD_UEFI_T60_QEMU_DONE
+bootlog_contains[GNU GRUB]=0
+bootlog_contains[systemd-boot]=0
+bootlog_contains[Loading Linux]=0
+bootlog_contains[EFI stub]=3
+bootlog_contains[UEFI Misc Device]=0
+bootlog_contains[UEFI QEMU QEMU CD-ROM]=0
+== final ==
+checks_failed=0
+M2_SYSTEMD_UEFI_T61_grub_esp_OK

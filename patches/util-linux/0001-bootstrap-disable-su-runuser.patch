@@ -1,0 +1,10 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -17,6 +17,7 @@
+ 
+ ifneq ($(filter stage1,$(DEB_BUILD_PROFILES)),)
+ 	CONFOPTS += --without-systemd --without-udev --without-audit
++	CONFOPTS += --disable-su --disable-runuser
+ else
+ 	CONFOPTS += --with-systemd --with-udev --with-audit
+ endif

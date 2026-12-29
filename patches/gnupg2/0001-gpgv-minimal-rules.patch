@@ -1,0 +1,114 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -14,88 +14,41 @@
+ 
+ export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+ 
+-# avoid -pie for gpgv-static on kfreebsd-amd64, and x32
+-# platforms, which cannot support it by default:
+-ifeq (,$(filter $(DEB_HOST_ARCH), kfreebsd-amd64 x32))
+-GPGV_STATIC_HARDENING = "-pie"
+-else
+-GPGV_STATIC_HARDENING = ""
+-endif
+-
+-# Avoid parallel tests on hppa and riscv64 architecture.
+-# Parallel tests generates high load on machine which causes timeouts and thus
+-# triggers unexpected failures.
+-ifeq (,$(filter $(DEB_HOST_ARCH), hppa riscv64))
+-AUTOTEST_FLAGS = "--parallel"
+-else
+-AUTOTEST_FLAGS = "--no-parallel"
+-endif
++# M2 bootstrap: build only the gpgv binary package.  The full GnuPG suite needs
++# target dev libraries that are not staged yet (libksba, libldap2, libsqlite3,
++# libusb-1.0, ...).  gpgv needs only libassuan, libnpth, libgcrypt,
++# libgpg-error, zlib and bzip2.
++export DH_OPTIONS = -pgpgv
++
++# Components disabled for this bootstrap build.  bzip2 is intentionally NOT
++# disabled: the Ubuntu gpgv package links libbz2.
++GPGV_MIN_DISABLE = gpgtar gpgsm scdaemon dirmngr doc tofu exec ldap gnutls \
++                   sqlite libdns keyboxd wks-tools
+ 
+ %:
+ 	dh $@ --with=autoreconf --builddirectory=build
+ 
+-GPGV_UDEB_UNNEEDED = gpgtar bzip2 gpgsm scdaemon dirmngr doc tofu exec ldap gnutls sqlite libdns keyboxd
+-
+-WIN32_FLAGS=LDFLAGS="-Xlinker --no-insert-timestamp -static" CFLAGS="-g -Os" CPPFLAGS=
+-
+-execute_after_dh_auto_configure:
++override_dh_auto_configure:
+ 	dh_auto_configure --builddirectory=build --verbose -- \
+-		--libexecdir=\$${prefix}/lib/gnupg \
+-		--enable-wks-tools \
+-		--enable-all-tests \
+-		--with-agent-s2k-calibration=300 \
++		--libexecdir=/usr/lib/gnupg \
+ 		--enable-large-secmem \
+-		--with-mailprog=/usr/sbin/sendmail
+-
+-override_dh_auto_configure-arch:
+-	dh_auto_configure --builddirectory=build-gpgv-udeb -- \
+-		$(foreach x, $(GPGV_UDEB_UNNEEDED), --disable-$(x))
++		--disable-tests \
++		$(foreach x, $(GPGV_MIN_DISABLE), --disable-$(x))
+ 
+-override_dh_auto_configure-indep:
+-	# nothing to do
+-
+-execute_after_dh_auto_build:
++override_dh_auto_build:
+ 	dh_auto_build --builddirectory=build
+ 
+-override_dh_auto_build-arch:
+-	dh_auto_build --builddirectory=build-gpgv-udeb
+-	cp -a build-gpgv-udeb build-gpgv-static
+-	rm -f build-gpgv-static/g10/gpgv
+-	cd build-gpgv-static/g10 && $(MAKE) LDFLAGS="$$LDFLAGS $(GPGV_STATIC_HARDENING) -static" gpgv
+-	mv build-gpgv-static/g10/gpgv build-gpgv-static/g10/gpgv-static
+-
+-override_dh_auto_build-indep:
+-	mkdir -p build-gpgv-win32
+-	cd build-gpgv-win32 && $(WIN32_FLAGS) ../configure \
+-	   	$(foreach x, $(GPGV_UDEB_UNNEEDED), --disable-$(x)) \
+-		$(foreach x, libgpg-error libgcrypt libassuan ksba npth, --with-$x-prefix=/usr/i686-w64-mingw32) \
+-		--enable-gpg2-is-gpg \
+-		--with-zlib=/usr/i686-w64-mingw \
+-		--prefix=/usr/i686-w64-mingw32 \
+-		--host i686-w64-mingw32
+-	cd build-gpgv-win32/common && $(WIN32_FLAGS) $(MAKE) libgpgrl.a
+-	cd build-gpgv-win32/common && $(WIN32_FLAGS) $(MAKE) libsimple-pwquery.a
+-	cd build-gpgv-win32/common && $(WIN32_FLAGS) $(MAKE) libcommonpth.a
+-	cd build-gpgv-win32/kbx && $(WIN32_FLAGS) $(MAKE) libkeybox.a
+-	cd build-gpgv-win32/regexp && $(WIN32_FLAGS) $(MAKE) libregexp.a
+-	cd build-gpgv-win32/g10 && $(WIN32_FLAGS) $(MAKE) gpgv.exe
+-	strip build-gpgv-win32/g10/gpgv.exe
++override_dh_auto_test:
++	:
+ 
++override_dh_auto_install:
++	install -D -m0755 build/g10/gpgv debian/tmp/usr/bin/gpgv
+ 
+-override_dh_auto_test:
+-	dh_auto_test --builddirectory=build -- verbose=3 TESTFLAGS=$(AUTOTEST_FLAGS)
++override_dh_installman:
++	:
+ 
+ override_dh_shlibdeps:
+-# Make ldap a recommends rather than a hard dependency.
+-	dpkg-shlibdeps -Tdebian/dirmngr.substvars -dRecommends debian/dirmngr/usr/lib/gnupg/dirmngr_ldap -dDepends debian/dirmngr/usr/bin/dirmngr*
+-	dh_shlibdeps -Ndirmngr
++	dh_shlibdeps
+ 
+ override_dh_installsystemduser:
+-	dh_installsystemduser
+-	dh_installsystemduser --name=gpg-agent-ssh
+-	dh_installsystemduser --name=gpg-agent-extra
+-	dh_installsystemduser --name=gpg-agent-browser
+-
+-# visualizations of package dependencies:
+-debian/%.png: debian/%.dot
+-	dot -T png -o $@ $<
++	:

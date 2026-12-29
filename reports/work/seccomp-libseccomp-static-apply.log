@@ -1,0 +1,54 @@
+# libseccomp static apply check
+date: 2026-12-26T14:30:05+00:00
+host: Linux homeserver 6.8.0-124-generic #124-Ubuntu SMP PREEMPT_DYNAMIC Tue May 26 13:00:45 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+host packages:
+debhelper  unknown ok not-installed
+quilt not-installed
+dpkg-dev 1.22.6ubuntu6.7 install ok installed
+gperf not-installed
+gcc-13-loongarch64-linux-gnu 13.3.0-6ubuntu2~24.04cross1 install ok installed
+gcc-14-loongarch64-linux-gnu 14.2.0-4ubuntu2~24.04cross1 install ok installed
+=== prepare tree ===
+=== series ===
+# Ubuntu libseccomp 2.5.5-1ubuntu3.1 现有补丁（保留）
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+# --- 以下为本次建议追加的 LoongArch64 补丁（按顺序）---
+syscalls_update_to_Linux_v6.0.patch
+tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+arch_Add_64-bit_LoongArch_support.patch
+tests_Add_64-bit_LoongArch_support.patch
+doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+tests_Fix_wrong_syscall-error_in_test_29.patch
+tests_only_use_bogus_syscall_numbers_in_test_29.patch
+syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+=== dpkg-source --before-build ===
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying python_Fix_distutils_DeprecationWarning.patch
+dpkg-source: info: applying python_single_version_externally_managed.patch
+dpkg-source: info: applying syscalls_update_to_Linux_v6.0.patch
+dpkg-source: info: applying tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+dpkg-source: info: applying arch_Add_64-bit_LoongArch_support.patch
+dpkg-source: info: applying tests_Add_64-bit_LoongArch_support.patch
+dpkg-source: info: applying doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+dpkg-source: info: applying tests_Fix_wrong_syscall-error_in_test_29.patch
+dpkg-source: info: applying tests_only_use_bogus_syscall_numbers_in_test_29.patch
+dpkg-source: info: applying syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+dpkg-source exit=0
+=== applied state checks ===
+arch-loongarch64.c present
+arch-loongarch64.h present
+#syscall (v6.12.0-rc5 2024-10-31),x86,x86_64,x32,arm,aarch64,loongarch64,mips,mips64,mips64n32,parisc,parisc64,ppc,ppc64,riscv64,s390,s390x
+496
+=== series/patch file list ===
+arch_Add_64-bit_LoongArch_support.patch
+doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+series
+syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+syscalls_update_to_Linux_v6.0.patch
+tests_Add_64-bit_LoongArch_support.patch
+tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+tests_Fix_wrong_syscall-error_in_test_29.patch
+tests_only_use_bogus_syscall_numbers_in_test_29.patch

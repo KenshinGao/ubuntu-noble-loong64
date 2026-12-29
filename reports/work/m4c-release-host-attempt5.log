@@ -1,0 +1,38 @@
+# final release QEMU test on Loongson test host
+date_utc=2026-12-28T01:32:12Z
+host_arch=loongarch64 host_kernel=5.10.0-60.116.0.143.oe2203.loongarch64
+qemu=/home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+artifacts:
+-rw-r--r-- 1 root root 2.0M Dec 28 07:15 /home/m1-vm/m4c-release-attempt5/bundle/test/ubuntu-autoinstall-flag.img
+-rw-r--r-- 1 root root 128M Dec 28 07:16 /home/m1-vm/m4c-release-attempt5/bundle/ubuntu-24.04-live-server-loong64.iso
+-rw-r--r-- 1 root root  64M Dec 28 07:15 /home/m1-vm/m4c-release-attempt5/bundle/ubuntu-24.04-live-server-loong64-target-esp.img
+bundle manifest:
+ubuntu-24.04-live-server-loong64.iso: OK
+ubuntu-24.04-live-server-loong64.esp.img: OK
+ubuntu-24.04-live-server-loong64.initrd: OK
+ubuntu-24.04-live-server-loong64-target-esp.img: OK
+test/ubuntu-autoinstall-flag.img: OK
+scripts/test/m4c-release-qemu.sh: OK
+QEMU_EFI.fd: OK
+
+########## HOST attempt-5 installer-paths phase (no verify service)
+M4C_T94_AUTO_INSTALL_OK
+M4C_T94_AUTO_TARGET_OK
+M4C_T94_TRY_LIVE_OK
+M4C_T94_INSTALLER_PATHS_OK
+paths_rc=0
+
+M4C_RELEASE_QEMU_OK
+M4C_RELEASE_HOST_OK
+M4C_HOST_EXIT=0
+--- ssh stderr (banner/errors) ---
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+
+Authorized users only. All activities may be monitored and reported.
+ssh_rc=0
+M4C_RELEASE_QEMU_HOST_OK

@@ -1,0 +1,89 @@
+===== toolchain-hello-static
+reports/work/toolchain-hello-static: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=6e880d7d892704ac051a4f3f2b1c71f51b95b3f4, for GNU/Linux 5.19.0, not stripped
+--- readelf -h
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - GNU
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           LoongArch
+  Version:                           0x1
+  Entry point address:               0x1200007c8
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          601392 (bytes into file)
+  Flags:                             0x43, DOUBLE-FLOAT, OBJ-v1
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         6
+  Size of section headers:           64 (bytes)
+  Number of section headers:         23
+  Section header string table index: 22
+--- readelf -l interp
+(no interpreter; static)
+--- readelf -d NEEDED
+(none)
+===== toolchain-hello-dynamic
+reports/work/toolchain-hello-dynamic: ELF 64-bit LSB executable, LoongArch, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-loongarch-lp64d.so.1, BuildID[sha1]=7323496e333f5b2afdeba45fee9fc168f4b334f1, for GNU/Linux 5.19.0, not stripped
+--- readelf -h
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           LoongArch
+  Version:                           0x1
+  Entry point address:               0x1200006e0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          18832 (bytes into file)
+  Flags:                             0x43, DOUBLE-FLOAT, OBJ-v1
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         9
+  Size of section headers:           64 (bytes)
+  Number of section headers:         28
+  Section header string table index: 27
+--- readelf -l interp
+      [Requesting program interpreter: /lib64/ld-linux-loongarch-lp64d.so.1]
+  LOAD           0x0000000000000000 0x0000000120000000 0x0000000120000000
+--- readelf -d NEEDED
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x0000000000000001 (NEEDED)             Shared library: [ld-linux-loongarch-lp64d.so.1]
+===== toolchain-hello-static-gcc14
+reports/work/toolchain-hello-static-gcc14: ELF 64-bit LSB executable, LoongArch, version 1 (GNU/Linux), statically linked, BuildID[sha1]=6ab113f28373bd536d0e3511688a06681f6cba62, for GNU/Linux 5.19.0, not stripped
+--- readelf -h
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 03 00 00 00 00 00 00 00 00 
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - GNU
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           LoongArch
+  Version:                           0x1
+  Entry point address:               0x1200007c8
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          618928 (bytes into file)
+  Flags:                             0x43, DOUBLE-FLOAT, OBJ-v1
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         6
+  Size of section headers:           64 (bytes)
+  Number of section headers:         23
+  Section header string table index: 22
+--- readelf -l interp
+(no interpreter; static)
+--- readelf -d NEEDED
+(none)
+===== cross sysroot
+total 8
+drwxr-xr-x 2 root root 4096 Dec 26 13:38 .
+drwxr-xr-x 6 root root 4096 Dec 26 13:38 ..
+lrwxrwxrwx 1 root root   36 Aug  5  2024 ld-linux-loongarch-lp64d.so.1 -> ../lib/ld-linux-loongarch-lp64d.so.1
+-rwxr-xr-x 1 root root 169808 Aug  5  2024 /usr/loongarch64-linux-gnu/lib/ld-linux-loongarch-lp64d.so.1

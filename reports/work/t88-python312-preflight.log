@@ -1,0 +1,4 @@
+T88 python3.12 Build-Depends preflight (T69+T83+T86+T88 admin; profiles nocheck,nodoc)
+full_rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev libnsl-dev libsqlite3-dev systemtap-sdt-dev python3-sphinx python3-docs-theme
+arch_rc=1 dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev libnsl-dev libsqlite3-dev systemtap-sdt-dev
++ docs for full Build-Depends-Indep: python3-sphinx python3-docs-theme

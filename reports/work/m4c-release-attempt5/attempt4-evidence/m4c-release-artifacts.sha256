@@ -1,0 +1,13 @@
+cfad5212fe3c8ae8caa98d01e391b806162097ce77a833c58ded953b6a8844d0  data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso
+1c0f6aea5afb5258209d56c0f12d197d16fd400087c4d4e962c27ba1ef1ed14e  data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.esp.img
+2b5ff43b688a7fea35feb7b2c8d15d8cdc8367b248b7d88118db461f501fad61  data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.initrd
+923a42f680d9d80e7b4872f031f5747a1dc9400034d3a71c1319b3d801bbfef7  data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64-target-esp.img
+2bfdddf1889c406f11e6fe6b0bec2380964b1e69179ceed27678e5bfa0ad8360  data/processed/release-final/ubuntu-24.04-live-server-loong64/test/ubuntu-autoinstall-flag.img
+05714aed2669d426b2b4c7d487f205a4319f1f43bd793e8d5540d408e1d83dc5  data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub.cfg
+df654c11f4a86ba0ea5afff2f3243122d9e27715110b1b293c56c6e3278501b0  data/processed/release-final/ubuntu-24.04-live-server-loong64/config/grub-installed.preview.cfg
+9306c58e177c6b915b71a161a45dd1114010ebd0ffe274c0c1b7de780533f342  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/status
+224d69ac840de81434aeb2252adcd82bec675f88b25dbdaa76837eebf88ff536  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/etc/apt/sources.list.d/ubuntu.sources
+ec94361dabfca9cd5629944cc6ac89d0dd13b5d756820c9b75e920fc807421d7  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg
+6aeb87fab71663fadccc78b00d793c44cbb29541a78a41c22a60bd475cadb232  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/InRelease
+da3088a415a325ae9cf29204b38a744c8ca7401448ccbc4b406743046a195f31  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/Release
+3218776336b803aba4003a4989af05880e726992d9b0c5012f5c87b8d138ce8e  data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/ubuntu-apt/repo/dists/noble/main/binary-loong64/Packages.gz

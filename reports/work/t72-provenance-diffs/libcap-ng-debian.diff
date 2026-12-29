@@ -1,0 +1,13 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -41,7 +41,9 @@
+ 	# each other at install time.
+ 	for V in $(PY3VERS); do \
+ 		dh_auto_install --builddir=build-py$$V; \
+-		mv ${CURDIR}/debian/tmp/usr/lib/python3 ${CURDIR}/debian/tmp/usr/lib/python$$V; \
++		if [ "$$V" != "dummy" ]; then \
++			mv ${CURDIR}/debian/tmp/usr/lib/python3 ${CURDIR}/debian/tmp/usr/lib/python$$V; \
++		fi; \
+ 	done
+ 
+ 	find $(CURDIR)/debian/tmp -name *.la -delete

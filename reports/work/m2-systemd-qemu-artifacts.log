@@ -1,0 +1,100 @@
+=== M2 T49 systemd rootfs/QEMU artifacts (2026-12-27T19:56:12+08:00) ===
+
+== QEMU ==
+QEMU emulator version 9.1.0
+Copyright (c) 2003-2024 Fabrice Bellard and the QEMU Project developers
+b4ee81cd182946fe73f1ee022078046513d7ccc838c09edb0833525bc8178ec3  /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+
+== Kernel ==
+-rwxr-xr-x 1 root root 34205176 Dec 26 22:22 /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee  /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+
+== Initramfs ==
+-rw-r--r-- 1 root root 57013748 Dec 27 19:54 /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+0078029d2e8452f4dc5ff6d1eb8585cc730fdd2e7b5f0a8848836ff28122b6f1  /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+0078029d2e8452f4dc5ff6d1eb8585cc730fdd2e7b5f0a8848836ff28122b6f1  /data/dsh/ubuntu-loongarch64/data/processed/m2-systemd-initramfs.cpio.gz
+
+== Staging rootfs ==
+163M	/data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-systemd
+drwxr-xr-x 16 root root 4096 Dec 27 19:54 /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-systemd
+package manifest: /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-packages.tsv (41 lines)
+closure manifest: /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-closure.tsv (38 lines)
+
+== Scripts and logs SHA256 ==
+ad2969b28010c7e06abccee2ad976a536310e4c6ec3100b137a79f9484a76fd2  scripts/test/m2-systemd-qemu-rootfs.sh
+fd4ca801be813e2053568141463a14d7b4e4d5549d70c146c637109b97fba841  scripts/test/m2-systemd-qemu-check.py
+878bc4b0971cdca93a5a9404a233f2dfc9039362bc6ebaa5274ca91797a19b1b  scripts/test/m2-systemd-qemu.sh
+7079a08313cdf8276977ac188537e4f59f6e8e032f04ecdb92c8c298858da62a  /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-rootfs.log
+073676d70e766a2d15f4c393277d1dd1c2432431e2f807f5baf1b4e188929bb7  /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu.log
+879acb7fdcc078fd85385b207187cf9e8fc7110f11acad3bf88c79e32ae0a395  /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-packages.tsv
+d659232e9c8d19f83d18e404a605827f071954177eb35de3a5373c503abde967  /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-closure.tsv
+e38914731aa7f9d11c523fe57009661a2e32e4b146640acfd15dc7dae057395a  /data/dsh/ubuntu-loongarch64/reports/work/m2-systemd-qemu-initramfs.sha256
+
+== Final QEMU markers ==
+360:M2_SYSTEMD_QEMU_SMOKE_START
+361:M2_SYSTEMD_PID1_COMM=systemd
+362:M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+363:M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+372:M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+373:M2_SYSTEMD_DBUS_SOCKET=yes
+374:M2_SYSTEMD_DBUS_SERVICE_STATE=active
+375:M2_SYSTEMD_DBUS_SOCKET_STATE=active
+376:M2_SYSTEMD_UDEV_STATE=active
+377:M2_SYSTEMD_MODULES_LOAD_STATE=active
+378:M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+379:M2_SYSTEMD_JOURNALD_STATE=active
+380:M2_SYSTEMD_SYSUSERS_STATE=active
+381:M2_SYSTEMD_TMPFILES_STATE=active
+382:M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+383:M2_SYSTEMD_KMOD_BINARY=yes
+384:M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+385:M2_SYSTEMD_KMOD_VERSION=kmod version 31
+386:M2_SYSTEMD_MESSAGEBUS_USER=yes
+387:M2_SYSTEMD_DBUS_PING_OK=yes
+388:M2_SYSTEMD_DBUS_ID=b6b0adf6e263f3d11be42e926ad0f81d
+389:M2_SYSTEMD_FAILED_UNITS_BEGIN
+390:M2_SYSTEMD_FAILED_UNITS_END
+391:M2_SYSTEMD_QEMU_DONE
+393:qemu_rc=0
+394:kernel_panic=no
+395:M2_SYSTEMD_PID1_COMM=systemd
+396:M2_SYSTEMD_PID1_EXE=/usr/lib/systemd/systemd
+397:M2_SYSTEMD_VERSION=systemd 255 (255.4-1ubuntu8.19)
+398:M2_SYSTEMD_IS_SYSTEM_RUNNING=running
+399:M2_SYSTEMD_DBUS_SOCKET=yes
+400:M2_SYSTEMD_DBUS_SERVICE_STATE=active
+401:M2_SYSTEMD_DBUS_SOCKET_STATE=active
+402:M2_SYSTEMD_UDEV_STATE=active
+403:M2_SYSTEMD_MODULES_LOAD_STATE=active
+404:M2_SYSTEMD_KMOD_STATIC_NODES_STATE=inactive
+405:M2_SYSTEMD_JOURNALD_STATE=active
+406:M2_SYSTEMD_SYSUSERS_STATE=active
+407:M2_SYSTEMD_TMPFILES_STATE=active
+408:M2_SYSTEMD_MODULES_LOAD_BINARY=yes
+409:M2_SYSTEMD_KMOD_BINARY=yes
+410:M2_SYSTEMD_KMOD_SERVICE_UNIT=yes
+411:M2_SYSTEMD_KMOD_VERSION=kmod version 31
+412:M2_SYSTEMD_MESSAGEBUS_USER=yes
+413:M2_SYSTEMD_DBUS_PING_OK=yes
+414:M2_SYSTEMD_DBUS_ID=b6b0adf6e263f3d11be42e926ad0f81d
+416:M2_SYSTEMD_QEMU_SMOKE_START_FOUND=yes
+417:M2_SYSTEMD_QEMU_DONE_FOUND=yes
+418:core_markers_ok=1
+419:dbus_markers_ok=1
+420:kmod_markers_ok=1
+421:M2_SYSTEMD_QEMU_OK
+
+== Rootfs build closure summary ==
+9:overlay_deb_count=37
+57:removing stray x86-64 baseline ELF: /usr/bin/locale-check
+59:init: /sbin/init -> /usr/lib/systemd/systemd; /init -> /sbin/init
+82:overlay_packages=37
+83:elf_files_checked=739
+84:missing_elf_libs=0 []
+85:missing_interpreter=0 []
+86:package_dependency_gaps:
+89:M2_SYSTEMD_ROOTFS_DEPS_CHECK=OK
+94:initramfs_bytes=57013748
+95:ROOTFS_SIZE=163M
+96:M2_SYSTEMD_ROOTFS_BUILD_OK

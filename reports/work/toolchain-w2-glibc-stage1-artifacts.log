@@ -1,0 +1,41 @@
+=== glibc stage1 artifacts
+2026-12-26T14:48:50Z
+log: reports/work/toolchain-w2-glibc-stage1.log (exit 0)
+data/processed/w2-build/glibc-stage1/libc6-dev_2.39-0ubuntu8.14_loong64.deb
+data/processed/w2-build/glibc-stage1/libc6-dev-dbgsym_2.39-0ubuntu8.14_loong64.ddeb
+
+--- sha256
+126c6727b1387790c1da1e8e9e2923ae749d91cbd02bb257711167585945b2e9  data/processed/w2-build/glibc-stage1/libc6-dev_2.39-0ubuntu8.14_loong64.deb
+2b46752b905d290af5c8f883cfc77cf0c6f434c83c05268f468226e0e35778ec  data/processed/w2-build/glibc-stage1/libc6-dev-dbgsym_2.39-0ubuntu8.14_loong64.ddeb
+
+--- dpkg-deb -f
+libc6-dev_2.39-0ubuntu8.14_loong64.deb: Package: libc6-dev Version: 2.39-0ubuntu8.14 Architecture: loong64 Depends: libc-dev-bin (= 2.39-0ubuntu8.14), linux-libc-dev 
+
+--- patch applied?
+3:libc6_archs   := amd64 arc arm64 armel armhf hppa i386 loong64 m68k mips mipsel mipsn32 mipsn32el mips64 mips64el mipsr6 mipsr6el \
+17:GPP_CROSS_DEP = $(foreach a,$(libc6_archs) $(libc6_1_archs),g++$(DEB_GCC_VERSION)-$(shell dpkg-architecture -f -a$(a) -qDEB_HOST_GNU_TYPE | tr _ -) [$(a)] <cross>,)
+
+--- .changes head
+Format: 1.8
+Date: Mon, 21 Dec 2026 12:51:49 -0300
+Source: glibc
+Binary: libc6-dev
+Built-For-Profiles: noudeb stage1 nocheck nodoc
+Architecture: loong64
+Version: 2.39-0ubuntu8.14
+Distribution: noble-security
+Urgency: medium
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Changed-By: Leonidas Da Silva Barbosa <leo.barbosa@canonical.com>
+Description:
+ libc6-dev  - GNU C Library: Development Libraries and Header Files
+Changes:
+ glibc (2.39-0ubuntu8.14) noble-security; urgency=medium
+ .
+   * SECURITY UPDATE: arbitrary message catalog load location via LANG var
+     - debian/patches/CVE-2026-146837.patch: catgets: restrict path traversal
+       in catopen in catgets/catgets.c, catgets/Makefile,
+       catgets/tst-catopen-path-traversal.c.
+
+--- log warnings/errors
+9:dpkg-source: warning: cannot verify inline signature for /data/dsh/ubuntu-loongarch64/data/raw/w2/glibc_2.39-0ubuntu8.14.dsc: no acceptable signature found

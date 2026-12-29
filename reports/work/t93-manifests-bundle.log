@@ -1,0 +1,7 @@
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.asc: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.fingerprint: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/release-keyring.gpg: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SHA256SUMS: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SHA256SUMS.asc: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/SIGNING-NOTICE.txt: OK
+data/processed/release-final/ubuntu-24.04-live-server-loong64/release-bundle/ubuntu-24.04-live-server-loong64-source-repo.tar.zst: OK

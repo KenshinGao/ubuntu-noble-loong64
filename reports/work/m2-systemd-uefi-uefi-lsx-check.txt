@@ -1,0 +1,6 @@
+== UEFI LSX/LASX disassembly check ==
+file=/data/dsh/ubuntu-loongarch64/data/processed/m2-t59/systemd/systemd-boot-efi_255.4-1ubuntu8.19_loong64.deb
+binary=systemd-bootloongarch64.efi
+objdump_rc=0
+disassembly_lines=15824
+lsx_or_lasx_mnemonic_matches=0

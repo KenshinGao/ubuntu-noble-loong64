@@ -1,0 +1,14 @@
+{
+  "debs": 140,
+  "elf_files": 893,
+  "foreign_packages": [
+    {
+      "architecture": "loong64",
+      "category": "t57-base",
+      "package": "base-files",
+      "version": "13ubuntu10"
+    }
+  ],
+  "packages_with_elf": 119,
+  "packages_with_non_loongarch_elf": 1
+}

@@ -1,0 +1,91 @@
+=== W2 target libraries built (loong64)
+2026-12-26T15:04:04Z
+
+## gmp
+data/processed/w2-build/target-libs/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb
+data/processed/w2-build/target-libs/gmp/libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+data/processed/w2-build/target-libs/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp10 Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb: Package: libgmp10-doc Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: all 
+libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp3-dev Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmp-dev Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb: Package: libgmpxx4ldbl Version: 2:6.3.0+dfsg-2ubuntu6.1 Architecture: loong64 
+
+## mpfr4
+data/processed/w2-build/target-libs/mpfr4/libmpfr6_4.2.1-1build1.1_loong64.deb
+data/processed/w2-build/target-libs/mpfr4/libmpfr-dev_4.2.1-1build1.1_loong64.deb
+data/processed/w2-build/target-libs/mpfr4/libmpfr-doc_4.2.1-1build1.1_all.deb
+libmpfr6_4.2.1-1build1.1_loong64.deb: Package: libmpfr6 Version: 4.2.1-1build1.1 Architecture: loong64 
+libmpfr-dev_4.2.1-1build1.1_loong64.deb: Package: libmpfr-dev Version: 4.2.1-1build1.1 Architecture: loong64 
+libmpfr-doc_4.2.1-1build1.1_all.deb: Package: libmpfr-doc Version: 4.2.1-1build1.1 Architecture: all 
+
+## mpclib3
+data/processed/w2-build/target-libs/mpclib3/libmpc3_1.3.1-1build1.1_loong64.deb
+data/processed/w2-build/target-libs/mpclib3/libmpc-dev_1.3.1-1build1.1_loong64.deb
+libmpc3_1.3.1-1build1.1_loong64.deb: Package: libmpc3 Version: 1.3.1-1build1.1 Architecture: loong64 
+libmpc-dev_1.3.1-1build1.1_loong64.deb: Package: libmpc-dev Version: 1.3.1-1build1.1 Architecture: loong64 
+
+## isl
+data/processed/w2-build/target-libs/isl/libisl23_0.26-3build1.1_loong64.deb
+data/processed/w2-build/target-libs/isl/libisl-dev_0.26-3build1.1_loong64.deb
+libisl23_0.26-3build1.1_loong64.deb: Package: libisl23 Version: 0.26-3build1.1 Architecture: loong64 
+libisl-dev_0.26-3build1.1_loong64.deb: Package: libisl-dev Version: 0.26-3build1.1 Architecture: loong64 
+
+## zlib
+data/processed/w2-build/target-libs/zlib/libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+data/processed/w2-build/target-libs/zlib/libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+data/processed/w2-build/target-libs/zlib/minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+data/processed/w2-build/target-libs/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+data/processed/w2-build/target-libs/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb: Package: libminizip1t64 Version: 1:1.3.dfsg-3.1ubuntu2.3 Architecture: loong64 
+libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb: Package: libminizip-dev Version: 1:1.3.dfsg-3.1ubuntu2.3 Architecture: loong64 
+minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb: Package: minizip Version: 1:1.3.dfsg-3.1ubuntu2.3 Architecture: loong64 
+zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb: Package: zlib1g Version: 1:1.3.dfsg-3.1ubuntu2.3 Architecture: loong64 
+zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb: Package: zlib1g-dev Version: 1:1.3.dfsg-3.1ubuntu2.3 Architecture: loong64 
+
+--- sha256
+4dc2fa7d65bc9b5082e7f4f62239b02dd2da8433367a0be813e368bb7f39d1e6  data/processed/w2-build/target-libs/gmp/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+9dbdc732b95bb3fcfaeb8d0b6c8061b0113a1465663dad88cf4b681c8d880a8b  data/processed/w2-build/target-libs/gmp/libgmp10-doc_6.3.0+dfsg-2ubuntu6.1_all.deb
+02bc31e633faa23ebc6f0e5914a59e6b63540650e6e80f88f94d3019b0a656bd  data/processed/w2-build/target-libs/gmp/libgmp3-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+8f0902a0656b44bdd926254a3ddd8e86013b20fbff77b093ab7ca99f3ce5ce73  data/processed/w2-build/target-libs/gmp/libgmp-dev_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+f4aeeadc681ca291e24ef57b83d5207ad608ef6755c98c10be6183ffae73af9e  data/processed/w2-build/target-libs/gmp/libgmpxx4ldbl_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+1fc73e9210ad2134b81fade6b5096fadd6e5e598cebcd257b43344f82e459392  data/processed/w2-build/target-libs/isl/libisl23_0.26-3build1.1_loong64.deb
+a220c372f2e192ea997f5ebf96aaf15938938dbe063f7ca60e8b792e61dab0e9  data/processed/w2-build/target-libs/isl/libisl-dev_0.26-3build1.1_loong64.deb
+7533c026335eaa74b5f11934693e931b6e8f4a04bd3ff437dec96eca3f4803ad  data/processed/w2-build/target-libs/mpclib3/libmpc3_1.3.1-1build1.1_loong64.deb
+c6f136636a6165cc4ce128eb09960dd9c140f4ca0b3ee1afeef3c8573c056bda  data/processed/w2-build/target-libs/mpclib3/libmpc-dev_1.3.1-1build1.1_loong64.deb
+fbb7e5524e17ab1076b2edb4fbb8da340a51a601baad5a32e352c0ba610e5e50  data/processed/w2-build/target-libs/mpfr4/libmpfr6_4.2.1-1build1.1_loong64.deb
+751de8757d61542eb0695b0f135d7ca4fbe5c5d2bb2a7ab13ea3e519e7986d14  data/processed/w2-build/target-libs/mpfr4/libmpfr-dev_4.2.1-1build1.1_loong64.deb
+d8f2ca70b9d797097f7d02fd744f38fafa8444d6d732c9e8d6d44af18b435d47  data/processed/w2-build/target-libs/mpfr4/libmpfr-doc_4.2.1-1build1.1_all.deb
+4211630841d63f933f82da3f260cc9ea176c49658cffa4908f5aac1cf3f4b5f8  data/processed/w2-build/target-libs/zlib/libminizip1t64_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+436d25f907d6bf6ce11feddafb700210c6cc1c017a98f7b3a12ad03ea72b5b5d  data/processed/w2-build/target-libs/zlib/libminizip-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+99a725de03bb6bc0b8c61dfa824327a05d64025d6b74277cad88dfef05a76cb4  data/processed/w2-build/target-libs/zlib/minizip_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+3eff63658026746ec914e133c16f1991f82be948526f8af94c630f51d43ee3ee  data/processed/w2-build/target-libs/zlib/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+7b9dc8b3f2dc82e9915e017675284c7696d4e2324f3406a7ea78c73d68bf806d  data/processed/w2-build/target-libs/zlib/zlib1g-dev_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+
+--- target-sysroot contents (headers/libs)
+data/processed/w2-build/target-sysroot/usr/include/loongarch64-linux-gnu/gmp.h
+data/processed/w2-build/target-sysroot/usr/include/mpc.h
+data/processed/w2-build/target-sysroot/usr/include/mpfr.h
+data/processed/w2-build/target-sysroot/usr/include/zlib.h
+libgmp.a
+libgmp.so
+libgmp.so.10
+libgmp.so.10.5.0
+libisl.a
+libisl.so
+libisl.so.23
+libisl.so.23.3.0
+libmpc.a
+libmpc.so
+libmpc.so.3
+libmpc.so.3.3.1
+libmpfr.a
+libmpfr.so
+libmpfr.so.6
+libmpfr.so.6.2.1
+libz.a
+libz.so
+libz.so.1
+libz.so.1.3

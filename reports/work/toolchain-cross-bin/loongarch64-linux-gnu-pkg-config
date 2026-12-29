@@ -1,0 +1,6 @@
+#!/bin/sh
+# M1 cross pkg-config wrapper: resolve target .pc files from TARGET_SYSROOT.
+: "${TARGET_SYSROOT:?TARGET_SYSROOT must be set}"
+export PKG_CONFIG_LIBDIR="$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu/pkgconfig:$TARGET_SYSROOT/usr/lib/pkgconfig:$TARGET_SYSROOT/usr/share/pkgconfig"
+export PKG_CONFIG_SYSROOT_DIR="$TARGET_SYSROOT"
+exec /usr/bin/pkg-config "$@"

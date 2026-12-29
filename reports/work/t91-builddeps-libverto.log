@@ -1,0 +1,387 @@
+# T91 dependency clean build
+date: 2026-12-28T06:23:54+08:00
+source: libverto
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t91-sources/libverto/0.3.1-1.2ubuntu3/libverto_0.3.1-1.2ubuntu3.dsc
+dsc_sha256: 296829c3b61a7f39380f5551f3a55f342b90d5008984ed5dfdd457c02ea595a1
+outdir: data/processed/m3-t91-builddeps/libverto
+build_flag: -B
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+prior-T91-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting libverto in data/processed/m3-t91-builddeps/libverto/src
+dpkg-source: info: unpacking libverto_0.3.1.orig.tar.gz
+dpkg-source: info: unpacking libverto_0.3.1-1.2ubuntu3.debian.tar.xz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package libverto
+dpkg-buildpackage: info: source version 0.3.1-1.2ubuntu3
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Steve Langasek <steve.langasek@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules build-arch
+dh build-arch
+   dh_update_autotools_config -a
+   dh_autoreconf -a
+libtoolize: putting auxiliary files in '.'.
+libtoolize: copying file './ltmain.sh'
+libtoolize: putting macros in AC_CONFIG_MACRO_DIRS, 'm4'.
+libtoolize: copying file 'm4/libtool.m4'
+libtoolize: copying file 'm4/ltoptions.m4'
+libtoolize: copying file 'm4/ltsugar.m4'
+libtoolize: copying file 'm4/ltversion.m4'
+libtoolize: copying file 'm4/lt~obsolete.m4'
+configure.ac:10: warning: The macro `AC_PROG_CC_C99' is obsolete.
+configure.ac:10: You should run autoupdate.
+./lib/autoconf/c.m4:1659: AC_PROG_CC_C99 is expanded from...
+configure.ac:10: the top level
+configure.ac:15: warning: The macro `AC_TRY_COMPILE' is obsolete.
+configure.ac:15: You should run autoupdate.
+./lib/autoconf/general.m4:2847: AC_TRY_COMPILE is expanded from...
+configure.ac:15: the top level
+configure.ac:18: warning: The macro `AC_CANONICAL_SYSTEM' is obsolete.
+configure.ac:18: You should run autoupdate.
+./lib/autoconf/general.m4:2081: AC_CANONICAL_SYSTEM is expanded from...
+configure.ac:18: the top level
+configure.ac:21: warning: The macro `AC_PROG_LIBTOOL' is obsolete.
+configure.ac:21: You should run autoupdate.
+m4/libtool.m4:100: AC_PROG_LIBTOOL is expanded from...
+configure.ac:21: the top level
+configure.ac:6: installing './compile'
+configure.ac:18: installing './config.guess'
+configure.ac:18: installing './config.sub'
+configure.ac:19: installing './install-sh'
+configure.ac:19: installing './missing'
+Makefile.am: installing './INSTALL'
+src/Makefile.am: installing './depcomp'
+parallel-tests: installing './test-driver'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+dh_auto_configure -- --with-libev=no --with-libevent=yes
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --with-libev=no --with-libevent=yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables...
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking for stdio.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for strings.h... yes
+checking for sys/stat.h... yes
+checking for sys/types.h... yes
+checking for unistd.h... yes
+checking for wchar.h... yes
+checking for minix/config.h... no
+checking whether it is safe to define __EXTENSIONS__... yes
+checking whether _XOPEN_SOURCE should be defined... no
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+checking target system type... loongarch64-unknown-linux-gnu
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports the include directive... yes (GNU style)
+checking whether make supports nested variables... yes
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking how to print strings... printf
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for grep that handles long lines and -e... /usr/bin/grep
+checking for egrep... /usr/bin/grep -E
+checking for fgrep... /usr/bin/grep -F
+checking for ld used by loongarch64-linux-gnu-gcc... /usr/loongarch64-linux-gnu/bin/ld
+checking if the linker (/usr/loongarch64-linux-gnu/bin/ld) is GNU ld... yes
+checking for BSD- or MS-compatible name lister (nm)... /usr/bin/loongarch64-linux-gnu-nm -B
+checking the name lister (/usr/bin/loongarch64-linux-gnu-nm -B) interface... BSD nm
+checking whether ln -s works... yes
+checking the maximum length of command line arguments... 1572864
+checking how to convert x86_64-pc-linux-gnu file names to loongarch64-unknown-linux-gnu format... func_convert_file_noop
+checking how to convert x86_64-pc-linux-gnu file names to toolchain format... func_convert_file_noop
+checking for /usr/loongarch64-linux-gnu/bin/ld option to reload object files... -r
+checking for loongarch64-linux-gnu-file... no
+checking for file... file
+configure: WARNING: using cross tools not prefixed with host triplet
+checking for loongarch64-linux-gnu-objdump... loongarch64-linux-gnu-objdump
+checking how to recognize dependent libraries... pass_all
+checking for loongarch64-linux-gnu-dlltool... no
+checking for dlltool... no
+checking how to associate runtime and link libraries... printf %s\n
+checking for loongarch64-linux-gnu-ar... loongarch64-linux-gnu-ar
+checking for archiver @FILE support... @
+checking for loongarch64-linux-gnu-strip... (cached) loongarch64-linux-gnu-strip
+checking for loongarch64-linux-gnu-ranlib... loongarch64-linux-gnu-ranlib
+checking command to parse /usr/bin/loongarch64-linux-gnu-nm -B output from loongarch64-linux-gnu-gcc object... ok
+checking for sysroot... no
+checking for a working dd... /usr/bin/dd
+checking how to truncate binary pipes... /usr/bin/dd bs=4096 count=1
+checking for loongarch64-linux-gnu-mt... no
+checking for mt... mt
+checking if mt is a manifest tool... no
+checking for dlfcn.h... yes
+checking for objdir... .libs
+checking if loongarch64-linux-gnu-gcc supports -fno-rtti -fno-exceptions... no
+checking for loongarch64-linux-gnu-gcc option to produce PIC... -fPIC -DPIC
+checking if loongarch64-linux-gnu-gcc PIC flag -fPIC -DPIC works... yes
+checking if loongarch64-linux-gnu-gcc static flag -static works... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... yes
+checking if loongarch64-linux-gnu-gcc supports -c -o file.o... (cached) yes
+checking whether the loongarch64-linux-gnu-gcc linker (/usr/loongarch64-linux-gnu/bin/ld) supports shared libraries... yes
+checking whether -lc should be explicitly linked in... no
+checking dynamic linker characteristics... GNU/Linux ld.so
+checking how to hardcode library paths into programs... immediate
+checking whether stripping libraries is possible... yes
+checking if libtool supports shared libraries... yes
+checking whether to build shared libraries... yes
+checking whether to build static libraries... yes
+checking whether make supports nested variables... (cached) yes
+checking for loongarch64-linux-gnu-pkg-config... /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-pkg-config
+checking pkg-config is at least version 0.9.0... yes
+checking for dlopen in -ldl... yes
+checking for the pthreads library -lpthreads... no
+checking whether pthreads work without any flags... yes
+checking for joinable pthread attribute... PTHREAD_CREATE_JOINABLE
+checking if more special flags are required for pthreads... no
+checking for PTHREAD_PRIO_INHERIT... yes
+checking for glib-2.0... yes
+checking for libevent >= 2.0... yes
+checking for tevent... no
+configure:
+configure: BUILD CONFIGURATION
+configure:   pthread                 yes
+configure:   glib                    yes
+configure:   libev                   no
+configure:   libevent                yes
+configure:   tevent                  no
+configure:
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating src/Makefile
+config.status: creating tests/Makefile
+config.status: creating libverto-glib.pc
+config.status: creating libverto-libev.pc
+config.status: creating libverto-libevent.pc
+config.status: creating libverto-tevent.pc
+config.status: creating libverto.pc
+config.status: executing depfiles commands
+config.status: executing libtool commands
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+   dh_auto_build -a
+	make -j2
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+Making all in src
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" -DPACKAGE_STRING=\"libverto\ 0.3.1\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement  -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c -o libverto_la-verto.lo `test -f 'verto.c' || echo './'`verto.c
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" -DPACKAGE_STRING=\"libverto\ 0.3.1\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement  -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c -o libverto_la-module.lo `test -f 'module.c' || echo './'`module.c
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c module.c  -fPIC -DPIC -o .libs/libverto_la-module.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto.c  -fPIC -DPIC -o .libs/libverto_la-verto.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c module.c -o libverto_la-module.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" -DPACKAGE_STRING=\"libverto\ 0.3.1\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/glib-2.0 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/glib-2.0/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c -o libverto_glib_la-verto-glib.lo `test -f 'verto-glib.c' || echo './'`verto-glib.c
+verto.c: In function 'string_aconcat':
+verto.c:189:5: warning: '__builtin___strncpy_chk' specified bound depends on the length of the source argument [-Wstringop-truncation]
+  189 |     strncpy(ret + strlen(first), second, strlen(second));
+      |     ^
+verto.c:189:5: note: length computed here
+  189 |     strncpy(ret + strlen(first), second, strlen(second));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verto.c:189:5: warning: '__builtin___strncpy_chk' specified bound depends on the length of the source argument [-Wstringop-truncation]
+  189 |     strncpy(ret + strlen(first), second, strlen(second));
+      |     ^
+verto.c:189:5: note: length computed here
+  189 |     strncpy(ret + strlen(first), second, strlen(second));
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+verto.c:191:9: warning: '__builtin___strncpy_chk' specified bound depends on the length of the source argument [-Wstringop-truncation]
+  191 |         strncpy(ret + strlen(first) + strlen(second), third, strlen(third));
+      |         ^
+verto.c:191:9: note: length computed here
+  191 |         strncpy(ret + strlen(first) + strlen(second), third, strlen(third));
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/glib-2.0 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/glib-2.0/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto-glib.c  -fPIC -DPIC -o .libs/libverto_glib_la-verto-glib.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto.c -o libverto_la-verto.o >/dev/null 2>&1
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/glib-2.0 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/glib-2.0/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto-glib.c -o libverto_glib_la-verto-glib.o >/dev/null 2>&1
+/bin/sh ../libtool  --tag=CC   --mode=compile loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" -DPACKAGE_STRING=\"libverto\ 0.3.1\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I.   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c -o libverto_libevent_la-verto-libevent.lo `test -f 'verto-libevent.c' || echo './'`verto-libevent.c
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -Wall -Wdeclaration-after-statement  -DHAVE_PTHREAD=1 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -version-info 1:0:0   -ldl  -export-symbols ./libverto.symbols -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libverto.la -rpath /usr/lib/loongarch64-linux-gnu libverto_la-verto.lo libverto_la-module.lo      -ldl
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto-libevent.c  -fPIC -DPIC -o .libs/libverto_libevent_la-verto-libevent.o
+libtool: link: echo "{ global:" > .libs/libverto.ver
+libtool: link:  cat ./libverto.symbols | /usr/bin/sed -e "s/\(.*\)/\1;/" >> .libs/libverto.ver
+libtool: link:  echo "local: *; };" >> .libs/libverto.ver
+libtool: link:  loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libverto_la-verto.o .libs/libverto_la-module.o   -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -ldl  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libverto.so.1 -Wl,-version-script -Wl,.libs/libverto.ver -o .libs/libverto.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libverto.so.1" && ln -s "libverto.so.1.0.0" "libverto.so.1")
+libtool: link: (cd ".libs" && rm -f "libverto.so" && ln -s "libverto.so.1.0.0" "libverto.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libverto.a  libverto_la-verto.o libverto_la-module.o
+libtool: compile:  loongarch64-linux-gnu-gcc -DPACKAGE_NAME=\"libverto\" -DPACKAGE_TARNAME=\"libverto\" -DPACKAGE_VERSION=\"0.3.1\" "-DPACKAGE_STRING=\"libverto 0.3.1\"" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE_URL=\"\" -DHAVE_STDIO_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_STRINGS_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_UNISTD_H=1 -DHAVE_WCHAR_H=1 -DSTDC_HEADERS=1 -D_ALL_SOURCE=1 -D_DARWIN_C_SOURCE=1 -D_GNU_SOURCE=1 -D_HPUX_ALT_XOPEN_SOCKET_API=1 -D_NETBSD_SOURCE=1 -D_OPENBSD_SOURCE=1 -D_POSIX_PTHREAD_SEMANTICS=1 -D__STDC_WANT_IEC_60559_ATTRIBS_EXT__=1 -D__STDC_WANT_IEC_60559_BFP_EXT__=1 -D__STDC_WANT_IEC_60559_DFP_EXT__=1 -D__STDC_WANT_IEC_60559_FUNCS_EXT__=1 -D__STDC_WANT_IEC_60559_TYPES_EXT__=1 -D__STDC_WANT_LIB_EXT2__=1 -D__STDC_WANT_MATH_SPEC_FUNCS__=1 -D_TANDEM_SOURCE=1 -D__EXTENSIONS__=1 -DPACKAGE=\"libverto\" -DVERSION=\"0.3.1\" -DHAVE_DLFCN_H=1 -DLT_OBJDIR=\".libs/\" -DHAVE_LIBDL=1 -DHAVE_PTHREAD_PRIO_INHERIT=1 -I. -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -c verto-libevent.c -o libverto_libevent_la-verto-libevent.o >/dev/null 2>&1
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libverto.a
+libtool: link: ( cd ".libs" && rm -f "libverto.la" && ln -s "../libverto.la" "libverto.la" )
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/glib-2.0 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/glib-2.0/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -version-info 1:0:0 -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -lglib-2.0  -export-symbols ./libverto-glib.symbols -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libverto-glib.la -rpath /usr/lib/loongarch64-linux-gnu libverto_glib_la-verto-glib.lo libverto.la -ldl
+/bin/sh ../libtool  --tag=CC   --mode=link loongarch64-linux-gnu-gcc -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -version-info 1:0:0 -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -levent  -export-symbols ./libverto-libevent.symbols -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libverto-libevent.la -rpath /usr/lib/loongarch64-linux-gnu libverto_libevent_la-verto-libevent.lo libverto.la -ldl
+libtool: link: echo "{ global:" > .libs/libverto-glib.ver
+libtool: link:  cat ./libverto-glib.symbols | /usr/bin/sed -e "s/\(.*\)/\1;/" >> .libs/libverto-glib.ver
+libtool: link:  echo "local: *; };" >> .libs/libverto-glib.ver
+libtool: link:  loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libverto_glib_la-verto-glib.o   -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -lglib-2.0 ./.libs/libverto.so -ldl  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libverto-glib.so.1 -Wl,-version-script -Wl,.libs/libverto-glib.ver -o .libs/libverto-glib.so.1.0.0
+libtool: link: echo "{ global:" > .libs/libverto-libevent.ver
+libtool: link:  cat ./libverto-libevent.symbols | /usr/bin/sed -e "s/\(.*\)/\1;/" >> .libs/libverto-libevent.ver
+libtool: link:  echo "local: *; };" >> .libs/libverto-libevent.ver
+libtool: link:  loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libverto_libevent_la-verto-libevent.o   -Wl,-rpath -Wl,/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src/.libs -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -levent ./.libs/libverto.so -ldl  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libverto-libevent.so.1 -Wl,-version-script -Wl,.libs/libverto-libevent.ver -o .libs/libverto-libevent.so.1.0.0
+libtool: link: (cd ".libs" && rm -f "libverto-glib.so.1" && ln -s "libverto-glib.so.1.0.0" "libverto-glib.so.1")
+libtool: link: (cd ".libs" && rm -f "libverto-glib.so" && ln -s "libverto-glib.so.1.0.0" "libverto-glib.so")
+libtool: link: (cd ".libs" && rm -f "libverto-libevent.so.1" && ln -s "libverto-libevent.so.1.0.0" "libverto-libevent.so.1")
+libtool: link: (cd ".libs" && rm -f "libverto-libevent.so" && ln -s "libverto-libevent.so.1.0.0" "libverto-libevent.so")
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libverto-glib.a  libverto_glib_la-verto-glib.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libverto-glib.a
+libtool: link: loongarch64-linux-gnu-ar cr .libs/libverto-libevent.a  libverto_libevent_la-verto-libevent.o
+libtool: link: loongarch64-linux-gnu-ranlib .libs/libverto-libevent.a
+libtool: link: ( cd ".libs" && rm -f "libverto-glib.la" && ln -s "../libverto-glib.la" "libverto-glib.la" )
+libtool: link: ( cd ".libs" && rm -f "libverto-libevent.la" && ln -s "../libverto-libevent.la" "libverto-libevent.la" )
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+Making all in tests
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[2]: Nothing to be done for 'all'.
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[2]: Nothing to be done for 'all-am'.
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+dh: command-omitted: The call to "dh_auto_test -a" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary-arch
+dh binary-arch
+   dh_testroot -a
+   dh_prep -a
+   dh_installdirs -a
+   dh_auto_install -a
+	make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+Making install in src
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../libtool   --mode=install /usr/bin/install -c   libverto.la libverto-glib.la libverto-libevent.la '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libverto.so.1.0.0 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto.so.1.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto.so.1.0.0 libverto.so.1 || { rm -f libverto.so.1 && ln -s libverto.so.1.0.0 libverto.so.1; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto.so.1.0.0 libverto.so || { rm -f libverto.so && ln -s libverto.so.1.0.0 libverto.so; }; })
+libtool: install: /usr/bin/install -c .libs/libverto.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto.la
+libtool: warning: relinking 'libverto-glib.la'
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src; /bin/sh "/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/libtool"  --tag CC --mode=relink loongarch64-linux-gnu-gcc -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/glib-2.0 -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/glib-2.0/include -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -version-info 1:0:0 -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -lglib-2.0 -export-symbols ./libverto-glib.symbols -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libverto-glib.la -rpath /usr/lib/loongarch64-linux-gnu libverto_glib_la-verto-glib.lo libverto.la -ldl -inst-prefix-dir /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp)
+libtool: relink: echo "{ global:" > .libs/libverto-glib.ver
+libtool: relink:  cat ./libverto-glib.symbols | /usr/bin/sed -e "s/\(.*\)/\1;/" >> .libs/libverto-glib.ver
+libtool: relink:  echo "local: *; };" >> .libs/libverto-glib.ver
+libtool: relink:  loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libverto_glib_la-verto-glib.o   -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -lglib-2.0 -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu -L/usr/lib/loongarch64-linux-gnu -lverto -ldl  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libverto-glib.so.1 -Wl,-version-script -Wl,.libs/libverto-glib.ver -o .libs/libverto-glib.so.1.0.0
+libtool: install: /usr/bin/install -c .libs/libverto-glib.so.1.0.0T /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-glib.so.1.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto-glib.so.1.0.0 libverto-glib.so.1 || { rm -f libverto-glib.so.1 && ln -s libverto-glib.so.1.0.0 libverto-glib.so.1; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto-glib.so.1.0.0 libverto-glib.so || { rm -f libverto-glib.so && ln -s libverto-glib.so.1.0.0 libverto-glib.so; }; })
+libtool: install: /usr/bin/install -c .libs/libverto-glib.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-glib.la
+libtool: warning: relinking 'libverto-libevent.la'
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src; /bin/sh "/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/libtool"  --tag CC --mode=relink loongarch64-linux-gnu-gcc -Wall -Wdeclaration-after-statement -I/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src=/usr/src/libverto-0.3.1-1.2ubuntu3 -Wall -Wextra -Wno-cast-function-type -version-info 1:0:0 -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -levent -export-symbols ./libverto-libevent.symbols -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -o libverto-libevent.la -rpath /usr/lib/loongarch64-linux-gnu libverto_libevent_la-verto-libevent.lo libverto.la -ldl -inst-prefix-dir /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp)
+libtool: relink: echo "{ global:" > .libs/libverto-libevent.ver
+libtool: relink:  cat ./libverto-libevent.symbols | /usr/bin/sed -e "s/\(.*\)/\1;/" >> .libs/libverto-libevent.ver
+libtool: relink:  echo "local: *; };" >> .libs/libverto-libevent.ver
+libtool: relink:  loongarch64-linux-gnu-gcc -shared  -fPIC -DPIC  .libs/libverto_libevent_la-verto-libevent.o   -Wl,-rpath -Wl,/usr/lib/loongarch64-linux-gnu -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -levent -L/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu -L/usr/lib/loongarch64-linux-gnu -lverto -ldl  -g -O2 -fstack-protector-strong -Wl,-Bsymbolic-functions -Wl,-z -Wl,relro -Wl,-rpath-link -Wl,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu   -Wl,-soname -Wl,libverto-libevent.so.1 -Wl,-version-script -Wl,.libs/libverto-libevent.ver -o .libs/libverto-libevent.so.1.0.0
+libtool: install: /usr/bin/install -c .libs/libverto-libevent.so.1.0.0T /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-libevent.so.1.0.0
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto-libevent.so.1.0.0 libverto-libevent.so.1 || { rm -f libverto-libevent.so.1 && ln -s libverto-libevent.so.1.0.0 libverto-libevent.so.1; }; })
+libtool: install: (cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu && { ln -s -f libverto-libevent.so.1.0.0 libverto-libevent.so || { rm -f libverto-libevent.so && ln -s libverto-libevent.so.1.0.0 libverto-libevent.so; }; })
+libtool: install: /usr/bin/install -c .libs/libverto-libevent.lai /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-libevent.la
+libtool: install: /usr/bin/install -c .libs/libverto.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto.a
+libtool: install: /usr/bin/install -c .libs/libverto-glib.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-glib.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-glib.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-glib.a
+libtool: install: /usr/bin/install -c .libs/libverto-libevent.a /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-libevent.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-libevent.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libverto-libevent.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/include'
+ /usr/bin/install -c -m 644 verto.h verto-module.h verto-glib.h verto-libevent.h '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/include'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/src'
+Making install in tests
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[3]: Nothing to be done for 'install-exec-am'.
+make[3]: Nothing to be done for 'install-data-am'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/tests'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 libverto.pc libverto-glib.pc libverto-libevent.pc '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/libverto/src'
+   dh_install -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_lintian -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+dae5bfacba96dd0929e58dbdb32663777e86d19f
+dd255d135b9de9d9a8c006ff278a9b242f6a8ff4
+9e797eef302234b7bd9f5acb155be3b5e26d8da9
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'libverto-dev' in '../libverto-dev_0.3.1-1.2ubuntu3_loong64.deb'.
+dpkg-deb: building package 'libverto-libevent1t64-dbgsym' in 'debian/.debhelper/scratch-space/build-libverto-libevent1t64/libverto-libevent1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb'.
+	Renaming libverto-libevent1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb to libverto-libevent1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.ddeb
+dpkg-deb: building package 'libverto-glib1t64' in '../libverto-glib1t64_0.3.1-1.2ubuntu3_loong64.deb'.
+dpkg-deb: building package 'libverto-glib1t64-dbgsym' in 'debian/.debhelper/scratch-space/build-libverto-glib1t64/libverto-glib1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb'.
+	Renaming libverto-glib1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb to libverto-glib1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.ddeb
+dpkg-deb: building package 'libverto1t64' in '../libverto1t64_0.3.1-1.2ubuntu3_loong64.deb'.
+dpkg-deb: building package 'libverto1t64-dbgsym' in 'debian/.debhelper/scratch-space/build-libverto1t64/libverto1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb'.
+	Renaming libverto1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.deb to libverto1t64-dbgsym_0.3.1-1.2ubuntu3_loong64.ddeb
+dpkg-deb: building package 'libverto-libevent1t64' in '../libverto-libevent1t64_0.3.1-1.2ubuntu3_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.jBWnng -O../libverto_0.3.1-1.2ubuntu3_loong64.buildinfo
+ dpkg-genchanges --build=any -O../libverto_0.3.1-1.2ubuntu3_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  8482 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto_0.3.1-1.2ubuntu3_loong64.buildinfo
+-rw-r--r-- 1 root root  3426 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto_0.3.1-1.2ubuntu3_loong64.changes
+-rw-r--r-- 1 root root 11974 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto1t64_0.3.1-1.2ubuntu3_loong64.deb
+-rw-r--r-- 1 root root 35204 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto-dev_0.3.1-1.2ubuntu3_loong64.deb
+-rw-r--r-- 1 root root  6962 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto-glib1t64_0.3.1-1.2ubuntu3_loong64.deb
+-rw-r--r-- 1 root root  6288 Dec 28 06:24 data/processed/m3-t91-builddeps/libverto/libverto-libevent1t64_0.3.1-1.2ubuntu3_loong64.deb
+
+T91_BUILD_DEP source=libverto build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

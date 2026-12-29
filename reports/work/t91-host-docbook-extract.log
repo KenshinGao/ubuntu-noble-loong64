@@ -1,0 +1,17 @@
+dpkg-source: info: extracting docbook-to-man in data/processed/m3-t91-host-tools/docbook-to-man/src
+dpkg-source: info: unpacking docbook-to-man_2.0.0.orig.tar.gz
+dpkg-source: info: unpacking docbook-to-man_2.0.0-46.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-conglomeration.patch
+dpkg-source: info: applying 0002-arg-req-space.patch
+dpkg-source: info: applying 0003-userinput-font.patch
+dpkg-source: info: applying 0004-instant-man.patch
+dpkg-source: info: applying 0005-makefile.patch
+dpkg-source: info: applying 0006-format-security.patch
+dpkg-source: info: applying 0007-remove-timestamp.patch
+dpkg-source: info: applying 0008-better-checking-of-return-value-of-Split-function.patch
+dpkg-source: info: applying 0009-remove-sp-dependency.patch
+dpkg-source: info: applying 0010-Prevent-undefined-behaviour-in-memcpy-parameter-over.patch
+dpkg-source: info: applying 0011-Correct-spelling-mistakes-in-binary.patch
+dpkg-source: info: applying 0012-Ensure-build-failures-in-subdirectories-cause-entire.patch
+dpkg-source: info: applying 0013-Fix-FTBFS-with-Werror-implicit-function-declaration.patch

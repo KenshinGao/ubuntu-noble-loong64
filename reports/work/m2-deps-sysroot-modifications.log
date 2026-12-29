@@ -1,0 +1,17 @@
+=== m2-deps sysroot modifications 2026-12-27T16:38:36+08:00 ===
+target: data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu/libbsd.so (GNU ld script from libbsd-dev 0.12.1-1build1.1)
+before_sha256: 8c80af102920a03c4d8f208d56d81ebf7c4d186959846a70e3ec59f8ee6244c6
+before_content:
+/* GNU ld script
+ * The MD5 functions are provided by the libmd library. */
+OUTPUT_FORMAT(elf64-loongarch)
+GROUP(/usr/lib/loongarch64-linux-gnu/libbsd.so.0.12.1 AS_NEEDED(-lmd))
+reason: absolute /usr/lib/loongarch64-linux-gnu/libbsd.so.0.12.1 path breaks cross links; same class of fix as documented target-sysroot libc.so linker script rewrite (docs/work/w3-rootfs.md 4.2.4).
+after_sha256: 7b952abe706fc57ab18a43d494ec4709a073f2b5bdba5266fb0c36d9fe415260
+after_content:
+/* GNU ld script
+ * The MD5 functions are provided by the libmd library.
+ * M2 bootstrap: relative name so the target sysroot is self-contained
+ * (matches the documented W3 libc.so linker-script fix). */
+OUTPUT_FORMAT(elf64-loongarch)
+GROUP(libbsd.so.0.12.1 AS_NEEDED(-lmd))

@@ -1,0 +1,7 @@
+boot.catalog
+boot/grub/efi.img
+boot/grub/grub.cfg
+boot/initrd.img
+boot/vmlinuz-6.8.0-163-generic
+EFI/BOOT/BOOTLOONGARCH64.EFI
+EFI/BOOT/grub.cfg

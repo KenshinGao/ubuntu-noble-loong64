@@ -1,0 +1,2 @@
+patch_file	sha256	status	source	applies_to	resulting_path	resulting_sha256	notes
+0001-bootstrap-add-loong64-to-suspend-arch.patch	3f3ca895ab27ce15922e3cef7dd53f8579df297c04f56ec52f85a8cd5d9c2fb8	governed	cryptsetup 2:2.7.0-1ubuntu4.2	fresh dsc; patch -p1 exact context; dry-run rc0	debian/control	b99a28561f040e2f922e65febe1b2cd48cf94e7b8b56216ef98af4a5b947679c	reconstructs T72 control metadata diff; existing patch preserved

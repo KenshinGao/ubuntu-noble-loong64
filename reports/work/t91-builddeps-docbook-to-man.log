@@ -1,0 +1,470 @@
+# T91 dependency clean build
+date: 2026-12-28T06:24:05+08:00
+source: docbook-to-man
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t91-sources/docbook-to-man/1:2.0.0-46/docbook-to-man_2.0.0-46.dsc
+dsc_sha256: 258509477daec8d4102190dafd9752318b862a31c93d180de53424c8ccf6d408
+outdir: data/processed/m3-t91-builddeps/docbook-to-man
+build_flag: -B
+profiles: nocheck,nodoc
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+T88+prior-T91-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88_T91deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting docbook-to-man in data/processed/m3-t91-builddeps/docbook-to-man/src
+dpkg-source: info: unpacking docbook-to-man_2.0.0.orig.tar.gz
+dpkg-source: info: unpacking docbook-to-man_2.0.0-46.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-conglomeration.patch
+dpkg-source: info: applying 0002-arg-req-space.patch
+dpkg-source: info: applying 0003-userinput-font.patch
+dpkg-source: info: applying 0004-instant-man.patch
+dpkg-source: info: applying 0005-makefile.patch
+dpkg-source: info: applying 0006-format-security.patch
+dpkg-source: info: applying 0007-remove-timestamp.patch
+dpkg-source: info: applying 0008-better-checking-of-return-value-of-Split-function.patch
+dpkg-source: info: applying 0009-remove-sp-dependency.patch
+dpkg-source: info: applying 0010-Prevent-undefined-behaviour-in-memcpy-parameter-over.patch
+dpkg-source: info: applying 0011-Correct-spelling-mistakes-in-binary.patch
+dpkg-source: info: applying 0012-Ensure-build-failures-in-subdirectories-cause-entire.patch
+dpkg-source: info: applying 0013-Fix-FTBFS-with-Werror-implicit-function-declaration.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package docbook-to-man
+dpkg-buildpackage: info: source version 1:2.0.0-46
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Chris Lamb <lamby@debian.org>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+/usr/bin/make clobber
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+set -e; for dir in cmd Instant Transpec; \
+do (cd $dir; make clobber); \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+rm -f docbook-to-man
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+rm -f main.o util.o info.o translate.o traninit.o tranvar.o tables.o browse.o masterVersion.o allVersion.o lint.out core tags
+cd tptregexp; make clean
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+rm -f *.o core mon.out timer.t.h dMakefile dtr try timer
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+rm -f instant
+cd tptregexp; make clobber
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+rm -f *.o core mon.out timer.t.h dMakefile dtr try timer
+rm -f libtptregexp.a
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+make[3]: Nothing to be done for 'clobber'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+   dh_autoreconf -a
+   dh_auto_configure -a
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+dh_auto_build -- \
+	CFLAGS="-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" \
+	LDFLAGS="-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,--as-needed" \
+	ROOT=/usr
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc "CFLAGS=-g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu" "LDFLAGS=-Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,--as-needed" ROOT=/usr
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+set -e; for dir in cmd Instant Transpec; \
+do (cd $dir; make all); \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+cat docbook-to-man.sh >docbook-to-man
+chmod a+x docbook-to-man
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+cd tptregexp; make all
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  main.c -o main.o
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I.  regexp.c -o regexp.o
+main.c: In function ‘ReadESIS’:
+main.c:671:36: warning: value computed is not used [-Wunused-value]
+  671 |                                    *dst--;
+      |                                    ^~~~~~
+main.c:697:36: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  697 |                                if (pch = LookupSDATA(sdata)) {
+      |                                    ^~~
+main.c:753:26: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+  753 |                      if (pch = FindAttValByName(cur_e,xml_mode ? "format" : "FORMAT")) {
+      |                          ^~~
+main.c:613:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  613 |                 fgets(buf, LINESIZE, fp);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+main.c:808:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  808 |                 fgets(buf, LINESIZE, fp);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+main.c:816:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  816 |                 fgets(buf, LINESIZE, fp);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+main.c:848:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  848 |                 fgets(buf, LINESIZE, fp);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+main.c:858:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  858 |                 fgets(buf, LINESIZE, fp);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
+main.c: In function ‘AccumElemInfo’:
+main.c:449:9: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  449 |         fgets(buf, LINESIZE, fp);
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+In file included from main.c:98:
+translate.h: At top level:
+translate.h:58:14: warning: ‘tr_h_RCSid’ defined but not used [-Wunused-variable]
+   58 | static char *tr_h_RCSid =
+      |              ^~~~~~~~~~
+In file included from main.c:94:
+general.h:55:14: warning: ‘gen_h_RCSid’ defined but not used [-Wunused-variable]
+   55 | static char *gen_h_RCSid =
+      |              ^~~~~~~~~~~
+main.c:77:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   77 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  util.c -o util.o
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I.  regsub.c -o regsub.o
+util.c: In function ‘SetMappingNV’:
+util.c:292:18: warning: unused variable ‘xx’ [-Wunused-variable]
+  292 |     Mapping_t   *xx;
+      |                  ^~
+util.c: In function ‘OutputString’:
+util.c:550:21: warning: initialization of ‘char’ from ‘void *’ makes integer from pointer without a cast [-Wint-conversion]
+  550 |     char        c = NULL, *sdata, *cp;
+      |                     ^~~~
+regsub.c: In function ‘tpt_regsub’:
+regsub.c:72:63: warning: ‘strncpy’ argument 3 type is ‘int’ where ‘long unsigned int’ is expected in a call to built-in function declared without prototype [-Wbuiltin-declaration-mismatch]
+   72 |                         (void) strncpy(dst, prog->startp[no], len);
+      |                                                               ^~~
+regsub.c:45:22: note: built-in ‘strncpy’ declared here
+   45 |         extern char *strncpy();
+      |                      ^~~~~~~
+util.c: At top level:
+util.c:74:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   74 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I.  regerror.c -o regerror.o
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -I.  strerror.c -o strerror.o
+ar rcv libtptregexp.a regexp.o regsub.o regerror.o strerror.o
+a - regexp.o
+a - regsub.o
+a - regerror.o
+a - strerror.o
+if [ -f /usr/bin/ranlib ] ; then ranlib libtptregexp.a ; else true ; fi
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  info.c -o info.o
+info.c:63:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   63 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  translate.c -o translate.o
+translate.c: In function ‘ProcesOutputSpec’:
+translate.c:329:17: warning: variable ‘esc’ set but not used [-Wunused-but-set-variable]
+  329 |     int         esc;
+      |                 ^~~
+translate.c: In function ‘DoData’:
+translate.c:628:20: warning: unused variable ‘mapped’ [-Wunused-variable]
+  628 |     int         i, mapped;
+      |                    ^~~~~~
+translate.c:628:17: warning: unused variable ‘i’ [-Wunused-variable]
+  628 |     int         i, mapped;
+      |                 ^
+translate.c:627:48: warning: unused variable ‘prev’ [-Wunused-variable]
+  627 |     char        *cp, buf[LINESIZE], *dp, *sub, prev;
+      |                                                ^~~~
+translate.c:627:43: warning: unused variable ‘sub’ [-Wunused-variable]
+  627 |     char        *cp, buf[LINESIZE], *dp, *sub, prev;
+      |                                           ^~~
+translate.c:627:38: warning: unused variable ‘dp’ [-Wunused-variable]
+  627 |     char        *cp, buf[LINESIZE], *dp, *sub, prev;
+      |                                      ^~
+translate.c:627:22: warning: unused variable ‘buf’ [-Wunused-variable]
+  627 |     char        *cp, buf[LINESIZE], *dp, *sub, prev;
+      |                      ^~~
+translate.c:627:18: warning: unused variable ‘cp’ [-Wunused-variable]
+  627 |     char        *cp, buf[LINESIZE], *dp, *sub, prev;
+      |                  ^~
+In file included from translate.c:75:
+translate.h: At top level:
+translate.h:58:14: warning: ‘tr_h_RCSid’ defined but not used [-Wunused-variable]
+   58 | static char *tr_h_RCSid =
+      |              ^~~~~~~~~~
+translate.c:60:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   60 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  traninit.c -o traninit.o
+traninit.c: In function ‘ReadTransSpec’:
+traninit.c:139:17: warning: ignoring return value of ‘fgets’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+  139 |                 fgets(fn, LINESIZE-i, fp);      /* read and append to buf */
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~
+traninit.c: At top level:
+traninit.c:63:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   63 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  tranvar.c -o tranvar.o
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  tables.c -o tables.o
+tranvar.c:57:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   57 | static char *RCSid =
+      |              ^~~~~
+tables.c: In function ‘CALStable’:
+tables.c:383:46: warning: format ‘%s’ expects a matching ‘char *’ argument [-Wformat=]
+  383 |                 fprintf(stderr, "Incomplete %s table instruction\n");
+      |                                             ~^
+      |                                              |
+      |                                              char *
+tables.c: In function ‘SetTabAtts’:
+tables.c:440:19: warning: unused variable ‘ep’ [-Wunused-variable]
+  440 |     Element_t   * ep;
+      |                   ^~
+tables.c: In function ‘CheckTable’:
+tables.c:522:17: warning: unused variable ‘wt’ [-Wunused-variable]
+  522 |     float       wt;
+      |                 ^~
+tables.c:521:23: warning: unused variable ‘ep2’ [-Wunused-variable]
+  521 |     Element_t   *ep, *ep2;
+      |                       ^~~
+tables.c:521:18: warning: unused variable ‘ep’ [-Wunused-variable]
+  521 |     Element_t   *ep, *ep2;
+      |                  ^~
+tables.c:520:23: warning: unused variable ‘c’ [-Wunused-variable]
+  520 |     int         i, r, c;
+      |                       ^
+tables.c:520:20: warning: unused variable ‘r’ [-Wunused-variable]
+  520 |     int         i, r, c;
+      |                    ^
+tables.c: In function ‘check_for_spans’:
+tables.c:637:23: warning: unused variable ‘inspan’ [-Wunused-variable]
+  637 |     int         n, i, inspan;
+      |                       ^~~~~~
+tables.c:637:17: warning: unused variable ‘n’ [-Wunused-variable]
+  637 |     int         n, i, inspan;
+      |                 ^
+tables.c:636:19: warning: unused variable ‘spans’ [-Wunused-variable]
+  636 |     char        **spans;
+      |                   ^~~~~
+tables.c:635:18: warning: unused variable ‘at’ [-Wunused-variable]
+  635 |     char        *at;
+      |                  ^~
+tables.c: In function ‘TexTable’:
+tables.c:696:22: warning: unused variable ‘wbuf’ [-Wunused-variable]
+  696 |     char        *cp, wbuf[1500], **widths=0, **widths_v=0;
+      |                      ^~~~
+tables.c:696:18: warning: unused variable ‘cp’ [-Wunused-variable]
+  696 |     char        *cp, wbuf[1500], **widths=0, **widths_v=0;
+      |                  ^~
+tables.c:695:17: warning: unused variable ‘tot’ [-Wunused-variable]
+  695 |     float       tot;
+      |                 ^~~
+tables.c:694:20: warning: unused variable ‘n’ [-Wunused-variable]
+  694 |     int         i, n;
+      |                    ^
+tables.c: In function ‘TexTableCellStart’:
+tables.c:755:27: warning: unused variable ‘at’ [-Wunused-variable]
+  755 |     char        buf[50], *at;
+      |                           ^~
+tables.c: In function ‘TblTStart’:
+tables.c:883:37: warning: unused variable ‘ep2’ [-Wunused-variable]
+  883 |         register struct Element_t * ep2;
+      |                                     ^~~
+tables.c: In function ‘TblTGroup’:
+tables.c:958:35: warning: unused variable ‘ep3’ [-Wunused-variable]
+  958 |         register Element_t * ep2, ep3;
+      |                                   ^~~
+tables.c:957:31: warning: unused variable ‘cp2’ [-Wunused-variable]
+  957 |         register char * cp, * cp2;
+      |                               ^~~
+tables.c: In function ‘TblGetWidth’:
+tables.c:1360:39: warning: unused variable ‘tssp’ [-Wunused-variable]
+ 1360 |         register struct tblspanspec * tssp;
+      |                                       ^~~~
+tables.c: In function ‘TblGetFont’:
+tables.c:1394:39: warning: unused variable ‘tssp’ [-Wunused-variable]
+ 1394 |         register struct tblspanspec * tssp;
+      |                                       ^~~~
+tables.c:1393:38: warning: unused variable ‘tcsp’ [-Wunused-variable]
+ 1393 |         register struct tblcolspec * tcsp;
+      |                                      ^~~~
+tables.c: In function ‘TblGetMoreRows’:
+tables.c:1469:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1469 |         if ( cp = FindAttValByName(entry, "MOREROWS") )
+      |              ^~
+tables.c: In function ‘TblColAdv’:
+tables.c:1492:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1492 |         if ( tssp = TblEntrySpanSpec(col, ep, source) ) {
+      |              ^~~~
+tables.c: In function ‘TblEntryColSpec’:
+tables.c:1525:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1525 |         if ( tcsp2 = TblFindColNum(num, source) )       {
+      |              ^~~~~
+tables.c:1510:22: warning: unused variable ‘i’ [-Wunused-variable]
+ 1510 |         register int i;
+      |                      ^
+tables.c: In function ‘TblEntrySpanSpec’:
+tables.c:1548:31: warning: unused variable ‘cp2’ [-Wunused-variable]
+ 1548 |         register char * cp, * cp2;
+      |                               ^~~
+tables.c: In function ‘TblTCellStart’:
+tables.c:1774:30: warning: unused variable ‘ep2’ [-Wunused-variable]
+ 1774 |         register Element_t * ep2;
+      |                              ^~~
+tables.c: In function ‘TblDoColSpec’:
+tables.c:1868:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1868 |         if ( cp = FindAttValByName(ep, "COLNAME") )
+      |              ^~
+tables.c:1874:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1874 |         if ( cp = FindAttValByName(ep, "ALIGN") )       {
+      |              ^~
+tables.c:1883:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1883 |         if ( cp = FindAttValByName(ep, "CHAR") )
+      |              ^~
+tables.c:1888:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1888 |         if ( cp = FindAttValByName(ep, "CHAROFF") )
+      |              ^~
+tables.c:1893:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1893 |         if ( cp = FindAttValByName(ep, "COLWIDTH") )
+      |              ^~
+tables.c:1898:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1898 |         if ( cp = FindAttValByName(ep, "COLSEP") )
+      |              ^~
+tables.c:1903:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1903 |         if ( cp = FindAttValByName(ep, "ROWSEP") )
+      |              ^~
+tables.c: In function ‘TblDoSpanSpec’:
+tables.c:1932:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1932 |         if ( cp = FindAttValByName(ep, "SPANNAME") ) strcpy(tssp->name, cp);
+      |              ^~
+tables.c:1935:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1935 |         if ( cp = FindAttValByName(ep, "NAMEST") )      {
+      |              ^~
+tables.c:1949:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1949 |         if ( cp = FindAttValByName(ep, "NAMEEND") )     {
+      |              ^~
+tables.c:1963:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1963 |         if ( cp = FindAttValByName(ep, "ALIGN") )       {
+      |              ^~
+tables.c:1974:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1974 |         if ( cp = FindAttValByName(ep, "CHAR") )
+      |              ^~
+tables.c:1980:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1980 |         if ( cp = FindAttValByName(ep, "CHAROFF") )
+      |              ^~
+tables.c:1987:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1987 |         if ( cp = FindAttValByName(ep, "COLSEP") )
+      |              ^~
+tables.c:1993:14: warning: suggest parentheses around assignment used as truth value [-Wparentheses]
+ 1993 |         if ( cp = FindAttValByName(ep, "ROWSEP") )
+      |              ^~
+tables.c: In function ‘TblGetAlign’:
+tables.c:1346:1: warning: control reaches end of non-void function [-Wreturn-type]
+ 1346 | }
+      | ^
+tables.c: At top level:
+tables.c:211:17: warning: ‘basemodel’ defined but not used [-Wunused-variable]
+  211 | static char     basemodel[128]; /* model for table (in formatting language) */
+      |                 ^~~~~~~~~
+tables.c:210:37: warning: ‘frameall’ defined but not used [-Wunused-variable]
+  210 | static int      frametop, framebot, frameall;
+      |                                     ^~~~~~~~
+tables.c:183:17: warning: ‘tblboft’ defined but not used [-Wunused-variable]
+  183 | static bool     tblboft = FALSE;        /* within a block of filled text? */
+      |                 ^~~~~~~
+tables.c:75:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   75 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  browse.c -o browse.o
+browse.c:58:14: warning: ‘RCSid’ defined but not used [-Wunused-variable]
+   58 | static char *RCSid =
+      |              ^~~~~
+loongarch64-linux-gnu-gcc -c -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src=/usr/src/docbook-to-man-1:2.0.0-46 -Wall -fcommon -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -g -Itptregexp -DDEF_TPT_LIB=\"/usr/share/sgml/transpec\"  masterVersion.c -o masterVersion.o
+loongarch64-linux-gnu-gcc -o instant -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,--as-needed main.o util.o info.o translate.o traninit.o tranvar.o tables.o browse.o masterVersion.o -Ltptregexp -ltptregexp
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+dh: command-omitted: The call to "dh_auto_test -a" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   dh_installdirs -a
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+/usr/bin/make install ROOT=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+set -e; for dir in cmd Instant Transpec; \
+do (cd $dir; make ROOT=/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr install); \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+cp docbook-to-man /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/bin
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/cmd'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+cd tptregexp; make all
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+make[4]: Nothing to be done for 'all'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant/tptregexp'
+cp instant /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/bin
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Instant'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+if [ ! -d /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/share/sgml/transpec ]; then mkdir /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/share/sgml/transpec; fi
+cd /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/share/sgml/transpec; rm -f docbook-to-man.ts roff.cmap roff.sdata
+cp docbook-to-man.ts roff.cmap roff.sdata /data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/debian/docbook-to-man/usr/share/sgml/transpec
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src/Transpec'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t91-builddeps/docbook-to-man/src'
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_installman -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+e21771d59c1a5f5245d322b402ecb629593e4ebd
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'docbook-to-man' in '../docbook-to-man_2.0.0-46_loong64.deb'.
+dpkg-deb: building package 'docbook-to-man-dbgsym' in 'debian/.debhelper/scratch-space/build-docbook-to-man/docbook-to-man-dbgsym_2.0.0-46_loong64.deb'.
+	Renaming docbook-to-man-dbgsym_2.0.0-46_loong64.deb to docbook-to-man-dbgsym_2.0.0-46_loong64.ddeb
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.hiT2q1 -O../docbook-to-man_2.0.0-46_loong64.buildinfo
+ dpkg-genchanges --build=any -O../docbook-to-man_2.0.0-46_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  6709 Dec 28 06:24 data/processed/m3-t91-builddeps/docbook-to-man/docbook-to-man_2.0.0-46_loong64.buildinfo
+-rw-r--r-- 1 root root  1619 Dec 28 06:24 data/processed/m3-t91-builddeps/docbook-to-man/docbook-to-man_2.0.0-46_loong64.changes
+-rw-r--r-- 1 root root 56890 Dec 28 06:24 data/processed/m3-t91-builddeps/docbook-to-man/docbook-to-man_2.0.0-46_loong64.deb
+
+T91_BUILD_DEP source=docbook-to-man build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

@@ -1,0 +1,2 @@
+package	version	architecture	category	file	machine	e_machine	elf_type	is_loongarch
+base-files	13ubuntu10	loong64	t57-base	./usr/bin/locale-check	x86-64	62	DYN	no

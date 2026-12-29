@@ -1,0 +1,179 @@
+# M4 B2 live ISO build
+date: 2026-12-27T18:11:48+08:00
+out: /data/dsh/ubuntu-loongarch64/data/processed/m4-live iso: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso qemu_boot_disk: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-isoauto.img suffix: -isoauto
+autoinstall: 1 target: /dev/vda reboot: 0
+
+# M4 GRUB EFI / ESP image build
+date: 2026-12-27T18:11:48+08:00
+out: /data/dsh/ubuntu-loongarch64/data/processed/m4-live
+grub_moddir: /data/dsh/ubuntu-loongarch64/data/processed/m4-grub/build-effi/grub-core
+grub_mkimage: grub-mkimage
+kernel_name: vmlinuz-6.8.0-163-generic
+autoinstall: 1 target: /dev/vda reboot: 0
+
+## early.cfg
+insmod part_gpt
+insmod part_msdos
+insmod fat
+insmod iso9660
+insmod ext2
+insmod search_fs_file
+search --no-floppy --file --set=root /boot/grub/grub.cfg
+configfile ($root)/boot/grub/grub.cfg
+search --no-floppy --file --set=root /EFI/BOOT/grub.cfg
+configfile ($root)/EFI/BOOT/grub.cfg
+
+## live grub.cfg
+live_kernel_cmdline: console=ttyS0,115200 earlycon m4.live.media=auto m4.autoinstall=1 m4.target=/dev/vda
+set timeout=2
+set default=0
+set pager=0
+menuentry 'Ubuntu Noble loong64 live (M4 B2 QEMU milestone)' --id m4-live {
+  echo 'M4_GRUB_LIVE_MENU_START'
+  search --no-floppy --file --set=root /boot/vmlinuz-6.8.0-163-generic
+  echo 'M4_GRUB_LIVE_ROOT_SET'
+  linux /boot/vmlinuz-6.8.0-163-generic console=ttyS0,115200 earlycon m4.live.media=auto m4.autoinstall=1 m4.target=/dev/vda
+  echo 'M4_GRUB_LIVE_LINUX_OK'
+  initrd /boot/initrd.img-m4-live
+  echo 'M4_GRUB_LIVE_INITRD_OK'
+  boot
+}
+
+## BOOTLOONGARCH64.EFI
+modules: normal configfile search search_fs_file search_fs_uuid search_label part_gpt part_msdos fat iso9660 ext2 linux echo test cat boot sleep serial terminal terminfo minicmd
+/data/dsh/ubuntu-loongarch64/data/processed/m4-live/BOOTLOONGARCH64.EFI: PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 4 sections
+efi_bytes: 1052672
+efi_sha256: e25f1cafc23fb31e4ecdce9addc85c4bfa093b8a5f74454a1092c68206452895
+
+## efi-boot.img (16 MiB FAT16, El Torito EFI boot image)
+ Volume in drive : is M4EFI      
+ Volume Serial Number is 4D34-4546
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   8:00 
+..           <DIR>     1980-01-01   8:00 
+BOOTLO~1 EFI   1052672 1980-01-01   8:00  BOOTLOONGARCH64.EFI
+grub     cfg       482 1980-01-01   8:00 
+        4 files           1 053 154 bytes
+                         15 667 200 bytes free
+
+efi_boot_img_bytes: 16777216
+efi_boot_img_sha256: 6b64bcc3cbf3488d1d65b88896a13b8dc8ef963264cf7082df7db35652cf03a2
+
+## target-esp.img (64 MiB FAT16, target ESP; EFI only)
+ Volume in drive : is M4ESP      
+ Volume Serial Number is 4D34-4553
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   8:00 
+..           <DIR>     1980-01-01   8:00 
+BOOTLO~1 EFI   1052672 1980-01-01   8:00  BOOTLOONGARCH64.EFI
+        3 files           1 052 672 bytes
+                         65 902 592 bytes free
+
+target_esp_img_bytes: 67108864
+target_esp_img_sha256: d5079e8451fb68859456eb9bb185c7727d17c86602231f06f6c1037ead33a4ea
+
+M4_GRUB_EFI_BUILT=yes
+DONE
+
+## ISO9660 tree + El Torito EFI
+boot/grub/efi.img 16777216
+boot/grub/grub.cfg 482
+boot/initrd.img-m4-live 295745
+boot/vmlinuz-6.8.0-163-generic 12378624
+EFI/BOOT/BOOTLOONGARCH64.EFI 1052672
+EFI/BOOT/grub.cfg 482
+live/m4-live.env 807
+live/rootfs.squashfs 69287936
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 315532800
+Drive current: -outdev 'stdio:/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso'
+Media current: stdio file, overwriteable
+Media status : is blank
+Media summary: 0 sessions, 0 data blocks, 0 data,  766g free
+Added to ISO image: directory '/'='/data/dsh/ubuntu-loongarch64/data/processed/m4-live/iso-tree'
+xorriso : UPDATE :      13 files added in 1 seconds
+xorriso : UPDATE :      13 files added in 1 seconds
+ISO image produced: 48920 sectors
+Written to medium : 48920 sectors at LBA 0
+Writing to 'stdio:/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso' completed successfully.
+
+iso_bytes: 100188160
+iso_sha256: 9fc9a49e5551bd761b2279bda8c1093665f972547a5f995aadd3beb36e832a4b
+
+## ISO El Torito / system area verification
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+xorriso : NOTE : Environment variable SOURCE_DATE_EPOCH encountered with value 315532800
+xorriso : NOTE : Loading ISO image tree from LBA 0
+xorriso : UPDATE :      14 nodes read in 1 seconds
+xorriso : NOTE : Detected El-Torito boot information which currently is set to be discarded
+Drive current: -indev '/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso'
+Media current: stdio file, overwriteable
+Media status : is written , is appendable
+Boot record  : El Torito
+Media summary: 1 session, 48920 data blocks, 95.5m data,  766g free
+Volume id    : 'M4_LIVE'
+El Torito catalog  : 38  1
+El Torito cat path : /boot.catalog
+El Torito images   :   N  Pltf  B   Emul  Ld_seg  Hdpt  Ldsiz         LBA
+El Torito boot img :   1  UEFI  y   none  0x0000  0x00  32768          39
+El Torito img path :   1  /boot/grub/efi.img
+xorriso : NOTE : No System Area was loaded
+
+## QEMU-only UEFI boot-disk fixture (ESP + raw squashfs partition)
+esp_live entries:
+ Volume in drive : is M4LIVE     
+ Volume Serial Number is 4D34-4C49
+Directory for ::/EFI/BOOT
+
+.            <DIR>     1980-01-01   8:00 
+..           <DIR>     1980-01-01   8:00 
+BOOTLO~1 EFI   1052672 1980-01-01   8:00  BOOTLOONGARCH64.EFI
+grub     cfg       482 1980-01-01   8:00 
+        4 files           1 053 154 bytes
+
+Directory for ::/boot
+
+.            <DIR>     1980-01-01   8:00 
+..           <DIR>     1980-01-01   8:00 
+grub         <DIR>     1980-01-01   8:00 
+VMLINU~1 0-1  12378624 1980-01-01   8:00  vmlinuz-6.8.0-163-generic
+INITRD~1 IMG    295745 1980-01-01   8:00  initrd.img-m4-live
+        5 files          12 674 369 bytes
+
+Total files listed:
+        9 files          13 727 523 bytes
+                         53 217 280 bytes free
+
+qemu_boot_disk_bytes: 140509184
+qemu_boot_disk_root_offset_sectors: 133120 (65 MiB)
+qemu_boot_disk_sha256: 051ab937bc5e94835b3dc8345899ec9429c55644458f0f0bffff72ee91fbe945
+label: gpt
+label-id: 4D34564C-4956-4544-8000-000000000001
+device: /data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-isoauto.img
+unit: sectors
+first-lba: 2048
+last-lba: 274398
+sector-size: 512
+
+/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-isoauto.img1 : start=        2048, size=      131072, type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, uuid=4D34564C-4956-4544-8000-000000000002, name="EFI System"
+/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-isoauto.img2 : start=      133120, size=      139264, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, uuid=4D34564C-4956-4544-8000-000000000003, name="live-rootfs"
+
+# M4 B2 ISO artifacts
+iso=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-isoauto.iso
+iso_bytes=100188160
+iso_sha256=9fc9a49e5551bd761b2279bda8c1093665f972547a5f995aadd3beb36e832a4b
+qemu_boot_disk=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/m4-live-qemu-boot-isoauto.img
+qemu_boot_disk_bytes=140509184
+qemu_boot_disk_sha256=051ab937bc5e94835b3dc8345899ec9429c55644458f0f0bffff72ee91fbe945
+esp_live=/data/dsh/ubuntu-loongarch64/data/processed/m4-live/esp-live-isoauto.img
+esp_live_sha256=4747e0eef7784084d1cc3d6d53ef0f8de87f3c4504e4e5388194f653b2003297
+grub_live_cfg=4acc1bc4588d6ed6d790e629d4c9bd99775c252553059ef14ee30bcd938de3a2
+autoinstall=1 target=/dev/vda reboot=0
+note=QEMU-only milestone; ISO tested in QEMU on Loongson host, no physical install requirement
+
+M4_ISO_BUILT=yes
+DONE

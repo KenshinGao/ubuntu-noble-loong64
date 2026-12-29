@@ -1,0 +1,138 @@
+dpkg-buildpackage: info: source package base-passwd
+dpkg-buildpackage: info: source version 3.6.3build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_autoreconf_clean
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+configure.ac:44: warning: The macro `AC_HELP_STRING' is obsolete.
+configure.ac:44: You should run autoupdate.
+./lib/autoconf/general.m4:204: AC_HELP_STRING is expanded from...
+./lib/autoconf/general.m4:1534: AC_ARG_ENABLE is expanded from...
+configure.ac:44: the top level
+configure.ac:10: installing './compile'
+configure.ac:7: installing './install-sh'
+configure.ac:7: installing './missing'
+Makefile.am: installing './depcomp'
+   debian/rules override_dh_auto_configure
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+dh_auto_configure -- --disable-debconf --disable-selinux --disable-docs
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu --disable-debconf --disable-selinux --disable-docs
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether build environment is sane... yes
+checking for loongarch64-linux-gnu-strip... loongarch64-linux-gnu-strip
+checking for a race-free mkdir -p... /usr/bin/mkdir -p
+checking for gawk... gawk
+checking whether make sets $(MAKE)... yes
+checking whether make supports nested variables... yes
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... yes
+checking for suffix of object files... o
+checking whether the compiler supports GNU C... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking for loongarch64-linux-gnu-gcc option to enable C11 features... none needed
+checking whether loongarch64-linux-gnu-gcc understands -c and -o together... yes
+checking whether make supports the include directive... yes (GNU style)
+checking dependency style of loongarch64-linux-gnu-gcc... none
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for putgrent... yes
+checking whether to enable SELinux support... no
+checking whether to enable debconf support... no
+checking whether to build the documentation... no
+checking that generated files are newer than configure... done
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating doc/Makefile
+config.status: creating man/Makefile
+config.status: creating config.h
+config.status: executing depfiles commands
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_auto_build
+	make -j4
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make  all-recursive
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+loongarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I.   -Wdate-time -D_FORTIFY_SOURCE=3  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src=/usr/src/base-passwd-3.6.3build1 -Wall -c -o update-passwd.o update-passwd.c
+loongarch64-linux-gnu-gcc  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src=/usr/src/base-passwd-3.6.3build1 -Wall  -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -o update-passwd update-passwd.o  
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+dh: command-omitted: The call to "dh_auto_test" was omitted due to "DEB_BUILD_OPTIONS=nocheck"
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   dh_auto_install --destdir=debian/base-passwd/
+	make -j4 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/sbin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/share/doc/base-passwd'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/share/base-passwd'
+ /usr/bin/install -c -m 644 README '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/share/doc/base-passwd'
+ /usr/bin/install -c -m 644 passwd.master group.master '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/share/base-passwd'
+  /usr/bin/install -c update-passwd '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src/debian/base-passwd/usr/sbin'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_installdocs
+   dh_installchangelogs
+   debian/rules execute_before_dh_installdebconf
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+touch debian/base-passwd.substvars
+mv debian/base-passwd.substvars debian/base-passwd.substvars.real
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_installdebconf
+   debian/rules execute_after_dh_installdebconf
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+sed 's/^misc:Depends=/misc:Recommends=/' \
+	debian/base-passwd.substvars \
+	>debian/base-passwd.substvars.real
+mv debian/base-passwd.substvars.real debian/base-passwd.substvars
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_lintian
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+16f99ed032082e57eaffdc0250f473450293baac
+   dh_makeshlibs -a
+   debian/rules override_dh_shlibdeps
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+dh_shlibdeps -- -dPre-Depends
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_installdeb
+   debian/rules execute_after_dh_installdeb
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+sed -e '/@PASSWD@/ {' -e 'r passwd.master' -e 'd' -e '}' \
+    -e '/@GROUP@/ {' -e 'r group.master' -e 'd' -e '}' \
+    -i debian/base-passwd/DEBIAN/preinst
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/base-passwd/src'
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'base-passwd' in '../base-passwd_3.6.3build1_loong64.deb'.
+dpkg-deb: building package 'base-passwd-dbgsym' in 'debian/.debhelper/scratch-space/build-base-passwd/base-passwd-dbgsym_3.6.3build1_loong64.deb'.
+	Renaming base-passwd-dbgsym_3.6.3build1_loong64.deb to base-passwd-dbgsym_3.6.3build1_loong64.ddeb
+ dpkg-genbuildinfo --build=binary -O../base-passwd_3.6.3build1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../base-passwd_3.6.3build1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+EXIT=0

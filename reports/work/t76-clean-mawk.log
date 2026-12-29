@@ -1,0 +1,292 @@
+# T76 clean build (no -d, -isystem target headers)
+date: 2026-12-28T03:55:26+08:00
+source: mawk
+source_version: 1.3.4.20240123-1build1
+dsc: data/raw/w3/mawk/mawk_1.3.4.20240123-1build1.dsc
+dsc_sha256: 3b5a9d204c10db2e6793e4b0c10e2dda1c7584771567e6a9b8fc4e96e4124979
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting mawk in /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src
+dpkg-source: info: unpacking mawk_1.3.4.20240123.orig.tar.gz
+dpkg-source: info: unpacking mawk_1.3.4.20240123-1build1.debian.tar.xz
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package mawk
+dpkg-buildpackage: info: source version 1.3.4.20240123-1build1
+dpkg-buildpackage: info: source distribution noble
+dpkg-buildpackage: info: source changed by Julian Andres Klode <juliank@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean --no-parallel
+   dh_autoreconf_clean -O--no-parallel
+   dh_clean -O--no-parallel
+ debian/rules build
+dh build --no-parallel
+   dh_update_autotools_config -O--no-parallel
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+   debian/rules override_dh_autoreconf
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+dh_autoreconf autoreconf-dickey -- -f -i
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+   dh_auto_configure -O--no-parallel
+	./configure --build=x86_64-linux-gnu --prefix=/usr --includedir=\${prefix}/include --mandir=\${prefix}/share/man --infodir=\${prefix}/share/info --sysconfdir=/etc --localstatedir=/var --disable-option-checking --disable-silent-rules --libdir=\${prefix}/lib/loongarch64-linux-gnu --runstatedir=/run --disable-maintainer-mode --disable-dependency-tracking --host=loongarch64-linux-gnu
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... loongarch64-unknown-linux-gnu
+Configuring for linux-gnu
+checking for loongarch64-linux-gnu-gcc... loongarch64-linux-gnu-gcc
+checking for C compiler default output... a.out
+checking whether the C compiler works... yes
+checking whether we are cross compiling... yes
+checking for executable suffix...
+checking for object suffix... o
+checking whether we are using the GNU C compiler... yes
+checking whether loongarch64-linux-gnu-gcc accepts -g... yes
+checking version of loongarch64-linux-gnu-gcc... 13.3.0
+checking if this is really Intel C compiler... no
+checking if this is really Clang C compiler... no
+checking for loongarch64-linux-gnu-gcc option to accept ANSI C... none needed
+checking $CFLAGS variable... ok
+checking $CC variable... ok
+checking whether make sets ${MAKE}... yes
+checking for ggrep... no
+checking for grep... grep
+checking for fgrep... grep -F
+checking for makeflags variable... -${MAKEFLAGS}
+checking for ".PHONY" make-support... yes
+checking for egrep... grep -E
+checking how to run the C preprocessor... loongarch64-linux-gnu-gcc -E
+checking for a BSD compatible install... /usr/bin/install -c
+checking for byacc... no
+checking for bison... bison -y
+checking for lint... no
+checking for cppcheck... no
+checking for splint... no
+checking if filesystem supports mixed-case filenames... yes
+checking for exctags... no
+checking for ctags... no
+checking for exetags... no
+checking for etags... no
+checking for ctags... no
+checking for etags... no
+checking if the POSIX test-macros are already defined... no
+checking if this is the GNU C library... yes
+checking if _DEFAULT_SOURCE can be used as a basis... yes
+checking if _XOPEN_SOURCE=500 works with _DEFAULT_SOURCE... yes
+checking if _XOPEN_SOURCE really is set... yes
+checking for special C compiler options needed for large files... no
+checking for _FILE_OFFSET_BITS value needed for large files... no
+checking for _LARGE_FILES value needed for large files... no
+checking for _LARGEFILE_SOURCE value needed for large files... no
+checking for fseeko... yes
+checking whether to use struct dirent64... no
+checking for ANSI C header files... yes
+checking for sys/types.h... yes
+checking for sys/stat.h... yes
+checking for stdlib.h... yes
+checking for string.h... yes
+checking for memory.h... yes
+checking for strings.h... yes
+checking for inttypes.h... yes
+checking for stdint.h... yes
+checking for unistd.h... yes
+checking whether exit is declared... yes
+checking for gcc... gcc
+checking for native build C compiler... gcc
+checking for native build C preprocessor... ${BUILD_CC} -E
+checking for native build C flags...
+checking for native build C preprocessor-flags...
+checking for native build linker-flags...
+checking for native build linker-libraries...
+checking if the build-compiler "gcc" works... yes
+checking for log in -lm... yes
+checking if you want to see long compiling messages... yes
+checking if you want to use C11 _Noreturn feature... no
+checking if you want to turn on gcc warnings... no
+checking for groff... /usr/bin/groff
+checking for nroff... /usr/bin/nroff
+checking for tbl... /usr/bin/tbl
+checking for man2html... no
+checking for program to convert manpage to html... /usr/bin/groff
+checking if you want to use mawk's own regular-expressions engine... yes
+checking if you want to use mawk's own srand/rand functions... no
+checking for limits.h... yes
+checking for arc4random... yes
+checking for random-integer functions... arc4random_stir/arc4random
+checking for range of random-integers... 0xFFFFFFFFUL
+checking if <bsd/stdlib.h> should be included... yes
+checking if you want mawk to initialize random numbers at startup... yes
+checking if you want mawk to support regex interval expressions {m,n}... yes
+checking if you want to use dmalloc for testing... no
+checking if you want to use dbmalloc for testing... no
+checking if you want to use valgrind for testing... no
+checking if you want to perform memory-leak testing... no
+checking if you want to enable debugging trace... no
+checking for errno.h... yes
+checking for fcntl.h... yes
+checking for sys/wait.h... yes
+checking for int64_t... yes
+checking for uint64_t... yes
+checking for long long... yes
+checking for long... yes
+checking size of long... 8
+checking for int64_t... (cached) yes
+checking size of int64_t... 8
+checking for long long... (cached) yes
+checking size of long long... 8
+checking for stddef.h... yes
+checking if size_t is declared in stddef.h... yes
+checking for setlocale()... yes
+checking if external environ is declared... no
+checking if external environ exists... yes
+checking for fork... yes
+checking for matherr... no
+checking for mktime... yes
+checking for pipe... yes
+checking for strftime... yes
+checking for tsearch... yes
+checking for wait... yes
+checking for clock_gettime... yes
+checking if math.h declares _LIB_VERSION... no
+checking for limits.h... (cached) yes
+checking for isnan... yes
+checking for sigaction... yes
+checking for siginfo.h... no
+checking if we should use siginfo... no
+checking return type of signal handlers... void
+checking if we should use sigaction.sa_sigaction... yes
+checking handling of floating point exceptions
+	division by zero does not generate an exception
+	overflow does not generate an exception
+	math library supports ieee754
+configure: creating ./config.status
+config.status: creating Makefile
+config.status: creating man/Makefile
+config.status: creating config.h
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+dh_auto_build -- mawk
+	make -j1 mawk
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+expect 4 shift/reduce conflicts
+bison -y -d parse.y
+parse.y: warning: 4 shift/reduce conflicts [-Wconflicts-sr]
+parse.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+sed -e '/^#line/s%"y.tab.c"%"parse.c"%' -e '/typedef.*YYINT;/s,int,short,' y.tab.c >parse.c
+rm -f y.tab.c
+if cmp -s y.tab.h parse.h ;\
+   then rm y.tab.h ;\
+   else mv y.tab.h parse.h ; fi
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  parse.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  scan.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  memory.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  main.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  hash.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  execute.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  code.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  da.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  error.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  init.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  bi_vars.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  cast.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  print.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  bi_funct.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  kw.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  jmp.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  array.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  field.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  split.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  re_cmpl.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  regexp.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  zmalloc.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  fin.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  files.c
+gcc  -I. -I. -DHAVE_CONFIG_H   -o makescan ./makescan.c
+rm -f scancode.c
+./makescan > scancode.c
+rm makescan
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  scancode.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  matherr.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  fcall.c
+loongarch64-linux-gnu-gcc -c -I. -I. -DHAVE_CONFIG_H -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=500 -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  version.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1  -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src=/usr/src/mawk-1.3.4.20240123-1build1 -Wl,-Bsymbolic-functions -Wl,-z,relro -Wl,-z,now -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu  -o mawk parse.o scan.o memory.o main.o hash.o execute.o code.o da.o error.o init.o bi_vars.o cast.o print.o bi_funct.o kw.o jmp.o array.o field.o split.o re_cmpl.o regexp.o zmalloc.o fin.o files.o scancode.o matherr.o fcall.o version.o  -lm
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+   create-stamp debian/debhelper-build-stamp
+ debian/rules binary
+dh binary --no-parallel
+   dh_testroot -O--no-parallel
+   dh_prep -O--no-parallel
+   dh_installdirs -O--no-parallel
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+dh_auto_install -- BINDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/bin \
+                   MANDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man
+	make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk AM_UPDATE_INFO_DIR=no BINDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/bin MANDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+installing mawk executable
+installing mawk manpages
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+installing /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man/man1/mawk.1 manpage
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+mkdir -p "/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man/man7"
+installing /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man/man7/mawk-arrays.7 manpage
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+installing /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/debian/mawk/usr/share/man/man7/mawk-code.7 manpage
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src/man'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/src'
+   dh_installdocs -O--no-parallel
+   dh_installchangelogs -O--no-parallel
+   dh_installexamples -O--no-parallel
+   dh_installman -O--no-parallel
+   dh_installsystemduser -O--no-parallel
+   dh_installalternatives -O--no-parallel
+   dh_perl -O--no-parallel
+   dh_link -O--no-parallel
+   dh_strip_nondeterminism -O--no-parallel
+   dh_compress -O--no-parallel
+   dh_fixperms -O--no-parallel
+   dh_missing -O--no-parallel
+   dh_dwz -a -O--no-parallel
+   dh_strip -a -O--no-parallel
+a4c73e6cba4c076b58e4bd80808a192e47dcaee0
+   dh_makeshlibs -a -O--no-parallel
+   dh_shlibdeps -a -O--no-parallel
+   dh_installdeb -O--no-parallel
+   dh_gencontrol -O--no-parallel
+   dh_md5sums -O--no-parallel
+   dh_builddeb -O--no-parallel
+dpkg-deb: building package 'mawk' in '../mawk_1.3.4.20240123-1build1_loong64.deb'.
+dpkg-deb: building package 'mawk-dbgsym' in 'debian/.debhelper/scratch-space/build-mawk/mawk-dbgsym_1.3.4.20240123-1build1_loong64.deb'.
+	Renaming mawk-dbgsym_1.3.4.20240123-1build1_loong64.deb to mawk-dbgsym_1.3.4.20240123-1build1_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t76-clean-admin.i9MV3z -O../mawk_1.3.4.20240123-1build1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../mawk_1.3.4.20240123-1build1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root   6801 Dec 28 03:55 /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/mawk_1.3.4.20240123-1build1_loong64.buildinfo
+-rw-r--r-- 1 root root   1562 Dec 28 03:55 /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/mawk_1.3.4.20240123-1build1_loong64.changes
+-rw-r--r-- 1 root root 112616 Dec 28 03:55 /data/dsh/ubuntu-loongarch64/data/processed/m3-t76-clean/mawk/mawk_1.3.4.20240123-1build1_loong64.deb
+
+T76_CLEAN_BUILD source=mawk dsc_version=1.3.4.20240123-1build1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

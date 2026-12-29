@@ -1,0 +1,2 @@
+path	sha256	status	reason
+reports/work/apt-cross-patch.diff	f0338f3e7a6acd35e2b5f09ca5137a53f6c4da332032fc167829c8f32fb2f510	unused-duplicate	byte-identical to governed 0001-cross-cmake-bootstrap.patch; preserved outside series; not applied

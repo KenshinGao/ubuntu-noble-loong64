@@ -1,0 +1,28 @@
+QEMU 9.1.0 on LoongArch host - exit codes and key results
+date: 2026-12-27 (Asia/Shanghai); host: openEuler 22.03 LTS, kernel 5.10.0-60.116.0.143.oe2203.loongarch64
+NOTE: configure/build rc markers were appended to their logs after the run; values were observed directly.
+
+configure (final clean, logs/configure.log)                : 0
+meson setup --reconfigure (logs/reconfigure.log)           : 0 (glib stayed cached as .a; superseded by clean configure)
+build attempt 1 (logs/build-attempt1-failed.log)           : 1 (linked static libglib-2.0.a; undefined sysprof_clock)
+build final (logs/build.log)                               : 0 (ninja -j8, 2329/2329)
+install (logs/install.log)                                 : 0 (ninja install)
+qemu-system-loongarch64 --version                          : 0 (QEMU emulator version 9.1.0)
+qemu-system-loongarch64 -accel help                        : 0 (kvm, tcg)
+qemu-system-loongarch64 -machine help                      : 0 (virt is default)
+KVM, -cpu host (logs/kvm-min-init-cpu-host-attempt.log)    : 1 (unable to find CPU model host; not a QEMU 9.1 LoongArch model)
+KVM, -cpu max/la464/la132/default, no -kernel              : 1 ("Need kernel filename", raised in virt_init after KVM VM/vCPU/IRQ setup)
+KVM, -cpu max/la464/la132/default, tiny ELF kernel, -S     : 1 ("Failed to put registers after init: No such device or address")
+KVM trace (logs/kvm-trace.log)                             : CPUCFG0/1 KVM_SET_ONE_REG -> EINVAL; KVM_HAS_DEVICE_ATTR group KVM_LOONGARCH_VCPU_CPUCFG attr 2 -> ENXIO
+TCG control, -cpu la464, tiny ELF kernel, -S              : 124 (QEMU stayed alive until timeout; success)
+Lead M1-vm actual run, KVM (reports/work/m1-vm-kvm-w3*.log): rc=1, same "Failed to put registers after init" (lead ran)
+Lead M1-vm actual run, TCG (reports/work/m1-vm-tcg-w3.log) : success, W3_INIT_START/W3_SHELL_OK/W3_INIT_DONE, M1_VM_TCG_W3_OK
+
+Conclusion: QEMU 9.1.0 binary is functional (TCG boots the real M1 kernel+initramfs), but KVM vCPU init fails on this 5.10.0-60.116 openEuler LoongArch kernel because it lacks the CPUCFG2 device-attribute API required by QEMU 9.1.  Host was not modified.
+
+Optional KVM compatibility probe (not installed; official install untouched):
+  probe build (ninja qemu-system-loongarch64 after skipping CPUCFG2 probe) : 0
+  probe KVM init, -cpu la464, tiny kernel, -S                            : 1 ("Failed to put registers after init: Invalid argument")
+  probe trace: all 21 KVM_SET_ONE_REG KVM_IOC_CPUCFG(0..20) -> EINVAL; put_cpucfg returns EINVAL
+  official install sha256 6a6217f8a370aa62033d5b3fe914f2d79a83788658f1e6171d6118e5fd0da7dc unchanged
+  source and build-tree binary restored to pristine after probe

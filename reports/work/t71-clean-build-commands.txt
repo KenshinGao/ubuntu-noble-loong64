@@ -1,0 +1,81 @@
+T71 clean-build commands (no -d) — exact evidence
+=================================================
+Build host only. No host packages installed, no QEMU/SSH/BMC/kexec, no
+git/docs edits; no writes to T62/T67b/T70/T64-attempt4/T59/T52/T53/T58 or
+canonical target-sysroot/target-shlibs.  T69 files were read only.
+T71 output root: data/processed/m3-t71-clean/.
+T69 target status (read-only): reports/work/t69-target-dpkg-status.txt.
+
+Preflight selection (all five returned rc=0):
+  for source in zlib gmp attr libbsd diffutils; do
+    (cd <T69 source tree> && \
+      dpkg-checkbuilddeps --admindir=<temporary host+target status> \
+        -a loong64 -P nocheck,nodoc debian/control)
+  done
+  T69 source audit rows for all five: merged_arch_only_ok=yes,
+  merged_full_ok=yes.  No chrony or other blocked source was attempted.
+
+Shared environment in scripts/test/m3-clean-build-batch.sh:
+  PATH="$PWD/reports/work/toolchain-cross-bin:$PATH"
+  TARGET_SYSROOT="$PWD/data/processed/w3-build/target-sysroot"
+  CC=loongarch64-linux-gnu-gcc
+  CXX=loongarch64-linux-gnu-g++
+  DEB_BUILD_PROFILES="nocheck nodoc"
+  DEB_BUILD_OPTIONS="nocheck nodoc"
+  DEB_CPPFLAGS_APPEND="-I$TARGET_SYSROOT/usr/include -I$TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+  DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+  QEMU_LD_PREFIX=/usr/loongarch64-linux-gnu
+  Temporary dpkg admin = host status with target package names shadowed,
+  plus the 221-package T69 reconstructed target status; passed as
+  --admindir to dpkg-checkbuilddeps and dpkg-buildpackage.
+
+Five first attempts (fresh dpkg-source -x each; no -d, no -nc):
+  bash scripts/test/m3-clean-build-batch.sh zlib
+    check_rc=0 build_rc=2; no debs.
+    Log: reports/work/t71-clean-zlib.log
+    Source: data/processed/m3-t71-clean/zlib/src
+  bash scripts/test/m3-clean-build-batch.sh gmp
+    check_rc=0 build_rc=0; 5 debs.
+    Log: reports/work/t71-clean-gmp.log
+  bash scripts/test/m3-clean-build-batch.sh attr
+    check_rc=0 build_rc=0; 3 debs.
+    Log: reports/work/t71-clean-attr.log
+  bash scripts/test/m3-clean-build-batch.sh libbsd
+    check_rc=0 build_rc=2; no debs (T69-style -I target include flags).
+    Log: reports/work/t71-clean-libbsd.log
+  bash scripts/test/m3-clean-build-batch.sh diffutils
+    check_rc=0 build_rc=0; 2 debs.
+    Log: reports/work/t71-clean-diffutils.log
+
+libbsd retry with earlier successful -isystem include style (no -d):
+  output: data/processed/m3-t71-clean/libbsd-isystem2/
+  log: reports/work/t71-clean-libbsd-isystem2.log
+  same temporary host+target dpkg admin and target CC/CXX as above, but:
+    DEB_CPPFLAGS_APPEND="-isystem $TARGET_SYSROOT/usr/include -isystem $TARGET_SYSROOT/usr/include/loongarch64-linux-gnu"
+    DEB_LDFLAGS_APPEND="-L$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,$TARGET_SYSROOT/usr/lib/loongarch64-linux-gnu"
+    (cd data/processed/m3-t71-clean/libbsd-isystem2/src && \
+      dpkg-checkbuilddeps --admindir=<temporary host+target status> \
+        -a loong64 -P nocheck,nodoc debian/control)
+      # check_rc=0
+    (cd data/processed/m3-t71-clean/libbsd-isystem2/src && \
+      dpkg-buildpackage --admindir=<temporary host+target status> \
+        -a loong64 -b -uc -us -j2)
+      # build_rc=0; libbsd0 and libbsd-dev produced; no -d
+
+Verification command:
+  python3 scripts/test/m3-verify-t71-clean-builds.py
+  -> reports/work/t71-clean-build-verify.log
+     reports/work/t71-clean-build-results.tsv
+     reports/work/t71-clean-builds-manifest.tsv
+     reports/work/t71-clean-build-summary.json
+
+Failure evidence saved read-only:
+  reports/work/t71-zlib-local-rule.diff
+    diff between earlier W2 build tree's debian/rules and the fresh
+    data/processed/m3-t71-clean/zlib/src/debian/rules.
+  reports/work/t71-clean-zlib.log
+    configure/libtool disabled shared minizip (ld -m elf_x86_64), then
+    cp contrib/minizip/.libs/minizip failed at debian/rules:232.
+  reports/work/t71-clean-libbsd.log
+    setproctitle_ctor.c: setproctitle_init undeclared; setmode.c: S_ISTXT
+    undeclared with T69 -I include style.

@@ -1,0 +1,5 @@
+source	package	version	architecture	deb	sha256	size	files	elf_files	foreign_elf	elf_list	foreign_detail
+python-docutils	docutils-common	0.20.1+dfsg-3	all	data/processed/m3-t92-builddeps/python-docutils/docutils-common_0.20.1+dfsg-3_all.deb	29b92c44728184c767ff98b6a3cd836d72989ee7c39656961a25b9bff635eb7b	80468	80	0	0		
+python-docutils	docutils-doc	0.20.1+dfsg-3	all	data/processed/m3-t92-builddeps/python-docutils/docutils-doc_0.20.1+dfsg-3_all.deb	fc2a0f8dab680a72b9731bea64c36a41969b9d22f3cad7520c66b4d5e54225c3	14952	6	0	0		
+python-docutils	python3-docutils	0.20.1+dfsg-3	all	data/processed/m3-t92-builddeps/python-docutils/python3-docutils_0.20.1+dfsg-3_all.deb	2b49b50dc506fc184a99c215e148757eb3cbc96cbe464f1a63ad9599f0f88148	309954	144	0	0		
+python-roman	python3-roman	3.3-3	all	data/processed/m3-t92-builddeps/python-roman/python3-roman_3.3-3_all.deb	e0efbfab543825686364edad2e8cacb2911cb9ad62de789dfa90a70cdd923a25	9664	8	0	0		

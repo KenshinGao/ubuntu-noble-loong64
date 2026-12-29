@@ -1,0 +1,39 @@
+# M2 closure rootfs assembly
+date: 2026-12-27T18:44:07+08:00
+base_rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2
+rootfs: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+
+## copy chrony staging rootfs
+copied: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2 -> /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+
+## extract T41 closure packages
+extract: passwd 1:4.13+dfsg1-4ubuntu3.4 (loong64) passwd_4.13+dfsg1-4ubuntu3.4_loong64.deb
+extract: libpam0g 1.5.3-5ubuntu5.7 (loong64) libpam0g_1.5.3-5ubuntu5.7_loong64.deb
+extract: libpam-modules 1.5.3-5ubuntu5.7 (loong64) libpam-modules_1.5.3-5ubuntu5.7_loong64.deb
+extract: libpam-modules-bin 1.5.3-5ubuntu5.7 (loong64) libpam-modules-bin_1.5.3-5ubuntu5.7_loong64.deb
+extract: libaudit1 1:3.1.2-2.1ubuntu0.1 (loong64) libaudit1_3.1.2-2.1ubuntu0.1_loong64.deb
+extract: libaudit-common 1:3.1.2-2.1ubuntu0.1 (all) libaudit-common_3.1.2-2.1ubuntu0.1_all.deb
+extract: libcap-ng0 0.8.4-2build2 (loong64) libcap-ng0_0.8.4-2build2_loong64.deb
+extract: perl-base 5.38.2-3.2ubuntu0.9 (loong64) perl-base_5.38.2-3.2ubuntu0.9_loong64.deb
+extract: debconf 1.5.86ubuntu1 (all) debconf_1.5.86ubuntu1_all.deb
+extract: sensible-utils 0.0.22 (all) sensible-utils_0.0.22_all.deb
+extract: sysvinit-utils 3.08-6ubuntu3 (loong64) sysvinit-utils_3.08-6ubuntu3_loong64.deb
+
+## closure rootfs package list
+# M2 closure staging rootfs packages (dpkg-deb -x; no dpkg database)
+# base: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2
+passwd 1:4.13+dfsg1-4ubuntu3.4 loong64 fab5f71f0ad58433fe9fe5c9a2cd27464c2259d75ce48288450fc88a30add587
+libpam0g 1.5.3-5ubuntu5.7 loong64 825f5636d2c4891b723facc776cc67455a9530c1c9d7c883b15b8dab705dec2d
+libpam-modules 1.5.3-5ubuntu5.7 loong64 11a6c0c04cb02e723cb56bee3c7dc947ba0fe25fab66e339592e74288383882c
+libpam-modules-bin 1.5.3-5ubuntu5.7 loong64 37ce7acfb7152baf0f7b5eb43f10fc9905266fbb608e12408f6023485c0c08e7
+libaudit1 1:3.1.2-2.1ubuntu0.1 loong64 3fac6b773c9b5c79ad6ff4694bc0782ccb48f31596e169d620644471da5af576
+libaudit-common 1:3.1.2-2.1ubuntu0.1 all b1b6fca3f7ed86db971c073352a6741f1f60f4a94eeb2c1eb0aca8a7e4b11660
+libcap-ng0 0.8.4-2build2 loong64 92e1a255aac395a210eae4c8cc0ff69f2de5ddc09e172d1f1d9dade71c0d3082
+perl-base 5.38.2-3.2ubuntu0.9 loong64 cf0bb0ee9206339cacbe3983a57de67804a077bdc8f66c6e27021671930fd00a
+debconf 1.5.86ubuntu1 all b57a36853d6454fd7ebfea5e4bec90200ce83186faa8f8f90874316cfba4758d
+sensible-utils 0.0.22 all a9c6aa730c1fd8b4fff9f89810d09d897c2c4e1ef9f203edcab3af7ca3c79464
+sysvinit-utils 3.08-6ubuntu3 loong64 147bf9cf1a8b34361b9a4c8312b54b5b50ebc487c23c834fa005afa6ee2515a1
+
+rootfs size: 110M
+rootfs path: /data/dsh/ubuntu-loongarch64/data/processed/rootfs-w3-m2-closure
+DONE

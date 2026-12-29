@@ -1,0 +1,3 @@
+default @LOADER_ENTRY_FILE@
+timeout @GRUB_TIMEOUT@
+editor no

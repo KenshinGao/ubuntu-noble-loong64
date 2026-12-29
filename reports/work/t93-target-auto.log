@@ -1,0 +1,124 @@
+# attempt4 auto installed target (no verify service) target image inspection
+image=data/processed/release-t70-test/auto-target.img
+loop=/dev/loop0 root=/dev/loop0p2
+--- /etc/hostname
+ubuntu-server
+--- /etc/os-release
+--- /etc/issue
+Ubuntu 24.04 LTS \n \l
+
+--- /etc/lsb-release
+DISTRIB_ID=Ubuntu
+DISTRIB_RELEASE=24.04
+DISTRIB_CODENAME=noble
+DISTRIB_DESCRIPTION="Ubuntu 24.04 LTS"
+--- /etc/fstab
+# /etc/fstab: static file system information.
+UUID=b23ae730-7ea6-4971-95df-dfc4327543f4 / ext4 defaults 0 1
+--- /boot/grub/grub.cfg
+set timeout=5
+set default=0
+set pager=0
+menuentry 'Ubuntu Server' --id ubuntu-server {
+  search --no-floppy --file --set=root /boot/vmlinuz-6.8.0-163-generic
+  linux /boot/vmlinuz-6.8.0-163-generic root=PARTUUID=0ddf4afb-7ab3-42bb-9a0a-10c2b8a55c3c ro console=tty0 console=ttyS0
+  boot
+}
+--- /etc/apt/sources.list.d/ubuntu.sources
+Types: deb
+URIs: file:///var/lib/ubuntu-apt/repo
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg
+--- /var/lib/ubuntu-apt/repo/dists/noble/Release
+Architectures: loong64
+Codename: noble
+Components: main
+Date: Sun, 27 Dec 2026 18:40:33 +0000
+Description: Ubuntu 24.04 LTS loong64 local APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+MD5Sum:
+ e1cdfd8080389594799b91a63afcd7d0             1536 Release
+ 6a0078db4d6d908a310a0da2e12592f0           182986 main/binary-loong64/Packages
+ c3aa243d4394fd462a2cbbac9226e054            60643 main/binary-loong64/Packages.gz
+SHA1:
+ 7689471ea5bff95369e2f40880adb732a283b13f             1536 Release
+ 394c72adcfbc5f1735f1cda775c66a1c8685c98d           182986 main/binary-loong64/Packages
+ a9b6ddc7c177f945865fc85450717b059d8f55a7            60643 main/binary-loong64/Packages.gz
+SHA256:
+ f7ad8f808ed71717b0290848f255c75fc122f1725019654cbf0c92e841efeb37             1536 Release
+ ae2eb1438d76eca3a3b0fe14a4617285405656c3fc24aa51fc4e42ee52019cd6           182986 main/binary-loong64/Packages
+ 3218776336b803aba4003a4989af05880e726992d9b0c5012f5c87b8d138ce8e            60643 main/binary-loong64/Packages.gz
+SHA512:
+ 7d95a42204328b8c2d0134b77f82a20d44ba793356239902f8460aaf223cec690a28e1d75e04f91a79f484a05992fd65ef63d5a59ce09c04b33331e2146494a0             1536 Release
+ 0f101b0a8a776716510d7bca48c151013b7c06c83b23dd4e78d89ea6538f6f6da263ac7d3cb12e6e6c35ee34cf1b6c0894bb1b24837217ef2b6c743b53b34b85           182986 main/binary-loong64/Packages
+ 48b3f41a7f8c44a61692eac76e20bfa0825519c72b7c890187421679a50018d69be66e849d4f5d9e476d48e4a09268acdb2910f5534ef822dba2ccc92148aba1            60643 main/binary-loong64/Packages.gz
+--- /var/lib/ubuntu-apt/repo/dists/noble/InRelease
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+Architectures: loong64
+Codename: noble
+Components: main
+Date: Sun, 27 Dec 2026 18:40:33 +0000
+Description: Ubuntu 24.04 LTS loong64 local APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+MD5Sum:
+ e1cdfd8080389594799b91a63afcd7d0             1536 Release
+ 6a0078db4d6d908a310a0da2e12592f0           182986 main/binary-loong64/Packages
+ c3aa243d4394fd462a2cbbac9226e054            60643 main/binary-loong64/Packages.gz
+SHA1:
+ 7689471ea5bff95369e2f40880adb732a283b13f             1536 Release
+ 394c72adcfbc5f1735f1cda775c66a1c8685c98d           182986 main/binary-loong64/Packages
+ a9b6ddc7c177f945865fc85450717b059d8f55a7            60643 main/binary-loong64/Packages.gz
+SHA256:
+ f7ad8f808ed71717b0290848f255c75fc122f1725019654cbf0c92e841efeb37             1536 Release
+ ae2eb1438d76eca3a3b0fe14a4617285405656c3fc24aa51fc4e42ee52019cd6           182986 main/binary-loong64/Packages
+ 3218776336b803aba4003a4989af05880e726992d9b0c5012f5c87b8d138ce8e            60643 main/binary-loong64/Packages.gz
+SHA512:
+ 7d95a42204328b8c2d0134b77f82a20d44ba793356239902f8460aaf223cec690a28e1d75e04f91a79f484a05992fd65ef63d5a59ce09c04b33331e2146494a0             1536 Release
+ 0f101b0a8a776716510d7bca48c151013b7c06c83b23dd4e78d89ea6538f6f6da263ac7d3cb12e6e6c35ee34cf1b6c0894bb1b24837217ef2b6c743b53b34b85           182986 main/binary-loong64/Packages
+ 48b3f41a7f8c44a61692eac76e20bfa0825519c72b7c890187421679a50018d69be66e849d4f5d9e476d48e4a09268acdb2910f5534ef822dba2ccc92148aba1            60643 main/binary-loong64/Packages.gz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEA/ei2HY+UhzwrMVib3w1DYKz1gsFAmsxW6EACgkQb3w1DYKz
+1gsYew//dkFgeUaCsOsLKmJhB6Mo0vEH8zG6GXdIIVuGInrXbUj5q4Z10gZg1Izn
+VO25kiOilKOv3uqyJy84ejLKqdO0aWN4HPt3lAO8Ey+UvaJ9dY9EsoP0MDUqv2ys
+8qNWO4wKmHrc50/HxJZE8n4PY9+YjA5NnzxRa87BUIFbjmFzrC2cU/Dw2JkghCWR
+iAl7wauL2/mAU1Ms8bOwwPlr1KhqU28KxaG1fp3bsQsHGFw1csYcLJudkiccI4ot
+xGQAHPtJFCFmDJ2jhILbU1Xtk33k3Py85H3F53mUitG0GgZFH2Jmfyip30HHeMeN
+u4qln0alSd1z7pZfL38w4FSBAA5RupVLDADmcYAug1kN0oSLapxIPOKQ27AUAPJY
+TqGu0nEWoAnC8SKevmklsDot7R1QCnGAT0Vz8pwLbRcIp/cRMylQmr1YCaCLSu/m
+SJEQ7rfwdq6PeTJkggpsv7dKBSuwwtYL+yAKQhFOsomie/4jOpF3T53iQje95IlQ
+DnMg8z/MU68g9q95hUDMJvmhjP5heLne3KiMxSDQqJ5a9WKI0ho/xK8Zg74hYWCc
+Q7C2wrA5DhRDlZq8hK8JLO80/NUwVahX6JoINxxf9LTVd7g1XDb541z/bwnYegdD
+6iBY3vl8h6BSIEOWAUH6Adjmw5498rvZdP6lmA0GUUSVlgmwRvc=
+=6Gr7
+-----END PGP SIGNATURE-----
+--- APT Release fields
+Architectures: loong64
+Codename: noble
+Components: main
+Description: Ubuntu 24.04 LTS loong64 local APT archive
+Label: Ubuntu 24.04 LTS loong64
+Origin: Ubuntu
+Suite: noble
+--- dpkg status base-files / count / internal-pattern scan
+packages=140
+status_sha256=9306c58e177c6b915b71a161a45dd1114010ebd0ffe274c0c1b7de780533f342
+--- hidden installer/verify paths
+absent /etc/systemd/system/ubuntu-release-verify.service
+absent /etc/systemd/system/ubuntu-release-verify.timer
+absent /etc/systemd/system/timers.target.wants/ubuntu-release-verify.timer
+absent /usr/lib/ubuntu-verify
+absent /usr/lib/ubuntu-verify/verify-service.sh
+absent /usr/lib/ubuntu-installer
+absent /usr/lib/systemd/system/ubuntu-installer.service
+--- verify unit content (if present)
+--- verify service script comment/name refs (if present)
+--- target ESP partition label
+UBUNTU

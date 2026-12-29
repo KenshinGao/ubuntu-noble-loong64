@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -29,7 +29,8 @@
+ # See pam_cap/Makefile for FORCELINKPAM
+ MAKE_ASSIGNMENTS = \
+ 	prefix=/usr \
+-	FORCELINKPAM=yes \
++	FORCELINKPAM=no \
++	PAM_CAP=no \
+ 	GOLANG=no
+ 
+ %:

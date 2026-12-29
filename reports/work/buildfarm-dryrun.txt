@@ -1,0 +1,125 @@
+# Build-farm dry-run report (M1 preparation)
+
+- generated_at: 2026-12-26T15:02:08Z
+- overall: PASS
+- tests: 29, checks: 49
+- host unchanged: True
+- tracked git files unchanged (scope): True
+- concurrent changes outside scope (other employees): 0
+- expected report updates: 0
+- static scan: clean
+- dry-run fixtures: data/raw/work/buildfarm/dryrun
+
+## Tests
+
+| test | exit | expected | result |
+|---|---:|---:|---|
+| fetch-dry-run | 0 | 0 | PASS |
+| fetch-execute | 0 | 0 | PASS |
+| fetch-idempotent | 0 | 0 | PASS |
+| fetch-bad-sha-rejected | 2 | 2 | PASS |
+| provenance-init | 0 | 0 | PASS |
+| provenance-add-command | 0 | 0 | PASS |
+| provenance-add-artifact | 0 | 0 | PASS |
+| provenance-set-result | 0 | 0 | PASS |
+| provenance-verify | 0 | 0 | PASS |
+| provenance-verify-tampered | 2 | 2 | PASS |
+| provenance-blocked-requires-reason | 2 | 2 | PASS |
+| queue-init | 0 | 0 | PASS |
+| queue-validate | 0 | 0 | PASS |
+| queue-next | 0 | 0 | PASS |
+| queue-reject-level-without-evidence | 2 | 2 | PASS |
+| queue-mark-queued | 0 | 0 | PASS |
+| queue-set-running | 0 | 0 | PASS |
+| queue-set-succeeded | 0 | 0 | PASS |
+| queue-validate-after-set | 0 | 0 | PASS |
+| queue-next-none | 0 | 0 | PASS |
+| queue-summary | 0 | 0 | PASS |
+| plan-queue-init | 0 | 0 | PASS |
+| build-plan-cross | 0 | 0 | PASS |
+| build-plan-sbuild | 0 | 0 | PASS |
+| build-plan-blocked-refused | 2 | 2 | PASS |
+| repo-generate-dry-run | 0 | 0 | PASS |
+| repo-generate-execute | 0 | 0 | PASS |
+| repo-verify | 0 | 0 | PASS |
+| repo-foreign-arch-skipped | 0 | 0 | PASS |
+
+## Checks
+
+- [x] fetch-dry-run-summary — {"packages": 1, "files": 3, "present": 0, "to_download": 3, "downloaded": 0, "mismatch": 0, "error": 0, "errors": 0}
+- [x] fetch-dry-run-no-write — /data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work must not exist after dry-run
+- [x] fetch-execute-summary — {"packages": 1, "files": 3, "present": 0, "to_download": 0, "downloaded": 3, "mismatch": 0, "error": 0, "errors": 0}
+- [x] fetch-files-present
+- [x] fetch-source-json
+- [x] fetch-idempotent-summary — {"packages": 1, "files": 3, "present": 3, "to_download": 0, "downloaded": 0, "mismatch": 0, "error": 0, "errors": 0}
+- [x] fetch-bad-sha-message — 0000000000000000000000000000000000000000000000000000000, got 0f27a857030641024105a5aae9dc14e86ccf5c366c965e35014cdc4b450d9787"
+  ],
+  "summary": {
+    "packages
+- [x] fetch-bad-sha-no-part
+- [x] provenance-schema
+- [x] provenance-env
+- [x] provenance-source-files
+- [x] provenance-verify-ok
+- [x] provenance-tamper-detected — {
+  "record": "data/raw/work/buildfarm/dryrun/work/provenance/hello-test.json",
+  "ok": false,
+  "issues": [
+    "artifact: size mismatch for data/raw/work/buil
+- [x] provenance-invalid-no-change
+- [x] queue-valid
+- [x] queue-next-entry
+- [x] queue-rejected-no-change
+- [x] queue-attempts-incremented — 1
+- [x] queue-valid-after-set
+- [x] queue-no-pending
+- [x] queue-summary-counts — {"blocked": 1, "succeeded": 1}
+- [x] build-plan-cross-argv — ["dpkg-buildpackage", "-a", "loong64", "-us", "-uc", "-b"]
+- [x] build-plan-cross-no-execute
+- [x] build-plan-no-log-created
+- [x] build-plan-sbuild-argv — ["sbuild", "--arch=loong64", "--dist=noble", "--chroot-mode=unshare", "--build-dir", "/data/dsh/ubuntu-loongarch64/data/raw/work/buildfarm/dryrun/work/build/hel
+- [x] build-plan-blocked-message — error: entry blocked-fixture is blocked: synthetic blocked entry
+
+- [x] repo-dry-run-plan — [{"package": "hello", "version": "1.0-1", "architecture": "loong64", "source": "hello", "filename": "pool/main/h/hello/hello_1.0-1_loong64.deb", "sha256": "8aa4
+- [x] repo-generated
+- [x] repo-packages-content — Package: hello
+Version: 1.0-1
+Architecture: loong64
+Maintainer: Noble Loong64 Build Farm <buildfarm@localhost>
+Installed-Size: 10
+Depends: libc6 (>= 2.39)
+Secti
+- [x] repo-release-content — Origin: Noble Loong64 (local test)
+Label: Noble Loong64 Local
+Suite: noble-loong64-local
+Codename: noble-loong64-local
+Date: Sat, 26 Dec 2026 15:02:08 GMT
+Archi
+- [x] repo-verify-ok
+- [x] repo-foreign-arch-count — [{"path": "/data/dsh/ubuntu-loongarch64/data/raw/debs/gcc13-cross.deb", "package": "gcc-13-loongarch64-linux-gnu", "version": "13.3.0-6ubuntu2~24.04cross1", "ar
+- [x] repo-foreign-arch-all-amd64
+- [x] repo-foreign-no-write
+- [x] host-unchanged — {"before": {"dpkg_count": 1520, "dpkg_sha256": "24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a", "os_release_sha256": "ac241b17e2f80be402608a8
+- [x] no-tracked-file-modified-in-scope — {"owned_tracked_new": []}
+- [x] new-files-only-in-allowed-paths — {"unexpected": [], "concurrent_ignored": []}
+- [x] work-dir-ignored
+- [x] dryrun-large-file-would-be-ignored
+- [x] reports-not-ignored
+- [x] static-scan-clean — []
+- [x] report-size:buildfarm-buildplan-hello.json — 1590
+- [x] report-size:buildfarm-queue-summary.json — 1145
+- [x] report-size:buildfarm-t10-artifacts-verify.json — 25546
+- [x] report-size:buildfarm-t10-provenance-verify.json — 919
+- [x] report-size:buildfarm-t10-queue-summary.json — 1145
+- [x] report-size:buildfarm-t10-repo-verify.json — 8576
+- [x] report-size:buildfarm-t10-summary.md — 4380
+- [x] plan-report-small — 1590
+
+## Evidence
+
+- host fingerprint (dpkg sha256): 24ae1668c59ed9fc6681fa7d49e41c9623f056374b125efdf459e9d55c21b36a
+- host fingerprint (os-release sha256): ac241b17e2f80be402608a845fb16f4b2b1bd31adf263d2b5f53c409969aac26
+- real queue summary: reports/work/buildfarm-queue-summary.json
+- build plan: reports/work/buildfarm-buildplan-hello.json
+
+说明：本报告由 `scripts/build/dryrun_suite.py` 生成；测试只在 `data/raw/work/buildfarm/dryrun/` 下写入合成样例，未访问网络、未执行构建、未安装或修改任何宿主包。

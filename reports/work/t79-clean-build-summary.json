@@ -1,0 +1,63 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 11,
+  "elf_files": 9,
+  "extras": 7,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 4,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t79-clean/adduser/adduser_3.137ubuntu1_all.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "adduser"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t79-clean/openssl/libssl-dev_3.0.13-0ubuntu3.18_loong64.deb",
+        "data/processed/m3-t79-clean/openssl/libssl-doc_3.0.13-0ubuntu3.18_all.deb",
+        "data/processed/m3-t79-clean/openssl/libssl3t64_3.0.13-0ubuntu3.18_loong64.deb",
+        "data/processed/m3-t79-clean/openssl/openssl_3.0.13-0ubuntu3.18_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "openssl"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t79-clean/sysvinit/sysvinit-utils_3.08-6ubuntu3_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "sysvinit"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-cloud-keyring_2023.11.28.1_all.deb",
+        "data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-cloudimage-keyring_2023.11.28.1_all.deb",
+        "data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-dbgsym-keyring_2023.11.28.1_all.deb",
+        "data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-keyring_2023.11.28.1_all.deb",
+        "data/processed/m3-t79-clean/ubuntu-keyring/ubuntu-oem-keyring_2023.11.28.1_all.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "ubuntu-keyring"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

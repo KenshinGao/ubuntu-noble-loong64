@@ -1,0 +1,41 @@
+# W3/M1-vm dpkg install dependency and layer audit
+date: 2026-12-27T15:20:06.452083+08:00
+manifest: manifests/w3-dpkg-install-manifest.csv
+source of metadata: dpkg-deb -f on each selected .deb; version checks via dpkg --compare-versions
+
+packages_total: 38
+layers: L1=1, L2=18, L3=5, L4=3, L5=11
+architectures: all=1, loong64=37
+
+## layer contents
+L1 (1): libc6
+L2 (18): libc-bin libcrypt1 libzstd1 liblzma5 libbz2-1.0 libmd0 libpcre2-8-0 libselinux1 libsepol2 libcap2 libacl1 libattr1 libtinfo6 libncursesw6 libncurses6 mawk tar debianutils
+L3 (5): dpkg base-passwd base-files ncurses-base ncurses-bin
+L4 (3): dash bash coreutils
+L5 (11): grep gzip sed diffutils findutils hostname xz-utils bzip2 libcap2-bin acl attr
+
+## Pre-Depends/Deps layer-order audit (Pre-Depends provider must be in an earlier layer; Depends in same or earlier layer)
+missing_dependency_alternatives: 0
+version_constraint_failures: 0
+layer_order_violations: 0
+
+## Conflicts/Breaks against the selected set
+conflicts_or_breaks_hit: 0
+
+## virtual/provided dependencies used
+  awk -> mawk (Provides: awk) at L2
+  base -> base-files
+  ncurses-runtime -> ncurses-base
+  rgrep -> grep
+  usr-is-merged -> base-files
+
+## expected deviations recorded, not hidden
+- libc6 W2 artifact has empty Depends and Pre-Depends; its libgcc dependency cannot be audited here.
+- target packages libgcc-s1 and libstdc++6 were not built as dpkg-managed packages; rootfs carries cross runtime files listed in /etc/w3-bootstrap-inputs.txt.
+- rootfs-w3-boot was assembled with dpkg-deb -x, so /etc/ld.so.conf differs from the libc-bin conffile; the guest test uses --force-confdef --force-confold to keep the preassembled config.
+- which is provided by debianutils (L2), so the L1 libc6 postinst prints a non-fatal "which: not found".
+
+result: PASS
+
+## ELF NEEDED coverage (separate scan)
+see reports/work/w3-dpkg-needed-scan.log: selected-package ELF files scanned 494; NEEDED sonames not covered by selected files = 0

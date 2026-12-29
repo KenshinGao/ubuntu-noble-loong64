@@ -1,0 +1,36 @@
+# target image read-only inspection: data/processed/release-final/ubuntu-24.04-live-server-loong64/test/target.img
+## /etc/fstab
+# /etc/fstab: static file system information.
+UUID=ef037132-6c36-419b-8217-84b78f64a0ac / ext4 defaults 0 1
+
+## /boot/grub/grub.cfg
+set timeout=5
+set default=0
+set pager=0
+menuentry 'Ubuntu Server' --id ubuntu-server {
+  search --no-floppy --file --set=root /boot/vmlinuz-6.8.0-163-generic
+  linux /boot/vmlinuz-6.8.0-163-generic root=PARTUUID=1e3600c0-cc4c-414d-bb46-fd2a7f6f9e48 ro console=tty0 console=ttyS0
+  boot
+}
+
+## /etc/apt/sources.list.d/ubuntu.sources
+Types: deb
+URIs: file:///var/lib/ubuntu-apt/repo
+Suites: noble
+Components: main
+Signed-By: /usr/share/keyrings/ubuntu-noble-loong64-archive-keyring.gpg
+
+## /etc/systemd/system/ubuntu-release-verify.service
+[Unit]
+Description=Ubuntu Server release verification
+After=chrony.service multi-user.target
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/ubuntu-verify/verify-service.sh
+TimeoutStartSec=0
+StandardOutput=append:/dev/console
+StandardError=append:/dev/console
+
+## /usr/lib/installer payload
+/usr/lib/ubuntu-installer: File not found by ext2_lookup

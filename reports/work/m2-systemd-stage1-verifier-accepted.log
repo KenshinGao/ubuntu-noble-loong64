@@ -1,0 +1,12 @@
+deb_dir=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/systemd
+deb_count=19
+elf_files_checked=112
+textrel_count=0
+elf_types={'DYN': 112}
+KEY_BINARY usr/lib/systemd/systemd: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-journald: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-logind: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/udevadm: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/lib/systemd/systemd-resolved: Type: DYN (Position-Independent Executable file)
+KEY_BINARY usr/bin/systemd-analyze: Type: DYN (Position-Independent Executable file)
+M2_SYSTEMD_BUILD_REGRESSION=OK

@@ -1,0 +1,54 @@
+diff --git a/scripts/bootstrap/build-w2.sh b/scripts/bootstrap/build-w2.sh
+index d6d6f6e..0e6b348 100755
+--- a/scripts/bootstrap/build-w2.sh
++++ b/scripts/bootstrap/build-w2.sh
+@@ -121,6 +121,24 @@ prepare_glibc() {
+   fi
+ }
+ 
++# Apply the gcc-14 bootstrap target-libs patch and check that it is present.
++# gcc-14 cross-build-native must use the loong64 target GMP/MPFR/MPC in
++# TARGET_SYSROOT; see patches/gcc-14/README.md.
++prepare_gcc14() {
++  local dir="$1" patch="$REPO/patches/gcc-14/0001-bootstrap-target-libs.patch"
++  [ -f "$patch" ] || die "missing gcc-14 target-libs patch: $patch"
++  [ -d "$dir" ] || { printf '[dry-run] prepare gcc-14 target-libs patch (tree not unpacked): %s\n' "$dir"; return 0; }
++  if grep -Fq 'with-gmp-include=$(TARGET_SYSROOT)' "$dir/debian/rules2"; then
++    note "gcc-14 target-libs patch already present"
++  elif [ "$EXECUTE" -eq 1 ]; then
++    ( cd "$dir" && patch -p1 < "$patch" )
++    grep -Fq 'with-gmp-include=$(TARGET_SYSROOT)' "$dir/debian/rules2" \
++      || die "gcc-14 target-libs patch did not apply"
++  else
++    printf '[dry-run] (cd %q && patch -p1 < %q)\n' "$dir" "$patch"
++  fi
++}
++
+ # Run dpkg-buildpackage for one tree.
+ #   $1 tree, $2 DEB_BUILD_PROFILES, $3 optional DEB_GCC_VERSION (glibc only),
+ #   $4 optional DEB_BUILD_OPTIONS (default: "nocheck nodoc")
+@@ -153,12 +171,19 @@ step_glibc_stage1() {
+ }
+ 
+ step_gcc14() {
+-  note "===== step: gcc-14 14.2.0-4ubuntu2~24.04.2 (optional, for gcc-14-base) ====="
++  note "===== step: gcc-14 14.2.0-4ubuntu2~24.04.2 (runtime packages + gcc-14-base) ====="
++  if [ "$EXECUTE" -eq 1 ] && ! PATH="$WRAPPER_DIR:$PATH" command -v loongarch64-linux-gnu-g++-14 >/dev/null; then
++    die "gcc-14 requires loongarch64-linux-gnu-g++-14 on PATH (see patches/gcc-14/README.md)"
++  fi
+   unpack gcc-14 14.2.0-4ubuntu2~24.04.2 gcc-14
+-  # W2 only needs C/C++ (and gcc-14-base). In this gcc packaging, lang= only
+-  # enables the listed languages; it does NOT disable the defaults, so use
+-  # nolang= to skip Fortran/ObjC and their extra target compilers.
+-  run_build "$BUILD_ROOT/gcc-14/src" "nocheck nodoc" "" "nocheck nodoc nolang=fortran,objc,obj-c++"
++  prepare_gcc14 "$BUILD_ROOT/gcc-14/src"
++  # W2 needs C/C++ and the runtime packages. gcc-14 defaults include Ada, D,
++  # M2, and Rust in addition to C/C++ (unlike gcc-13), so disable everything
++  # not built here. JIT is also disabled for this runtime-only bootstrap: its
++  # separate build-jit target libstdc++ uses the unversioned cross g++;
++  # see patches/gcc-14/README.md.
++  run_build "$BUILD_ROOT/gcc-14/src" "nocheck nodoc" "" \
++    "nocheck nodoc nolang=fortran,objc,obj-c++,ada,d,m2,rust,go,jit"
+ }
+ 
+ step_gcc13() {

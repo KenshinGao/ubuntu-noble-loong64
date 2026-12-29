@@ -1,0 +1,78 @@
+# T88 dependency clean build
+date: 2026-12-28T05:36:46+08:00
+source: sqlite3
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/sqlite3/3.45.1-1ubuntu2.12/sqlite3_3.45.1-1ubuntu2.12.dsc
+dsc_sha256: 2368527c8f807778206d7862400e8c45521c7a6ba912af910da08b45d39b1274
+outdir: data/processed/m3-t88-builddeps/sqlite3
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting sqlite3 in data/processed/m3-t88-builddeps/sqlite3/src
+dpkg-source: info: unpacking sqlite3_3.45.1.orig.tar.xz
+dpkg-source: info: unpacking sqlite3_3.45.1.orig-www.tar.xz
+dpkg-source: info: unpacking sqlite3_3.45.1-1ubuntu2.12.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 10-520466-libsqlite3-depends-on-libdl.patch
+dpkg-source: info: applying 10-520478-squash-bad-deps.patch
+dpkg-source: info: applying 20-hurd-locking-style.patch
+dpkg-source: info: applying 30-cross.patch
+dpkg-source: info: applying 10-665363-disable-malloc-usable-size.patch
+dpkg-source: info: applying 31-increase_SQLITE_MAX_DEFAULT_PAGE_SIZE_to_32k.patch
+dpkg-source: info: applying 32-dynamic_link.patch
+dpkg-source: info: applying 02-use-packaged-lempar.c.patch
+dpkg-source: info: applying 40-amalgamation_configure.patch
+dpkg-source: info: applying CVE-2025-29087_3277.patch
+dpkg-source: info: applying CVE-2025-29088.patch
+dpkg-source: info: applying CVE-2025-6965.patch
+dpkg-source: info: applying CVE-2025-7709.patch
+dpkg-source: info: applying CVE-2026-11822_4.patch
+dpkg-source: info: applying CVE-2026-50812.patch
+dpkg-source: info: applying CVE-2026-50813.patch
+dpkg-source: info: applying CVE-2026-39113.patch
+dpkg-source: info: applying CVE-2026-119377-pre1.patch
+dpkg-source: info: applying CVE-2026-119371-pre1.patch
+dpkg-source: info: applying CVE-2026-119377-1.patch
+dpkg-source: info: applying CVE-2026-119377-2.patch
+dpkg-source: info: applying CVE-2026-119373.patch
+dpkg-source: info: applying CVE-2026-119374.patch
+dpkg-source: info: applying CVE-2026-119375.patch
+dpkg-source: info: applying CVE-2026-119379.patch
+dpkg-source: info: applying CVE-2026-119372.patch
+dpkg-source: info: applying CVE-2026-119378.patch
+dpkg-source: info: applying CVE-2026-119376.patch
+dpkg-source: info: applying CVE-2026-119371.patch
+dpkg-source: info: applying CVE-2026-119591.patch
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: lynx
+check_rc=1
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: lynx
+mode_check_rc=1
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package sqlite3
+dpkg-buildpackage: info: source version 3.45.1-1ubuntu2.12
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by John Breton <john.breton@canonical.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-checkbuilddeps: error: Unmet build dependencies: lynx
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+build_rc=3
+
+== outputs ==
+
+T88_BUILD_DEP source=sqlite3 build_flag=-B check_rc=1 mode_check_rc=1 build_rc=3 include_style=isystem

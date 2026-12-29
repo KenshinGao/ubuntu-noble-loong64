@@ -1,0 +1,10 @@
+# T9 libseccomp strict build-deps check (audit only)
+date: 2026-12-26T14:37:39+00:00
+cmd: DEB_BUILD_PROFILES=nopython DEB_BUILD_OPTIONS=nocheck dpkg-checkbuilddeps -a loong64
+cwd: data/processed/libseccomp-build/libseccomp-2.5.5
+
+dpkg-checkbuilddeps: error: Unmet build dependencies: linux-libc-dev
+exit=1
+
+note: host has linux-libc-dev:amd64 6.8.0-155.155 and linux-libc-dev-loong64-cross 6.8.0-39.39cross1;
+      the cross compiler uses the -cross headers. Strict Debian build-deps satisfaction for loong64 would require target-arch linux-libc-dev in the build chroot.

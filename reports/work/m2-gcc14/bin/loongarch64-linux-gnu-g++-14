@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /data/dsh/ubuntu-loongarch64/data/processed/w2-build/gcc-14/cross-tools/root/usr/bin/loongarch64-linux-gnu-g++-14 "$@"

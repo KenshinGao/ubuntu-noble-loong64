@@ -1,0 +1,12 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -7,6 +7,9 @@
+ 
+ confflags =
+ 
++confflags += --disable-debconf
++confflags += --disable-selinux
++
+ ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)
+ confflags += --disable-docs
+ endif

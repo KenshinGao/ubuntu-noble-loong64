@@ -1,0 +1,20 @@
+APT_CHECK_OK: Origin=Ubuntu
+APT_CHECK_OK: Label=Ubuntu 24.04 LTS loong64
+APT_CHECK_OK: Suite=noble
+APT_CHECK_OK: Codename=noble
+APT_CHECK_OK: Architectures=loong64
+APT_CHECK_OK: Components=main
+APT_CHECK_OK: no internal-only token in metadata header
+metadata_file=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo/dists/noble/Release
+expected Origin=Ubuntu Label='Ubuntu' or 'Ubuntu 24.04 LTS loong64' Suite=noble Codename=noble Arch=loong64
+RELEASE_APT_METADATA_OK
+APT_CHECK_OK: Origin=Ubuntu
+APT_CHECK_OK: Label=Ubuntu 24.04 LTS loong64
+APT_CHECK_OK: Suite=noble
+APT_CHECK_OK: Codename=noble
+APT_CHECK_OK: Architectures=loong64
+APT_CHECK_OK: Components=main
+APT_CHECK_OK: no internal-only token in metadata header
+metadata_file=/data/dsh/ubuntu-loongarch64/data/processed/ubuntu-noble-loong64-apt-repo-release/repo/dists/noble/InRelease
+expected Origin=Ubuntu Label='Ubuntu' or 'Ubuntu 24.04 LTS loong64' Suite=noble Codename=noble Arch=loong64
+RELEASE_APT_METADATA_OK

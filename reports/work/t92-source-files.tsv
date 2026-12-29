@@ -1,0 +1,4 @@
+source	version	pocket	component	url	file	sha256	size	verified	source_index
+python-roman	3.3-3	noble	main	https://archive.ubuntu.com/ubuntu/pool/main/p/python-roman/python-roman_3.3-3.debian.tar.xz	python-roman_3.3-3.debian.tar.xz	d2bc6e1394b6974c0f4946d9f36106a051ffd94d36f6eda9ada6edae5853d92b	7116	yes	noble/main/Sources.gz
+python-roman	3.3-3	noble	main	https://archive.ubuntu.com/ubuntu/pool/main/p/python-roman/python-roman_3.3-3.dsc	python-roman_3.3-3.dsc	f19d1b4b95f893c29dd6765e813e3817b30f151223d1137693b82fc072fc7105	1522	yes	noble/main/Sources.gz
+python-roman	3.3-3	noble	main	https://archive.ubuntu.com/ubuntu/pool/main/p/python-roman/python-roman_3.3.orig.tar.gz	python-roman_3.3.orig.tar.gz	8846a7491dd9f59dc6bce1a950e055253804c6fcf11d14a088b4e2a7d6e4d29e	7174	yes	noble/main/Sources.gz

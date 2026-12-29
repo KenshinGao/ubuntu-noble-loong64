@@ -1,0 +1,31 @@
+{
+  "entries": 64,
+  "by_state": {
+    "blocked": 1,
+    "pending": 61,
+    "succeeded": 2
+  },
+  "by_level": {
+    "L0": 62,
+    "L1": 2
+  },
+  "blocked": [
+    {
+      "id": "linux-6.8.0-163.163",
+      "reason": "Ubuntu Noble linux Architecture field excludes loong64; kernel config/packaging required (M1 W5)."
+    }
+  ],
+  "next": "gcc-14-14.2.0-4ubuntu2~24.04.2",
+  "metadata": {
+    "created_at": "2026-12-26T15:02:04Z",
+    "updated_at": "2026-12-26T15:02:04Z",
+    "distribution": "noble",
+    "target_arch": "loong64",
+    "seed_manifest": "manifests/buildfarm-queue-seed.yaml",
+    "seed_sha256": "d6887aef7a7093f76945b0cb1c51bb727819892e3641bfb2fef47f9903ee667e",
+    "pins_manifest": "manifests/buildfarm-source-pins.yaml",
+    "pins_sha256": "eb1046194d80f794ef56221f595ae7894998c4fd20c209554fcb3e802b33f232",
+    "entry_count": 64,
+    "note": "M1 seed queue derived from build-priorities stages; entries default to pending/L0 unless a buildfarm-evidence overlay records real build evidence. Linux is blocked until W5 kernel work. Status is runtime state: initialize with build_queue.py init into data/raw/work/buildfarm/."
+  }
+}

@@ -1,0 +1,4 @@
+package	path	size_bytes	sha256	file_description
+systemd-boot-efi	usr/lib/systemd/boot/efi/addonloongarch64.efi.stub	2560	afdd132df678900b1b9a1ee47c2077e5b02bf658d9aaf3daf1c0cc219d51b74f	PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 3 sections
+systemd-boot-efi	usr/lib/systemd/boot/efi/linuxloongarch64.efi.stub	60928	d8b6d0429b70fb702a32a6b117cd886bd138f0eb528d702d5d9853bdb8a301a6	PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 5 sections
+systemd-boot-efi	usr/lib/systemd/boot/efi/systemd-bootloongarch64.efi	91136	4dc222c42f9ab6f6fe5fdc30f179e28da8f51151504bcb7b0e137bcd791d447b	PE32+ executable (EFI application) LoongArch 64-bit (stripped to external PDB), for MS Windows, 6 sections

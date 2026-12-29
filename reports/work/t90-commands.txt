@@ -1,0 +1,39 @@
+T90 debconf/tzdata native -A builds
+====================================
+Build host only; no host package installs or /etc /usr writes; no SSH/BMC/
+kexec; no host QEMU; no git/docs edits; no candidate/repo/rootfs/ISO
+changes. T69-T89 outputs were read-only; canonical target sysroot/shlibs
+were not modified.
+
+Source/helper acquisition:
+  python3 scripts/test/m3-fetch-t90-indep.py
+  # natsort 8.0.2-2 and polib 1.1.1-1 source dscs/files, Release/Sources
+  # verification, dsc GPG rc0.
+  python3 scripts/test/m3-fetch-t90-bins.py
+  # official noble universe binary helper debs verified against signed
+  # Release and binary-amd64 Packages index.
+  mkdir -p data/processed/m3-t90-pythonpath
+  dpkg-deb -x data/raw/t90-bins/.../python3-natsort_8.0.2-2_all.deb \
+    data/processed/m3-t90-pythonpath
+  dpkg-deb -x data/raw/t90-bins/.../python3-polib_1.1.1-1_all.deb \
+    data/processed/m3-t90-pythonpath
+  # PYTHONPATH=.../usr/lib/python3/dist-packages; helper import versions
+  # 8.0.2 and 1.1.1.
+
+Builds (native host, -A, no -a, no -d):
+  bash scripts/test/m3-clean-build-t90-indep.sh debconf data/processed/m3-t90-clean
+  bash scripts/test/m3-clean-build-t90-indep.sh tzdata data/processed/m3-t90-clean
+  # fresh dsc; T83+T86+T88+T90 helper temp admin; host perl/python3;
+  # PYTHONPATH helper staging; -A -uc -us -j2; no -d.
+
+Verification:
+  python3 scripts/test/m3-verify-t90-clean-builds.py
+  # 8 debs all-arch; 3 T62 matches; 5 extras; 3 byte-identical; 0 ELF.
+
+libcap-ng preflight only:
+  # reports/work/t90-libcap-ng-preflight.log
+  # Build-Depends full/arch rc0; no host python3-config/Python.h; no target
+  # python3.12 files; T87 configure still fails python3-config. No rebuild,
+  # no no-python/-d fallback, no success claim.
+
+No adoption; no full M3 claim; host attempt4 pending.

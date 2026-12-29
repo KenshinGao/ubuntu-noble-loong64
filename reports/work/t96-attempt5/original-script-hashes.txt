@@ -1,0 +1,4 @@
+ced571a5e5f2a8887542b9d4b9748a7209c52b79ae71b3a309c58b79cd44fb17  scripts/test/m4c-release-attempt5-target-inspect.sh
+ced571a5e5f2a8887542b9d4b9748a7209c52b79ae71b3a309c58b79cd44fb17  reports/work/t96-attempt5/original-m4c-release-attempt5-target-inspect.sh
+4a734b684c925a5fc67c99a905587bae43a41d8d97b68024b643c022bcf0edaa  scripts/test/m4c-release-attempt5-installer-paths-qemu.sh
+b147c966500d2c5af9789f88bf8707bae3e09d393e78fa40a3fc8be35ad4da3c  scripts/test/m4c-release-qemu-host.sh

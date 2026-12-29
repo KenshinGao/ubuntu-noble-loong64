@@ -1,0 +1,7 @@
+### wrapper PATH test
+/data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-gcc
+loongarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0
+compile rc=0
+hello from LoongArch64: Linux 6.8.0-124-generic loongarch64
+run rc=0
+685ba985ebeffb1419dd7e6ee51241bc5881daea4fe01f578dfa7c58b6051c77  reports/work/toolchain-hello-wrapper

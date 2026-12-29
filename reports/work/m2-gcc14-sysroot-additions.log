@@ -1,0 +1,36 @@
+=== add-w3-sysroot-debs 2026-12-27T18:24:31+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w2-build/gcc-14/gcc-14-base_14.2.0-4ubuntu2~24.04.2_loong64.deb
+  package: gcc-14-base 14.2.0-4ubuntu2~24.04.2 (loong64)
+  sha256: cd63108d67e337c787c519abe05a08569d00ba8c2c60e010043f75620cc7be33
+  new_files: 3 conflicts: 0
+    + ./usr/share/doc/gcc-14-base/TODO.Debian
+    + ./usr/share/doc/gcc-14-base/changelog.Debian.gz
+    + ./usr/share/doc/gcc-14-base/copyright
+deb: data/processed/w2-build/gcc-14/libgcc-s1_14.2.0-4ubuntu2~24.04.2_loong64.deb
+  package: libgcc-s1 14.2.0-4ubuntu2~24.04.2 (loong64)
+  sha256: 5baece28959a21fb1346b9f2e78857a24607af696f1dc753a526823ca17370c3
+  new_files: 3 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libgcc_s.so.1
+    + ./usr/share/lintian/overrides/libgcc-s1
+    + ./usr/share/doc/libgcc-s1
+deb: data/processed/w2-build/gcc-14/libstdc++6_14.2.0-4ubuntu2~24.04.2_loong64.deb
+  package: libstdc++6 14.2.0-4ubuntu2~24.04.2 (loong64)
+  sha256: 53fede71521bb24fca1f48ec631e3d750a63495025462e1cba29277590ef4d1d
+  new_files: 8 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33
+    + ./usr/share/gcc/python/libstdcxx/__init__.py
+    + ./usr/share/gcc/python/libstdcxx/v6/__init__.py
+    + ./usr/share/gcc/python/libstdcxx/v6/printers.py
+    + ./usr/share/gcc/python/libstdcxx/v6/xmethods.py
+    + ./usr/share/gdb/auto-load/usr/lib/loongarch64-linux-gnu/libstdc++.so.6.0.33-gdb.py
+    + ./usr/lib/loongarch64-linux-gnu/libstdc++.so.6
+    + ./usr/share/doc/libstdc++6
+=== summary ===
+added_packages: 3
+added_files: 14
+conflict_files: 0
+added: gcc-14-base 14.2.0-4ubuntu2~24.04.2 loong64
+added: libgcc-s1 14.2.0-4ubuntu2~24.04.2 loong64
+added: libstdc++6 14.2.0-4ubuntu2~24.04.2 loong64

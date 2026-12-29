@@ -1,0 +1,281 @@
+diff -ruN a/debian/control b/debian/control
+--- a/debian/control	2025-03-17 13:19:44.000000000 +0000
++++ b/debian/control	2026-12-26 14:13:15.406316312 +0000
+@@ -32,13 +32,13 @@
+  liblzo2-dev,
+  lzop,
+  dosfstools [any-i386 any-amd64 any-arm64],
+- squashfs-tools [any-i386 any-amd64 any-arm64 any-riscv64],
++ squashfs-tools [any-i386 any-amd64 any-arm64 any-riscv64 any-loong64],
+  wamerican,
+  libparted-dev [any-powerpc any-ppc64 any-ppc64el],
+  pkg-config,
+  bash-completion,
+- libefiboot-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64],
+- libefivar-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64],
++ libefiboot-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
++ libefivar-dev [i386 amd64 ia64 x32 armel armhf arm64 riscv64 loong64],
+ Build-Conflicts: autoconf2.13, libzfs-dev, libnvpair-dev
+ Standards-Version: 3.9.6
+ Homepage: https://www.gnu.org/software/grub/
+@@ -66,9 +66,9 @@
+  This is a dummy transitional package that depends on grub-coreboot.
+ 
+ Package: grub-efi
+-Architecture: any-i386 any-amd64 any-arm64 any-ia64 any-arm any-riscv64
++Architecture: any-i386 any-amd64 any-arm64 any-ia64 any-arm any-riscv64 any-loong64
+ Pre-Depends: ${misc:Pre-Depends}
+-Depends: ${misc:Depends}, grub-efi-ia32 (>= ${binary:Version}) [any-i386], grub-efi-amd64 [any-amd64], grub-efi-arm64 [any-arm64], grub-efi-ia64 (>= ${binary:Version}) [any-ia64], grub-efi-arm (>= ${binary:Version}) [any-arm], grub-efi-riscv64 (>= ${binary:Version}) [any-riscv64]
++Depends: ${misc:Depends}, grub-efi-ia32 (>= ${binary:Version}) [any-i386], grub-efi-amd64 [any-amd64], grub-efi-arm64 [any-arm64], grub-efi-ia64 (>= ${binary:Version}) [any-ia64], grub-efi-arm (>= ${binary:Version}) [any-arm], grub-efi-riscv64 (>= ${binary:Version}) [any-riscv64], grub-efi-loong64 (>= ${binary:Version}) [any-loong64]
+ Multi-Arch: foreign
+ Description: GRand Unified Bootloader, version 2 (dummy package)
+  This is a dummy package that depends on the grub-efi-$ARCH package most likely
+@@ -80,7 +80,7 @@
+ Depends: ${shlibs:Depends}, ${misc:Depends}, gettext-base, ${lsb-base-depends}, python3, python3-apt
+ Replaces: grub-pc (<< 2.00-4), grub-ieee1275 (<< 2.00-4), grub-efi (<< 1.99-1), grub-coreboot (<< 2.00-4), grub-linuxbios (<< 1.96+20080831-1), grub-efi-ia32 (<< 2.00-4), grub-efi-amd64 (<< 2.00-4), grub-efi-ia64 (<< 2.00-4), grub-yeeloong (<< 2.00-4), init-select
+ Recommends: os-prober (>= 1.33)
+-Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-ia64 any-arm any-arm64 riscv64], xorriso (>= 0.5.6.pl00), desktop-base (>= 4.0.6), console-setup
++Suggests: multiboot-doc, grub-emu [any-i386 any-amd64 any-powerpc], mtools [any-i386 any-amd64 any-ia64 any-arm any-arm64 riscv64 loong64], xorriso (>= 0.5.6.pl00), desktop-base (>= 4.0.6), console-setup
+ Conflicts: init-select
+ # mdadm: See bugs #435983 and #455746
+ Breaks: mdadm (<< 2.6.7-2), lupin-support (<< 0.55), friendly-recovery (<< 0.2.13), apport (<< 2.1.1)
+@@ -97,7 +97,7 @@
+ # Not Architecture: any because this package contains some things which are
+ # only built when there is a real platform (e.g. grub-install), and the rest
+ # of the package is not very useful in a utilities-only build.
+-Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64
++Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64 any-loong64
+ Depends: grub-common (= ${binary:Version}), dpkg (>= 1.15.4), ${shlibs:Depends}, ${misc:Depends}
+ Replaces: grub, grub-legacy, ${legacy-doc-br}, grub-common (<< 1.99-1), grub-pc (<< 2.02+dfsg1-7), grub-coreboot (<< 2.02+dfsg1-7), grub-efi-ia32 (<< 2.02+dfsg1-7), grub-efi-amd64 (<< 2.02+dfsg1-7), grub-efi-ia64 (<< 2.02+dfsg1-7), grub-efi-arm (<< 2.02+dfsg1-7), grub-efi-arm64 (<< 2.02+dfsg1-7), grub-ieee1275 (<< 2.02+dfsg1-7), grub-uboot (<< 2.02+dfsg1-7), grub-xen (<< 2.02+dfsg1-7), grub-yeeloong (<< 2.02+dfsg1-7), grub-cloud-amd64 (<< 0.0.4)
+ Conflicts: grub-legacy
+@@ -582,6 +582,56 @@
+  use on RISC-V 64-bit systems with UEFI.  Installing this package indicates that
+  this version of GRUB should be the active boot loader.
+ 
++Package: grub-efi-loong64-bin
++Architecture: any-loong64
++Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (>= 2.02~beta2-9)
++Recommends: efibootmgr [linux-any]
++Multi-Arch: foreign
++XB-Efi-Vendor: ${efi:Vendor}
++Description: GRand Unified Bootloader, version 2 (loong64 UEFI modules)
++ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
++ cleaner design than its predecessors, and provides the following new features:
++ .
++  - Scripting in grub.cfg using BASH-like syntax.
++  - Support for modern partition maps such as GPT.
++  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
++    add-ons can plug in their own script rules and trigger updates by invoking
++    update-grub.
++ .
++ This package contains GRUB modules that have been built for use on loong64
++ systems with UEFI.  It can be installed in parallel with other flavours,
++ but will not automatically install GRUB as the active boot loader nor
++ automatically update grub.cfg on upgrade unless grub-efi-loong64 is also
++ installed.
++
++Package: grub-efi-loong64-dbg
++Section: debug
++Architecture: any-loong64
++Depends: ${misc:Depends}, grub-efi-loong64-bin (= ${binary:Version})
++Multi-Arch: foreign
++Description: GRand Unified Bootloader, version 2 (loong64 UEFI debug files)
++ This package contains debugging files for grub-efi-loong64-bin.  You only
++ need these if you are trying to debug GRUB using its GDB stub.
++
++Package: grub-efi-loong64
++Architecture: any-loong64
++Pre-Depends: ${misc:Pre-Depends}
++Depends: ${shlibs:Depends}, ${misc:Depends}, grub2-common (>= 2.02~beta2-9), grub-efi-loong64-bin (= ${binary:Version}), ucf
++Multi-Arch: foreign
++Description: GRand Unified Bootloader, version 2 (loong64 UEFI version)
++ GRUB is a portable, powerful bootloader.  This version of GRUB is based on a
++ cleaner design than its predecessors, and provides the following new features:
++ .
++  - Scripting in grub.cfg using BASH-like syntax.
++  - Support for modern partition maps such as GPT.
++  - Modular generation of grub.cfg via update-grub.  Packages providing GRUB
++    add-ons can plug in their own script rules and trigger updates by invoking
++    update-grub.
++ .
++ This is a dependency package for a version of GRUB that has been built for
++ use on LoongArch 64-bit systems with UEFI.  Installing this package indicates
++ that this version of GRUB should be the active boot loader.
++
+ Package: grub-ieee1275-bin
+ Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64
+ Depends: ${shlibs:Depends}, ${misc:Depends}, grub-common (= ${binary:Version})
+@@ -821,7 +871,7 @@
+ Package: grub-theme-starfield
+ # Could be Architecture: any, but in practice this package is useless in a
+ # utilities-only build.
+-Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64
++Architecture: any-i386 any-amd64 any-powerpc any-ppc64 any-ppc64el any-sparc any-sparc64 any-mipsel any-ia64 any-arm any-arm64 any-riscv64 any-loong64
+ Depends: ${misc:Depends}, grub-common (= ${binary:Version})
+ Multi-Arch: foreign
+ Description: GRand Unified Bootloader, version 2 (starfield theme)
+diff -ruN a/debian/patches/loongarch64-efi-support.patch b/debian/patches/loongarch64-efi-support.patch
+--- a/debian/patches/loongarch64-efi-support.patch	1970-01-01 00:00:00.000000000 +0000
++++ b/debian/patches/loongarch64-efi-support.patch	2026-12-26 14:17:31.504662947 +0000
+@@ -0,0 +1,53 @@
++From: Noble Loong64 project <noble-loong64@localhost>
++Date: Sat, 26 Dec 2026 00:00:00 +0800
++Subject: [PATCH] loongarch64: complete EFI platform support in Ubuntu grub2
++
++Upstream GRUB 2.12 already supports loongarch64-efi.  Ubuntu's packaging
++patches, however, left two downstream gaps:
++
++1. ubuntu-install-signed.patch derives efi_suffix/efi_suffix_upper for all
++   EFI platforms but omits GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI, so removable
++   media installation aborts with "You've found a bug".
++2. secure-boot/efi-use-peimage-shim.patch enables the peimage PE loader for
++   x86/arm/riscv only and does not list GRUB_PE32_MACHINE_LOONGARCH64, although
++   GRUB 2.12 already defines the machine constant.
++
++This mirrors the corresponding loong64 changes in Debian's grub2 2.12
++(2.12-9+deb13u4) packaging.
++
++Draft status: not built or tested on Loongson hardware.
++---
++--- a/util/grub-install.c
+++++ b/util/grub-install.c
++@@ -1319,6 +1319,10 @@
++ 	  efi_suffix = "aa64";
++ 	  efi_suffix_upper = "AA64";
++ 	  break;
+++	case GRUB_INSTALL_PLATFORM_LOONGARCH64_EFI:
+++	  efi_suffix = "loongarch64";
+++	  efi_suffix_upper = "LOONGARCH64";
+++	  break;
++ 	case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++ 	  efi_suffix = "riscv32";
++ 	  efi_suffix_upper = "RISCV32";
++--- a/grub-core/Makefile.core.def
+++++ b/grub-core/Makefile.core.def
++@@ -1884,6 +1884,7 @@
++   enable = x86_64_efi;
++   enable = riscv32_efi;
++   enable = riscv64_efi;
+++  enable = loongarch64_efi;
++ };
++ 
++ 
++--- a/grub-core/loader/efi/peimage.c
+++++ b/grub-core/loader/efi/peimage.c
++@@ -62,6 +62,8 @@
++   GRUB_PE32_MACHINE_RISCV32,
++ #elif defined(__riscv) && __riscv_xlen == 64
++   GRUB_PE32_MACHINE_RISCV64,
+++#elif defined(__loongarch__) && __loongarch_grlen == 64
+++  GRUB_PE32_MACHINE_LOONGARCH64,
++ #endif
++ };
++ 
+diff -ruN a/debian/patches/series b/debian/patches/series
+--- a/debian/patches/series	2025-03-17 13:19:51.000000000 +0000
++++ b/debian/patches/series	2026-12-26 14:17:36.166399331 +0000
+@@ -184,3 +184,4 @@
+ cve-2025-jan/fs-xfs-Fix-grub_xfs_iterate_dir-return-value-in-case-of-f.patch
+ cve-2025-jan/fs-xfs-Propagate-incorrect-inode-error-from-grub_xfs_read.patch
+ cve-2025-jan/fs-xfs-Handle-root-inode-read-failure-in-grub_xfs_mount.patch
++loongarch64-efi-support.patch
+diff -ruN a/debian/postinst.in b/debian/postinst.in
+--- a/debian/postinst.in	2025-03-17 13:19:44.000000000 +0000
++++ b/debian/postinst.in	2026-12-26 14:13:52.068935503 +0000
+@@ -786,7 +786,7 @@
+         fi
+       ;;
+ 
+-      grub-efi-ia32|grub-efi-amd64|grub-efi-ia64|grub-efi-arm|grub-efi-arm64|grub-efi-riscv64)
++      grub-efi-ia32|grub-efi-amd64|grub-efi-ia64|grub-efi-arm|grub-efi-arm64|grub-efi-riscv64|grub-efi-loong64)
+         bootloader_id="$(config_item GRUB_DISTRIBUTOR | tr A-Z a-z | \
+                          cut -d' ' -f1)"
+         case $bootloader_id in
+@@ -800,6 +800,7 @@
+           grub-efi-arm)   target=arm-efi ;;
+           grub-efi-arm64) target=arm64-efi ;;
+           grub-efi-riscv64) target=riscv64-efi ;;
++          grub-efi-loong64) target=loongarch64-efi ;;
+         esac
+         if [ "$bootloader_id" ] && [ -e "/boot/grub/$target/core.efi" ]; then
+           if dpkg --compare-versions "$2" lt-nl 2.02-1~; then
+diff -ruN a/debian/rules b/debian/rules
+--- a/debian/rules	2025-03-17 13:19:44.000000000 +0000
++++ b/debian/rules	2026-12-26 14:13:45.176006987 +0000
+@@ -69,7 +69,7 @@
+ # REAL_PACKAGES build an actual grub variant (and therefore have both configure
+ # and build stages). EXTRA_PACKAGES do not build grub but may depend on a
+ # REAL_PACKAGE (and therefore only have a build stage)
+-REAL_PACKAGES = grub-common grub-emu grub-pc grub-coreboot grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-ieee1275 grub-firmware-qemu grub-uboot grub-xen grub-yeeloong
++REAL_PACKAGES = grub-common grub-emu grub-pc grub-coreboot grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-efi-loong64 grub-ieee1275 grub-firmware-qemu grub-uboot grub-xen grub-yeeloong
+ EXTRA_PACKAGES = grub-rescue-pc grub-xen-host
+ 
+ ifneq (,$(filter i386 amd64,$(DEB_HOST_ARCH_CPU)))
+@@ -86,6 +86,8 @@
+ COMMON_PLATFORM := efi-arm64
+ else ifeq (riscv64,$(DEB_HOST_ARCH_CPU))
+ COMMON_PLATFORM := efi-riscv64
++else ifeq (loong64,$(DEB_HOST_ARCH_CPU))
++COMMON_PLATFORM := efi-loong64
+ else
+ COMMON_PLATFORM := none
+ BUILD_PACKAGES += grub-none
+@@ -98,6 +100,8 @@
+ FLICKER_FREE_BOOT := no
+ else ifeq ($(DEB_HOST_ARCH_CPU),riscv64)
+ FLICKER_FREE_BOOT := no
++else ifeq ($(DEB_HOST_ARCH_CPU),loong64)
++FLICKER_FREE_BOOT := no
+ else
+ FLICKER_FREE_BOOT := yes
+ endif
+@@ -136,6 +140,8 @@
+ debian/stamps/build-grub-efi-arm64 install/grub-efi-arm64: export SB_EFI_NAME := aa64
+ debian/stamps/build-grub-efi-riscv64 install/grub-efi-riscv64: export SB_PLATFORM := riscv64-efi
+ debian/stamps/build-grub-efi-riscv64 install/grub-efi-riscv64: export SB_EFI_NAME := riscv64
++debian/stamps/build-grub-efi-loong64 install/grub-efi-loong64: export SB_PLATFORM := loongarch64-efi
++debian/stamps/build-grub-efi-loong64 install/grub-efi-loong64: export SB_EFI_NAME := loongarch64
+ SB_PACKAGE :=
+ ONLY_BUILD :=
+ ifeq (yes,$(shell dpkg-vendor --derives-from Ubuntu && echo yes))
+@@ -274,7 +280,7 @@
+ 	mkdir -p debian/stamps $(subst debian/stamps/configure-,obj/,$@)
+ 	dh_auto_configure -- $(confflags) --with-platform=efi --target=amd64-pe --program-prefix=""
+ 	touch $@
+-debian/stamps/configure-grub-efi-ia64 debian/stamps/configure-grub-efi-arm debian/stamps/configure-grub-efi-arm64 debian/stamps/configure-grub-efi-riscv64:
++debian/stamps/configure-grub-efi-ia64 debian/stamps/configure-grub-efi-arm debian/stamps/configure-grub-efi-arm64 debian/stamps/configure-grub-efi-riscv64 debian/stamps/configure-grub-efi-loong64:
+ 	mkdir -p debian/stamps $(subst debian/stamps/configure-,obj/,$@)
+ 	dh_auto_configure -- $(confflags) --with-platform=efi
+ 	touch $@
+@@ -295,11 +301,11 @@
+ 	dh_auto_configure -- $(confflags) --with-platform=qemu
+ 	touch $@
+ 
+-debian/stamps/build-grub-none debian/stamps/build-grub-efi-ia64 debian/stamps/build-grub-efi-arm debian/stamps/build-grub-efi-riscv64 debian/stamps/build-grub-coreboot debian/stamps/build-grub-emu debian/stamps/build-grub-uboot debian/stamps/build-grub-xen-i386 debian/stamps/build-grub-xen-amd64 debian/stamps/build-grub-xen-pvh-i386 debian/stamps/build-grub-yeeloong: debian/stamps/build-%: debian/stamps/configure-%
++debian/stamps/build-grub-none debian/stamps/build-grub-efi-ia64 debian/stamps/build-grub-efi-arm debian/stamps/build-grub-efi-riscv64 debian/stamps/build-grub-efi-loong64 debian/stamps/build-grub-coreboot debian/stamps/build-grub-emu debian/stamps/build-grub-uboot debian/stamps/build-grub-xen-i386 debian/stamps/build-grub-xen-amd64 debian/stamps/build-grub-xen-pvh-i386 debian/stamps/build-grub-yeeloong: debian/stamps/build-%: debian/stamps/configure-%
+ 	dh_auto_build
+ 	touch $@
+ 
+-debian/stamps/build-grub-efi-ia32 debian/stamps/build-grub-efi-amd64 debian/stamps/build-grub-efi-arm64 debian/stamps/build-grub-efi-riscv64: debian/stamps/build-%: debian/stamps/configure-% debian/stamps/build-grub-$(COMMON_PLATFORM)
++debian/stamps/build-grub-efi-ia32 debian/stamps/build-grub-efi-amd64 debian/stamps/build-grub-efi-arm64 debian/stamps/build-grub-efi-riscv64 debian/stamps/build-grub-efi-loong64: debian/stamps/build-%: debian/stamps/configure-% debian/stamps/build-grub-$(COMMON_PLATFORM)
+ 	dh_auto_build
+ 	grub_dir=`mktemp -d` ; \
+ 	sed -e "s/@DEB_VERSION@/$(deb_version)/g" \
+@@ -436,7 +442,7 @@
+ 	# files.
+ 	mkdir -p debian/tmp-$(package)/usr/share/locale
+ 
+-install/grub-pc install/grub-efi-ia32 install/grub-efi-amd64 install/grub-efi-ia64 install/grub-efi-arm install/grub-efi-arm64 install/grub-efi-riscv64 install/grub-ieee1275 install/grub-coreboot install/grub-emu install/grub-uboot install/grub-xen install/grub-yeeloong:
++install/grub-pc install/grub-efi-ia32 install/grub-efi-amd64 install/grub-efi-ia64 install/grub-efi-arm install/grub-efi-arm64 install/grub-efi-riscv64 install/grub-efi-loong64 install/grub-ieee1275 install/grub-coreboot install/grub-emu install/grub-uboot install/grub-xen install/grub-yeeloong:
+ 	set -e ; \
+ 	if [ "$@" = "install/grub-xen" ] ; then \
+ 		dh_auto_install -Bobj/grub-xen-i386 --destdir=debian/tmp-$(package); \
+@@ -581,7 +587,7 @@
+ 
+ NON_PLATFORM_PACKAGES = $(filter grub2 grub-linuxbios grub-efi grub-rescue-pc grub-firmware-qemu grub-xen-host,$(BUILD_PACKAGES))
+ COMMON_PLATFORM_PACKAGES = $(filter grub-common grub2-common grub-theme-starfield grub-mount-udeb,$(BUILD_PACKAGES))
+-PLATFORM_PACKAGES = $(filter grub-pc grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-ieee1275 grub-coreboot grub-uboot grub-xen grub-yeeloong,$(BUILD_PACKAGES))
++PLATFORM_PACKAGES = $(filter grub-pc grub-efi-ia32 grub-efi-amd64 grub-efi-ia64 grub-efi-arm grub-efi-arm64 grub-efi-riscv64 grub-efi-loong64 grub-ieee1275 grub-coreboot grub-uboot grub-xen grub-yeeloong,$(BUILD_PACKAGES))
+ 
+ override_dh_install:
+ ifneq (,$(NON_PLATFORM_PACKAGES))

@@ -1,0 +1,28 @@
+=== add-w3-sysroot-debs 2026-12-27T17:41:49+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libksba/libksba8_1.6.6-1build1_loong64.deb
+  package: libksba8 1.6.6-1build1 (loong64)
+  sha256: 45d73fb9936c2dcd98d238e08c36be0761a058b04484bf0107d5032af6fc90a4
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libksba.so.8.14.6
+    + ./usr/share/doc/libksba8/changelog.Debian.gz
+    + ./usr/share/doc/libksba8/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libksba.so.8
+deb: data/processed/w3-build/libksba/libksba-dev_1.6.6-1build1_loong64.deb
+  package: libksba-dev 1.6.6-1build1 (loong64)
+  sha256: 721335fbfbe3dcc7a50adcc314314f21022f6e0b07e0c42c7bbe5b8ad3d573fc
+  new_files: 7 conflicts: 0
+    + ./usr/include/ksba.h
+    + ./usr/lib/loongarch64-linux-gnu/libksba.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/ksba.pc
+    + ./usr/share/aclocal/ksba.m4
+    + ./usr/share/doc/libksba-dev/changelog.Debian.gz
+    + ./usr/share/doc/libksba-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libksba.so
+=== summary ===
+added_packages: 2
+added_files: 11
+conflict_files: 0
+added: libksba8 1.6.6-1build1 loong64
+added: libksba-dev 1.6.6-1build1 loong64

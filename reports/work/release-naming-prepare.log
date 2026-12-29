@@ -1,0 +1,40 @@
+# T63 release rootfs preparation (internal build)
+source_rootfs=/data/dsh/ubuntu-loongarch64/data/processed/rootfs-m2-systemd-full-t60
+release_rootfs=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/rootfs
+release_name=ubuntu-24.04-live-server-loong64
+release_hostname=ubuntu-server
+ubuntu_version=24.04
+
+copied source rootfs to release staging
+
+## remove internal verification/manifests and prototype payloads
+removed /m2-apt-verify.sh
+removed /etc/m2-systemd-uefi-t60-expected.tsv
+removed /etc/m2-systemd-dpkg-install-manifest.csv
+removed /etc/m2-apt-expected.tsv
+removed /etc/m2-apt-install-manifest.csv
+removed /etc/w3-bootstrap-inputs.txt
+removed /etc/systemd/system/m2-systemd-uefi-t60-smoke.service
+removed /etc/systemd/system/multi-user.target.wants/m2-systemd-uefi-t60-smoke.service
+removed /usr/lib/tmpfiles.d/m2-systemd-dpkg.conf
+removed /usr/local/sbin/m2-systemd-uefi-t60-smoke.sh
+
+## render release branding files
+kept /etc/os-release symlink: ../usr/lib/os-release
+APT_URI is empty; /etc/apt/sources.list.d/ubuntu.sources left unset (final APT source URI/keyring is a packaging placeholder)
+release_dpkg_packages=140
+release_sbin_init=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/systemd/systemd
+release_init=/sbin/init
+
+## branding verification
+ROOTFS_INTERNAL_TOKEN_CHECK=clean
+ROOTFS_TASK_ID_CHECK=clean
+ROOTFS_FILENAME_CHECK=clean
+ROOTFS_HOSTNAME=ubuntu-server
+ROOTFS_HOSTS=ok
+ROOTFS_OS_RELEASE=ok
+ROOTFS_MACHINE_ID=empty
+RELEASE_BRANDING_CHECK_OK
+
+RELEASE_ROOTFS_PREPARED=/data/dsh/ubuntu-loongarch64/data/processed/release/ubuntu-24.04-live-server-loong64/rootfs
+RELEASE_ROOTFS_PREPARE_OK

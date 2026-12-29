@@ -1,0 +1,5 @@
+item	path	sha256	in_governed_series	status	apply_rc	notes
+series	patches/sed/series	1c931fd208af54e823a25d44ef1109cc8dae1cd8194e9d2ac24d315a2d7d03c2	yes	governed_series		List contains: 0002-bootstrap-rm-rf-info.patch
+patch	patches/sed/0002-bootstrap-rm-rf-info.patch	7c1a543aaeeaf3e42fd4d084c6cd1c4e2e8f36437c5c42566fe04ecf0fc0c60f	yes	governed_applied	0	New exact-context patch; fresh dsc apply clean (no fuzz); patched debian/rules SHA256 1e15ca6c8b2772c799c8223d2cabe4d8108449b0e34023cb6ee97ea86ec313a1 matches T62
+patch	patches/sed/0001-bootstrap-rm-rf-info.patch	852dd133b78929b4a3f9eea440f72af10e0d0ce6998b9418368d5259867408ff	no	preserved_legacy		Existing file retained unchanged; original context applies to fresh dsc only with fuzz 2; not used by governed series
+doc	patches/sed/README.md	de74c3950d54a067c6e33a29b98052a67221233b922c1b3b03f24691187bbbf8	no	preserved_doc		Existing README retained unchanged

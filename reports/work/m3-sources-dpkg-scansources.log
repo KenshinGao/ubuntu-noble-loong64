@@ -1,0 +1,3 @@
+dpkg_scansources_stanzas=81
+expected=81
+--- stderr ---

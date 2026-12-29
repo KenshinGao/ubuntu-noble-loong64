@@ -1,0 +1,814 @@
+# M2 apt/gpgv installed-rootfs QEMU 9.1 TCG verification
+started: 2026-12-27T18:48:06+08:00
+qemu: /data/dsh/ubuntu-loongarch64/data/processed/qemu-9.1-install/bin/qemu-system-loongarch64
+qemu_version: QEMU emulator version 9.1.0
+kernel: /data/dsh/ubuntu-loongarch64/data/processed/kernel-build/main-linux-m1/linux-6.8.0-163/build-loong64-draft/vmlinux
+kernel_sha256: 60232e5fea9c0bfc770d0cdbe78a5ea4f82592a9bf467dc5649e1c6d5a2290ee
+initramfs: /data/dsh/ubuntu-loongarch64/data/processed/m2-apt-fresh-initramfs.cpio.gz
+initramfs_sha256: 5e6e0159d42006b0ab1fb7ca86e05b23c1a62601966212575a30f439fd548ee3
+initramfs_bytes: 50446740
+cpu: la464 mem: 1024M smp: 1 timeout: 300s accel: tcg
+
+qemu_started_pid=2947545
+[    0.000000] Linux version 6.8.12 (root@homeserver) (loongarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT_DYNAMIC Sat Dec 26 14:22:10 UTC 2026 ()
+[    0.000000] 64-bit Loongson Processor probed (LA464 Core)
+[    0.000000] CPU0 revision is: 0014c010 (Loongson-64bit)
+[    0.000000] FPU0 revision is: 00000001
+[    0.000000] efi: EFI v0.12 by cnoety0rii=ii ai=1
+[    0.000000] efi: INITRD=0x20200 FDTPTR=0x100000 
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] ACPI: Early table checksum verification disabled
+[    0.000000] ACPI: OSL: System description tables not found
+[    0.000000] Faking a node at [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] Node0's addrspace_offset is 0x0
+[    0.000000] Node0: start_pfn=0x0, end_pfn=0x2c000
+[    0.000000] DMI not present or invalid.
+[    0.000000] The BIOS Version: (null)
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x0000000003bd0000-0x0000000007bd0000] (64MB)
+[    0.000000] PM: hibernation: Registered nosave memory: [mem 0x03638000-0x0363bfff]
+[    0.000000] Detected 1 available CPU(s)
+[    0.000000] SMP: Allowing 1 CPUs, 0 hotplug CPUs
+[    0.000000] Zone ranges:
+[    0.000000]   DMA32    [mem 0x0000000000000000-0x00000000ffffffff]
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000000000000-0x000000000fffffff]
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000afffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000000000000-0x00000000afffffff]
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] On node 0, zone DMA32: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 5 pages/cpu s39184 r8192 d34544 u33554432
+[    0.000000] Kernel command line: console=ttyS0 rdinit=/init panic=-1 
+[    0.000000] Dentry cache hash table entries: 131072 (order: 6, 1048576 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 65536 (order: 5, 524288 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65280
+[    0.000000] Policy zone: DMA32
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] Memory: 866576K/1048576K available (17024K kernel code, 4427K rwdata, 5388K rodata, 576K init, 1263K bss, 182000K reserved, 0K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: full
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=1.
+[    0.000000] NR_IRQS: 2112, nr_irqs: 2112, preallocated irqs: 16
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] Constant clock event device register
+[    0.000000] clocksource: Constant: mask: 0xffffffffffffffff max_cycles: 0x171024e7e0, max_idle_ns: 440795205315 ns
+[    0.000087] sched_clock: 64 bits at 100MHz, resolution 10ns, wraps every 4398046511100ns
+[    0.000176] Constant clock source device register
+[    0.008107] Console: colour dummy device 80x25
+[    0.010291] Calibrating delay loop (skipped), value calculated using timer frequency.. 200.00 BogoMIPS (lpj=400000)
+[    0.010655] pid_max: default: 32768 minimum: 301
+[    0.011741] LSM: initializing lsm=lockdown,capability,yama,integrity
+[    0.011996] Yama: becoming mindful.
+[    0.013528] VFS: Disk quotas dquot_6.6.0
+[    0.013716] VFS: Dquot-cache hash table entries: 2048 (order 0, 16384 bytes)
+[    0.013968] Mount-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.014003] Mountpoint-cache hash table entries: 2048 (order: 0, 16384 bytes, linear)
+[    0.034187] ACPI PPTT: No PPTT table found, CPU and cache topology may be inaccurate
+[    0.034269] Invalid BIOS PPTT
+[    0.043728] rcu: Hierarchical SRCU implementation.
+[    0.043778] rcu: 	Max phase no-delay instances is 1000.
+[    0.045982] smp: Bringing up secondary CPUs ...
+[    0.046648] smp: Brought up 1 node, 1 CPU
+[    0.058401] devtmpfs: initialized
+[    0.070226] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.070342] futex hash table entries: 256 (order: 0, 16384 bytes, linear)
+[    0.072503] pinctrl core: initialized pinctrl subsystem
+[    0.078241] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.081380] audit: initializing netlink subsys (disabled)
+[    0.084555] audit: type=2000 audit(0.080:1): state=initialized audit_enabled=0 res=1
+[    0.086521] thermal_sys: Registered thermal governor 'step_wise'
+[    0.087792] hw-breakpoint: Found 0 breakpoint and 0 watchpoint registers.
+[    0.100773] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.100814] HugeTLB: 112 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.270532] raid6: lasx     gen()  3675 MB/s
+[    0.338801] raid6: lsx      gen()  3172 MB/s
+[    0.407518] raid6: int64x8  gen()   941 MB/s
+[    0.475948] raid6: int64x4  gen()  2317 MB/s
+[    0.544476] raid6: int64x2  gen()  2458 MB/s
+[    0.613065] raid6: int64x1  gen()  1957 MB/s
+[    0.613173] raid6: using algorithm lasx gen() 3675 MB/s
+[    0.681904] raid6: .... xor() 2262 MB/s, rmw enabled
+[    0.681994] raid6: using lasx recovery algorithm
+[    0.683511] ACPI: Interpreter disabled.
+[    0.683736] iommu: Default domain type: Translated
+[    0.683769] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.684953] SCSI subsystem initialized
+[    0.687898] usbcore: registered new interface driver usbfs
+[    0.688210] usbcore: registered new interface driver hub
+[    0.688348] usbcore: registered new device driver usb
+[    0.688934] pps_core: LinuxPPS API ver. 1 registered
+[    0.688954] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.689004] PTP clock support registered
+[    0.690645] Advanced Linux Sound Architecture Driver Initialized.
+[    0.703117] vgaarb: loaded
+[    0.704376] clocksource: Switched to clocksource Constant
+[    0.708721] netfs: FS-Cache loaded
+[    0.709393] pnp: PnP ACPI: disabled
+[    0.724214] NET: Registered PF_INET protocol family
+[    0.725213] IP idents hash table entries: 16384 (order: 3, 131072 bytes, linear)
+[    0.730143] tcp_listen_portaddr_hash hash table entries: 1024 (order: 0, 16384 bytes, linear)
+[    0.730325] Table-perturb hash table entries: 65536 (order: 4, 262144 bytes, linear)
+[    0.730371] TCP established hash table entries: 8192 (order: 2, 65536 bytes, linear)
+[    0.730576] TCP bind hash table entries: 8192 (order: 4, 262144 bytes, linear)
+[    0.730786] TCP: Hash tables configured (established 8192 bind 8192)
+[    0.732781] MPTCP token hash table entries: 1024 (order: 1, 24576 bytes, linear)
+[    0.733089] UDP hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.733268] UDP-Lite hash table entries: 512 (order: 0, 16384 bytes, linear)
+[    0.734421] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.736563] RPC: Registered named UNIX socket transport module.
+[    0.736638] RPC: Registered udp transport module.
+[    0.736647] RPC: Registered tcp transport module.
+[    0.736653] RPC: Registered tcp-with-tls transport module.
+[    0.736660] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.736717] NET: Registered PF_XDP protocol family
+[    0.736888] PCI: CLS 0 bytes, default 64
+[    0.742209] Initialise system trusted keyrings
+[    0.744090] Trying to unpack rootfs image as initramfs...
+[    0.752421] workingset: timestamp_bits=40 max_order=16 bucket_order=0
+[    0.752620] zbud: loaded
+[    0.757510] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.758795] NFS: Registering the id_resolver key type
+[    0.759130] Key type id_resolver registered
+[    0.759159] Key type id_legacy registered
+[    0.759381] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.759585] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.766407] SGI XFS with ACLs, security attributes, quota, no debug enabled
+[    0.772744] 9p: Installing v9fs 9p2000 file system support
+[    0.774338] xor: measuring software checksum speed
+[    0.775532]    8regs           :  2964 MB/sec
+[    0.780294]    8regs_prefetch  :  2476 MB/sec
+[    0.781402]    32regs          :  3117 MB/sec
+[    0.782613]    32regs_prefetch :  2761 MB/sec
+[    0.783608]    lsx             :  3381 MB/sec
+[    0.788407]    lasx            :  1467 MB/sec
+[    0.788480] xor: using function: lsx (3381 MB/sec)
+[    0.788536] Key type asymmetric registered
+[    0.788570] Asymmetric key parser 'x509' registered
+[    1.738036] Freeing initrd memory: 49264K
+[    1.754220] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 249)
+[    1.754877] io scheduler mq-deadline registered
+[    1.754922] io scheduler kyber registered
+[    1.755047] io scheduler bfq registered
+[    1.765288] shpchp: Standard Hot Plug PCI Controller Driver version: 0.4
+[    1.765757] pci-host-generic 20000000.pcie: host bridge /pcie@20000000 ranges:
+[    1.766407] pci-host-generic 20000000.pcie:       IO 0x0018004000..0x001800ffff -> 0x0000004000
+[    1.766751] pci-host-generic 20000000.pcie:      MEM 0x0040000000..0x007fffffff -> 0x0040000000
+[    1.767549] pci-host-generic 20000000.pcie: ECAM at [mem 0x20000000-0x27ffffff] for [bus 00-7f]
+[    1.768923] pci-host-generic 20000000.pcie: PCI host bridge to bus 0000:00
+[    1.769085] pci_bus 0000:00: root bus resource [bus 00-7f]
+[    1.769163] pci_bus 0000:00: root bus resource [io  0x0000-0xbfff] (bus address [0x4000-0xffff])
+[    1.769199] pci_bus 0000:00: root bus resource [mem 0x40000000-0x7fffffff]
+[    1.770386] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    1.773882] pci 0000:00:01.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    1.774094] pci 0000:00:01.0: BAR 0: initial BAR value 0x00000000 invalid
+[    1.774115] pci 0000:00:01.0: BAR 0 [io  size 0x0020]
+[    1.774180] pci 0000:00:01.0: BAR 1 [mem 0x00000000-0x00000fff]
+[    1.774225] pci 0000:00:01.0: BAR 4 [mem 0x00000000-0x00003fff 64bit pref]
+[    1.774285] pci 0000:00:01.0: ROM [mem 0x00000000-0x0003ffff pref]
+[    1.776993] pci 0000:00:01.0: ROM [mem 0x40000000-0x4003ffff pref]: assigned
+[    1.777199] pci 0000:00:01.0: BAR 4 [mem 0x40040000-0x40043fff 64bit pref]: assigned
+[    1.777340] pci 0000:00:01.0: BAR 1 [mem 0x40044000-0x40044fff]: assigned
+[    1.777364] pci 0000:00:01.0: BAR 0 [io  0x4000-0x401f]: assigned
+[    1.781529] virtio-pci 0000:00:01.0: of_irq_parse_pci: failed with rc=-22
+[    1.782053] virtio-pci 0000:00:01.0: enabling device (0000 -> 0003)
+[    1.789225] Serial: 8250/16550 driver, 16 ports, IRQ sharing enabled
+[    1.803273] printk: legacy console [ttyS0] disabled
+[    1.806462] 1fe001e0.serial: ttyS0 at MMIO 0x1fe001e0 (irq = 19, base_baud = 6250000) is a 16550A
+[    1.807790] printk: legacy console [ttyS0] enabled
+[    1.892959] brd: module loaded
+[    1.903779] loop: module loaded
+[    1.905255] megaraid cmm: 2.20.2.7 (Release Date: Sun Jul 16 00:01:03 EST 2006)
+[    1.905686] megaraid: 2.20.5.1 (Release Date: Thu Nov 16 15:32:35 EST 2006)
+[    1.905993] megasas: 07.727.03.00-rc1
+[    1.906366] mpt3sas version 43.100.00.00 loaded
+[    1.913500] e1000: Intel(R) PRO/1000 Network Driver
+[    1.913704] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    1.913944] e1000e: Intel(R) PRO/1000 Network Driver
+[    1.914089] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    1.914317] igb: Intel(R) Gigabit Ethernet Network Driver
+[    1.914481] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    1.914712] ixgbe: Intel(R) 10 Gigabit PCI Express Network Driver
+[    1.914886] ixgbe: Copyright (c) 1999-2016 Intel Corporation.
+[    1.917868] i8042: PNP: No PS/2 controller found.
+[    1.918063] i8042: Probing ports directly.
+[    1.919123] i8042: No controller found
+[    1.919936] mousedev: PS/2 mouse device common for all mice
+[    1.925089] loongson-rtc 100d0100.rtc: registered as rtc0
+[    1.925372] loongson-rtc 100d0100.rtc: hctosys: unable to read the hardware clock
+[    1.925740] i2c_dev: i2c /dev entries driver
+[    1.926887] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@redhat.com
+[    1.927513] hid: raw HID events driver (C) Jiri Kosina
+[    1.928005] usbcore: registered new interface driver usbhid
+[    1.928336] usbhid: USB HID core driver
+[    1.930801] Initializing XFRM netlink socket
+[    1.931347] NET: Registered PF_INET6 protocol family
+[    1.938447] Segment Routing with IPv6
+[    1.938757] In-situ OAM (IOAM) with IPv6
+[    1.939612] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.941880] NET: Registered PF_PACKET protocol family
+[    1.942153] NET: Registered PF_KEY protocol family
+[    1.943727] NET: Registered PF_RDS protocol family
+[    1.946184] 9pnet: Installing 9P2000 support
+[    1.946665] Key type dns_resolver registered
+[    1.962065] registered taskstats version 1
+[    1.963108] Loading compiled-in X.509 certificates
+[    2.111549] Loaded X.509 cert 'Build time autogenerated kernel key: 24e12aa39ee0509cd7ebd71ec6f5a0d39f37592f'
+[    2.126612] Btrfs loaded, zoned=yes, fsverity=no
+[    2.342588] clk: Disabling unused clocks
+[    2.342929] ALSA device list:
+[    2.343046]   No soundcards found.
+[    2.372702] Freeing unused kernel image (initmem) memory: 576K
+[    2.373052] This architecture does not have kernel memory protection.
+[    2.373352] Run /init as init process
+M2_APT_VM_INIT_START
+m2-apt-init: $ /bin/sh /m2-apt-verify.sh
+M2_APT_FRESH_INSTALL_START
+M2_APT_FRESH_INSTALL_KERNEL=Linux 6.8.12 loongarch64
+M2_APT_FRESH_INSTALL_ARCH=loong64
+M2_APT_FRESH_INSTALL_INITIAL_COUNT=0
+M2_APT_CONFFILE_POLICY=--force-confdef --force-confold (no --force-depends/--force-architecture)
+M2_APT_LAYER_START layer=1 count=1
+M2_APT_LAYER_DEB layer=1 deb=/m2-debs/libc6_2.39-0ubuntu8.14_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=1
+Selecting previously unselected package libc6:loong64.
+(Reading database ... (Reading database ... 20%(Reading database ... 25%(Reading database ... 45%(Reading database ... 50%(Reading database ... 70%(Reading database ... 75%(Reading database ... 95%(Reading database ... 100%(Reading database ... 0 files and directories currently installed.)
+Preparing to unpack .../libc6_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc6:loong64 (2.39-0ubuntu8.14) ...
+Setting up libc6:loong64 (2.39-0ubuntu8.14) ...
+/var/lib/dpkg/info/libc6:loong64.postinst: 1: which: not found
+M2_APT_LAYER_DPKG_OUTPUT_END layer=1
+M2_APT_LAYER_RC layer=1 rc=0
+M2_APT_LAYER_OK layer=1
+M2_APT_LAYER_AUDIT_CLEAN layer=1
+M2_APT_LAYER_INSTALLED layer=1 count=1
+M2_APT_LAYER_START layer=2 count=18
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/debianutils_5.17build1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libacl1_2.3.2-1build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libattr1_2.5.2-1ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libc-bin_2.39-0ubuntu8.14_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libcap2_2.66-5ubuntu2.4_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libcrypt1_4.4.36-4build1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libmd0_1.1.0-2build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libpcre2-8-0_10.42-4ubuntu2_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libselinux1_3.5-2ubuntu2.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libsepol2_3.5-2build1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/mawk_1.3.4.20240123-1build1_loong64.deb
+M2_APT_LAYER_DEB layer=2 deb=/m2-debs/tar_1.35+dfsg-3build1_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=2
+Selecting previously unselected package debianutils.
+(Reading database ... (Reading database ... 10%(Reading database ... 20%(Reading database ... 55%(Reading database ... 65%(Reading database ... 75%(Reading database ... 100%(Reading database ... 298 files and directories currently installed.)
+Preparing to unpack .../debianutils_5.17build1_loong64.deb ...
+Unpacking debianutils (5.17build1) ...
+Selecting previously unselected package libacl1:loong64.
+Preparing to unpack .../libacl1_2.3.2-1build1.1_loong64.deb ...
+Unpacking libacl1:loong64 (2.3.2-1build1.1) ...
+Selecting previously unselected package libattr1:loong64.
+Preparing to unpack .../libattr1_2.5.2-1ubuntu0.1_loong64.deb ...
+Unpacking libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+Selecting previously unselected package libbz2-1.0:loong64.
+Preparing to unpack .../libbz2-1.0_1.0.8-5.1ubuntu0.1_loong64.deb ...
+Unpacking libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package libc-bin.
+Preparing to unpack .../libc-bin_2.39-0ubuntu8.14_loong64.deb ...
+Unpacking libc-bin (2.39-0ubuntu8.14) ...
+Selecting previously unselected package libcap2:loong64.
+Preparing to unpack .../libcap2_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+Selecting previously unselected package libcrypt1:loong64.
+Preparing to unpack .../libcrypt1_4.4.36-4build1_loong64.deb ...
+Unpacking libcrypt1:loong64 (1:4.4.36-4build1) ...
+Selecting previously unselected package liblzma5:loong64.
+Preparing to unpack .../liblzma5_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+Selecting previously unselected package libmd0:loong64.
+Preparing to unpack .../libmd0_1.1.0-2build1.1_loong64.deb ...
+Unpacking libmd0:loong64 (1.1.0-2build1.1) ...
+Selecting previously unselected package libncurses6:loong64.
+Preparing to unpack .../libncurses6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libncursesw6:loong64.
+Preparing to unpack .../libncursesw6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libpcre2-8-0:loong64.
+Preparing to unpack .../libpcre2-8-0_10.42-4ubuntu2_loong64.deb ...
+Unpacking libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+Selecting previously unselected package libselinux1:loong64.
+Preparing to unpack .../libselinux1_3.5-2ubuntu2.1_loong64.deb ...
+Unpacking libselinux1:loong64 (3.5-2ubuntu2.1) ...
+Selecting previously unselected package libsepol2:loong64.
+Preparing to unpack .../libsepol2_3.5-2build1_loong64.deb ...
+Unpacking libsepol2:loong64 (3.5-2build1) ...
+Selecting previously unselected package libtinfo6:loong64.
+Preparing to unpack .../libtinfo6_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package libzstd1:loong64.
+Preparing to unpack .../libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb ...
+Unpacking libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+Selecting previously unselected package mawk.
+Preparing to unpack .../mawk_1.3.4.20240123-1build1_loong64.deb ...
+Unpacking mawk (1.3.4.20240123-1build1) ...
+Selecting previously unselected package tar.
+Preparing to unpack .../tar_1.35+dfsg-3build1_loong64.deb ...
+Unpacking tar (1.35+dfsg-3build1) ...
+Setting up debianutils (5.17build1) ...
+update-alternatives: using /usr/bin/which.debianutils to provide /usr/bin/which (which) in auto mode
+Setting up libacl1:loong64 (2.3.2-1build1.1) ...
+Setting up libattr1:loong64 (1:2.5.2-1ubuntu0.1) ...
+Setting up libbz2-1.0:loong64 (1.0.8-5.1ubuntu0.1) ...
+Setting up libc-bin (2.39-0ubuntu8.14) ...
+
+Configuration file '/etc/ld.so.conf'
+ ==> File on system created by you or by a script.
+ ==> File also in package provided by package maintainer.
+ ==> Keeping old config file as default.
+Setting up libcap2:loong64 (1:2.66-5ubuntu2.4) ...
+Setting up libcrypt1:loong64 (1:4.4.36-4build1) ...
+Setting up liblzma5:loong64 (5.6.1+really5.4.5-1ubuntu0.4) ...
+Setting up libmd0:loong64 (1.1.0-2build1.1) ...
+Setting up libpcre2-8-0:loong64 (10.42-4ubuntu2) ...
+Setting up libselinux1:loong64 (3.5-2ubuntu2.1) ...
+Setting up libsepol2:loong64 (3.5-2build1) ...
+Setting up libtinfo6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libzstd1:loong64 (1.5.5+dfsg2-2ubuntu0.1) ...
+Setting up mawk (1.3.4.20240123-1build1) ...
+update-alternatives: using /usr/bin/mawk to provide /usr/bin/awk (awk) in auto mode
+Setting up tar (1.35+dfsg-3build1) ...
+update-alternatives: using /usr/sbin/rmt-tar to provide /usr/sbin/rmt (rmt) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man8/rmt.8.gz because associated file /usr/share/man/man8/rmt-tar.8.gz (of link group rmt) doesn't exist
+Setting up libncurses6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Setting up libncursesw6:loong64 (6.4+20240113-1ubuntu2.2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=2
+M2_APT_LAYER_RC layer=2 rc=0
+M2_APT_LAYER_OK layer=2
+M2_APT_LAYER_AUDIT_CLEAN layer=2
+M2_APT_LAYER_INSTALLED layer=2 count=19
+M2_APT_LAYER_START layer=3 count=5
+M2_APT_LAYER_DEB layer=3 deb=/m2-debs/base-files_13ubuntu10_loong64.deb
+M2_APT_LAYER_DEB layer=3 deb=/m2-debs/base-passwd_3.6.3build1_loong64.deb
+M2_APT_LAYER_DEB layer=3 deb=/m2-debs/dpkg_1.22.6ubuntu6.7_loong64.deb
+M2_APT_LAYER_DEB layer=3 deb=/m2-debs/ncurses-base_6.4+20240113-1ubuntu2.2_all.deb
+M2_APT_LAYER_DEB layer=3 deb=/m2-debs/ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=3
+Selecting previously unselected package base-files.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 30%(Reading database ... 40%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 75%(Reading database ... 85%(Reading database ... 95%(Reading database ... 100%(Reading database ... 671 files and directories currently installed.)
+Preparing to unpack .../base-files_13ubuntu10_loong64.deb ...
+Unpacking base-files (13ubuntu10) ...
+Selecting previously unselected package base-passwd.
+Preparing to unpack .../base-passwd_3.6.3build1_loong64.deb ...
+Unpacking base-passwd (3.6.3build1) ...
+Selecting previously unselected package dpkg.
+Preparing to unpack .../dpkg_1.22.6ubuntu6.7_loong64.deb ...
+Unpacking dpkg (1.22.6ubuntu6.7) ...
+Selecting previously unselected package ncurses-base.
+Preparing to unpack .../ncurses-base_6.4+20240113-1ubuntu2.2_all.deb ...
+Unpacking ncurses-base (6.4+20240113-1ubuntu2.2) ...
+Selecting previously unselected package ncurses-bin.
+Preparing to unpack .../ncurses-bin_6.4+20240113-1ubuntu2.2_loong64.deb ...
+Unpacking ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+Setting up base-files (13ubuntu10) ...
+/var/lib/dpkg/info/base-files.postinst: 149: deb-systemd-helper: not found
+/var/lib/dpkg/info/base-files.postinst: 152: deb-systemd-helper: not found
+/var/lib/dpkg/info/base-files.postinst: 159: deb-systemd-helper: not found
+Setting up base-passwd (3.6.3build1) ...
+Setting up dpkg (1.22.6ubuntu6.7) ...
+/var/lib/dpkg/info/dpkg.postinst: 91: deb-systemd-helper: not found
+/var/lib/dpkg/info/dpkg.postinst: 94: deb-systemd-helper: not found
+/var/lib/dpkg/info/dpkg.postinst: 101: deb-systemd-helper: not found
+Setting up ncurses-base (6.4+20240113-1ubuntu2.2) ...
+Setting up ncurses-bin (6.4+20240113-1ubuntu2.2) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=3
+M2_APT_LAYER_RC layer=3 rc=0
+M2_APT_LAYER_OK layer=3
+M2_APT_LAYER_AUDIT_CLEAN layer=3
+M2_APT_LAYER_INSTALLED layer=3 count=24
+M2_APT_LAYER_START layer=4 count=3
+M2_APT_LAYER_DEB layer=4 deb=/m2-debs/bash_5.2.21-2ubuntu4_loong64.deb
+M2_APT_LAYER_DEB layer=4 deb=/m2-debs/coreutils_9.4-3ubuntu6.3_loong64.deb
+M2_APT_LAYER_DEB layer=4 deb=/m2-debs/dash_0.5.12-6ubuntu5_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=4
+Selecting previously unselected package bash.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 1004 files and directories currently installed.)
+Preparing to unpack .../bash_5.2.21-2ubuntu4_loong64.deb ...
+Unpacking bash (5.2.21-2ubuntu4) ...
+Selecting previously unselected package coreutils.
+Preparing to unpack .../coreutils_9.4-3ubuntu6.3_loong64.deb ...
+Unpacking coreutils (9.4-3ubuntu6.3) ...
+Selecting previously unselected package dash.
+Preparing to unpack .../dash_0.5.12-6ubuntu5_loong64.deb ...
+Unpacking dash (0.5.12-6ubuntu5) ...
+Setting up bash (5.2.21-2ubuntu4) ...
+update-alternatives: error: alternative path /usr/share/man/man7/bash-builtins.7.gz doesn't exist
+Setting up coreutils (9.4-3ubuntu6.3) ...
+Setting up dash (0.5.12-6ubuntu5) ...
+Processing triggers for debianutils (5.17build1) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=4
+M2_APT_LAYER_RC layer=4 rc=0
+M2_APT_LAYER_OK layer=4
+M2_APT_LAYER_AUDIT_CLEAN layer=4
+M2_APT_LAYER_INSTALLED layer=4 count=27
+M2_APT_LAYER_START layer=5 count=11
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/acl_2.3.2-1build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/attr_2.5.2-1ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/bzip2_1.0.8-5.1ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/diffutils_3.10-1ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/findutils_4.9.0-5build1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/grep_3.11-4build1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/gzip_1.12-1ubuntu3_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/hostname_3.23+nmu2ubuntu2_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/libcap2-bin_2.66-5ubuntu2.4_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/sed_4.9-2build1_loong64.deb
+M2_APT_LAYER_DEB layer=5 deb=/m2-debs/xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=5
+Selecting previously unselected package acl.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 1454 files and directories currently installed.)
+Preparing to unpack .../acl_2.3.2-1build1.1_loong64.deb ...
+Unpacking acl (2.3.2-1build1.1) ...
+Selecting previously unselected package attr.
+Preparing to unpack .../attr_2.5.2-1ubuntu0.1_loong64.deb ...
+Unpacking attr (1:2.5.2-1ubuntu0.1) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../bzip2_1.0.8-5.1ubuntu0.1_loong64.deb ...
+Unpacking bzip2 (1.0.8-5.1ubuntu0.1) ...
+Selecting previously unselected package diffutils.
+Preparing to unpack .../diffutils_3.10-1ubuntu0.1_loong64.deb ...
+Unpacking diffutils (1:3.10-1ubuntu0.1) ...
+Selecting previously unselected package findutils.
+Preparing to unpack .../findutils_4.9.0-5build1_loong64.deb ...
+Unpacking findutils (4.9.0-5build1) ...
+Selecting previously unselected package grep.
+Preparing to unpack .../grep_3.11-4build1_loong64.deb ...
+Unpacking grep (3.11-4build1) ...
+Selecting previously unselected package gzip.
+Preparing to unpack .../gzip_1.12-1ubuntu3_loong64.deb ...
+Unpacking gzip (1.12-1ubuntu3) ...
+Selecting previously unselected package hostname.
+Preparing to unpack .../hostname_3.23+nmu2ubuntu2_loong64.deb ...
+Unpacking hostname (3.23+nmu2ubuntu2) ...
+Selecting previously unselected package libcap2-bin.
+Preparing to unpack .../libcap2-bin_2.66-5ubuntu2.4_loong64.deb ...
+Unpacking libcap2-bin (1:2.66-5ubuntu2.4) ...
+Selecting previously unselected package sed.
+Preparing to unpack .../sed_4.9-2build1_loong64.deb ...
+Unpacking sed (4.9-2build1) ...
+Selecting previously unselected package xz-utils.
+Preparing to unpack .../xz-utils_5.6.1+really5.4.5-1ubuntu0.4_loong64.deb ...
+Unpacking xz-utils (5.6.1+really5.4.5-1ubuntu0.4) ...
+Setting up acl (2.3.2-1build1.1) ...
+Setting up attr (1:2.5.2-1ubuntu0.1) ...
+Setting up bzip2 (1.0.8-5.1ubuntu0.1) ...
+Setting up diffutils (1:3.10-1ubuntu0.1) ...
+Setting up findutils (4.9.0-5build1) ...
+Setting up grep (3.11-4build1) ...
+Setting up gzip (1.12-1ubuntu3) ...
+Setting up hostname (3.23+nmu2ubuntu2) ...
+Setting up libcap2-bin (1:2.66-5ubuntu2.4) ...
+Setting up sed (4.9-2build1) ...
+Setting up xz-utils (5.6.1+really5.4.5-1ubuntu0.4) ...
+update-alternatives: using /usr/bin/xz to provide /usr/bin/lzma (lzma) in auto mode
+M2_APT_LAYER_DPKG_OUTPUT_END layer=5
+M2_APT_LAYER_RC layer=5 rc=0
+M2_APT_LAYER_OK layer=5
+M2_APT_LAYER_AUDIT_CLEAN layer=5
+M2_APT_LAYER_INSTALLED layer=5 count=38
+M2_APT_LAYER_START layer=6 count=14
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/gcc-14-base_14.2.0-4ubuntu2~24.04.2_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libdb5.3t64_5.3.28+dfsg2-7_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libffi8_3.4.6-1build1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libgpg-error0_1.47-3build2.1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/liblz4-1_1.9.4-1build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libnettle8t64_3.9.1-2.2build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libnpth0t64_1.6-3.1build1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libtasn1-6_4.19.0-3ubuntu0.24.04.2_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libudev1_255.4-1ubuntu8.19_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libunistring5_1.1-2build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/libxxhash0_0.8.2-2build1_loong64.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/ubuntu-keyring_2023.11.28.1_all.deb
+M2_APT_LAYER_DEB layer=6 deb=/m2-debs/zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=6
+Selecting previously unselected package gcc-14-base:loong64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 1944 files and directories currently installed.)
+Preparing to unpack .../gcc-14-base_14.2.0-4ubuntu2~24.04.2_loong64.deb ...
+Unpacking gcc-14-base:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Selecting previously unselected package libdb5.3t64:loong64.
+Preparing to unpack .../libdb5.3t64_5.3.28+dfsg2-7_loong64.deb ...
+Unpacking libdb5.3t64:loong64 (5.3.28+dfsg2-7) ...
+Selecting previously unselected package libffi8:loong64.
+Preparing to unpack .../libffi8_3.4.6-1build1_loong64.deb ...
+Unpacking libffi8:loong64 (3.4.6-1build1) ...
+Selecting previously unselected package libgmp10:loong64.
+Preparing to unpack .../libgmp10_6.3.0+dfsg-2ubuntu6.1_loong64.deb ...
+Unpacking libgmp10:loong64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Selecting previously unselected package libgpg-error0:loong64.
+Preparing to unpack .../libgpg-error0_1.47-3build2.1_loong64.deb ...
+Unpacking libgpg-error0:loong64 (1.47-3build2.1) ...
+Selecting previously unselected package liblz4-1:loong64.
+Preparing to unpack .../liblz4-1_1.9.4-1build1.1_loong64.deb ...
+Unpacking liblz4-1:loong64 (1.9.4-1build1.1) ...
+Selecting previously unselected package libnettle8t64:loong64.
+Preparing to unpack .../libnettle8t64_3.9.1-2.2build1.1_loong64.deb ...
+Unpacking libnettle8t64:loong64 (3.9.1-2.2build1.1) ...
+Selecting previously unselected package libnpth0t64:loong64.
+Preparing to unpack .../libnpth0t64_1.6-3.1build1_loong64.deb ...
+Unpacking libnpth0t64:loong64 (1.6-3.1build1) ...
+Selecting previously unselected package libtasn1-6:loong64.
+Preparing to unpack .../libtasn1-6_4.19.0-3ubuntu0.24.04.2_loong64.deb ...
+Unpacking libtasn1-6:loong64 (4.19.0-3ubuntu0.24.04.2) ...
+Selecting previously unselected package libudev1:loong64.
+Preparing to unpack .../libudev1_255.4-1ubuntu8.19_loong64.deb ...
+Unpacking libudev1:loong64 (255.4-1ubuntu8.19) ...
+Selecting previously unselected package libunistring5:loong64.
+Preparing to unpack .../libunistring5_1.1-2build1.1_loong64.deb ...
+Unpacking libunistring5:loong64 (1.1-2build1.1) ...
+Selecting previously unselected package libxxhash0:loong64.
+Preparing to unpack .../libxxhash0_0.8.2-2build1_loong64.deb ...
+Unpacking libxxhash0:loong64 (0.8.2-2build1) ...
+Selecting previously unselected package ubuntu-keyring.
+Preparing to unpack .../ubuntu-keyring_2023.11.28.1_all.deb ...
+Unpacking ubuntu-keyring (2023.11.28.1) ...
+Selecting previously unselected package zlib1g:loong64.
+Preparing to unpack .../zlib1g_1.3.dfsg-3.1ubuntu2.3_loong64.deb ...
+Unpacking zlib1g:loong64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+Setting up gcc-14-base:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Setting up libdb5.3t64:loong64 (5.3.28+dfsg2-7) ...
+Setting up libffi8:loong64 (3.4.6-1build1) ...
+Setting up libgmp10:loong64 (2:6.3.0+dfsg-2ubuntu6.1) ...
+Setting up libgpg-error0:loong64 (1.47-3build2.1) ...
+Setting up liblz4-1:loong64 (1.9.4-1build1.1) ...
+Setting up libnettle8t64:loong64 (3.9.1-2.2build1.1) ...
+Setting up libnpth0t64:loong64 (1.6-3.1build1) ...
+Setting up libtasn1-6:loong64 (4.19.0-3ubuntu0.24.04.2) ...
+Setting up libudev1:loong64 (255.4-1ubuntu8.19) ...
+Setting up libunistring5:loong64 (1.1-2build1.1) ...
+Setting up libxxhash0:loong64 (0.8.2-2build1) ...
+Setting up ubuntu-keyring (2023.11.28.1) ...
+Setting up zlib1g:loong64 (1:1.3.dfsg-3.1ubuntu2.3) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=6
+M2_APT_LAYER_RC layer=6 rc=0
+M2_APT_LAYER_OK layer=6
+M2_APT_LAYER_AUDIT_CLEAN layer=6
+M2_APT_LAYER_INSTALLED layer=6 count=52
+M2_APT_LAYER_START layer=7 count=6
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libassuan0_2.5.6-1build1_loong64.deb
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libgcc-s1_14.2.0-4ubuntu2~24.04.2_loong64.deb
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libgcrypt20_1.10.3-2ubuntu0.2_loong64.deb
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libhogweed6t64_3.9.1-2.2build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libidn2-0_2.3.7-2build1.1_loong64.deb
+M2_APT_LAYER_DEB layer=7 deb=/m2-debs/libp11-kit0_0.25.3-4ubuntu2.2_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=7
+Selecting previously unselected package libassuan0:loong64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 2028 files and directories currently installed.)
+Preparing to unpack .../libassuan0_2.5.6-1build1_loong64.deb ...
+Unpacking libassuan0:loong64 (2.5.6-1build1) ...
+Selecting previously unselected package libgcc-s1:loong64.
+Preparing to unpack .../libgcc-s1_14.2.0-4ubuntu2~24.04.2_loong64.deb ...
+Unpacking libgcc-s1:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Selecting previously unselected package libgcrypt20:loong64.
+Preparing to unpack .../libgcrypt20_1.10.3-2ubuntu0.2_loong64.deb ...
+Unpacking libgcrypt20:loong64 (1.10.3-2ubuntu0.2) ...
+Selecting previously unselected package libhogweed6t64:loong64.
+Preparing to unpack .../libhogweed6t64_3.9.1-2.2build1.1_loong64.deb ...
+Unpacking libhogweed6t64:loong64 (3.9.1-2.2build1.1) ...
+Selecting previously unselected package libidn2-0:loong64.
+Preparing to unpack .../libidn2-0_2.3.7-2build1.1_loong64.deb ...
+Unpacking libidn2-0:loong64 (2.3.7-2build1.1) ...
+Selecting previously unselected package libp11-kit0:loong64.
+Preparing to unpack .../libp11-kit0_0.25.3-4ubuntu2.2_loong64.deb ...
+Unpacking libp11-kit0:loong64 (0.25.3-4ubuntu2.2) ...
+Setting up libassuan0:loong64 (2.5.6-1build1) ...
+Setting up libgcc-s1:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Setting up libgcrypt20:loong64 (1.10.3-2ubuntu0.2) ...
+Setting up libhogweed6t64:loong64 (3.9.1-2.2build1.1) ...
+Setting up libidn2-0:loong64 (2.3.7-2build1.1) ...
+Setting up libp11-kit0:loong64 (0.25.3-4ubuntu2.2) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=7
+M2_APT_LAYER_RC layer=7 rc=0
+M2_APT_LAYER_OK layer=7
+M2_APT_LAYER_AUDIT_CLEAN layer=7
+M2_APT_LAYER_INSTALLED layer=7 count=58
+M2_APT_LAYER_START layer=8 count=4
+M2_APT_LAYER_DEB layer=8 deb=/m2-debs/gpgv_2.4.4-2ubuntu17.7_loong64.deb
+M2_APT_LAYER_DEB layer=8 deb=/m2-debs/libgnutls30t64_3.8.3-1.1ubuntu3.6_loong64.deb
+M2_APT_LAYER_DEB layer=8 deb=/m2-debs/libstdc++6_14.2.0-4ubuntu2~24.04.2_loong64.deb
+M2_APT_LAYER_DEB layer=8 deb=/m2-debs/libsystemd0_255.4-1ubuntu8.19_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=8
+Selecting previously unselected package gpgv.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 2087 files and directories currently installed.)
+Preparing to unpack .../gpgv_2.4.4-2ubuntu17.7_loong64.deb ...
+Unpacking gpgv (2.4.4-2ubuntu17.7) ...
+Selecting previously unselected package libgnutls30t64:loong64.
+Preparing to unpack .../libgnutls30t64_3.8.3-1.1ubuntu3.6_loong64.deb ...
+Unpacking libgnutls30t64:loong64 (3.8.3-1.1ubuntu3.6) ...
+Selecting previously unselected package libstdc++6:loong64.
+Preparing to unpack .../libstdc++6_14.2.0-4ubuntu2~24.04.2_loong64.deb ...
+Unpacking libstdc++6:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Selecting previously unselected package libsystemd0:loong64.
+Preparing to unpack .../libsystemd0_255.4-1ubuntu8.19_loong64.deb ...
+Unpacking libsystemd0:loong64 (255.4-1ubuntu8.19) ...
+Setting up gpgv (2.4.4-2ubuntu17.7) ...
+Setting up libgnutls30t64:loong64 (3.8.3-1.1ubuntu3.6) ...
+Setting up libstdc++6:loong64 (14.2.0-4ubuntu2~24.04.2) ...
+Setting up libsystemd0:loong64 (255.4-1ubuntu8.19) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=8
+M2_APT_LAYER_RC layer=8 rc=0
+M2_APT_LAYER_OK layer=8
+M2_APT_LAYER_AUDIT_CLEAN layer=8
+M2_APT_LAYER_INSTALLED layer=8 count=62
+M2_APT_LAYER_START layer=9 count=1
+M2_APT_LAYER_DEB layer=9 deb=/m2-debs/libapt-pkg6.0t64_2.8.4ubuntu0.1_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=9
+Selecting previously unselected package libapt-pkg6.0t64:loong64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 2141 files and directories currently installed.)
+Preparing to unpack .../libapt-pkg6.0t64_2.8.4ubuntu0.1_loong64.deb ...
+Unpacking libapt-pkg6.0t64:loong64 (2.8.4ubuntu0.1) ...
+Setting up libapt-pkg6.0t64:loong64 (2.8.4ubuntu0.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=9
+M2_APT_LAYER_RC layer=9 rc=0
+M2_APT_LAYER_OK layer=9
+M2_APT_LAYER_AUDIT_CLEAN layer=9
+M2_APT_LAYER_INSTALLED layer=9 count=63
+M2_APT_LAYER_START layer=10 count=2
+M2_APT_LAYER_DEB layer=10 deb=/m2-debs/apt_2.8.4ubuntu0.1_loong64.deb
+M2_APT_LAYER_DEB layer=10 deb=/m2-debs/libapt-pkg-dev_2.8.4ubuntu0.1_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=10
+Selecting previously unselected package apt.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 2195 files and directories currently installed.)
+Preparing to unpack .../apt_2.8.4ubuntu0.1_loong64.deb ...
+Unpacking apt (2.8.4ubuntu0.1) ...
+Selecting previously unselected package libapt-pkg-dev:loong64.
+Preparing to unpack .../libapt-pkg-dev_2.8.4ubuntu0.1_loong64.deb ...
+Unpacking libapt-pkg-dev:loong64 (2.8.4ubuntu0.1) ...
+Setting up apt (2.8.4ubuntu0.1) ...
+/var/lib/dpkg/info/apt.postinst: 23: deb-systemd-helper: not found
+/var/lib/dpkg/info/apt.postinst: 26: deb-systemd-helper: not found
+/var/lib/dpkg/info/apt.postinst: 33: deb-systemd-helper: not found
+/var/lib/dpkg/info/apt.postinst: 40: deb-systemd-helper: not found
+/var/lib/dpkg/info/apt.postinst: 43: deb-systemd-helper: not found
+/var/lib/dpkg/info/apt.postinst: 50: deb-systemd-helper: not found
+Setting up libapt-pkg-dev:loong64 (2.8.4ubuntu0.1) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.14) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=10
+M2_APT_LAYER_RC layer=10 rc=0
+M2_APT_LAYER_OK layer=10
+M2_APT_LAYER_AUDIT_CLEAN layer=10
+M2_APT_LAYER_INSTALLED layer=10 count=65
+M2_APT_LAYER_START layer=11 count=1
+M2_APT_LAYER_DEB layer=11 deb=/m2-debs/apt-utils_2.8.4ubuntu0.1_loong64.deb
+M2_APT_LAYER_DPKG_OUTPUT_BEGIN layer=11
+Selecting previously unselected package apt-utils.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 2391 files and directories currently installed.)
+Preparing to unpack .../apt-utils_2.8.4ubuntu0.1_loong64.deb ...
+Unpacking apt-utils (2.8.4ubuntu0.1) ...
+Setting up apt-utils (2.8.4ubuntu0.1) ...
+M2_APT_LAYER_DPKG_OUTPUT_END layer=11
+M2_APT_LAYER_RC layer=11 rc=0
+M2_APT_LAYER_OK layer=11
+M2_APT_LAYER_AUDIT_CLEAN layer=11
+M2_APT_LAYER_INSTALLED layer=11 count=66
+M2_APT_FRESH_INSTALL_LAYER_FAILURES=0
+M2_APT_FRESH_INSTALL_AUDIT_ISSUES=0
+M2_APT_FRESH_INSTALL_FAILURES=0
+M2_APT_FRESH_INSTALL_OK
+M2_APT_FRESH_INSTALL_RC=0
+M2_APT_VERIFY_START
+M2_APT_VERIFY_KERNEL=Linux 6.8.12 loongarch64
+M2_APT_VERIFY_ARCH=loong64
+M2_APT_CHECK_OK=arch
+M2_APT_VERSION_dpkg=Debian 'dpkg' package management program version 1.22.6 (loong64).
+M2_APT_CHECK_OK=dpkg
+M2_APT_VERSION_apt=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt
+M2_APT_VERSION_apt_cache=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_cache
+M2_APT_VERSION_apt_get=apt 2.8.4 (loong64)
+M2_APT_CHECK_OK=apt_get
+M2_APT_VERSION_gpgv=gpgv (GnuPG) 2.4.4
+M2_APT_CHECK_OK=gpgv
+M2_APT_CHECK_OK=file_apt
+M2_APT_CHECK_OK=file_apt_cache
+M2_APT_CHECK_OK=file_apt_get
+M2_APT_CHECK_OK=file_gpgv
+M2_APT_CHECK_OK=file_dpkg
+M2_APT_CHECK_OK=keyring_usr_share
+M2_APT_CHECK_OK=keyring_trusted_gpg_d
+M2_APT_CHECK_OK=apt_user
+M2_APT_CHECK_OK=dpkg_audit
+M2_APT_CHECK_OK=dpkg_clean
+M2_APT_EXPECTED_PACKAGES=66
+M2_APT_CHECK_OK=expected_file
+M2_APT_INSTALLED_PACKAGES=66
+M2_APT_CHECK_OK=package_count
+M2_APT_PACKAGE_CHECKED=66
+M2_APT_CHECK_OK=package_versions
+M2_APT_APT_CACHE_POLICY_RC=0
+M2_APT_APT_CACHE_POLICY apt:
+M2_APT_APT_CACHE_POLICY   Installed: 2.8.4ubuntu0.1
+M2_APT_APT_CACHE_POLICY   Candidate: 2.8.4ubuntu0.1
+M2_APT_APT_CACHE_POLICY   Version table:
+M2_APT_APT_CACHE_POLICY  *** 2.8.4ubuntu0.1 100
+M2_APT_APT_CACHE_POLICY         100 /var/lib/dpkg/status
+M2_APT_CHECK_OK=apt_cache_policy
+M2_APT_VERIFY_FAILURES=0
+M2_APT_VERIFY_OK
+M2_APT_VERIFY_DONE
+M2_APT_FRESH_VERIFY_RC=0
+m2-apt-init: system() status=0
+M2_APT_VM_INIT_TEST_EXIT=0
+M2_APT_VM_INIT_DONE
+[   36.177399] reboot: Power off not available: System halted instead
+[   36.179786] 
+[   36.179786] 
+[   36.179786] ** You can safely turn off the power now **
+[   36.179786] 
+qemu-system-loongarch64: terminating on signal 15 from pid 2947527 (bash)
+qemu_terminated_after_marker=yes
+qemu_rc=0
+finished: 2026-12-27T18:48:44+08:00
+wall_seconds=38
+
+--- verification summary (CR stripped) ---
+M2_APT_VM_INIT_START
+M2_APT_FRESH_INSTALL_START
+M2_APT_FRESH_INSTALL_KERNEL=Linux 6.8.12 loongarch64
+M2_APT_FRESH_INSTALL_ARCH=loong64
+M2_APT_FRESH_INSTALL_INITIAL_COUNT=0
+M2_APT_LAYER_START layer=1 count=1
+M2_APT_LAYER_RC layer=1 rc=0
+M2_APT_LAYER_INSTALLED layer=1 count=1
+M2_APT_LAYER_START layer=2 count=18
+M2_APT_LAYER_RC layer=2 rc=0
+M2_APT_LAYER_INSTALLED layer=2 count=19
+M2_APT_LAYER_START layer=3 count=5
+M2_APT_LAYER_RC layer=3 rc=0
+M2_APT_LAYER_INSTALLED layer=3 count=24
+M2_APT_LAYER_START layer=4 count=3
+M2_APT_LAYER_RC layer=4 rc=0
+M2_APT_LAYER_INSTALLED layer=4 count=27
+M2_APT_LAYER_START layer=5 count=11
+M2_APT_LAYER_RC layer=5 rc=0
+M2_APT_LAYER_INSTALLED layer=5 count=38
+M2_APT_LAYER_START layer=6 count=14
+M2_APT_LAYER_RC layer=6 rc=0
+M2_APT_LAYER_INSTALLED layer=6 count=52
+M2_APT_LAYER_START layer=7 count=6
+M2_APT_LAYER_RC layer=7 rc=0
+M2_APT_LAYER_INSTALLED layer=7 count=58
+M2_APT_LAYER_START layer=8 count=4
+M2_APT_LAYER_RC layer=8 rc=0
+M2_APT_LAYER_INSTALLED layer=8 count=62
+M2_APT_LAYER_START layer=9 count=1
+M2_APT_LAYER_RC layer=9 rc=0
+M2_APT_LAYER_INSTALLED layer=9 count=63
+M2_APT_LAYER_START layer=10 count=2
+M2_APT_LAYER_RC layer=10 rc=0
+M2_APT_LAYER_INSTALLED layer=10 count=65
+M2_APT_LAYER_START layer=11 count=1
+M2_APT_LAYER_RC layer=11 rc=0
+M2_APT_LAYER_INSTALLED layer=11 count=66
+M2_APT_FRESH_INSTALL_LAYER_FAILURES=0
+M2_APT_FRESH_INSTALL_AUDIT_ISSUES=0
+M2_APT_FRESH_INSTALL_FAILURES=0
+M2_APT_FRESH_INSTALL_OK
+M2_APT_FRESH_INSTALL_RC=0
+M2_APT_VERIFY_START
+M2_APT_VERSION_dpkg=Debian 'dpkg' package management program version 1.22.6 (loong64).
+M2_APT_VERSION_apt=apt 2.8.4 (loong64)
+M2_APT_VERSION_apt_cache=apt 2.8.4 (loong64)
+M2_APT_VERSION_apt_get=apt 2.8.4 (loong64)
+M2_APT_VERSION_gpgv=gpgv (GnuPG) 2.4.4
+M2_APT_VERIFY_FAILURES=0
+M2_APT_VERIFY_OK
+M2_APT_VERIFY_DONE
+M2_APT_FRESH_VERIFY_RC=0
+M2_APT_VM_INIT_TEST_EXIT=0
+M2_APT_VM_INIT_DONE
+--- marker presence ---
+M2_APT_VM_INIT_START_FOUND=yes
+M2_APT_VERIFY_START_FOUND=yes
+M2_APT_VERIFY_DONE_FOUND=yes
+M2_APT_VERIFY_OK_FOUND=yes
+M2_APT_VERIFY_FAILED_FOUND=no
+M2_APT_VM_INIT_DONE_FOUND=yes
+M2_APT_QEMU_TCG_OK

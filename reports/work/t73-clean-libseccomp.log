@@ -1,0 +1,143 @@
+# T73 series clean build (no -d)
+date: 2026-12-28T03:35:30+08:00
+source: libseccomp
+source_version: 2.5.5-1ubuntu3.1
+dsc: data/raw/work/buildfarm/sources/libseccomp_2.5.5-1ubuntu3.1/libseccomp_2.5.5-1ubuntu3.1.dsc
+dsc_sha256: 8039579c8cd02819d8246b40483d69e2113979b5acc5900d7206e0b4bebff392
+series: patches/libseccomp/series.m3
+series_sha256: 8df741cd589f441901f7337aff76269e4363e7663dcbee04d9e4925162774d9f
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t73-clean/libseccomp
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting libseccomp in /data/dsh/ubuntu-loongarch64/data/processed/m3-t73-clean/libseccomp/src
+dpkg-source: info: unpacking libseccomp_2.5.5.orig.tar.gz
+dpkg-source: info: unpacking libseccomp_2.5.5-1ubuntu3.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying python_Fix_distutils_DeprecationWarning.patch
+dpkg-source: info: applying python_single_version_externally_managed.patch
+
+== apply ordered local patch series ==
+patch[1]: patches/libseccomp/syscalls_update_to_Linux_v6.0.patch sha256=85e2aa96a658378a8f047ea588fd94d3fa9711cdade66a7921a3c6765540a600
+patching file include/seccomp-syscalls.h
+Hunk #1 succeeded at 277 (offset 1 line).
+patching file src/syscalls.csv
+patch_rc[1]=0
+patch[2]: patches/libseccomp/tests_add_fstatfs_syscall_in_the_06-sim-actions.patch sha256=cbaa9a55d6d430a7147b795c6162019ff3731f68050079bc2b2a07d3ad1f4a05
+patching file tests/06-sim-actions.c
+patching file tests/06-sim-actions.tests
+patch_rc[2]=0
+patch[3]: patches/libseccomp/arch_Add_64-bit_LoongArch_support.patch sha256=3b8d22fb9d230d3e2dcc46cbe6ce306454079a83d305439102349de98d98227d
+patching file include/seccomp.h.in
+Hunk #1 succeeded at 150 (offset -2 lines).
+patching file src/Makefile.am
+patching file src/arch-loongarch64.c
+patching file src/arch-loongarch64.h
+patching file src/arch-syscall-dump.c
+Hunk #2 succeeded at 107 (offset -1 lines).
+patching file src/arch-syscall-validate
+Hunk #1 succeeded at 305 (offset -1 lines).
+Hunk #2 succeeded at 635 (offset -26 lines).
+Hunk #3 succeeded at 702 (offset -29 lines).
+Hunk #4 succeeded at 765 (offset -33 lines).
+Hunk #5 succeeded at 855 (offset -55 lines).
+patching file src/arch.c
+Hunk #2 succeeded at 63 (offset -1 lines).
+Hunk #3 succeeded at 137 (offset -7 lines).
+Hunk #4 succeeded at 191 (offset -11 lines).
+patching file src/gen_pfc.c
+patching file src/python/libseccomp.pxd
+patching file src/python/seccomp.pyx
+Hunk #1 succeeded at 204 (offset -2 lines).
+Hunk #2 succeeded at 226 (offset -2 lines).
+Hunk #3 succeeded at 264 (offset -2 lines).
+patching file src/syscalls.h
+Hunk #1 succeeded at 14 (offset -1 lines).
+Hunk #2 succeeded at 42 (offset -10 lines).
+patching file src/system.c
+Hunk #1 succeeded at 126 (offset -2 lines).
+patching file tools/scmp_arch_detect.c
+patching file tools/scmp_bpf_disasm.c
+patching file tools/scmp_bpf_sim.c
+patching file tools/util.c
+patching file tools/util.h
+patch_rc[3]=0
+patch[4]: patches/libseccomp/tests_Add_64-bit_LoongArch_support.patch sha256=51bfaf967aa92c0ac6504b51aa612f7e25aa75ad02ef8634abf9ca889be7cae3
+patching file tests/06-sim-actions.py
+patching file tests/06-sim-actions.tests
+patching file tests/15-basic-resolver.c
+patching file tests/16-sim-arch_basic.c
+Hunk #2 succeeded at 148 (offset -3 lines).
+patching file tests/16-sim-arch_basic.py
+patching file tests/23-sim-arch_all_le_basic.c
+patching file tests/23-sim-arch_all_le_basic.py
+patching file tests/36-sim-ipc_syscalls.c
+Hunk #1 succeeded at 57 (offset -3 lines).
+patching file tests/38-basic-pfc_coverage.c
+patching file tests/38-basic-pfc_coverage.pfc
+patching file tests/53-sim-binary_tree.c
+patching file tests/53-sim-binary_tree.py
+patching file tests/53-sim-binary_tree.tests
+patching file tests/55-basic-pfc_binary_tree.c
+patching file tests/55-basic-pfc_binary_tree.pfc
+patching file tests/56-basic-iterate_syscalls.c
+patching file tests/56-basic-iterate_syscalls.py
+patching file tests/regression
+Hunk #2 succeeded at 45 (offset -3 lines).
+Hunk #3 succeeded at 798 (offset -5 lines).
+patch_rc[4]=0
+patch[5]: patches/libseccomp/doc_update_README_and_manpage_for_64-bit_LoongArch.patch sha256=8e2b0bd0d998a2b356f36c18945d70d94162f4a1bc42808dbd3e66c7208653f8
+patching file README.md
+patching file doc/man/man1/scmp_sys_resolver.1
+patch_rc[5]=0
+patch[6]: patches/libseccomp/tests_Fix_wrong_syscall-error_in_test_29.patch sha256=e3b09c36bc3a8103a8961c99fbccabe40d8d29b36f2999ed47054a32c6938ccc
+patching file tests/29-sim-pseudo_syscall.c
+patch_rc[6]=0
+patch[7]: patches/libseccomp/tests_only_use_bogus_syscall_numbers_in_test_29.patch sha256=c05e029d8be94730053cceec8fd02bd02402e8ff5b571f13e586a75cecdb780b
+patching file tests/29-sim-pseudo_syscall.c
+patching file tests/29-sim-pseudo_syscall.py
+patching file tests/29-sim-pseudo_syscall.tests
+patch_rc[7]=0
+patch[8]: patches/libseccomp/syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch sha256=68b5dd3ebd348cd2878ea4ec7d5fb552cb48d01323448099e6984f4cf8bed848
+patching file include/seccomp-syscalls.h
+Hunk #1 succeeded at 278 (offset 2 lines).
+Hunk #2 succeeded at 1060 (offset -10 lines).
+Hunk #3 succeeded at 1080 (offset -10 lines).
+Hunk #4 succeeded at 1228 (offset -4 lines).
+Hunk #5 succeeded at 1572 (offset -4 lines).
+Hunk #6 succeeded at 2068 (offset -4 lines).
+Hunk #7 succeeded at 2278 (offset -4 lines).
+patching file src/syscalls.csv
+patching file tests/38-basic-pfc_coverage.pfc
+patching file tests/55-basic-pfc_binary_tree.pfc
+patch_rc[8]=0
+patch_count=8 patch_failed=0
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3-all-dev:any libpython3-all-dev cython3:native
+check_rc=1
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3-all-dev:any libpython3-all-dev cython3:native
+check_arch_only_rc=1
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package libseccomp
+dpkg-buildpackage: info: source version 2.5.5-1ubuntu3.1
+dpkg-buildpackage: info: source distribution noble-proposed
+dpkg-buildpackage: info: source changed by Matthias Klose <doko@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3-all-dev:any libpython3-all-dev cython3:native
+dpkg-buildpackage: warning: build dependencies/conflicts unsatisfied; aborting
+dpkg-buildpackage: warning: (Use -d flag to override.)
+build_rc=3
+
+== outputs ==
+
+T73_CLEAN_BUILD source=libseccomp dsc_version=2.5.5-1ubuntu3.1 series=patches/libseccomp/series.m3 patch_count=8 check_rc=1 check_arch_only_rc=1 build_rc=3

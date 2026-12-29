@@ -1,0 +1,271 @@
+Package: acl
+Format: 3.0 (quilt)
+Binary: acl, libacl1-dev, libacl1, acl-udeb, libacl1-udeb
+Architecture: any
+Version: 2.3.2-1build1.1
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Guillem Jover <guillem@debian.org>
+Standards-Version: 4.6.2
+Build-Depends: debhelper-compat (= 13), debhelper (>= 13.10), autoconf, automake, gettext, libtool, libattr1-dev (>= 1:2.4.46-8)
+Testsuite: autopkgtest
+Testsuite-Triggers: autoconf, automake, autopoint, build-essential, libattr1-dev, libtool, pkgconf
+Homepage: https://savannah.nongnu.org/projects/acl/
+Vcs-Browser: https://git.hadrons.org/cgit/debian/pkgs/acl.git
+Vcs-Git: https://git.hadrons.org/git/debian/pkgs/acl.git
+Directory: pool/main/a/acl
+Package-List:
+ acl deb utils optional arch=any
+ acl-udeb udeb debian-installer optional arch=any profile=!noudeb
+ libacl1 deb libs optional arch=any
+ libacl1-dev deb libdevel optional arch=any
+ libacl1-udeb udeb debian-installer optional arch=any profile=!noudeb
+Files:
+ e2f305bad2b40cc1e0a2b20c418e11c7 2616 acl_2.3.2-1build1.1.dsc
+ 590765dee95907dbc3c856f7255bd669 371680 acl_2.3.2.orig.tar.xz
+ ea6ee7f69d122317eabf7641aeb083ff 833 acl_2.3.2.orig.tar.xz.asc
+ 3c5017867ebbd36e8cc7761d0daf4b7b 23472 acl_2.3.2-1build1.1.debian.tar.xz
+Checksums-Sha1:
+ 0db9b8f797596a015f3d033328971a4dac81dd89 2616 acl_2.3.2-1build1.1.dsc
+ 2674394a4061791c77d80fd2089a39c3675a5980 371680 acl_2.3.2.orig.tar.xz
+ 884c1cae6bbc52db9deba2f5523f6624df796201 833 acl_2.3.2.orig.tar.xz.asc
+ 91fe98c9c0c5b7e0677ff95be264cadc3d6e6aee 23472 acl_2.3.2-1build1.1.debian.tar.xz
+Checksums-Sha256:
+ da831b979338d324df2adcedd5a06f9a5f303e83be2b43d58ee39288dde8fc88 2616 acl_2.3.2-1build1.1.dsc
+ 97203a72cae99ab89a067fe2210c1cbf052bc492b479eca7d226d9830883b0bd 371680 acl_2.3.2.orig.tar.xz
+ 184c6a903490885a096095db67b433a04542c6569f167cbe8115268c0f227273 833 acl_2.3.2.orig.tar.xz.asc
+ 0d324adb403a50aa2889a11e098d34ce5adecd1cb89f83799f66dbb1d8b71280 23472 acl_2.3.2-1build1.1.debian.tar.xz
+Checksums-Sha512:
+ 484c1b046c3d1fa9fc2837cb0612da89ea65fab4ed823ac41b0d7b3fc5deb12d1a30208e24ccc04ae9529a105ddd36d8ead48c22eb14df37f97b1d9e05dfb7bb 2616 acl_2.3.2-1build1.1.dsc
+ c2d061dbfd28c00cecbc1ae614d67f3138202bf4d39b383f2df4c6a8b10b830f33acec620fb211f268478737dde4037d338a5823af445253cb088c48a135099b 371680 acl_2.3.2.orig.tar.xz
+ a425b385e3ce30e7146cf8b143ca269e3edd78af82a21dea76d10ea68215f9abcfb1ed8be24ce3b6dce24e6640df8d5d5f365a47399e37006a66c6a62a41fe41 833 acl_2.3.2.orig.tar.xz.asc
+ 02e1eadeccb773f30f67c40aaf9cef3401cd771870c7aa82e94bcfbdf3f885879abec23a79ad8103e559dcd02b5ab7b92633890040d2b4db1f984a2a4c4aa232 23472 acl_2.3.2-1build1.1.debian.tar.xz
+
+Package: gmp
+Format: 3.0 (quilt)
+Binary: libgmp10, libgmpxx4ldbl, libgmp-dev, libgmp10-doc, libgmp3-dev
+Architecture: any all
+Version: 2:6.3.0+dfsg-2ubuntu6.1
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian Science Maintainers <debian-science-maintainers@lists.alioth.debian.org>
+Uploaders: Steve M. Robbins <smr@debian.org>, Anton Gladky <gladk@debian.org>
+Standards-Version: 4.6.2
+Build-Depends: m4, debhelper-compat (= 13)
+Testsuite: autopkgtest
+Testsuite-Triggers: build-essential
+Homepage: https://gmplib.org/
+Vcs-Browser: https://salsa.debian.org/science-team/gmp
+Vcs-Git: https://salsa.debian.org/science-team/gmp.git
+Directory: pool/main/g/gmp
+Package-List:
+ libgmp-dev deb libdevel optional arch=any
+ libgmp10 deb libs optional arch=any
+ libgmp10-doc deb doc optional arch=all
+ libgmp3-dev deb libdevel optional arch=any
+ libgmpxx4ldbl deb libs optional arch=any
+Files:
+ a62c61f7d2dfc8ebdc8e0335959d2e5a 2345 gmp_6.3.0+dfsg-2ubuntu6.1.dsc
+ d4a3890b5e28df535b653b07798b11b2 1870556 gmp_6.3.0+dfsg.orig.tar.xz
+ 7d29041239d64522fe1f661c107b9d7d 38908 gmp_6.3.0+dfsg-2ubuntu6.1.debian.tar.xz
+Checksums-Sha1:
+ b217ac4ee101463cca377c02aad243e0e15fd34b 2345 gmp_6.3.0+dfsg-2ubuntu6.1.dsc
+ 72323f8cf07aa5d338aff92ef42eea622569ed2c 1870556 gmp_6.3.0+dfsg.orig.tar.xz
+ 23c2b0a5a40378628ef44e54ffb2769121939559 38908 gmp_6.3.0+dfsg-2ubuntu6.1.debian.tar.xz
+Checksums-Sha256:
+ 7fdd2464ee453296e33598dad6f84dd489640c08f50552389469bcf90537582e 2345 gmp_6.3.0+dfsg-2ubuntu6.1.dsc
+ bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572 1870556 gmp_6.3.0+dfsg.orig.tar.xz
+ 0a7592ee94876fcc0dba60c9a9fba806a72752c104c04d553803e1b7a97026a3 38908 gmp_6.3.0+dfsg-2ubuntu6.1.debian.tar.xz
+Checksums-Sha512:
+ e6e58b32456ebc4fcb86e1a82553030439ff5c26bbbf48d9a26bca5ebab4d0f81fb587f262a94f8e7158edb14b538bcf3f5bc0ed0bd32ea5b1d950820b286a88 2345 gmp_6.3.0+dfsg-2ubuntu6.1.dsc
+ a422b29024464aeb26c69f64be1bc37407d74e0290f44f67fc040fe38b97f3eb7aa6ba8380722ef36cac39816d1c4f24b771159fb86d5979ef0791dcdef708bc 1870556 gmp_6.3.0+dfsg.orig.tar.xz
+ 6c64c2cacd9736f7bd88fe6364a2f6f7281d0f3031b602d3dbfed8b9035bc2f024462498dda0efdec4d3a411d15a80c6c8fa3283c149d3d0fb2f77665c470880 38908 gmp_6.3.0+dfsg-2ubuntu6.1.debian.tar.xz
+
+Package: lvm2
+Format: 3.0 (quilt)
+Binary: lvm2, lvm2-udeb, lvm2-dbusd, lvm2-lockd, libdevmapper-dev, libdevmapper1.02.1, libdevmapper1.02.1-udeb, dmsetup, dmsetup-udeb, libdevmapper-event1.02.1, dmeventd, liblvm2cmd2.03, liblvm2-dev
+Architecture: linux-any all
+Version: 2.03.16-3ubuntu3.2
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Debian LVM Team <team+lvm@tracker.debian.org>
+Uploaders: Bastian Blank <waldi@debian.org>
+Standards-Version: 4.1.1
+Build-Depends: debhelper-compat (= 13), autoconf-archive, automake, libaio-dev, libblkid-dev, pkg-config, systemd-dev (>= 255~rc1-1), thin-provisioning-tools
+Build-Depends-Arch: libcmap-dev, libcorosync-common-dev, libcpg-dev, libdlm-dev (>> 2), libdlmcontrol-dev, libedit-dev, libquorum-dev, libsanlock-dev, libselinux1-dev, libsystemd-dev, libudev-dev
+Build-Depends-Indep: dh-sequence-python3, python3-dev, python3-dbus, python3-pyudev
+Homepage: https://sourceware.org/lvm2/
+Vcs-Browser: https://salsa.debian.org/lvm-team/lvm2
+Vcs-Git: https://salsa.debian.org/lvm-team/lvm2.git
+Directory: pool/main/l/lvm2
+Package-List:
+ dmeventd deb admin optional arch=linux-any
+ dmsetup deb admin optional arch=linux-any
+ dmsetup-udeb udeb debian-installer optional arch=linux-any profile=!noudeb
+ libdevmapper-dev deb libdevel optional arch=linux-any
+ libdevmapper-event1.02.1 deb libs optional arch=linux-any
+ libdevmapper1.02.1 deb libs optional arch=linux-any
+ libdevmapper1.02.1-udeb udeb debian-installer optional arch=linux-any profile=!noudeb
+ liblvm2-dev deb libdevel optional arch=linux-any
+ liblvm2cmd2.03 deb libs optional arch=linux-any
+ lvm2 deb admin optional arch=linux-any
+ lvm2-dbusd deb admin optional arch=all
+ lvm2-lockd deb admin optional arch=linux-any
+ lvm2-udeb udeb debian-installer optional arch=linux-any profile=!noudeb
+Files:
+ 839b9e5d4ab4e79fce8cb350d060f9f9 3243 lvm2_2.03.16-3ubuntu3.2.dsc
+ 2587b136c4774389600884b03386cf61 1790340 lvm2_2.03.16.orig.tar.xz
+ 728b392891139a4bc3688ac7aae43934 46896 lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+Checksums-Sha1:
+ bc2b3302116a1ce5fcb4192a9351644b1206a1c2 3243 lvm2_2.03.16-3ubuntu3.2.dsc
+ 71c96f51e73d4e8cd8378fb23ed54ac42c14dce7 1790340 lvm2_2.03.16.orig.tar.xz
+ 92052905996cad9a726dee2e3119107054f033f5 46896 lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+Checksums-Sha256:
+ 1e2568d7611d74c71489e4df69a6a304a29dd78b88e55921a8060f2d84ee8c7b 3243 lvm2_2.03.16-3ubuntu3.2.dsc
+ 9eee14d34f7962ade7d4624114ce7b6bd3d868d210afb72b3769f8c6a082646e 1790340 lvm2_2.03.16.orig.tar.xz
+ 0d2c6a297fb6bad3702806fabaf04ba30447674ec2cc2c19d8840c001b54f258 46896 lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+Checksums-Sha512:
+ 5c92cbfa2f96bb8c49fcf909dcbc804e6343b46d7e489592a03fb87b96cde31a595b45c2396db7fdd27ad6f6a37bda4851ed1cf5f915bef50fafe4f46486a7f7 3243 lvm2_2.03.16-3ubuntu3.2.dsc
+ 9c8691c9d4b8ca843cd94520ac6e7e4b7671c45a8d267d86e3f515f007c5e82dca85d670decb7a888919af34eef782f390b51c2455ef92cfb41451d2229d5b31 1790340 lvm2_2.03.16.orig.tar.xz
+ 0348161e5efa2e04b076bff267a5e5f43b6352be8d9c74f684fd642e9e021f3291b5900eaf3fd03a18e3d1b3c0f608dc800311edba3cd52a4a7eb83702829416 46896 lvm2_2.03.16-3ubuntu3.2.debian.tar.xz
+
+Package: util-linux
+Format: 3.0 (quilt)
+Binary: util-linux, util-linux-locales, mount, bsdutils, bsdextrautils, fdisk, fdisk-udeb, libblkid1, libblkid1-udeb, libblkid-dev, libfdisk1, libfdisk1-udeb, libfdisk-dev, libmount1, libmount1-udeb, libmount-dev, libsmartcols1, libsmartcols1-udeb, libsmartcols-dev, libuuid1, uuid-runtime, libuuid1-udeb, uuid-dev, util-linux-udeb, rfkill, eject, eject-udeb, util-linux-extra
+Architecture: any all
+Version: 2.39.3-9ubuntu6.7
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: util-linux packagers <util-linux@packages.debian.org>
+Uploaders:  Chris Hofstaedtler <zeha@debian.org>
+Standards-Version: 4.6.0
+Build-Depends: asciidoctor <!stage1 !nodoc>, bc <!stage1 !nocheck>, bison, debhelper-compat (= 13), dh-exec, gettext, libaudit-dev [linux-any] <!stage1>, libcap-ng-dev [linux-any] <!stage1>, libcrypt-dev <!stage1>, libcryptsetup-dev [linux-any] <!pkg.util-linux.noverity>, libncurses-dev, libpam0g-dev <!stage1>, libreadline-dev, libselinux1-dev [linux-any], libsystemd-dev [linux-any] <!stage1>, libtool, libudev-dev [linux-any] <!stage1>, netbase <!stage1 !nocheck>, pkg-config, po-debconf, po4a, socat <!stage1 !nocheck>, systemd [linux-any] <!stage1>, systemd-dev [linux-any] <!stage1>, zlib1g-dev
+Build-Conflicts: libedit-dev
+Testsuite: autopkgtest
+Testsuite-Triggers: bash, bc, build-essential, dpkg, grep, pkg-config
+Homepage: https://www.kernel.org/pub/linux/utils/util-linux/
+Vcs-Browser: https://salsa.debian.org/debian/util-linux
+Vcs-Git: https://salsa.debian.org/debian/util-linux.git
+Directory: pool/main/u/util-linux
+Package-List:
+ bsdextrautils deb utils optional arch=any profile=!stage1
+ bsdutils deb utils required arch=any profile=!stage1 essential=yes
+ eject deb utils optional arch=linux-any profile=!stage1
+ eject-udeb udeb debian-installer optional arch=linux-any profile=!stage1,!noudeb
+ fdisk deb utils important arch=any profile=!stage1
+ fdisk-udeb udeb debian-installer optional arch=hurd-any,linux-any profile=!stage1,!noudeb
+ libblkid-dev deb libdevel optional arch=any
+ libblkid1 deb libs optional arch=any
+ libblkid1-udeb udeb debian-installer optional arch=any profile=!noudeb
+ libfdisk-dev deb libdevel optional arch=any
+ libfdisk1 deb libs optional arch=any
+ libfdisk1-udeb udeb debian-installer optional arch=any profile=!noudeb
+ libmount-dev deb libdevel optional arch=linux-any
+ libmount1 deb libs optional arch=any
+ libmount1-udeb udeb debian-installer optional arch=linux-any profile=!noudeb
+ libsmartcols-dev deb libdevel optional arch=any
+ libsmartcols1 deb libs optional arch=any
+ libsmartcols1-udeb udeb debian-installer optional arch=any profile=!noudeb
+ libuuid1 deb libs optional arch=any
+ libuuid1-udeb udeb debian-installer optional arch=any profile=!noudeb
+ mount deb admin required arch=linux-any profile=!stage1
+ rfkill deb utils optional arch=linux-any profile=!stage1
+ util-linux deb utils required arch=any profile=!stage1 essential=yes
+ util-linux-extra deb utils standard arch=any profile=!stage1
+ util-linux-locales deb localization optional arch=all profile=!stage1
+ util-linux-udeb udeb debian-installer optional arch=any profile=!stage1,!noudeb
+ uuid-dev deb libdevel optional arch=any
+ uuid-runtime deb utils optional arch=any profile=!stage1
+Files:
+ 63f4036276be4c5a86ff4e126f7fa637 4767 util-linux_2.39.3-9ubuntu6.7.dsc
+ f3591e6970c017bb4bcd24ae762a98f5 8526168 util-linux_2.39.3.orig.tar.xz
+ 95db3e7006a0036bcf645961589ae294 156488 util-linux_2.39.3-9ubuntu6.7.debian.tar.xz
+Checksums-Sha1:
+ 29e2cb352eabd2e66a82e4ad2d84907fe1623bd5 4767 util-linux_2.39.3-9ubuntu6.7.dsc
+ 9704d9927be7888b97a09735a1b5915a390d43c3 8526168 util-linux_2.39.3.orig.tar.xz
+ aa5c72ebb4232324eb8498b2c4ec455761616523 156488 util-linux_2.39.3-9ubuntu6.7.debian.tar.xz
+Checksums-Sha256:
+ b2653b2efc1cc53b1cc2dd96b053c11012373fa0bbde7696c537fae581bdfe08 4767 util-linux_2.39.3-9ubuntu6.7.dsc
+ 7b6605e48d1a49f43cc4b4cfc59f313d0dd5402fa40b96810bd572e167dfed0f 8526168 util-linux_2.39.3.orig.tar.xz
+ 8610bf59af59285c9b260e222a79b7942000177ffdda803ea7deb29f82f46770 156488 util-linux_2.39.3-9ubuntu6.7.debian.tar.xz
+Checksums-Sha512:
+ e9c0f155d6a9691d88e62e9dd4646512f3acdae7e0d6c426c6bdab4c862b1eb281af507584744c4c1bddea44a433009e2303bd4d5556896bdfa60db993958a70 4767 util-linux_2.39.3-9ubuntu6.7.dsc
+ a2de1672f06ca5d2d431db1265a8499808770c3781019ec4a3a40170df4685826d8e3ca120841dcc5df4681ca8c935a993317bd0dc70465b21bf8e0efef65afa 8526168 util-linux_2.39.3.orig.tar.xz
+ 9bdc202417450015f58d86a6f2f885bef4f7372464cad04fdbc780d22e5463581675b28fd739eb18894ff0c4c7ecd6c11f27412b05d373c3864b29264f47de48 156488 util-linux_2.39.3-9ubuntu6.7.debian.tar.xz
+
+Package: db5.3
+Format: 3.0 (quilt)
+Binary: db5.3-doc, libdb5.3-dev, libdb5.3t64, db5.3-util, libdb5.3++t64, libdb5.3++-dev, libdb5.3-dbg
+Architecture: any all
+Version: 5.3.28+dfsg2-7
+Maintainer: Debian QA Group <packages@qa.debian.org>
+Standards-Version: 3.9.6
+Build-Depends: dpkg-dev (>= 1.22.5), debhelper (>= 10), tcl <cross !pkg.db5.3.notcl>, tcl-dev <!pkg.db5.3.notcl>, procps [!hurd-i386] <!nocheck>
+Homepage: http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
+Vcs-Browser: https://salsa.debian.org/debian/db5.3
+Vcs-Git: https://salsa.debian.org/debian/db5.3.git
+Directory: pool/main/d/db5.3
+Package-List:
+ db5.3-doc deb doc optional arch=all
+ db5.3-util deb database optional arch=any
+ libdb5.3++-dev deb libdevel optional arch=any
+ libdb5.3++t64 deb libs optional arch=any
+ libdb5.3-dbg deb debug optional arch=any
+ libdb5.3-dev deb libdevel optional arch=any
+ libdb5.3t64 deb libs optional arch=any
+Files:
+ 0916eb49829c7123e1527919815ef254 2374 db5.3_5.3.28+dfsg2-7.dsc
+ d98fe4179fb622a9f4abe3afed6a2158 21287688 db5.3_5.3.28+dfsg2.orig.tar.xz
+ 437d896417d8acac807d1e666850cae8 35232 db5.3_5.3.28+dfsg2-7.debian.tar.xz
+Checksums-Sha1:
+ ae6b6bf62faf76943895c864d05803e2a8a8f39d 2374 db5.3_5.3.28+dfsg2-7.dsc
+ c2e52e52021c4df2ebff57f1fb68e2879d65376a 21287688 db5.3_5.3.28+dfsg2.orig.tar.xz
+ 7229d42ffee9d6610e1a09aa397a500bbaee5c12 35232 db5.3_5.3.28+dfsg2-7.debian.tar.xz
+Checksums-Sha256:
+ f7313fb306b5bf7ad6a428bffb581e649318859df139e35dd47c3d1f733803b2 2374 db5.3_5.3.28+dfsg2-7.dsc
+ ad41b507415dec8316e828b2230242af2251d2c86eefa3c7aa9ef47c5239ef33 21287688 db5.3_5.3.28+dfsg2.orig.tar.xz
+ 9cee8969e1f440ec8aa2fbacd3a5819907829e0e7e7f1f746dccaa2c93fbf3f2 35232 db5.3_5.3.28+dfsg2-7.debian.tar.xz
+Checksums-Sha512:
+ 3877ed17196ea9d9bac87112b81461ba3bfa02fd5017043baf277728cc151bed2238a90f707464d0a4e24aab865bf5f6c0c6ee6d0eb5ec866efe4cea91f7b93c 2374 db5.3_5.3.28+dfsg2-7.dsc
+ f9c9d042702ef3fcfdd4b4859583048f3396b161009dc24b6d3a2c53533d58214239fc80e2c42db17e9f092df44d531502737f3b368b956bff49ef057b6b51ef 21287688 db5.3_5.3.28+dfsg2.orig.tar.xz
+ 9e91cdf98925d94c7f318e534474e208ce8796113867f290bcaf8ca9c3f35d309266a35e17eb5624246c5e0bf94e5893c203f5154d7d0ba50b13babf53339156 35232 db5.3_5.3.28+dfsg2-7.debian.tar.xz
+
+Package: zlib
+Format: 3.0 (quilt)
+Binary: zlib1g, zlib1g-dev, zlib1g-udeb, lib64z1, lib64z1-dev, lib32z1, lib32z1-dev, libn32z1, libn32z1-dev, libx32z1, libx32z1-dev, minizip, libminizip1t64, libminizip-dev
+Architecture: any
+Version: 1:1.3.dfsg-3.1ubuntu2.3
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Original-Maintainer: Mark Brown <broonie@debian.org>
+Standards-Version: 4.6.1
+Build-Depends: dpkg-dev (>= 1.22.5), debhelper (>= 13), gcc-multilib [amd64 i386 kfreebsd-amd64 mips mipsel powerpc ppc64 s390 sparc s390x mipsn32 mipsn32el mipsr6 mipsr6el mipsn32r6 mipsn32r6el mips64 mips64el mips64r6 mips64r6el x32] <!nobiarch>, autoconf
+Homepage: http://zlib.net/
+Directory: pool/main/z/zlib
+Package-List:
+ lib32z1 deb libs optional arch=amd64,ppc64,kfreebsd-amd64,s390x profile=!nobiarch
+ lib32z1-dev deb libdevel optional arch=amd64,ppc64,kfreebsd-amd64,s390x profile=!nobiarch
+ lib64z1 deb libs optional arch=sparc,s390,i386,powerpc,mips,mipsel,mipsn32,mipsn32el,mipsr6,mipsr6el,mipsn32r6,mipsn32r6el,x32 profile=!nobiarch
+ lib64z1-dev deb libdevel optional arch=sparc,s390,i386,powerpc,mips,mipsel,mipsn32,mipsn32el,mipsr6,mipsr6el,mipsn32r6,mipsn32r6el,x32 profile=!nobiarch
+ libminizip-dev deb libdevel optional arch=any
+ libminizip1t64 deb libs optional arch=any
+ libn32z1 deb libs optional arch=mips,mipsel profile=!nobiarch
+ libn32z1-dev deb libdevel optional arch=mips,mipsel profile=!nobiarch
+ libx32z1 deb libs optional arch=amd64,i386
+ libx32z1-dev deb libdevel optional arch=amd64,i386
+ minizip deb utils optional arch=any
+ zlib1g deb libs required arch=any
+ zlib1g-dev deb libdevel optional arch=any
+ zlib1g-udeb udeb debian-installer optional arch=any
+Files:
+ 244bb02b8e5c3a5a1b3239a1553a4a95 3162 zlib_1.3.dfsg-3.1ubuntu2.3.dsc
+ 3eee75fc36a344cfe93c8bf1c0473df4 1128572 zlib_1.3.dfsg.orig.tar.xz
+ 3bd5821736b4fa9c1a89d64ce818a8ab 61772 zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz
+Checksums-Sha1:
+ a86ff4f9dd13632a440b355867cb44dfb48cf88b 3162 zlib_1.3.dfsg-3.1ubuntu2.3.dsc
+ 1013da3e3125946039f2c60e291a54a9422b4553 1128572 zlib_1.3.dfsg.orig.tar.xz
+ 7c44e97922cd67a13c17d586168cf6674513ee34 61772 zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz
+Checksums-Sha256:
+ 01d8c26d0549eacbbd65bc4b51c076c407e9e429d081e4d472a13ec499ec2a3a 3162 zlib_1.3.dfsg-3.1ubuntu2.3.dsc
+ 5eea0322c1c21c75cad3b607ac1c43ff5c71e014b8ac4a34300b5e2b80d02e70 1128572 zlib_1.3.dfsg.orig.tar.xz
+ ada8a0c4a1016eb8cd549f4689fd9f73b04d9c55163a318cabdfb0c3872cfe1c 61772 zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz
+Checksums-Sha512:
+ e9f6b7a559554bbfa10951cffdd220e24cf09098c1ab86016c843499a54b513aaff9efb78ded8097fae35b553eb8effbd5e6b643379ce3501283eac70953b3ce 3162 zlib_1.3.dfsg-3.1ubuntu2.3.dsc
+ be6f020c691c61fe4ddcb27d3f8b2515435f544177e0b97286b5e85afc3862c1de6cd74a14ff6b065d620d046d35bf029fabfd1cf473f43a2cad60bf9ad55afe 1128572 zlib_1.3.dfsg.orig.tar.xz
+ e2f59ee14cd0101db4738219eeaad2acad56c76619a4fcba8a94be675e53d16357120491bfafc90ee4efd76a0c702f7acbbd2393dffffea8019b58976a84ce52 61772 zlib_1.3.dfsg-3.1ubuntu2.3.debian.tar.xz
+

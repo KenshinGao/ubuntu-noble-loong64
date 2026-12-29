@@ -1,0 +1,2 @@
+patch_file	sha256	status	source	applies_to	resulting_debian_rules_sha256	notes
+0001-bootstrap-cross-minizip.patch	3823fbb9f49a6786b1c0b5bccb86fbaf3347bb3be239faf17be1cf3866c51be7	governed	zlib 1:1.3.dfsg-3.1ubuntu2.3	fresh dsc; patch -p1 exact context; dry-run rc0	ab4fecfd63cd03c00cc1bb8282d571517420068a6eb99ade007cc77348b3dc78	reconstructs T72 zlib rules_diff; existing patch file preserved

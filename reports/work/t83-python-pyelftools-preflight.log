@@ -1,0 +1,10 @@
+T83 preflight: python-pyelftools source Build-Depends (T69 merged status)
+== full ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3
+rc=1
+== arch ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3
+rc=1
+== indep ==
+dpkg-checkbuilddeps: error: Unmet build dependencies: python3
+rc=1

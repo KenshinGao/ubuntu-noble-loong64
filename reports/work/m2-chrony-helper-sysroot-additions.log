@@ -1,0 +1,27 @@
+=== add-w3-sysroot-debs 2026-12-27T17:26:00+08:00 ===
+sysroot=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+mode=additive allow_replace=0 dry_run=0
+deb: data/processed/w3-build/libmnl/libmnl0_1.0.5-2build1_loong64.deb
+  package: libmnl0 1.0.5-2build1 (loong64)
+  sha256: fe85a601bbdd713e278024feb0a4eaffcef7f5b90ef31af62e1e13d8f59fcb93
+  new_files: 4 conflicts: 0
+    + ./usr/lib/loongarch64-linux-gnu/libmnl.so.0.2.0
+    + ./usr/share/doc/libmnl0/changelog.Debian.gz
+    + ./usr/share/doc/libmnl0/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libmnl.so.0
+deb: data/processed/w3-build/libmnl/libmnl-dev_1.0.5-2build1_loong64.deb
+  package: libmnl-dev 1.0.5-2build1 (loong64)
+  sha256: 7abd6cb3c1eec53c1cc52b04af26d8674c471b301f5e6cb9dd3a20db97769911
+  new_files: 6 conflicts: 0
+    + ./usr/include/libmnl/libmnl.h
+    + ./usr/lib/loongarch64-linux-gnu/libmnl.a
+    + ./usr/lib/loongarch64-linux-gnu/pkgconfig/libmnl.pc
+    + ./usr/share/doc/libmnl-dev/changelog.Debian.gz
+    + ./usr/share/doc/libmnl-dev/copyright
+    + ./usr/lib/loongarch64-linux-gnu/libmnl.so
+=== summary ===
+added_packages: 2
+added_files: 10
+conflict_files: 0
+added: libmnl0 1.0.5-2build1 loong64
+added: libmnl-dev 1.0.5-2build1 loong64

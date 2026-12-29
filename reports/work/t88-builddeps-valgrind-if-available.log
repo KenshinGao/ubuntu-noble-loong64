@@ -1,0 +1,75 @@
+# T88 dependency clean build
+date: 2026-12-28T05:32:57+08:00
+source: valgrind-if-available
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/t88-sources/valgrind-if-available/3.18.1-1-1/valgrind-if-available_3.18.1-1-1.dsc
+dsc_sha256: 7d8079f81c1b7decd5893bae4861622ccd4736228f971f8e8bb81f63362e882d
+outdir: data/processed/m3-t88-builddeps/valgrind-if-available
+build_flag: -B
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+T83_manifest: reports/work/t83-builddeps-manifest.tsv
+T86_root: data/processed/m3-t86-builddeps
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp host+target+T83+T86+prior-T88-debs> -a loong64 -B -uc -us -j2 (no -d, no -nc)
+
+temporary_dpkg_admindir_has_host_target_T83_T86_T88deps=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting valgrind-if-available in data/processed/m3-t88-builddeps/valgrind-if-available/src
+dpkg-source: info: unpacking valgrind-if-available_3.18.1-1-1.tar.gz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-B; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+CC=loongarch64-linux-gnu-gcc CXX=loongarch64-linux-gnu-g++
+
+== dpkg-buildpackage -B/-A (no -d, no -nc) ==
+dpkg-buildpackage: info: source package valgrind-if-available
+dpkg-buildpackage: info: source version 3.18.1-1-1
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Adam Borowski <kilobyte@angband.pl>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_clean
+ debian/rules binary-arch
+dh binary-arch
+   dh_update_autotools_config -a
+   dh_autoreconf -a
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -a
+   dh_auto_install --destdir=debian/valgrind-if-available/ -a
+   dh_installdocs -a
+   dh_installchangelogs -a
+   dh_perl -a
+   dh_link -a
+   dh_strip_nondeterminism -a
+   dh_compress -a
+   dh_fixperms -a
+   dh_missing -a
+   dh_dwz -a
+   dh_strip -a
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb -a
+   dh_gencontrol -a
+   dh_md5sums -a
+   dh_builddeb -a
+dpkg-deb: building package 'valgrind-if-available' in '../valgrind-if-available_3.18.1-1-1_loong64.deb'.
+ dpkg-genbuildinfo --build=any --admindir=/tmp/t86-builddeps-admin.j0T81k -O../valgrind-if-available_3.18.1-1-1_loong64.buildinfo
+ dpkg-genchanges --build=any -O../valgrind-if-available_3.18.1-1-1_loong64.changes
+dpkg-genchanges: info: binary-only arch-specific upload (source code and arch-indep packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 6433 Dec 28 05:32 data/processed/m3-t88-builddeps/valgrind-if-available/valgrind-if-available_3.18.1-1-1_loong64.buildinfo
+-rw-r--r-- 1 root root 1450 Dec 28 05:32 data/processed/m3-t88-builddeps/valgrind-if-available/valgrind-if-available_3.18.1-1-1_loong64.changes
+-rw-r--r-- 1 root root 1946 Dec 28 05:32 data/processed/m3-t88-builddeps/valgrind-if-available/valgrind-if-available_3.18.1-1-1_loong64.deb
+
+T88_BUILD_DEP source=valgrind-if-available build_flag=-B check_rc=0 mode_check_rc=0 build_rc=0 include_style=isystem

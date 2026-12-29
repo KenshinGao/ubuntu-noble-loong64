@@ -1,0 +1,20 @@
+M4C_QEMU_PHASE=install
+iso=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/ubuntu-24.04-live-server-loong64.iso sha256=5a21673ac3c2a84d0c3b33cbadf006f04bc9dccd4d79025cc8c852240a2c36d3
+target_image=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/test/target.img flag_image=/data/dsh/ubuntu-loongarch64/data/processed/release-final/ubuntu-24.04-live-server-loong64/test/ubuntu-autoinstall-flag.img
+found=1 failed=0
+CHECK_OK UBUNTU_INSTALLER_START
+CHECK_OK UBUNTU_INSTALLER_MODE contains auto
+CHECK_OK UBUNTU_INSTALLER_VERIFY=1
+CHECK_OK UBUNTU_INSTALLER_TARGET=/dev/vda
+CHECK_OK UBUNTU_INSTALLER_PARTITIONS_OK
+CHECK_OK UBUNTU_INSTALLER_ESP_WRITTEN
+CHECK_OK UBUNTU_INSTALLER_ROOT_FS_WRITTEN
+CHECK_OK UBUNTU_INSTALLER_ROOTFS_COPIED
+CHECK_OK UBUNTU_INSTALLER_FINALIZE_OK
+CHECK_OK UBUNTU_INSTALLER_VERIFY_SERVICE_INSTALLED=yes
+CHECK_OK UBUNTU_INSTALLER_LIVE_APT_UPDATE_RC=0
+CHECK_OK UBUNTU_INSTALLER_LIVE_APT_REINSTALL_RC=0
+CHECK_OK UBUNTU_INSTALLER_ROOTFS_UMOUNTED
+CHECK_OK UBUNTU_INSTALLER_DONE
+checks_failed=0
+M4C_RELEASE_INSTALL_OK

@@ -1,0 +1,29 @@
+# T97 evidence: T62 closure and target package status for libcap-ng
+== T62 binary repo Packages count
+140
+== T62 repo libcap entries
+1327-
+1328:Package: libcap-ng0
+1329-Architecture: loong64
+1330-Version: 0.8.4-2build2
+1331-Multi-Arch: same
+== T62 repo python3-cap-ng entries
+none
+== T62 target status count
+221
+== T62 target libcap entries
+557-
+558:Package: libcap-ng-dev
+559-Status: install ok installed
+560-Priority: optional
+561-Section: libdevel
+--
+576-
+577:Package: libcap-ng0
+578-Status: install ok installed
+579-Priority: optional
+580-Section: libs
+== T62 target python3-cap-ng entries
+none
+== T62 closure provenance libcap entries
+48:libcap-ng0	0.8.4-2build2	loong64	t57-base	m2-apt-chrony-closure	Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>	libcap-ng	data/processed/w3-build/libcap-ng/libcap-ng0_0.8.4-2build2_loong64.deb	pool/main/l/libcap-ng0/libcap-ng0_0.8.4-2build2_loong64.deb	92e1a255aac395a210eae4c8cc0ff69f2de5ddc09e172d1f1d9dade71c0d3082

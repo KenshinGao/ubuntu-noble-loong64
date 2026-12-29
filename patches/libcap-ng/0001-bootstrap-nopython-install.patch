@@ -1,0 +1,11 @@
+--- a/debian/rules
++++ b/debian/rules
+@@ -36,7 +36,9 @@ override_dh_auto_install:
+ 	# each other at install time.
+ 	for V in $(PY3VERS); do \
+ 		dh_auto_install --builddir=build-py$$V; \
+-		mv ${CURDIR}/debian/tmp/usr/lib/python3 ${CURDIR}/debian/tmp/usr/lib/python$$V; \
++		if [ "$$V" != "dummy" ]; then \
++			mv ${CURDIR}/debian/tmp/usr/lib/python3 ${CURDIR}/debian/tmp/usr/lib/python$$V; \
++		fi; \
+ 	done

@@ -1,0 +1,9 @@
+# Strong-token hits in rootfs content scan (all upstream false positives; verify/test-service hits are separate finding)
+3:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/info/libstdc++6:loong64.symbols:1995: _ZNSt10filesystem4copyERKNS_4pathES2_NS_12copy_optionsE@GLIBCXX_3.4.26 9
+4:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/info/libstdc++6:loong64.symbols:1996: _ZNSt10filesystem4copyERKNS_4pathES2_NS_12copy_optionsERSt10error_code@GLIBCXX_3.4.26 9
+5:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/info/libstdc++6:loong64.symbols:1997: _ZNSt10filesystem4copyERKNS_7__cxx114pathES3_NS_12copy_optionsE@GLIBCXX_3.4.26 9
+6:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/var/lib/dpkg/info/libstdc++6:loong64.symbols:1998: _ZNSt10filesystem4copyERKNS_7__cxx114pathES3_NS_12copy_optionsERSt10error_code@GLIBCXX_3.4.26 9
+186:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/udev/hwdb.d/20-usb-vendor-model.hwdb:61116: ID_MODEL_FROM_DATABASE=McGill Robotics TM4C Microcontroller
+# Uppercase T64/T70 hits
+153:data/processed/release-final/ubuntu-24.04-live-server-loong64/rootfs/usr/lib/udev/hwdb.d/20-usb-vendor-model.hwdb:14268: ID_MODEL_FROM_DATABASE=Interface Card UB-U05 for Thermal Receipt Printers [M129C/TM-T70/TM-T88IV]
+# Classification: libstdc++ mangled-symbol substring (m4c/T10), hwdb model TM4C, thermal printer TM-T70; none are project task labels.

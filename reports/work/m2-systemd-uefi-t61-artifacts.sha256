@@ -1,0 +1,10 @@
+79ce0cacd0616e8d710c84814a7fa512d39599c084adb44b7b6d7c02d60a4601  data/processed/m2-systemd-uefi-t61/grub-esp.img
+a27904fd20b5c8ac98c2873348b964f2e78c58c1aaec26854de1816fcf5b1ff6  data/processed/m2-systemd-uefi-t61/grub-iso.iso
+fddfcfa253a9c9c6b127a569b7f719cc3130456a6eee274ebf9314e0f92b4abf  data/processed/m2-systemd-uefi-t61/systemd-boot-esp.img
+551e8b205033f8dacc50936c40070299b680264674912fe44a22056a92112fa8  data/processed/m2-systemd-uefi-t61/efi.img
+f0819a5b133701ff61edf03d22457c8a050f0213bb1fd430a616acd136965fcb  data/processed/m2-systemd-uefi-t61/boot/vmlinuz-6.8.0-163-generic
+ad452161b7df5b9be4d5540a4377db8711c2e2712c864bc35183c4cb628c0b81  data/processed/m2-systemd-uefi-t61/boot/initrd.img
+e25f1cafc23fb31e4ecdce9addc85c4bfa093b8a5f74454a1092c68206452895  data/processed/m2-systemd-uefi-t61/EFI/BOOT/BOOTLOONGARCH64.EFI
+0f80e84c4118bdc4df38bf1dbdc5854425ff5d47fe6326026e5d998510530952  data/processed/m2-systemd-uefi-t61/boot/grub/grub.cfg
+d5f2bf9c6e69f578ec61048efea87b3ebb23e712a16664f33e247cc07ef140d9  data/processed/m2-systemd-uefi-t61/loader-entry.conf
+950956375c4aa2ec1c9aff2fd60954422cc8ef9ef490fa801b61ac091a689044  data/processed/m2-systemd-uefi-t61/m2-systemd-uefi-t61.env

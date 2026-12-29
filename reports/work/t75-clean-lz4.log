@@ -1,0 +1,154 @@
+# T75 clean build (no -d, -isystem target headers)
+date: 2026-12-28T03:49:16+08:00
+source: lz4
+source_version: 1.9.4-1build1.1
+dsc: data/raw/w3/lz4/lz4_1.9.4-1build1.1.dsc
+dsc_sha256: ba7b585b15d8b4c955dd68c7af5aa89901cfbb3fdb4f2607ccad51628857d669
+outdir: /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp-host+target-status> -a loong64 -b -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+target_package_stanzas=221
+
+== fresh source extraction ==
+dpkg-source: info: extracting lz4 in /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src
+dpkg-source: info: unpacking lz4_1.9.4.orig.tar.gz
+dpkg-source: info: unpacking lz4_1.9.4-1build1.1.debian.tar.xz
+dpkg-source: info: using patch list from debian/patches/series
+dpkg-source: info: applying 0001-Fix-static-link.patch
+dpkg-source: info: applying 0002-Change-optimize-to-O2.patch
+
+== dpkg-checkbuilddeps (full target+host status; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (arch-only -B; target+host status; profiles nocheck,nodoc) ==
+check_arch_only_rc=0
+
+== dpkg-buildpackage (no -d, clean, full binary -b) ==
+dpkg-buildpackage: info: source package lz4
+dpkg-buildpackage: info: source version 1.9.4-1build1.1
+dpkg-buildpackage: info: source distribution noble-proposed
+dpkg-buildpackage: info: source changed by Matthias Klose <doko@ubuntu.com>
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules clean
+dh clean
+   dh_auto_clean
+	make -j2 clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+Cleaning completed
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+   dh_clean
+ debian/rules binary
+dh binary
+   dh_update_autotools_config
+   dh_autoreconf
+   dh_auto_configure
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+dh_auto_build -- CC=loongarch64-linux-gnu-gcc V=1
+	make -j2 "INSTALL=install --strip-program=true" PKG_CONFIG=loongarch64-linux-gnu-pkg-config CXX=loongarch64-linux-gnu-g\+\+ CC=loongarch64-linux-gnu-gcc CC=loongarch64-linux-gnu-gcc V=1
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+make -C lib lib-release
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/lib'
+compiling static library
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS  -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -DXXH_NAMESPACE=LZ4_   -c lz4.c lz4file.c lz4frame.c lz4hc.c xxhash.c
+compiling dynamic library 1.9.4
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS  -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -DXXH_NAMESPACE=LZ4_  -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -shared lz4.c lz4file.c lz4frame.c lz4hc.c xxhash.c -fPIC -fvisibility=hidden -Wl,-soname=liblz4.so.1 -o liblz4.so.1.9.4
+ar rcs liblz4.a *.o
+creating versioned links
+ln -sf liblz4.so.1.9.4 liblz4.so.1
+ln -sf liblz4.so.1.9.4 liblz4.so
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/lib'
+make -C programs lz4-release
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/programs'
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -I../lib -DXXH_NAMESPACE=LZ4_  -c -o bench.o bench.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -I../lib -DXXH_NAMESPACE=LZ4_  -c -o datagen.o datagen.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -I../lib -DXXH_NAMESPACE=LZ4_  -c -o lz4cli.o lz4cli.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -I../lib -DXXH_NAMESPACE=LZ4_  -c -o lz4io.o lz4io.c
+loongarch64-linux-gnu-gcc -g -O2 -ffile-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=. -fstack-protector-strong -Wformat -Werror=format-security -fno-stack-clash-protection -fdebug-prefix-map=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src=/usr/src/lz4-1.9.4-1build1.1 -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS   -Wdate-time -D_FORTIFY_SOURCE=3 -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include -isystem /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/include/loongarch64-linux-gnu -DLZ4F_PUBLISH_STATIC_FUNCTIONS -I../lib -DXXH_NAMESPACE=LZ4_ -Wl,-Bsymbolic-functions -Wl,-z,relro -L/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu -Wl,-rpath-link,/data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot/usr/lib/loongarch64-linux-gnu ../lib/lz4.o ../lib/lz4file.o ../lib/lz4frame.o ../lib/lz4hc.o ../lib/xxhash.o bench.o datagen.o lz4cli.o lz4io.o -o lz4  -L ../lib -llz4
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/programs'
+cp programs/lz4 .
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+dh_auto_install -- \
+	CC=loongarch64-linux-gnu-gcc \
+	DESTDIR=$(pwd)/debian/tmp \
+	LIBDIR=/usr/lib/loongarch64-linux-gnu
+	make -j2 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp AM_UPDATE_INFO_DIR=no "INSTALL=install --strip-program=true" CC=loongarch64-linux-gnu-gcc DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp LIBDIR=/usr/lib/loongarch64-linux-gnu
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/lib'
+creating pkgconfig
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+Installing libraries in /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp/usr/lib/loongarch64-linux-gnu
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+Installing headers in /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp/usr/include
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+lz4 libraries installed
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/lib'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/programs'
+Installing binaries in /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp/usr/bin
+install: WARNING: ignoring --strip-program option as -s option was not specified
+install: WARNING: ignoring --strip-program option as -s option was not specified
+Installing man pages in /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/debian/tmp/usr/share/man/man1
+install: WARNING: ignoring --strip-program option as -s option was not specified
+lz4 installation completed
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src/programs'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/src'
+   dh_install
+   dh_installdocs
+   dh_installchangelogs
+   dh_installman
+   dh_perl
+   dh_link
+   dh_strip_nondeterminism
+   dh_compress
+   dh_fixperms
+   dh_missing
+   dh_dwz -a
+   dh_strip -a
+bab76b952669eaf725cd4482407b10439e2b99f1
+60b35f8935a122812414109532d754d1e29d72fc
+   dh_makeshlibs -a
+   dh_shlibdeps -a
+   dh_installdeb
+   dh_gencontrol
+   dh_md5sums
+   dh_builddeb
+dpkg-deb: building package 'lz4' in '../lz4_1.9.4-1build1.1_loong64.deb'.
+dpkg-deb: building package 'liblz4-dev' in '../liblz4-dev_1.9.4-1build1.1_loong64.deb'.
+dpkg-deb: building package 'lz4-dbgsym' in 'debian/.debhelper/scratch-space/build-lz4/lz4-dbgsym_1.9.4-1build1.1_loong64.deb'.
+	Renaming lz4-dbgsym_1.9.4-1build1.1_loong64.deb to lz4-dbgsym_1.9.4-1build1.1_loong64.ddeb
+dpkg-deb: building package 'liblz4-tool' in '../liblz4-tool_1.9.4-1build1.1_all.deb'.
+dpkg-deb: building package 'liblz4-1' in '../liblz4-1_1.9.4-1build1.1_loong64.deb'.
+dpkg-deb: building package 'liblz4-1-dbgsym' in 'debian/.debhelper/scratch-space/build-liblz4-1/liblz4-1-dbgsym_1.9.4-1build1.1_loong64.deb'.
+	Renaming liblz4-1-dbgsym_1.9.4-1build1.1_loong64.deb to liblz4-1-dbgsym_1.9.4-1build1.1_loong64.ddeb
+ dpkg-genbuildinfo --build=binary --admindir=/tmp/t75-clean-admin.VefaaY -O../lz4_1.9.4-1build1.1_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../lz4_1.9.4-1build1.1_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root  65104 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/liblz4-1_1.9.4-1build1.1_loong64.deb
+-rw-r--r-- 1 root root 273228 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/liblz4-dev_1.9.4-1build1.1_loong64.deb
+-rw-r--r-- 1 root root   3634 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/liblz4-tool_1.9.4-1build1.1_all.deb
+-rw-r--r-- 1 root root   7826 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/lz4_1.9.4-1build1.1_loong64.buildinfo
+-rw-r--r-- 1 root root   2969 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/lz4_1.9.4-1build1.1_loong64.changes
+-rw-r--r-- 1 root root  95132 Dec 28 03:49 /data/dsh/ubuntu-loongarch64/data/processed/m3-t75-clean/lz4/lz4_1.9.4-1build1.1_loong64.deb
+
+T75_CLEAN_BUILD source=lz4 dsc_version=1.9.4-1build1.1 check_rc=0 check_arch_only_rc=0 build_rc=0 include_style=isystem

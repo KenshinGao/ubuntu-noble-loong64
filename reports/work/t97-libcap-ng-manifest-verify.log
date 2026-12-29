@@ -1,0 +1,14 @@
+patches/libcap-ng-t97/build-options.tsv: OK
+reports/work/m3-libcap-ng-config-report.md: OK
+reports/work/t97-clean-libcap-ng.log: OK
+reports/work/t97-libcap-ng-builds-manifest.tsv: OK
+reports/work/t97-libcap-ng-clean-artifacts.sha256: OK
+reports/work/t97-libcap-ng-clean-artifacts-verify.log: OK
+reports/work/t97-libcap-ng-ddebs-manifest.tsv: OK
+reports/work/t97-libcap-ng-results.tsv: OK
+reports/work/t97-libcap-ng-summary.json: OK
+reports/work/t97-libcap-ng-t62-closure-evidence.log: OK
+reports/work/t97-libcap-ng-t62-config-evidence.log: OK
+reports/work/t97-libcap-ng-verifier.log: OK
+scripts/test/m3-clean-build-t97-libcap-ng.sh: OK
+scripts/test/m3-verify-t97-libcap-ng.py: OK

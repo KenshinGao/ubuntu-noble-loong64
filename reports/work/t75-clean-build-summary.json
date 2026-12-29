@@ -1,0 +1,79 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 17,
+  "elf_files": 20,
+  "extras": 11,
+  "foreign_elf": 0,
+  "include_style": "isystem",
+  "matched_t62": 6,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t75-clean/libsepol/libsepol-dev_3.5-2build1_loong64.deb",
+        "data/processed/m3-t75-clean/libsepol/libsepol2_3.5-2build1_loong64.deb",
+        "data/processed/m3-t75-clean/libsepol/sepol-utils_3.5-2build1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libsepol"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t75-clean/libxcrypt/libcrypt-dev_4.4.36-4build1_loong64.deb",
+        "data/processed/m3-t75-clean/libxcrypt/libcrypt1_4.4.36-4build1_loong64.deb",
+        "data/processed/m3-t75-clean/libxcrypt/libxcrypt-source_4.4.36-4build1_all.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libxcrypt"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t75-clean/libzstd/libzstd-dev_1.5.5+dfsg2-2ubuntu0.1_loong64.deb",
+        "data/processed/m3-t75-clean/libzstd/libzstd1_1.5.5+dfsg2-2ubuntu0.1_loong64.deb",
+        "data/processed/m3-t75-clean/libzstd/zstd_1.5.5+dfsg2-2ubuntu0.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "libzstd"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t75-clean/lz4/liblz4-1_1.9.4-1build1.1_loong64.deb",
+        "data/processed/m3-t75-clean/lz4/liblz4-dev_1.9.4-1build1.1_loong64.deb",
+        "data/processed/m3-t75-clean/lz4/liblz4-tool_1.9.4-1build1.1_all.deb",
+        "data/processed/m3-t75-clean/lz4/lz4_1.9.4-1build1.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "lz4"
+    },
+    {
+      "build_rc": 0,
+      "check_arch_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t75-clean/nettle/libhogweed6t64_3.9.1-2.2build1.1_loong64.deb",
+        "data/processed/m3-t75-clean/nettle/libnettle8t64_3.9.1-2.2build1.1_loong64.deb",
+        "data/processed/m3-t75-clean/nettle/nettle-bin_3.9.1-2.2build1.1_loong64.deb",
+        "data/processed/m3-t75-clean/nettle/nettle-dev_3.9.1-2.2build1.1_loong64.deb"
+      ],
+      "include_style": "isystem",
+      "result": "SUCCESS",
+      "source": "nettle"
+    }
+  ],
+  "sources_needing_include_fallback": []
+}

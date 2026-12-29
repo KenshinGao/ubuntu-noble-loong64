@@ -1,0 +1,4 @@
+# KVM init attempt, no guest execution (-S)
+# cmd: /home/m1-vm/qemu-9.1-install/bin/qemu-system-loongarch64 -machine virt -accel kvm -cpu la464 -m 512 -smp 1 -kernel /home/m1-vm/tiny-kernel -display none -nodefaults -monitor none -serial none -S
+qemu-system-loongarch64: Failed to put registers after init: No such device or address
+TIMEOUT_RC=1

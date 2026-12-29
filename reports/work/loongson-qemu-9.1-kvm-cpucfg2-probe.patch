@@ -1,0 +1,18 @@
+--- /home/m1-vm/kvm-compat/kvm.c.pristine	2026-12-27 15:15:14.413338395 +0800
++++ /home/m1-vm/kvm-compat/kvm.c.patched	2026-12-27 15:15:55.821472419 +0800
+@@ -545,6 +545,15 @@
+ 
+     ret = kvm_vcpu_ioctl(cs, KVM_HAS_DEVICE_ATTR, &attr);
+ 
++    if (ret == -ENXIO || ret == -EINVAL) {
++        /*
++         * Local compatibility probe (not upstream): older LoongArch KVM
++         * kernels lack the CPUCFG2 device attribute.  Treat the probe as
++         * "not supported" and continue.
++         */
++        return 0;
++    }
++
+     if (!ret) {
+         kvm_vcpu_ioctl(cs, KVM_GET_DEVICE_ATTR, &attr);
+         env->cpucfg[2] &= val;

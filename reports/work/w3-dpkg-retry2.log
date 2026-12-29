@@ -1,0 +1,1011 @@
+===== BUILD dpkg 1.22.6ubuntu6.7 =====
+dpkg-buildpackage: info: source package dpkg
+dpkg-buildpackage: info: source version 1.22.6ubuntu6.7
+dpkg-buildpackage: info: source distribution noble-security
+dpkg-buildpackage: info: source changed by Chrisa Oikonomou <chrisa.oikonomou@canonical.com>
+dpkg-architecture: warning: specified GNU system type loongarch64-linux-gnu does not match CC system type x86_64-linux-gnu, try setting a correct CC environment variable
+ dpkg-source --before-build .
+dpkg-buildpackage: info: host architecture loong64
+ debian/rules binary
+dh binary --builddirectory=build-tree
+   dh_testroot -O--builddirectory=build-tree
+   dh_prep -O--builddirectory=build-tree
+   dh_auto_install -O--builddirectory=build-tree
+	cd build-tree && make -j1 install DESTDIR=/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp AM_UPDATE_INFO_DIR=no
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+Making install in lib
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+Making install in compat
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/compat'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/compat'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/compat'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/compat'
+Making install in dpkg
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/dpkg'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/dpkg'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+ /bin/sh ../../libtool   --mode=install /usr/bin/install -c   libdpkg.la '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu'
+libtool: install: /usr/bin/install -c .libs/libdpkg.lai /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdpkg.la
+libtool: install: /usr/bin/install -c .libs/libdpkg.a /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdpkg.a
+libtool: install: chmod 644 /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdpkg.a
+libtool: install: loongarch64-linux-gnu-ranlib /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/libdpkg.a
+libtool: warning: remember to run 'libtool --finish /usr/lib/loongarch64-linux-gnu'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/install -c -m 644 libdpkg.pc '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/loongarch64-linux-gnu/pkgconfig'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/include/dpkg'
+ /usr/bin/install -c -m 644 ../../../lib/dpkg/ar.h ../../../lib/dpkg/arch.h ../../../lib/dpkg/atomic-file.h ../../../lib/dpkg/buffer.h ../../../lib/dpkg/c-ctype.h ../../../lib/dpkg/color.h ../../../lib/dpkg/command.h ../../../lib/dpkg/compress.h ../../../lib/dpkg/db-ctrl.h ../../../lib/dpkg/db-fsys.h ../../../lib/dpkg/deb-version.h ../../../lib/dpkg/debug.h ../../../lib/dpkg/dir.h ../../../lib/dpkg/dpkg.h ../../../lib/dpkg/dpkg-db.h ../../../lib/dpkg/ehandle.h ../../../lib/dpkg/error.h ../../../lib/dpkg/fdio.h ../../../lib/dpkg/file.h ../../../lib/dpkg/fsys.h ../../../lib/dpkg/glob.h ../../../lib/dpkg/macros.h ../../../lib/dpkg/meminfo.h ../../../lib/dpkg/namevalue.h ../../../lib/dpkg/options.h ../../../lib/dpkg/pager.h ../../../lib/dpkg/parsedump.h ../../../lib/dpkg/path.h ../../../lib/dpkg/pkg.h ../../../lib/dpkg/pkg-array.h ../../../lib/dpkg/pkg-files.h ../../../lib/dpkg/pkg-format.h ../../../lib/dpkg/pkg-list.h ../../../lib/dpkg/pkg-queue.h ../../../lib/dpkg/pkg-show.h ../../../lib/dpkg/pkg-spec.h ../../../lib/dpkg/progname.h ../../../lib/dpkg/program.h ../../../lib/dpkg/progress.h ../../../lib/dpkg/report.h '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/include/dpkg'
+ /usr/bin/install -c -m 644 ../../../lib/dpkg/string.h ../../../lib/dpkg/subproc.h ../../../lib/dpkg/tarfn.h ../../../lib/dpkg/treewalk.h ../../../lib/dpkg/trigdeferred.h ../../../lib/dpkg/triglib.h ../../../lib/dpkg/varbuf.h ../../../lib/dpkg/version.h '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/include/dpkg'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/dpkg'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib/dpkg'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+make[4]: Nothing to be done for 'install-exec-am'.
+make[4]: Nothing to be done for 'install-data-am'.
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/lib'
+Making install in src
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/src'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/src'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c dpkg dpkg-deb dpkg-divert dpkg-query dpkg-split dpkg-statoverride dpkg-trigger '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+libtool: install: /usr/bin/install -c dpkg /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg
+libtool: install: /usr/bin/install -c dpkg-deb /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-deb
+libtool: install: /usr/bin/install -c dpkg-divert /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-divert
+libtool: install: /usr/bin/install -c dpkg-query /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-query
+libtool: install: /usr/bin/install -c dpkg-split /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-split
+libtool: install: /usr/bin/install -c dpkg-statoverride /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-statoverride
+libtool: install: /usr/bin/install -c dpkg-trigger /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dpkg-trigger
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+ /usr/bin/install -c dpkg-maintscript-helper dpkg-realpath '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg'
+ /usr/bin/install -c dpkg-db-backup dpkg-db-keeper '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg'
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/etc/dpkg/dpkg.cfg.d
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/info
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/parts
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/updates
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/sh'
+ /usr/bin/install -c -m 644  ../../src/sh/dpkg-error.sh '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/sh'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/src'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/src'
+Making install in utils
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/utils'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/utils'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c update-alternatives '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+libtool: install: /usr/bin/install -c update-alternatives /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/update-alternatives
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/sbin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c start-stop-daemon '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/sbin'
+libtool: install: /usr/bin/install -c start-stop-daemon /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/sbin/start-stop-daemon
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/etc/alternatives
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/alternatives
+/usr/bin/install -c -m 644 ../../utils/README.alternatives /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/etc/alternatives/README
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/bash-completion/completions'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/polkit-1/actions'
+ /usr/bin/install -c -m 644 org.dpkg.pkexec.update-alternatives.policy '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/polkit-1/actions'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/utils'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/utils'
+Making install in dselect
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+Making install in methods
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/methods'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/methods'
+make[4]: Nothing to be done for 'install-exec-am'.
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/methods/mnt
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/methods/file
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/methods/ftp
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/var/lib/dpkg/methods/media
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/media'
+ /usr/bin/install -c -m 644  ../../../dselect/methods/media/names ../../../dselect/methods/media/desc.media '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/media'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/file'
+ /usr/bin/install -c -m 644  ../../../dselect/methods/file/names ../../../dselect/methods/file/desc.file '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/file'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/ftp'
+ /usr/bin/install -c -m 644  ../../../dselect/methods/ftp/names ../../../dselect/methods/ftp/desc.ftp '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/ftp'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dselect'
+ /usr/bin/install -c -m 644  ../../../dselect/methods/Dselect/Method.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dselect'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dselect/Method'
+ /usr/bin/install -c -m 644  ../../../dselect/methods/Dselect/Method/Ftp.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dselect/Method'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/file/'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/ftp/'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/media/'
+ /usr/bin/install -c ftp/install ftp/setup ftp/update '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/ftp/'
+ /usr/bin/install -c media/install media/setup media/update '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/media/'
+ /usr/bin/install -c file/install file/setup file/update '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/lib/dpkg/methods/file/'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/methods'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/methods'
+Making install in po
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/po'
+installing ../../../dselect/po/bs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/bs/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/ca.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ca/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/cs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/cs/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/da.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/da/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/de/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/el.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/el/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/es/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/et.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/et/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/eu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/eu/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/fr/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/gl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/gl/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/hu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/hu/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/id.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/id/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/it.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/it/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/ja.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ja/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/ko.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ko/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/nb.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nb/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nl/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/nn.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nn/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pl/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/pt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pt/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/pt_BR.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pt_BR/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/ro.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ro/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/ru.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ru/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/sk.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/sk/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/sv/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/tl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/tl/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/vi.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/vi/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/zh_CN.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/zh_CN/LC_MESSAGES/dselect.mo
+installing ../../../dselect/po/zh_TW.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/zh_TW/LC_MESSAGES/dselect.mo
+if test "dpkg" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ../../../dselect/po/$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect/po'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+  /bin/sh ../libtool   --mode=install /usr/bin/install -c dselect '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+libtool: install: /usr/bin/install -c dselect /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin/dselect
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/etc/dpkg/dselect.cfg.d
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/dselect'
+Making install in scripts
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+Making install in mk
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+make[4]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg'
+ /usr/bin/install -c -m 644 ../../../scripts/mk/architecture.mk ../../../scripts/mk/buildapi.mk ../../../scripts/mk/buildflags.mk ../../../scripts/mk/buildopts.mk ../../../scripts/mk/buildtools.mk ../../../scripts/mk/default.mk ../../../scripts/mk/pkg-info.mk ../../../scripts/mk/vendor.mk '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg'
+make  install-data-hook
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+/usr/bin/sed -e "s:dpkg_datadir[[:space:]]*=[[:space:]]*[^[:space:]]*:dpkg_datadir = /usr/share/dpkg:"  </data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/default.mk \
+                 >/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/default.mk.new
+mv /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/default.mk.new \
+   /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/default.mk
+/usr/bin/sed -e "s:dpkg_datadir[[:space:]]*=[[:space:]]*[^[:space:]]*:dpkg_datadir = /usr/share/dpkg:"  </data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/buildtools.mk \
+                 >/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/buildtools.mk.new
+mv /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/buildtools.mk.new \
+   /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/buildtools.mk
+/usr/bin/sed -e "s:dpkg_datadir[[:space:]]*=[[:space:]]*[^[:space:]]*:dpkg_datadir = /usr/share/dpkg:"  </data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/vendor.mk \
+		 >/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/vendor.mk.new
+mv /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/vendor.mk.new \
+   /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg/vendor.mk
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/mk'
+Making install in po
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/po'
+installing ../../../scripts/po/ca.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ca/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/de/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/es/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/fr/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nl/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pl/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/pt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pt/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/ru.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ru/LC_MESSAGES/dpkg-dev.mo
+installing ../../../scripts/po/sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/sv/LC_MESSAGES/dpkg-dev.mo
+if test "dpkg" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ../../../scripts/po/$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts/po'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+ /usr/bin/install -c dpkg-architecture dpkg-buildflags dpkg-buildapi dpkg-buildpackage dpkg-buildtree dpkg-checkbuilddeps dpkg-distaddfile dpkg-genbuildinfo dpkg-genchanges dpkg-gencontrol dpkg-gensymbols dpkg-mergechangelogs dpkg-name dpkg-parsechangelog dpkg-scanpackages dpkg-scansources dpkg-shlibdeps dpkg-source dpkg-vendor '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/bin'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/sbin'
+ /usr/bin/install -c dpkg-fsys-usrunmess '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/sbin'
+/usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man3
+for module in Dpkg/Arch.pm Dpkg/BuildAPI.pm Dpkg/BuildEnv.pm Dpkg/BuildFlags.pm Dpkg/BuildInfo.pm Dpkg/BuildOptions.pm Dpkg/BuildProfiles.pm Dpkg/BuildTree.pm Dpkg/BuildTypes.pm Dpkg/Build/Info.pm Dpkg/Changelog.pm Dpkg/Changelog/Debian.pm Dpkg/Changelog/Entry.pm Dpkg/Changelog/Entry/Debian.pm Dpkg/Changelog/Parse.pm Dpkg/Checksums.pm Dpkg/Compression.pm Dpkg/Compression/FileHandle.pm Dpkg/Compression/Process.pm Dpkg/Conf.pm Dpkg/Control.pm Dpkg/Control/Changelog.pm Dpkg/Control/FieldsCore.pm Dpkg/Control/Fields.pm Dpkg/Control/Info.pm Dpkg/Control/HashCore.pm Dpkg/Control/HashCore/Tie.pm Dpkg/Control/Hash.pm Dpkg/Control/Tests.pm Dpkg/Control/Tests/Entry.pm Dpkg/Control/Types.pm Dpkg/Deps.pm Dpkg/Deps/AND.pm Dpkg/Deps/KnownFacts.pm Dpkg/Deps/Multiple.pm Dpkg/Deps/OR.pm Dpkg/Deps/Simple.pm Dpkg/Deps/Union.pm Dpkg/Dist/Files.pm Dpkg/ErrorHandling.pm Dpkg/Exit.pm Dpkg/File.pm Dpkg/Getopt.pm Dpkg/Gettext.pm Dpkg/Index.pm Dpkg/Interface/Storable.pm Dpkg/IPC.pm Dpkg/Lock.pm Dpkg/OpenPGP.pm Dpkg/OpenPGP/Backend.pm Dpkg/OpenPGP/Backend/GnuPG.pm Dpkg/OpenPGP/Backend/SOP.pm Dpkg/OpenPGP/Backend/Sequoia.pm Dpkg/OpenPGP/ErrorCodes.pm Dpkg/OpenPGP/KeyHandle.pm Dpkg/Package.pm Dpkg/Path.pm Dpkg/Shlibs.pm Dpkg/Shlibs/Objdump.pm Dpkg/Shlibs/Objdump/Object.pm Dpkg/Shlibs/Symbol.pm Dpkg/Shlibs/SymbolFile.pm Dpkg/Shlibs/Cppfilt.pm Dpkg/Source/Archive.pm Dpkg/Source/BinaryFiles.pm Dpkg/Source/Format.pm Dpkg/Source/Functions.pm Dpkg/Source/Package.pm Dpkg/Source/Package/V1.pm Dpkg/Source/Package/V2.pm Dpkg/Source/Package/V3/Bzr.pm Dpkg/Source/Package/V3/Custom.pm Dpkg/Source/Package/V3/Native.pm Dpkg/Source/Package/V3/Git.pm Dpkg/Source/Package/V3/Quilt.pm Dpkg/Source/Patch.pm Dpkg/Source/Quilt.pm Dpkg/Substvars.pm Dpkg/Vendor.pm Dpkg/Vendor/Debian.pm Dpkg/Vendor/Default.pm Dpkg/Vendor/Devuan.pm Dpkg/Vendor/Ubuntu.pm Dpkg/Version.pm Dpkg.pm ; do \
+  name=`echo $module | /usr/bin/sed -e 's|/|::|g' -e 's/\.pm$//'`; \
+  pod2man --utf8 --release=1.22.6 --date='2026-11-27'  --center=libdpkg-perl \
+    --name="$name" --section=3perl ../../scripts/$module \
+    >/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man3/$name.3perl; \
+  if ! [ -s "/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man3/$name.3perl" ]; then \
+    echo "error: empty /usr/share/man/man3/$name.3perl" 2>&1; \
+    exit 1; \
+  fi; \
+done
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/zsh/vendor-completions'
+ /usr/bin/install -c -m 644 ../../scripts/completion/zsh/_dpkg-parsechangelog '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/zsh/vendor-completions'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Shlibs/Objdump'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Shlibs/Objdump/Object.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Shlibs/Objdump'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Build'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Build/Info.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Build'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source/Package'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Source/Package/V1.pm ../../scripts/Dpkg/Source/Package/V2.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source/Package'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Shlibs'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Shlibs/Objdump.pm ../../scripts/Dpkg/Shlibs/Symbol.pm ../../scripts/Dpkg/Shlibs/SymbolFile.pm ../../scripts/Dpkg/Shlibs/Cppfilt.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Shlibs'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source/Package/V3'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Source/Package/V3/Bzr.pm ../../scripts/Dpkg/Source/Package/V3/Custom.pm ../../scripts/Dpkg/Source/Package/V3/Native.pm ../../scripts/Dpkg/Source/Package/V3/Git.pm ../../scripts/Dpkg/Source/Package/V3/Quilt.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source/Package/V3'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/OpenPGP'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/OpenPGP/Backend.pm ../../scripts/Dpkg/OpenPGP/ErrorCodes.pm ../../scripts/Dpkg/OpenPGP/KeyHandle.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/OpenPGP'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Changelog'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Changelog/Debian.pm ../../scripts/Dpkg/Changelog/Entry.pm ../../scripts/Dpkg/Changelog/Parse.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Changelog'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Dist'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Dist/Files.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Dist'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Source/Archive.pm ../../scripts/Dpkg/Source/BinaryFiles.pm ../../scripts/Dpkg/Source/Format.pm ../../scripts/Dpkg/Source/Functions.pm ../../scripts/Dpkg/Source/Package.pm ../../scripts/Dpkg/Source/Patch.pm ../../scripts/Dpkg/Source/Quilt.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Source'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control/HashCore'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Control/HashCore/Tie.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control/HashCore'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Arch.pm ../../scripts/Dpkg/BuildAPI.pm ../../scripts/Dpkg/BuildEnv.pm ../../scripts/Dpkg/BuildFlags.pm ../../scripts/Dpkg/BuildInfo.pm ../../scripts/Dpkg/BuildOptions.pm ../../scripts/Dpkg/BuildProfiles.pm ../../scripts/Dpkg/BuildTree.pm ../../scripts/Dpkg/BuildTypes.pm ../../scripts/Dpkg/Changelog.pm ../../scripts/Dpkg/Checksums.pm ../../scripts/Dpkg/Compression.pm ../../scripts/Dpkg/Conf.pm ../../scripts/Dpkg/Control.pm ../../scripts/Dpkg/Deps.pm ../../scripts/Dpkg/ErrorHandling.pm ../../scripts/Dpkg/Exit.pm ../../scripts/Dpkg/File.pm ../../scripts/Dpkg/Getopt.pm ../../scripts/Dpkg/Gettext.pm ../../scripts/Dpkg/Index.pm ../../scripts/Dpkg/IPC.pm ../../scripts/Dpkg/Lock.pm ../../scripts/Dpkg/OpenPGP.pm ../../scripts/Dpkg/Package.pm ../../scripts/Dpkg/Path.pm ../../scripts/Dpkg/Shlibs.pm ../../scripts/Dpkg/Substvars.pm ../../scripts/Dpkg/Vendor.pm ../../scripts/Dpkg/Version.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Deps'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Deps/AND.pm ../../scripts/Dpkg/Deps/KnownFacts.pm ../../scripts/Dpkg/Deps/Multiple.pm ../../scripts/Dpkg/Deps/OR.pm ../../scripts/Dpkg/Deps/Simple.pm ../../scripts/Dpkg/Deps/Union.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Deps'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Control/Changelog.pm ../../scripts/Dpkg/Control/FieldsCore.pm ../../scripts/Dpkg/Control/Fields.pm ../../scripts/Dpkg/Control/Info.pm ../../scripts/Dpkg/Control/HashCore.pm ../../scripts/Dpkg/Control/Hash.pm ../../scripts/Dpkg/Control/Tests.pm ../../scripts/Dpkg/Control/Types.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Vendor'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Vendor/Debian.pm ../../scripts/Dpkg/Vendor/Default.pm ../../scripts/Dpkg/Vendor/Devuan.pm ../../scripts/Dpkg/Vendor/Ubuntu.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Vendor'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/.'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control/Tests'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Control/Tests/Entry.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Control/Tests'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Changelog/Entry'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Changelog/Entry/Debian.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Changelog/Entry'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Compression'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Compression/FileHandle.pm ../../scripts/Dpkg/Compression/Process.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Compression'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Interface'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/Interface/Storable.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/Interface'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/OpenPGP/Backend'
+ /usr/bin/install -c -m 644  ../../scripts/Dpkg/OpenPGP/Backend/GnuPG.pm ../../scripts/Dpkg/OpenPGP/Backend/SOP.pm ../../scripts/Dpkg/OpenPGP/Backend/Sequoia.pm '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg/OpenPGP/Backend'
+make  install-data-hook
+make[5]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+/usr/bin/sed -e "s:^#![[:space:]]*/usr/bin/perl:#!/usr/bin/perl:" -e "s:our \$CONFDIR = .*;:our \$CONFDIR = '/etc/dpkg';:" -e "s:our \$ADMINDIR = .*;:our \$ADMINDIR = '/var/lib/dpkg';:" -e "s:our \$LIBDIR = .*;:our \$LIBDIR = '/usr/lib/dpkg';:" -e "s:our \$DATADIR = .*;:our \$DATADIR = '/usr/share/dpkg';:" -e "s:our \$PROGMAKE = .*;:our \$PROGMAKE = 'make';:" -e "s:our \$PROGTAR = .*;:our \$PROGTAR = 'tar';:" -e "s:our \$PROGPATCH = .*;:our \$PROGPATCH = 'patch';:" -e "s:our \$PROGVERSION = .*;:our \$PROGVERSION = '1.22.6';:"  </data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg.pm \
+                 >/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg.pm.new
+mv /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg.pm.new \
+   /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/perl5/Dpkg.pm
+make[5]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/scripts'
+Making install in po
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/po'
+installing ../../po/ast.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ast/LC_MESSAGES/dpkg.mo
+installing ../../po/bs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/bs/LC_MESSAGES/dpkg.mo
+installing ../../po/ca.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ca/LC_MESSAGES/dpkg.mo
+installing ../../po/cs.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/cs/LC_MESSAGES/dpkg.mo
+installing ../../po/da.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/da/LC_MESSAGES/dpkg.mo
+installing ../../po/de.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/de/LC_MESSAGES/dpkg.mo
+installing ../../po/dz.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/dz/LC_MESSAGES/dpkg.mo
+installing ../../po/el.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/el/LC_MESSAGES/dpkg.mo
+installing ../../po/eo.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/eo/LC_MESSAGES/dpkg.mo
+installing ../../po/es.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/es/LC_MESSAGES/dpkg.mo
+installing ../../po/et.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/et/LC_MESSAGES/dpkg.mo
+installing ../../po/eu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/eu/LC_MESSAGES/dpkg.mo
+installing ../../po/fr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/fr/LC_MESSAGES/dpkg.mo
+installing ../../po/gl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/gl/LC_MESSAGES/dpkg.mo
+installing ../../po/hu.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/hu/LC_MESSAGES/dpkg.mo
+installing ../../po/id.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/id/LC_MESSAGES/dpkg.mo
+installing ../../po/it.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/it/LC_MESSAGES/dpkg.mo
+installing ../../po/ja.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ja/LC_MESSAGES/dpkg.mo
+installing ../../po/km.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/km/LC_MESSAGES/dpkg.mo
+installing ../../po/ko.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ko/LC_MESSAGES/dpkg.mo
+installing ../../po/ku.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ku/LC_MESSAGES/dpkg.mo
+installing ../../po/lt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/lt/LC_MESSAGES/dpkg.mo
+installing ../../po/mr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/mr/LC_MESSAGES/dpkg.mo
+installing ../../po/nb.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nb/LC_MESSAGES/dpkg.mo
+installing ../../po/ne.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ne/LC_MESSAGES/dpkg.mo
+installing ../../po/nl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nl/LC_MESSAGES/dpkg.mo
+installing ../../po/nn.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/nn/LC_MESSAGES/dpkg.mo
+installing ../../po/oc.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/oc/LC_MESSAGES/dpkg.mo
+installing ../../po/pa.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pa/LC_MESSAGES/dpkg.mo
+installing ../../po/pl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pl/LC_MESSAGES/dpkg.mo
+installing ../../po/pt.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pt/LC_MESSAGES/dpkg.mo
+installing ../../po/pt_BR.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/pt_BR/LC_MESSAGES/dpkg.mo
+installing ../../po/ro.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ro/LC_MESSAGES/dpkg.mo
+installing ../../po/ru.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/ru/LC_MESSAGES/dpkg.mo
+installing ../../po/sk.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/sk/LC_MESSAGES/dpkg.mo
+installing ../../po/sv.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/sv/LC_MESSAGES/dpkg.mo
+installing ../../po/th.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/th/LC_MESSAGES/dpkg.mo
+installing ../../po/tl.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/tl/LC_MESSAGES/dpkg.mo
+installing ../../po/tr.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/tr/LC_MESSAGES/dpkg.mo
+installing ../../po/vi.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/vi/LC_MESSAGES/dpkg.mo
+installing ../../po/zh_CN.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/zh_CN/LC_MESSAGES/dpkg.mo
+installing ../../po/zh_TW.gmo as /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/locale/zh_TW/LC_MESSAGES/dpkg.mo
+if test "dpkg" = "gettext-tools"; then \
+  /usr/bin/mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po; \
+  for file in Makefile.in.in remove-potcdate.sin quot.sed boldquot.sed en@quot.header en@boldquot.header insert-header.sin Rules-quot   Makevars.template; do \
+    /usr/bin/install -c -m 644 ../../po/$file \
+		    /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+  for file in Makevars; do \
+    rm -f /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/gettext/po/$file; \
+  done; \
+else \
+  : ; \
+fi
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/po'
+Making install in man
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+for lang in `/usr/bin/sed -ne 's/^.*\[po4a_langs\] \(.*\)$/\1/p' ../../man/po/po4a.cfg`; do \
+  files=""; \
+  for man in deb-buildinfo.5 deb-changelog.5 deb-changes.5 deb-conffiles.5 deb-control.5 deb-extra-override.5 deb-md5sums.5 deb-old.5 deb-origin.5 deb-override.5 deb-postinst.5 deb-postrm.5 deb-preinst.5 deb-prerm.5 deb-shlibs.5 deb-split.5 deb-src-control.5 deb-src-files.5 deb-src-rules.5 deb-src-symbols.5 deb-substvars.5 deb-symbols.5 deb-triggers.5 deb-version.7 deb.5 deb822.5 dpkg-architecture.1 dpkg-build-api.7 dpkg-buildapi.1 dpkg-buildflags.1 dpkg-buildpackage.1 dpkg-buildtree.1 dpkg-checkbuilddeps.1 dpkg-deb.1 dpkg-distaddfile.1 dpkg-divert.1 dpkg-fsys-usrunmess.8 dpkg-genbuildinfo.1 dpkg-genchanges.1 dpkg-gencontrol.1 dpkg-gensymbols.1 dpkg-maintscript-helper.1 dpkg-mergechangelogs.1 dpkg-name.1 dpkg-parsechangelog.1 dpkg-query.1 dpkg-realpath.1 dpkg-scanpackages.1 dpkg-scansources.1 dpkg-shlibdeps.1 dpkg-source.1 dpkg-split.1 dpkg-statoverride.1 dpkg-trigger.1 dpkg-vendor.1 dpkg.1 dpkg.cfg.5 dsc.5 dselect.1 dselect.cfg.5  start-stop-daemon.8  update-alternatives.1 ; do \
+    tmpl="${man%%.[0-9]}.pod"; \
+    if [ -f "./$lang/$tmpl" ]; then \
+      files="$files ./$lang/$man"; \
+    elif [ -f "../../man/$lang/$tmpl" ]; then \
+      files="$files ./$lang/$man"; \
+    fi; \
+  done; \
+  if [ -n "$files" ]; then \
+    /usr/bin/mkdir -p $lang; \
+    make mandir="/usr/share/man/$lang" man_MANS="" $files; \
+  fi; \
+done
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'de/deb-buildinfo.5' is up to date.
+make[3]: 'de/deb-changelog.5' is up to date.
+make[3]: 'de/deb-changes.5' is up to date.
+make[3]: 'de/deb-conffiles.5' is up to date.
+make[3]: 'de/deb-control.5' is up to date.
+make[3]: 'de/deb-extra-override.5' is up to date.
+make[3]: 'de/deb-md5sums.5' is up to date.
+make[3]: 'de/deb-old.5' is up to date.
+make[3]: 'de/deb-origin.5' is up to date.
+make[3]: 'de/deb-override.5' is up to date.
+make[3]: 'de/deb-postinst.5' is up to date.
+make[3]: 'de/deb-postrm.5' is up to date.
+make[3]: 'de/deb-preinst.5' is up to date.
+make[3]: 'de/deb-prerm.5' is up to date.
+make[3]: 'de/deb-shlibs.5' is up to date.
+make[3]: 'de/deb-split.5' is up to date.
+make[3]: 'de/deb-src-control.5' is up to date.
+make[3]: 'de/deb-src-files.5' is up to date.
+make[3]: 'de/deb-src-rules.5' is up to date.
+make[3]: 'de/deb-src-symbols.5' is up to date.
+make[3]: 'de/deb-substvars.5' is up to date.
+make[3]: 'de/deb-symbols.5' is up to date.
+make[3]: 'de/deb-triggers.5' is up to date.
+make[3]: 'de/deb-version.7' is up to date.
+make[3]: 'de/deb.5' is up to date.
+make[3]: 'de/deb822.5' is up to date.
+make[3]: 'de/dpkg-architecture.1' is up to date.
+make[3]: 'de/dpkg-build-api.7' is up to date.
+make[3]: 'de/dpkg-buildapi.1' is up to date.
+make[3]: 'de/dpkg-buildflags.1' is up to date.
+make[3]: 'de/dpkg-buildpackage.1' is up to date.
+make[3]: 'de/dpkg-buildtree.1' is up to date.
+make[3]: 'de/dpkg-checkbuilddeps.1' is up to date.
+make[3]: 'de/dpkg-deb.1' is up to date.
+make[3]: 'de/dpkg-distaddfile.1' is up to date.
+make[3]: 'de/dpkg-divert.1' is up to date.
+make[3]: 'de/dpkg-fsys-usrunmess.8' is up to date.
+make[3]: 'de/dpkg-genbuildinfo.1' is up to date.
+make[3]: 'de/dpkg-genchanges.1' is up to date.
+make[3]: 'de/dpkg-gencontrol.1' is up to date.
+make[3]: 'de/dpkg-gensymbols.1' is up to date.
+make[3]: 'de/dpkg-maintscript-helper.1' is up to date.
+make[3]: 'de/dpkg-mergechangelogs.1' is up to date.
+make[3]: 'de/dpkg-name.1' is up to date.
+make[3]: 'de/dpkg-parsechangelog.1' is up to date.
+make[3]: 'de/dpkg-query.1' is up to date.
+make[3]: 'de/dpkg-realpath.1' is up to date.
+make[3]: 'de/dpkg-scanpackages.1' is up to date.
+make[3]: 'de/dpkg-scansources.1' is up to date.
+make[3]: 'de/dpkg-shlibdeps.1' is up to date.
+make[3]: 'de/dpkg-source.1' is up to date.
+make[3]: 'de/dpkg-split.1' is up to date.
+make[3]: 'de/dpkg-statoverride.1' is up to date.
+make[3]: 'de/dpkg-trigger.1' is up to date.
+make[3]: 'de/dpkg-vendor.1' is up to date.
+make[3]: 'de/dpkg.1' is up to date.
+make[3]: 'de/dpkg.cfg.5' is up to date.
+make[3]: 'de/dsc.5' is up to date.
+make[3]: 'de/dselect.1' is up to date.
+make[3]: 'de/dselect.cfg.5' is up to date.
+make[3]: 'de/start-stop-daemon.8' is up to date.
+make[3]: 'de/update-alternatives.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'es/deb-old.5' is up to date.
+make[3]: 'es/dpkg-distaddfile.1' is up to date.
+make[3]: 'es/dpkg.cfg.5' is up to date.
+make[3]: 'es/dselect.cfg.5' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'fr/deb-buildinfo.5' is up to date.
+make[3]: 'fr/deb-changelog.5' is up to date.
+make[3]: 'fr/deb-changes.5' is up to date.
+make[3]: 'fr/deb-conffiles.5' is up to date.
+make[3]: 'fr/deb-control.5' is up to date.
+make[3]: 'fr/deb-extra-override.5' is up to date.
+make[3]: 'fr/deb-md5sums.5' is up to date.
+make[3]: 'fr/deb-old.5' is up to date.
+make[3]: 'fr/deb-origin.5' is up to date.
+make[3]: 'fr/deb-override.5' is up to date.
+make[3]: 'fr/deb-postinst.5' is up to date.
+make[3]: 'fr/deb-postrm.5' is up to date.
+make[3]: 'fr/deb-preinst.5' is up to date.
+make[3]: 'fr/deb-prerm.5' is up to date.
+make[3]: 'fr/deb-shlibs.5' is up to date.
+make[3]: 'fr/deb-split.5' is up to date.
+make[3]: 'fr/deb-src-control.5' is up to date.
+make[3]: 'fr/deb-src-files.5' is up to date.
+make[3]: 'fr/deb-src-rules.5' is up to date.
+make[3]: 'fr/deb-src-symbols.5' is up to date.
+make[3]: 'fr/deb-substvars.5' is up to date.
+make[3]: 'fr/deb-symbols.5' is up to date.
+make[3]: 'fr/deb-triggers.5' is up to date.
+make[3]: 'fr/deb-version.7' is up to date.
+make[3]: 'fr/deb.5' is up to date.
+make[3]: 'fr/deb822.5' is up to date.
+make[3]: 'fr/dpkg-architecture.1' is up to date.
+make[3]: 'fr/dpkg-checkbuilddeps.1' is up to date.
+make[3]: 'fr/dpkg-deb.1' is up to date.
+make[3]: 'fr/dpkg-distaddfile.1' is up to date.
+make[3]: 'fr/dpkg-divert.1' is up to date.
+make[3]: 'fr/dpkg-fsys-usrunmess.8' is up to date.
+make[3]: 'fr/dpkg-genbuildinfo.1' is up to date.
+make[3]: 'fr/dpkg-genchanges.1' is up to date.
+make[3]: 'fr/dpkg-gencontrol.1' is up to date.
+make[3]: 'fr/dpkg-gensymbols.1' is up to date.
+make[3]: 'fr/dpkg-maintscript-helper.1' is up to date.
+make[3]: 'fr/dpkg-mergechangelogs.1' is up to date.
+make[3]: 'fr/dpkg-name.1' is up to date.
+make[3]: 'fr/dpkg-parsechangelog.1' is up to date.
+make[3]: 'fr/dpkg-query.1' is up to date.
+make[3]: 'fr/dpkg-realpath.1' is up to date.
+make[3]: 'fr/dpkg-scanpackages.1' is up to date.
+make[3]: 'fr/dpkg-scansources.1' is up to date.
+make[3]: 'fr/dpkg-shlibdeps.1' is up to date.
+make[3]: 'fr/dpkg-source.1' is up to date.
+make[3]: 'fr/dpkg-split.1' is up to date.
+make[3]: 'fr/dpkg-statoverride.1' is up to date.
+make[3]: 'fr/dpkg-trigger.1' is up to date.
+make[3]: 'fr/dpkg-vendor.1' is up to date.
+make[3]: 'fr/dpkg.cfg.5' is up to date.
+make[3]: 'fr/dsc.5' is up to date.
+make[3]: 'fr/dselect.1' is up to date.
+make[3]: 'fr/dselect.cfg.5' is up to date.
+make[3]: 'fr/start-stop-daemon.8' is up to date.
+make[3]: 'fr/update-alternatives.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'it/deb-old.5' is up to date.
+make[3]: 'it/dpkg-distaddfile.1' is up to date.
+make[3]: 'it/dpkg.cfg.5' is up to date.
+make[3]: 'it/dselect.cfg.5' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'ja/deb-old.5' is up to date.
+make[3]: 'ja/dpkg-distaddfile.1' is up to date.
+make[3]: 'ja/dpkg.cfg.5' is up to date.
+make[3]: 'ja/dselect.cfg.5' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'nl/deb-buildinfo.5' is up to date.
+make[3]: 'nl/deb-changelog.5' is up to date.
+make[3]: 'nl/deb-changes.5' is up to date.
+make[3]: 'nl/deb-conffiles.5' is up to date.
+make[3]: 'nl/deb-control.5' is up to date.
+make[3]: 'nl/deb-extra-override.5' is up to date.
+make[3]: 'nl/deb-md5sums.5' is up to date.
+make[3]: 'nl/deb-old.5' is up to date.
+make[3]: 'nl/deb-origin.5' is up to date.
+make[3]: 'nl/deb-override.5' is up to date.
+make[3]: 'nl/deb-postinst.5' is up to date.
+make[3]: 'nl/deb-postrm.5' is up to date.
+make[3]: 'nl/deb-preinst.5' is up to date.
+make[3]: 'nl/deb-prerm.5' is up to date.
+make[3]: 'nl/deb-shlibs.5' is up to date.
+make[3]: 'nl/deb-split.5' is up to date.
+make[3]: 'nl/deb-src-control.5' is up to date.
+make[3]: 'nl/deb-src-files.5' is up to date.
+make[3]: 'nl/deb-src-rules.5' is up to date.
+make[3]: 'nl/deb-src-symbols.5' is up to date.
+make[3]: 'nl/deb-substvars.5' is up to date.
+make[3]: 'nl/deb-symbols.5' is up to date.
+make[3]: 'nl/deb-triggers.5' is up to date.
+make[3]: 'nl/deb-version.7' is up to date.
+make[3]: 'nl/deb.5' is up to date.
+make[3]: 'nl/deb822.5' is up to date.
+make[3]: 'nl/dpkg-architecture.1' is up to date.
+make[3]: 'nl/dpkg-build-api.7' is up to date.
+make[3]: 'nl/dpkg-buildapi.1' is up to date.
+make[3]: 'nl/dpkg-buildflags.1' is up to date.
+make[3]: 'nl/dpkg-buildpackage.1' is up to date.
+make[3]: 'nl/dpkg-buildtree.1' is up to date.
+make[3]: 'nl/dpkg-checkbuilddeps.1' is up to date.
+make[3]: 'nl/dpkg-deb.1' is up to date.
+make[3]: 'nl/dpkg-distaddfile.1' is up to date.
+make[3]: 'nl/dpkg-divert.1' is up to date.
+make[3]: 'nl/dpkg-fsys-usrunmess.8' is up to date.
+make[3]: 'nl/dpkg-genbuildinfo.1' is up to date.
+make[3]: 'nl/dpkg-genchanges.1' is up to date.
+make[3]: 'nl/dpkg-gencontrol.1' is up to date.
+make[3]: 'nl/dpkg-gensymbols.1' is up to date.
+make[3]: 'nl/dpkg-maintscript-helper.1' is up to date.
+make[3]: 'nl/dpkg-mergechangelogs.1' is up to date.
+make[3]: 'nl/dpkg-name.1' is up to date.
+make[3]: 'nl/dpkg-parsechangelog.1' is up to date.
+make[3]: 'nl/dpkg-query.1' is up to date.
+make[3]: 'nl/dpkg-realpath.1' is up to date.
+make[3]: 'nl/dpkg-scanpackages.1' is up to date.
+make[3]: 'nl/dpkg-scansources.1' is up to date.
+make[3]: 'nl/dpkg-shlibdeps.1' is up to date.
+make[3]: 'nl/dpkg-source.1' is up to date.
+make[3]: 'nl/dpkg-split.1' is up to date.
+make[3]: 'nl/dpkg-statoverride.1' is up to date.
+make[3]: 'nl/dpkg-trigger.1' is up to date.
+make[3]: 'nl/dpkg-vendor.1' is up to date.
+make[3]: 'nl/dpkg.1' is up to date.
+make[3]: 'nl/dpkg.cfg.5' is up to date.
+make[3]: 'nl/dsc.5' is up to date.
+make[3]: 'nl/dselect.1' is up to date.
+make[3]: 'nl/dselect.cfg.5' is up to date.
+make[3]: 'nl/start-stop-daemon.8' is up to date.
+make[3]: 'nl/update-alternatives.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'pl/deb-old.5' is up to date.
+make[3]: 'pl/dpkg-distaddfile.1' is up to date.
+make[3]: 'pl/dpkg.cfg.5' is up to date.
+make[3]: 'pl/dselect.cfg.5' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'pt/deb-buildinfo.5' is up to date.
+make[3]: 'pt/deb-changelog.5' is up to date.
+make[3]: 'pt/deb-changes.5' is up to date.
+make[3]: 'pt/deb-conffiles.5' is up to date.
+make[3]: 'pt/deb-control.5' is up to date.
+make[3]: 'pt/deb-extra-override.5' is up to date.
+make[3]: 'pt/deb-md5sums.5' is up to date.
+make[3]: 'pt/deb-old.5' is up to date.
+make[3]: 'pt/deb-origin.5' is up to date.
+make[3]: 'pt/deb-override.5' is up to date.
+make[3]: 'pt/deb-postinst.5' is up to date.
+make[3]: 'pt/deb-postrm.5' is up to date.
+make[3]: 'pt/deb-preinst.5' is up to date.
+make[3]: 'pt/deb-prerm.5' is up to date.
+make[3]: 'pt/deb-shlibs.5' is up to date.
+make[3]: 'pt/deb-split.5' is up to date.
+make[3]: 'pt/deb-src-control.5' is up to date.
+make[3]: 'pt/deb-src-files.5' is up to date.
+make[3]: 'pt/deb-src-rules.5' is up to date.
+make[3]: 'pt/deb-src-symbols.5' is up to date.
+make[3]: 'pt/deb-substvars.5' is up to date.
+make[3]: 'pt/deb-symbols.5' is up to date.
+make[3]: 'pt/deb-triggers.5' is up to date.
+make[3]: 'pt/deb-version.7' is up to date.
+make[3]: 'pt/deb.5' is up to date.
+make[3]: 'pt/deb822.5' is up to date.
+make[3]: 'pt/dpkg-architecture.1' is up to date.
+make[3]: 'pt/dpkg-build-api.7' is up to date.
+make[3]: 'pt/dpkg-buildapi.1' is up to date.
+make[3]: 'pt/dpkg-buildflags.1' is up to date.
+make[3]: 'pt/dpkg-buildpackage.1' is up to date.
+make[3]: 'pt/dpkg-buildtree.1' is up to date.
+make[3]: 'pt/dpkg-checkbuilddeps.1' is up to date.
+make[3]: 'pt/dpkg-deb.1' is up to date.
+make[3]: 'pt/dpkg-distaddfile.1' is up to date.
+make[3]: 'pt/dpkg-divert.1' is up to date.
+make[3]: 'pt/dpkg-fsys-usrunmess.8' is up to date.
+make[3]: 'pt/dpkg-genbuildinfo.1' is up to date.
+make[3]: 'pt/dpkg-genchanges.1' is up to date.
+make[3]: 'pt/dpkg-gencontrol.1' is up to date.
+make[3]: 'pt/dpkg-gensymbols.1' is up to date.
+make[3]: 'pt/dpkg-maintscript-helper.1' is up to date.
+make[3]: 'pt/dpkg-mergechangelogs.1' is up to date.
+make[3]: 'pt/dpkg-name.1' is up to date.
+make[3]: 'pt/dpkg-parsechangelog.1' is up to date.
+make[3]: 'pt/dpkg-query.1' is up to date.
+make[3]: 'pt/dpkg-realpath.1' is up to date.
+make[3]: 'pt/dpkg-scanpackages.1' is up to date.
+make[3]: 'pt/dpkg-scansources.1' is up to date.
+make[3]: 'pt/dpkg-shlibdeps.1' is up to date.
+make[3]: 'pt/dpkg-source.1' is up to date.
+make[3]: 'pt/dpkg-split.1' is up to date.
+make[3]: 'pt/dpkg-statoverride.1' is up to date.
+make[3]: 'pt/dpkg-trigger.1' is up to date.
+make[3]: 'pt/dpkg-vendor.1' is up to date.
+make[3]: 'pt/dpkg.1' is up to date.
+make[3]: 'pt/dpkg.cfg.5' is up to date.
+make[3]: 'pt/dsc.5' is up to date.
+make[3]: 'pt/dselect.1' is up to date.
+make[3]: 'pt/dselect.cfg.5' is up to date.
+make[3]: 'pt/start-stop-daemon.8' is up to date.
+make[3]: 'pt/update-alternatives.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: 'sv/deb-buildinfo.5' is up to date.
+make[3]: 'sv/deb-changelog.5' is up to date.
+make[3]: 'sv/deb-changes.5' is up to date.
+make[3]: 'sv/deb-conffiles.5' is up to date.
+make[3]: 'sv/deb-control.5' is up to date.
+make[3]: 'sv/deb-extra-override.5' is up to date.
+make[3]: 'sv/deb-md5sums.5' is up to date.
+make[3]: 'sv/deb-old.5' is up to date.
+make[3]: 'sv/deb-origin.5' is up to date.
+make[3]: 'sv/deb-override.5' is up to date.
+make[3]: 'sv/deb-postinst.5' is up to date.
+make[3]: 'sv/deb-postrm.5' is up to date.
+make[3]: 'sv/deb-preinst.5' is up to date.
+make[3]: 'sv/deb-prerm.5' is up to date.
+make[3]: 'sv/deb-shlibs.5' is up to date.
+make[3]: 'sv/deb-split.5' is up to date.
+make[3]: 'sv/deb-src-control.5' is up to date.
+make[3]: 'sv/deb-src-files.5' is up to date.
+make[3]: 'sv/deb-src-rules.5' is up to date.
+make[3]: 'sv/deb-src-symbols.5' is up to date.
+make[3]: 'sv/deb-substvars.5' is up to date.
+make[3]: 'sv/deb-symbols.5' is up to date.
+make[3]: 'sv/deb-triggers.5' is up to date.
+make[3]: 'sv/deb-version.7' is up to date.
+make[3]: 'sv/deb.5' is up to date.
+make[3]: 'sv/deb822.5' is up to date.
+make[3]: 'sv/dpkg-architecture.1' is up to date.
+make[3]: 'sv/dpkg-build-api.7' is up to date.
+make[3]: 'sv/dpkg-buildapi.1' is up to date.
+make[3]: 'sv/dpkg-buildflags.1' is up to date.
+make[3]: 'sv/dpkg-buildpackage.1' is up to date.
+make[3]: 'sv/dpkg-checkbuilddeps.1' is up to date.
+make[3]: 'sv/dpkg-deb.1' is up to date.
+make[3]: 'sv/dpkg-distaddfile.1' is up to date.
+make[3]: 'sv/dpkg-divert.1' is up to date.
+make[3]: 'sv/dpkg-fsys-usrunmess.8' is up to date.
+make[3]: 'sv/dpkg-genbuildinfo.1' is up to date.
+make[3]: 'sv/dpkg-genchanges.1' is up to date.
+make[3]: 'sv/dpkg-gencontrol.1' is up to date.
+make[3]: 'sv/dpkg-gensymbols.1' is up to date.
+make[3]: 'sv/dpkg-maintscript-helper.1' is up to date.
+make[3]: 'sv/dpkg-mergechangelogs.1' is up to date.
+make[3]: 'sv/dpkg-name.1' is up to date.
+make[3]: 'sv/dpkg-parsechangelog.1' is up to date.
+make[3]: 'sv/dpkg-query.1' is up to date.
+make[3]: 'sv/dpkg-realpath.1' is up to date.
+make[3]: 'sv/dpkg-scanpackages.1' is up to date.
+make[3]: 'sv/dpkg-scansources.1' is up to date.
+make[3]: 'sv/dpkg-shlibdeps.1' is up to date.
+make[3]: 'sv/dpkg-source.1' is up to date.
+make[3]: 'sv/dpkg-split.1' is up to date.
+make[3]: 'sv/dpkg-statoverride.1' is up to date.
+make[3]: 'sv/dpkg-trigger.1' is up to date.
+make[3]: 'sv/dpkg-vendor.1' is up to date.
+make[3]: 'sv/dpkg.1' is up to date.
+make[3]: 'sv/dpkg.cfg.5' is up to date.
+make[3]: 'sv/dsc.5' is up to date.
+make[3]: 'sv/dselect.1' is up to date.
+make[3]: 'sv/dselect.cfg.5' is up to date.
+make[3]: 'sv/start-stop-daemon.8' is up to date.
+make[3]: 'sv/update-alternatives.1' is up to date.
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[3]: Nothing to be done for 'install-exec-am'.
+for lang in `/usr/bin/sed -ne 's/^.*\[po4a_langs\] \(.*\)$/\1/p' ../../man/po/po4a.cfg`; do \
+  files=""; \
+  for man in deb-buildinfo.5 deb-changelog.5 deb-changes.5 deb-conffiles.5 deb-control.5 deb-extra-override.5 deb-md5sums.5 deb-old.5 deb-origin.5 deb-override.5 deb-postinst.5 deb-postrm.5 deb-preinst.5 deb-prerm.5 deb-shlibs.5 deb-split.5 deb-src-control.5 deb-src-files.5 deb-src-rules.5 deb-src-symbols.5 deb-substvars.5 deb-symbols.5 deb-triggers.5 deb-version.7 deb.5 deb822.5 dpkg-architecture.1 dpkg-build-api.7 dpkg-buildapi.1 dpkg-buildflags.1 dpkg-buildpackage.1 dpkg-buildtree.1 dpkg-checkbuilddeps.1 dpkg-deb.1 dpkg-distaddfile.1 dpkg-divert.1 dpkg-fsys-usrunmess.8 dpkg-genbuildinfo.1 dpkg-genchanges.1 dpkg-gencontrol.1 dpkg-gensymbols.1 dpkg-maintscript-helper.1 dpkg-mergechangelogs.1 dpkg-name.1 dpkg-parsechangelog.1 dpkg-query.1 dpkg-realpath.1 dpkg-scanpackages.1 dpkg-scansources.1 dpkg-shlibdeps.1 dpkg-source.1 dpkg-split.1 dpkg-statoverride.1 dpkg-trigger.1 dpkg-vendor.1 dpkg.1 dpkg.cfg.5 dsc.5 dselect.1 dselect.cfg.5  start-stop-daemon.8  update-alternatives.1 ; do \
+    tmpl="${man%%.[0-9]}.pod"; \
+    if [ -f "./$lang/$tmpl" ]; then \
+      files="$files ./$lang/$man"; \
+    elif [ -f "../../man/$lang/$tmpl" ]; then \
+      files="$files ./$lang/$man"; \
+    fi; \
+  done; \
+  make install-man mandir="/usr/share/man/$lang" man_MANS="$files"; \
+done
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man1'
+ /usr/bin/install -c -m 644 ./de/dpkg-architecture.1 ./de/dpkg-buildapi.1 ./de/dpkg-buildflags.1 ./de/dpkg-buildpackage.1 ./de/dpkg-buildtree.1 ./de/dpkg-checkbuilddeps.1 ./de/dpkg-deb.1 ./de/dpkg-distaddfile.1 ./de/dpkg-divert.1 ./de/dpkg-genbuildinfo.1 ./de/dpkg-genchanges.1 ./de/dpkg-gencontrol.1 ./de/dpkg-gensymbols.1 ./de/dpkg-maintscript-helper.1 ./de/dpkg-mergechangelogs.1 ./de/dpkg-name.1 ./de/dpkg-parsechangelog.1 ./de/dpkg-query.1 ./de/dpkg-realpath.1 ./de/dpkg-scanpackages.1 ./de/dpkg-scansources.1 ./de/dpkg-shlibdeps.1 ./de/dpkg-source.1 ./de/dpkg-split.1 ./de/dpkg-statoverride.1 ./de/dpkg-trigger.1 ./de/dpkg-vendor.1 ./de/dpkg.1 ./de/dselect.1 ./de/update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man5'
+ /usr/bin/install -c -m 644 ./de/deb-buildinfo.5 ./de/deb-changelog.5 ./de/deb-changes.5 ./de/deb-conffiles.5 ./de/deb-control.5 ./de/deb-extra-override.5 ./de/deb-md5sums.5 ./de/deb-old.5 ./de/deb-origin.5 ./de/deb-override.5 ./de/deb-postinst.5 ./de/deb-postrm.5 ./de/deb-preinst.5 ./de/deb-prerm.5 ./de/deb-shlibs.5 ./de/deb-split.5 ./de/deb-src-control.5 ./de/deb-src-files.5 ./de/deb-src-rules.5 ./de/deb-src-symbols.5 ./de/deb-substvars.5 ./de/deb-symbols.5 ./de/deb-triggers.5 ./de/deb.5 ./de/deb822.5 ./de/dpkg.cfg.5 ./de/dsc.5 ./de/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man7'
+ /usr/bin/install -c -m 644 ./de/deb-version.7 ./de/dpkg-build-api.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man8'
+ /usr/bin/install -c -m 644 ./de/dpkg-fsys-usrunmess.8 ./de/start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/de/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man1'
+ /usr/bin/install -c -m 644 ./es/dpkg-distaddfile.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man5'
+ /usr/bin/install -c -m 644 ./es/deb-old.5 ./es/dpkg.cfg.5 ./es/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/es/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man1'
+ /usr/bin/install -c -m 644 ./fr/dpkg-architecture.1 ./fr/dpkg-checkbuilddeps.1 ./fr/dpkg-deb.1 ./fr/dpkg-distaddfile.1 ./fr/dpkg-divert.1 ./fr/dpkg-genbuildinfo.1 ./fr/dpkg-genchanges.1 ./fr/dpkg-gencontrol.1 ./fr/dpkg-gensymbols.1 ./fr/dpkg-maintscript-helper.1 ./fr/dpkg-mergechangelogs.1 ./fr/dpkg-name.1 ./fr/dpkg-parsechangelog.1 ./fr/dpkg-query.1 ./fr/dpkg-realpath.1 ./fr/dpkg-scanpackages.1 ./fr/dpkg-scansources.1 ./fr/dpkg-shlibdeps.1 ./fr/dpkg-source.1 ./fr/dpkg-split.1 ./fr/dpkg-statoverride.1 ./fr/dpkg-trigger.1 ./fr/dpkg-vendor.1 ./fr/dselect.1 ./fr/update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man5'
+ /usr/bin/install -c -m 644 ./fr/deb-buildinfo.5 ./fr/deb-changelog.5 ./fr/deb-changes.5 ./fr/deb-conffiles.5 ./fr/deb-control.5 ./fr/deb-extra-override.5 ./fr/deb-md5sums.5 ./fr/deb-old.5 ./fr/deb-origin.5 ./fr/deb-override.5 ./fr/deb-postinst.5 ./fr/deb-postrm.5 ./fr/deb-preinst.5 ./fr/deb-prerm.5 ./fr/deb-shlibs.5 ./fr/deb-split.5 ./fr/deb-src-control.5 ./fr/deb-src-files.5 ./fr/deb-src-rules.5 ./fr/deb-src-symbols.5 ./fr/deb-substvars.5 ./fr/deb-symbols.5 ./fr/deb-triggers.5 ./fr/deb.5 ./fr/deb822.5 ./fr/dpkg.cfg.5 ./fr/dsc.5 ./fr/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man7'
+ /usr/bin/install -c -m 644 ./fr/deb-version.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man8'
+ /usr/bin/install -c -m 644 ./fr/dpkg-fsys-usrunmess.8 ./fr/start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/fr/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man1'
+ /usr/bin/install -c -m 644 ./it/dpkg-distaddfile.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man5'
+ /usr/bin/install -c -m 644 ./it/deb-old.5 ./it/dpkg.cfg.5 ./it/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/it/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man1'
+ /usr/bin/install -c -m 644 ./ja/dpkg-distaddfile.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man5'
+ /usr/bin/install -c -m 644 ./ja/deb-old.5 ./ja/dpkg.cfg.5 ./ja/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/ja/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man1'
+ /usr/bin/install -c -m 644 ./nl/dpkg-architecture.1 ./nl/dpkg-buildapi.1 ./nl/dpkg-buildflags.1 ./nl/dpkg-buildpackage.1 ./nl/dpkg-buildtree.1 ./nl/dpkg-checkbuilddeps.1 ./nl/dpkg-deb.1 ./nl/dpkg-distaddfile.1 ./nl/dpkg-divert.1 ./nl/dpkg-genbuildinfo.1 ./nl/dpkg-genchanges.1 ./nl/dpkg-gencontrol.1 ./nl/dpkg-gensymbols.1 ./nl/dpkg-maintscript-helper.1 ./nl/dpkg-mergechangelogs.1 ./nl/dpkg-name.1 ./nl/dpkg-parsechangelog.1 ./nl/dpkg-query.1 ./nl/dpkg-realpath.1 ./nl/dpkg-scanpackages.1 ./nl/dpkg-scansources.1 ./nl/dpkg-shlibdeps.1 ./nl/dpkg-source.1 ./nl/dpkg-split.1 ./nl/dpkg-statoverride.1 ./nl/dpkg-trigger.1 ./nl/dpkg-vendor.1 ./nl/dpkg.1 ./nl/dselect.1 ./nl/update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man5'
+ /usr/bin/install -c -m 644 ./nl/deb-buildinfo.5 ./nl/deb-changelog.5 ./nl/deb-changes.5 ./nl/deb-conffiles.5 ./nl/deb-control.5 ./nl/deb-extra-override.5 ./nl/deb-md5sums.5 ./nl/deb-old.5 ./nl/deb-origin.5 ./nl/deb-override.5 ./nl/deb-postinst.5 ./nl/deb-postrm.5 ./nl/deb-preinst.5 ./nl/deb-prerm.5 ./nl/deb-shlibs.5 ./nl/deb-split.5 ./nl/deb-src-control.5 ./nl/deb-src-files.5 ./nl/deb-src-rules.5 ./nl/deb-src-symbols.5 ./nl/deb-substvars.5 ./nl/deb-symbols.5 ./nl/deb-triggers.5 ./nl/deb.5 ./nl/deb822.5 ./nl/dpkg.cfg.5 ./nl/dsc.5 ./nl/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man7'
+ /usr/bin/install -c -m 644 ./nl/deb-version.7 ./nl/dpkg-build-api.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man8'
+ /usr/bin/install -c -m 644 ./nl/dpkg-fsys-usrunmess.8 ./nl/start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/nl/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man1'
+ /usr/bin/install -c -m 644 ./pl/dpkg-distaddfile.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man5'
+ /usr/bin/install -c -m 644 ./pl/deb-old.5 ./pl/dpkg.cfg.5 ./pl/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pl/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man1'
+ /usr/bin/install -c -m 644 ./pt/dpkg-architecture.1 ./pt/dpkg-buildapi.1 ./pt/dpkg-buildflags.1 ./pt/dpkg-buildpackage.1 ./pt/dpkg-buildtree.1 ./pt/dpkg-checkbuilddeps.1 ./pt/dpkg-deb.1 ./pt/dpkg-distaddfile.1 ./pt/dpkg-divert.1 ./pt/dpkg-genbuildinfo.1 ./pt/dpkg-genchanges.1 ./pt/dpkg-gencontrol.1 ./pt/dpkg-gensymbols.1 ./pt/dpkg-maintscript-helper.1 ./pt/dpkg-mergechangelogs.1 ./pt/dpkg-name.1 ./pt/dpkg-parsechangelog.1 ./pt/dpkg-query.1 ./pt/dpkg-realpath.1 ./pt/dpkg-scanpackages.1 ./pt/dpkg-scansources.1 ./pt/dpkg-shlibdeps.1 ./pt/dpkg-source.1 ./pt/dpkg-split.1 ./pt/dpkg-statoverride.1 ./pt/dpkg-trigger.1 ./pt/dpkg-vendor.1 ./pt/dpkg.1 ./pt/dselect.1 ./pt/update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man5'
+ /usr/bin/install -c -m 644 ./pt/deb-buildinfo.5 ./pt/deb-changelog.5 ./pt/deb-changes.5 ./pt/deb-conffiles.5 ./pt/deb-control.5 ./pt/deb-extra-override.5 ./pt/deb-md5sums.5 ./pt/deb-old.5 ./pt/deb-origin.5 ./pt/deb-override.5 ./pt/deb-postinst.5 ./pt/deb-postrm.5 ./pt/deb-preinst.5 ./pt/deb-prerm.5 ./pt/deb-shlibs.5 ./pt/deb-split.5 ./pt/deb-src-control.5 ./pt/deb-src-files.5 ./pt/deb-src-rules.5 ./pt/deb-src-symbols.5 ./pt/deb-substvars.5 ./pt/deb-symbols.5 ./pt/deb-triggers.5 ./pt/deb.5 ./pt/deb822.5 ./pt/dpkg.cfg.5 ./pt/dsc.5 ./pt/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man7'
+ /usr/bin/install -c -m 644 ./pt/deb-version.7 ./pt/dpkg-build-api.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man8'
+ /usr/bin/install -c -m 644 ./pt/dpkg-fsys-usrunmess.8 ./pt/start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/pt/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man1'
+ /usr/bin/install -c -m 644 ./sv/dpkg-architecture.1 ./sv/dpkg-buildapi.1 ./sv/dpkg-buildflags.1 ./sv/dpkg-buildpackage.1 ./sv/dpkg-checkbuilddeps.1 ./sv/dpkg-deb.1 ./sv/dpkg-distaddfile.1 ./sv/dpkg-divert.1 ./sv/dpkg-genbuildinfo.1 ./sv/dpkg-genchanges.1 ./sv/dpkg-gencontrol.1 ./sv/dpkg-gensymbols.1 ./sv/dpkg-maintscript-helper.1 ./sv/dpkg-mergechangelogs.1 ./sv/dpkg-name.1 ./sv/dpkg-parsechangelog.1 ./sv/dpkg-query.1 ./sv/dpkg-realpath.1 ./sv/dpkg-scanpackages.1 ./sv/dpkg-scansources.1 ./sv/dpkg-shlibdeps.1 ./sv/dpkg-source.1 ./sv/dpkg-split.1 ./sv/dpkg-statoverride.1 ./sv/dpkg-trigger.1 ./sv/dpkg-vendor.1 ./sv/dpkg.1 ./sv/dselect.1 ./sv/update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man5'
+ /usr/bin/install -c -m 644 ./sv/deb-buildinfo.5 ./sv/deb-changelog.5 ./sv/deb-changes.5 ./sv/deb-conffiles.5 ./sv/deb-control.5 ./sv/deb-extra-override.5 ./sv/deb-md5sums.5 ./sv/deb-old.5 ./sv/deb-origin.5 ./sv/deb-override.5 ./sv/deb-postinst.5 ./sv/deb-postrm.5 ./sv/deb-preinst.5 ./sv/deb-prerm.5 ./sv/deb-shlibs.5 ./sv/deb-split.5 ./sv/deb-src-control.5 ./sv/deb-src-files.5 ./sv/deb-src-rules.5 ./sv/deb-src-symbols.5 ./sv/deb-substvars.5 ./sv/deb-symbols.5 ./sv/deb-triggers.5 ./sv/deb.5 ./sv/deb822.5 ./sv/dpkg.cfg.5 ./sv/dsc.5 ./sv/dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man7'
+ /usr/bin/install -c -m 644 ./sv/deb-version.7 ./sv/dpkg-build-api.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man8'
+ /usr/bin/install -c -m 644 ./sv/dpkg-fsys-usrunmess.8 ./sv/start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/sv/man8'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[4]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man1'
+ /usr/bin/install -c -m 644 dpkg-architecture.1 dpkg-buildapi.1 dpkg-buildflags.1 dpkg-buildpackage.1 dpkg-buildtree.1 dpkg-checkbuilddeps.1 dpkg-deb.1 dpkg-distaddfile.1 dpkg-divert.1 dpkg-genbuildinfo.1 dpkg-genchanges.1 dpkg-gencontrol.1 dpkg-gensymbols.1 dpkg-maintscript-helper.1 dpkg-mergechangelogs.1 dpkg-name.1 dpkg-parsechangelog.1 dpkg-query.1 dpkg-realpath.1 dpkg-scanpackages.1 dpkg-scansources.1 dpkg-shlibdeps.1 dpkg-source.1 dpkg-split.1 dpkg-statoverride.1 dpkg-trigger.1 dpkg-vendor.1 dpkg.1 dselect.1 update-alternatives.1 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man1'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man5'
+ /usr/bin/install -c -m 644 deb-buildinfo.5 deb-changelog.5 deb-changes.5 deb-conffiles.5 deb-control.5 deb-extra-override.5 deb-md5sums.5 deb-old.5 deb-origin.5 deb-override.5 deb-postinst.5 deb-postrm.5 deb-preinst.5 deb-prerm.5 deb-shlibs.5 deb-split.5 deb-src-control.5 deb-src-files.5 deb-src-rules.5 deb-src-symbols.5 deb-substvars.5 deb-symbols.5 deb-triggers.5 deb.5 deb822.5 dpkg.cfg.5 dsc.5 dselect.cfg.5 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man5'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man7'
+ /usr/bin/install -c -m 644 deb-version.7 dpkg-build-api.7 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man7'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man8'
+ /usr/bin/install -c -m 644 dpkg-fsys-usrunmess.8 start-stop-daemon.8 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/man/man8'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree/man'
+make[2]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+make[3]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+make[3]: Nothing to be done for 'install-exec-am'.
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/install -c -m 644 ../m4/dpkg-arch.m4 ../m4/dpkg-build.m4 ../m4/dpkg-compiler.m4 ../m4/dpkg-coverage.m4 ../m4/dpkg-funcs.m4 ../m4/dpkg-headers.m4 ../m4/dpkg-libs.m4 ../m4/dpkg-linker.m4 ../m4/dpkg-progs.m4 ../m4/dpkg-types.m4 ../m4/dpkg-unicode.m4 '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/aclocal'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/doc/dpkg'
+ /usr/bin/install -c -m 644 ../doc/README.api ../doc/README.feature-removal-schedule '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/doc/dpkg'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/doc/dpkg/spec'
+ /usr/bin/install -c -m 644 ../doc/spec/frontend-api.txt ../doc/spec/protected-field.txt ../doc/spec/rootless-builds.txt ../doc/spec/triggers.txt '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/doc/dpkg/spec'
+ /usr/bin/mkdir -p '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg'
+ /usr/bin/install -c -m 644 ../data/pie-compile.specs ../data/pie-link.specs ../data/no-pie-compile.specs ../data/no-pie-link.specs ../data/cputable ../data/ostable ../data/abitable ../data/tupletable '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/dpkg'
+make[3]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+make[2]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/build-tree'
+   debian/rules execute_after_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+# Special-case the lintian profile, as dh cannot rename on install.
+mkdir -p /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/lintian/profiles/dpkg
+cp debian/dpkg.lintian-profile \
+   /data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src/debian/tmp/usr/share/lintian/profiles/dpkg/main.profile
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_install -O--builddirectory=build-tree
+   debian/rules override_dh_installdocs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_installdocs -Ndpkg-dev
+dh_installdocs -pdpkg-dev --doc-main-package=dpkg
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   debian/rules override_dh_installchangelogs
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_installchangelogs --no-trim
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_installman -O--builddirectory=build-tree
+   dh_installcron -O--builddirectory=build-tree
+   debian/rules override_dh_installsystemd
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_installsystemd -a --name=dpkg-db-backup \
+  --no-start --no-stop-on-upgrade
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_installsystemduser -O--builddirectory=build-tree
+   dh_installlogrotate -O--builddirectory=build-tree
+   debian/rules execute_after_dh_installlogrotate
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_installlogrotate --name=alternatives
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   debian/rules override_dh_bugfiles
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_bugfiles -A
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_lintian -O--builddirectory=build-tree
+   dh_perl -O--builddirectory=build-tree
+   dh_link -O--builddirectory=build-tree
+   dh_strip_nondeterminism -O--builddirectory=build-tree
+	Normalized debian/dpkg/usr/share/locale/pl/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/id/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/vi/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/de/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/bs/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/sk/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/gl/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/lt/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/hu/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ro/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/nb/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/pt_BR/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/sv/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/it/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/nl/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/eu/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ca/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/tl/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/zh_CN/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ast/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/es/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/pt/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/nn/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ne/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/da/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/oc/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/fr/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ku/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/km/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/th/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/cs/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/mr/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/el/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/tr/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ja/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ko/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/et/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/ru/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/pa/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/eo/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/zh_TW/LC_MESSAGES/dpkg.mo
+	Normalized debian/dpkg/usr/share/locale/dz/LC_MESSAGES/dpkg.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/sv/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/nl/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/ca/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/es/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/pt/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/fr/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/ru/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/pl/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/libdpkg-perl/usr/share/locale/de/LC_MESSAGES/dpkg-dev.mo
+	Normalized debian/dselect/usr/share/locale/ro/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/nb/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/pt_BR/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/sv/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/it/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/nl/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/eu/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/ca/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/tl/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/zh_CN/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/es/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/pt/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/nn/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/da/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/fr/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/cs/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/el/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/ja/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/ko/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/et/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/ru/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/zh_TW/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/pl/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/id/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/vi/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/de/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/bs/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/sk/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/gl/LC_MESSAGES/dselect.mo
+	Normalized debian/dselect/usr/share/locale/hu/LC_MESSAGES/dselect.mo
+   debian/rules override_dh_compress
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_compress -Xspec/
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_fixperms -O--builddirectory=build-tree
+   debian/rules override_dh_missing
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+dh_missing -Xdpkg-fsys-usrunmess
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+   dh_dwz -a -O--builddirectory=build-tree
+   dh_strip -a -O--builddirectory=build-tree
+debugedit: debian/dpkg/usr/bin/dpkg-statoverride: Unknown DWARF DW_FORM_0x1f21
+039569646a75e53d18e50dc3083557c880b2d2c5
+1f56c8e57dafac78975833f9ba4dee9800aa3006
+debugedit: debian/dpkg/usr/bin/dpkg-query: Unknown DWARF DW_FORM_0x1f20
+24480aba296766a7a741aef19842d0139ee0f485
+debugedit: debian/dpkg/usr/bin/update-alternatives: Unknown DWARF DW_FORM_0x1f20
+62bd10e87f76cd0db6aa78bec8f9bb2d3b70c8b8
+debugedit: debian/dpkg/usr/bin/dpkg-trigger: Unknown DWARF DW_FORM_0x1f21
+2056c2a1a677d3e88cbbec22fbd0170d4247e3c4
+debugedit: debian/dpkg/usr/bin/dpkg-split: Unknown DWARF DW_FORM_0x1f20
+1225abef67f4a4c74c1da1693cb7f067bb45abbd
+debugedit: debian/dpkg/usr/bin/dpkg-deb: Unknown DWARF DW_FORM_0x1f21
+955fa908a541f84f97b6c248d946e34909321e83
+debugedit: debian/dpkg/usr/bin/dpkg-divert: Unknown DWARF DW_FORM_0x1f20
+3619e7bc84b718a22f0b6db4f475472c6d16d415
+debugedit: debian/dpkg/usr/bin/dpkg: Unknown DWARF DW_FORM_0x1f21
+4411ad506cc06fb1b8f44cca8dd274354d8608d0
+debugedit: debian/dpkg/usr/sbin/start-stop-daemon: Unknown DWARF DW_FORM_0x1f20
+1d633d6285c152da030d97cb7e5187585a69372e
+   dh_makeshlibs -a -O--builddirectory=build-tree
+   dh_shlibdeps -a -O--builddirectory=build-tree
+   dh_installdeb -O--builddirectory=build-tree
+   dh_gencontrol -O--builddirectory=build-tree
+dpkg-gencontrol: warning: package dselect: substitution variable ${perl:Depends} unused, but is defined
+dpkg-gencontrol: warning: package dselect: substitution variable ${perl:Depends} unused, but is defined
+   dh_md5sums -O--builddirectory=build-tree
+   debian/rules override_dh_builddeb
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+# Make debootstrap life easier on non-Debian based systems by
+# compressing dpkg.deb with xz instead of zstd.
+dh_builddeb -pdpkg -- -Zxz
+dpkg-deb: building package 'dpkg' in '../dpkg_1.22.6ubuntu6.7_loong64.deb'.
+dpkg-deb: building package 'dpkg-dbgsym' in 'debian/.debhelper/scratch-space/build-dpkg/dpkg-dbgsym_1.22.6ubuntu6.7_loong64.deb'.
+	Renaming dpkg-dbgsym_1.22.6ubuntu6.7_loong64.deb to dpkg-dbgsym_1.22.6ubuntu6.7_loong64.ddeb
+dh_builddeb -Ndpkg
+dpkg-deb: building package 'libdpkg-perl' in '../libdpkg-perl_1.22.6ubuntu6.7_all.deb'.
+dpkg-deb: building package 'libdpkg-dev' in '../libdpkg-dev_1.22.6ubuntu6.7_loong64.deb'.
+dpkg-deb: building package 'dselect-dbgsym' in 'debian/.debhelper/scratch-space/build-dselect/dselect-dbgsym_1.22.6ubuntu6.7_loong64.deb'.
+	Renaming dselect-dbgsym_1.22.6ubuntu6.7_loong64.deb to dselect-dbgsym_1.22.6ubuntu6.7_loong64.ddeb
+dpkg-deb: building package 'dselect' in '../dselect_1.22.6ubuntu6.7_loong64.deb'.
+dpkg-deb: building package 'dpkg-dev' in '../dpkg-dev_1.22.6ubuntu6.7_all.deb'.
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/w3-build/dpkg/src'
+ dpkg-genbuildinfo --build=binary -O../dpkg_1.22.6ubuntu6.7_loong64.buildinfo
+ dpkg-genchanges --build=binary -O../dpkg_1.22.6ubuntu6.7_loong64.changes
+dpkg-genchanges: info: binary-only upload (no source code included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+===== EXIT dpkg rc=0 =====

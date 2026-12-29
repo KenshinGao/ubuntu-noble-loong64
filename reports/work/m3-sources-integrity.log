@@ -1,0 +1,190 @@
+OK: repo directory exists
+OK: Sources exists
+OK: Sources.gz exists
+OK: Release exists
+OK: resolver expected 81 unique source/version pairs (got 81)
+OK: Sources stanza count 81 equals unique source count 81
+OK: Sources Directory for acl 2.3.2-1build1.1 = pool/main/a/acl
+OK: Sources file lists for acl 2.3.2-1build1.1 match 4 expected files
+OK: Sources Directory for adduser 3.137ubuntu1 = pool/main/a/adduser
+OK: Sources file lists for adduser 3.137ubuntu1 match 2 expected files
+OK: Sources Directory for apparmor 4.0.1really4.0.1-0ubuntu0.24.04.9 = pool/main/a/apparmor
+OK: Sources file lists for apparmor 4.0.1really4.0.1-0ubuntu0.24.04.9 match 3 expected files
+OK: Sources Directory for apt 2.8.4ubuntu0.1 = pool/main/a/apt
+OK: Sources file lists for apt 2.8.4ubuntu0.1 match 2 expected files
+OK: Sources Directory for argon2 0~20190702+dfsg-4build1 = pool/main/a/argon2
+OK: Sources file lists for argon2 0~20190702+dfsg-4build1 match 3 expected files
+OK: Sources Directory for attr 1:2.5.2-1ubuntu0.1 = pool/main/a/attr
+OK: Sources file lists for attr 1:2.5.2-1ubuntu0.1 match 4 expected files
+OK: Sources Directory for audit 1:3.1.2-2.1ubuntu0.1 = pool/main/a/audit
+OK: Sources file lists for audit 1:3.1.2-2.1ubuntu0.1 match 3 expected files
+OK: Sources Directory for base-files 13ubuntu10 = pool/main/b/base-files
+OK: Sources file lists for base-files 13ubuntu10 match 2 expected files
+OK: Sources Directory for base-passwd 3.6.3build1 = pool/main/b/base-passwd
+OK: Sources file lists for base-passwd 3.6.3build1 match 2 expected files
+OK: Sources Directory for bash 5.2.21-2ubuntu4 = pool/main/b/bash
+OK: Sources file lists for bash 5.2.21-2ubuntu4 match 3 expected files
+OK: Sources Directory for bzip2 1.0.8-5.1ubuntu0.1 = pool/main/b/bzip2
+OK: Sources file lists for bzip2 1.0.8-5.1ubuntu0.1 match 3 expected files
+OK: Sources Directory for chrony 4.5-1ubuntu4.2 = pool/main/c/chrony
+OK: Sources file lists for chrony 4.5-1ubuntu4.2 match 3 expected files
+OK: Sources Directory for coreutils 9.4-3ubuntu6.3 = pool/main/c/coreutils
+OK: Sources file lists for coreutils 9.4-3ubuntu6.3 match 3 expected files
+OK: Sources Directory for cryptsetup 2:2.7.0-1ubuntu4.2 = pool/main/c/cryptsetup
+OK: Sources file lists for cryptsetup 2:2.7.0-1ubuntu4.2 match 3 expected files
+OK: Sources Directory for curl 8.5.0-2ubuntu10.17 = pool/main/c/curl
+OK: Sources file lists for curl 8.5.0-2ubuntu10.17 match 3 expected files
+OK: Sources Directory for dash 0.5.12-6ubuntu5 = pool/main/d/dash
+OK: Sources file lists for dash 0.5.12-6ubuntu5 match 3 expected files
+OK: Sources Directory for db5.3 5.3.28+dfsg2-7 = pool/main/d/db5.3
+OK: Sources file lists for db5.3 5.3.28+dfsg2-7 match 3 expected files
+OK: Sources Directory for dbus 1.14.10-4ubuntu4.2 = pool/main/d/dbus
+OK: Sources file lists for dbus 1.14.10-4ubuntu4.2 match 4 expected files
+OK: Sources Directory for debconf 1.5.86ubuntu1 = pool/main/d/debconf
+OK: Sources file lists for debconf 1.5.86ubuntu1 match 2 expected files
+OK: Sources Directory for debianutils 5.17build1 = pool/main/d/debianutils
+OK: Sources file lists for debianutils 5.17build1 match 2 expected files
+OK: Sources Directory for diffutils 1:3.10-1ubuntu0.1 = pool/main/d/diffutils
+OK: Sources file lists for diffutils 1:3.10-1ubuntu0.1 match 4 expected files
+OK: Sources Directory for dpkg 1.22.6ubuntu6.7 = pool/main/d/dpkg
+OK: Sources file lists for dpkg 1.22.6ubuntu6.7 match 2 expected files
+OK: Sources Directory for expat 2.6.1-2ubuntu0.10 = pool/main/e/expat
+OK: Sources file lists for expat 2.6.1-2ubuntu0.10 match 3 expected files
+OK: Sources Directory for findutils 4.9.0-5build1 = pool/main/f/findutils
+OK: Sources file lists for findutils 4.9.0-5build1 match 4 expected files
+OK: Sources Directory for gcc-14 14.2.0-4ubuntu2~24.04.2 = pool/main/g/gcc-14
+OK: Sources file lists for gcc-14 14.2.0-4ubuntu2~24.04.2 match 3 expected files
+OK: Sources Directory for glibc 2.39-0ubuntu8.14 = pool/main/g/glibc
+OK: Sources file lists for glibc 2.39-0ubuntu8.14 match 4 expected files
+OK: Sources Directory for gmp 2:6.3.0+dfsg-2ubuntu6.1 = pool/main/g/gmp
+OK: Sources file lists for gmp 2:6.3.0+dfsg-2ubuntu6.1 match 3 expected files
+OK: Sources Directory for gnupg2 2.4.4-2ubuntu17.7 = pool/main/g/gnupg2
+OK: Sources file lists for gnupg2 2.4.4-2ubuntu17.7 match 3 expected files
+OK: Sources Directory for gnutls28 3.8.3-1.1ubuntu3.6 = pool/main/g/gnutls28
+OK: Sources file lists for gnutls28 3.8.3-1.1ubuntu3.6 match 4 expected files
+OK: Sources Directory for grep 3.11-4build1 = pool/main/g/grep
+OK: Sources file lists for grep 3.11-4build1 match 4 expected files
+OK: Sources Directory for gzip 1.12-1ubuntu3 = pool/main/g/gzip
+OK: Sources file lists for gzip 1.12-1ubuntu3 match 4 expected files
+OK: Sources Directory for hostname 3.23+nmu2ubuntu2 = pool/main/h/hostname
+OK: Sources file lists for hostname 3.23+nmu2ubuntu2 match 2 expected files
+OK: Sources Directory for init-system-helpers 1.66ubuntu1 = pool/main/i/init-system-helpers
+OK: Sources file lists for init-system-helpers 1.66ubuntu1 match 2 expected files
+OK: Sources Directory for iproute2 6.1.0-1ubuntu6.4 = pool/main/i/iproute2
+OK: Sources file lists for iproute2 6.1.0-1ubuntu6.4 match 3 expected files
+OK: Sources Directory for json-c 0.17-1build1 = pool/main/j/json-c
+OK: Sources file lists for json-c 0.17-1build1 match 3 expected files
+OK: Sources Directory for kmod 31+20240202-2ubuntu7.2 = pool/main/k/kmod
+OK: Sources file lists for kmod 31+20240202-2ubuntu7.2 match 3 expected files
+OK: Sources Directory for lvm2 2.03.16-3ubuntu3.2 = pool/main/l/lvm2
+OK: Sources file lists for lvm2 2.03.16-3ubuntu3.2 match 3 expected files
+OK: Sources Directory for lz4 1.9.4-1build1.1 = pool/main/l/lz4
+OK: Sources file lists for lz4 1.9.4-1build1.1 match 3 expected files
+OK: Sources Directory for libassuan 2.5.6-1build1 = pool/main/liba/libassuan
+OK: Sources file lists for libassuan 2.5.6-1build1 match 4 expected files
+OK: Sources Directory for libbsd 0.12.1-1build1.1 = pool/main/libb/libbsd
+OK: Sources file lists for libbsd 0.12.1-1build1.1 match 4 expected files
+OK: Sources Directory for libcap-ng 0.8.4-2build2 = pool/main/libc/libcap-ng
+OK: Sources file lists for libcap-ng 0.8.4-2build2 match 3 expected files
+OK: Sources Directory for libcap2 1:2.66-5ubuntu2.4 = pool/main/libc/libcap2
+OK: Sources file lists for libcap2 1:2.66-5ubuntu2.4 match 3 expected files
+OK: Sources Directory for libedit 3.1-20230828-1build1 = pool/main/libe/libedit
+OK: Sources file lists for libedit 3.1-20230828-1build1 match 3 expected files
+OK: Sources Directory for libevent 2.1.12-stable-9ubuntu2.3 = pool/main/libe/libevent
+OK: Sources file lists for libevent 2.1.12-stable-9ubuntu2.3 match 3 expected files
+OK: Sources Directory for libffi 3.4.6-1build1 = pool/main/libf/libffi
+OK: Sources file lists for libffi 3.4.6-1build1 match 3 expected files
+OK: Sources Directory for libgcrypt20 1.10.3-2ubuntu0.2 = pool/main/libg/libgcrypt20
+OK: Sources file lists for libgcrypt20 1.10.3-2ubuntu0.2 match 4 expected files
+OK: Sources Directory for libgpg-error 1.47-3build2.1 = pool/main/libg/libgpg-error
+OK: Sources file lists for libgpg-error 1.47-3build2.1 match 4 expected files
+OK: Sources Directory for libidn2 2.3.7-2build1.1 = pool/main/libi/libidn2
+OK: Sources file lists for libidn2 2.3.7-2build1.1 match 4 expected files
+OK: Sources Directory for libmd 1.1.0-2build1.1 = pool/main/libm/libmd
+OK: Sources file lists for libmd 1.1.0-2build1.1 match 4 expected files
+OK: Sources Directory for libmicrohttpd 1.0.0-2.1ubuntu2 = pool/main/libm/libmicrohttpd
+OK: Sources file lists for libmicrohttpd 1.0.0-2.1ubuntu2 match 3 expected files
+OK: Sources Directory for libmnl 1.0.5-2build1 = pool/main/libm/libmnl
+OK: Sources file lists for libmnl 1.0.5-2build1 match 4 expected files
+OK: Sources Directory for libseccomp 2.5.5-1ubuntu3.1 = pool/main/libs/libseccomp
+OK: Sources file lists for libseccomp 2.5.5-1ubuntu3.1 match 4 expected files
+OK: Sources Directory for libselinux 3.5-2ubuntu2.1 = pool/main/libs/libselinux
+OK: Sources file lists for libselinux 3.5-2ubuntu2.1 match 4 expected files
+OK: Sources Directory for libsepol 3.5-2build1 = pool/main/libs/libsepol
+OK: Sources file lists for libsepol 3.5-2build1 match 4 expected files
+OK: Sources Directory for libtasn1-6 4.19.0-3ubuntu0.24.04.2 = pool/main/libt/libtasn1-6
+OK: Sources file lists for libtasn1-6 4.19.0-3ubuntu0.24.04.2 match 4 expected files
+OK: Sources Directory for libunistring 1.1-2build1.1 = pool/main/libu/libunistring
+OK: Sources file lists for libunistring 1.1-2build1.1 match 4 expected files
+OK: Sources Directory for libxcrypt 1:4.4.36-4build1 = pool/main/libx/libxcrypt
+OK: Sources file lists for libxcrypt 1:4.4.36-4build1 match 3 expected files
+OK: Sources Directory for libzstd 1.5.5+dfsg2-2ubuntu0.1 = pool/main/libz/libzstd
+OK: Sources file lists for libzstd 1.5.5+dfsg2-2ubuntu0.1 match 3 expected files
+OK: Sources Directory for mawk 1.3.4.20240123-1build1 = pool/main/m/mawk
+OK: Sources file lists for mawk 1.3.4.20240123-1build1 match 4 expected files
+OK: Sources Directory for ncurses 6.4+20240113-1ubuntu2.2 = pool/main/n/ncurses
+OK: Sources file lists for ncurses 6.4+20240113-1ubuntu2.2 match 4 expected files
+OK: Sources Directory for nettle 3.9.1-2.2build1.1 = pool/main/n/nettle
+OK: Sources file lists for nettle 3.9.1-2.2build1.1 match 4 expected files
+OK: Sources Directory for npth 1.6-3.1build1 = pool/main/n/npth
+OK: Sources file lists for npth 1.6-3.1build1 match 3 expected files
+OK: Sources Directory for openssl 3.0.13-0ubuntu3.18 = pool/main/o/openssl
+OK: Sources file lists for openssl 3.0.13-0ubuntu3.18 match 3 expected files
+OK: Sources Directory for p11-kit 0.25.3-4ubuntu2.2 = pool/main/p/p11-kit
+OK: Sources file lists for p11-kit 0.25.3-4ubuntu2.2 match 3 expected files
+OK: Sources Directory for pam 1.5.3-5ubuntu5.7 = pool/main/p/pam
+OK: Sources file lists for pam 1.5.3-5ubuntu5.7 match 3 expected files
+OK: Sources Directory for pcre2 10.42-4ubuntu2 = pool/main/p/pcre2
+OK: Sources file lists for pcre2 10.42-4ubuntu2 match 3 expected files
+OK: Sources Directory for perl 5.38.2-3.2ubuntu0.9 = pool/main/p/perl
+OK: Sources file lists for perl 5.38.2-3.2ubuntu0.9 match 4 expected files
+OK: Sources Directory for sed 4.9-2build1 = pool/main/s/sed
+OK: Sources file lists for sed 4.9-2build1 match 3 expected files
+OK: Sources Directory for sensible-utils 0.0.22 = pool/main/s/sensible-utils
+OK: Sources file lists for sensible-utils 0.0.22 match 2 expected files
+OK: Sources Directory for shadow 1:4.13+dfsg1-4ubuntu3.4 = pool/main/s/shadow
+OK: Sources file lists for shadow 1:4.13+dfsg1-4ubuntu3.4 match 3 expected files
+OK: Sources Directory for systemd 255.4-1ubuntu8.19 = pool/main/s/systemd
+OK: Sources file lists for systemd 255.4-1ubuntu8.19 match 3 expected files
+OK: Sources Directory for sysvinit 3.08-6ubuntu3 = pool/main/s/sysvinit
+OK: Sources file lists for sysvinit 3.08-6ubuntu3 match 3 expected files
+OK: Sources Directory for tar 1.35+dfsg-3build1 = pool/main/t/tar
+OK: Sources file lists for tar 1.35+dfsg-3build1 match 3 expected files
+OK: Sources Directory for tzdata 2026f-0ubuntu0.24.04.1 = pool/main/t/tzdata
+OK: Sources file lists for tzdata 2026f-0ubuntu0.24.04.1 match 4 expected files
+OK: Sources Directory for ubuntu-keyring 2023.11.28.1 = pool/main/u/ubuntu-keyring
+OK: Sources file lists for ubuntu-keyring 2023.11.28.1 match 2 expected files
+OK: Sources Directory for ucf 3.0043+nmu1 = pool/main/u/ucf
+OK: Sources file lists for ucf 3.0043+nmu1 match 2 expected files
+OK: Sources Directory for unbound 1.19.2-1ubuntu3.12 = pool/main/u/unbound
+OK: Sources file lists for unbound 1.19.2-1ubuntu3.12 match 3 expected files
+OK: Sources Directory for util-linux 2.39.3-9ubuntu6.7 = pool/main/u/util-linux
+OK: Sources file lists for util-linux 2.39.3-9ubuntu6.7 match 3 expected files
+OK: Sources Directory for xxhash 0.8.2-2build1 = pool/main/x/xxhash
+OK: Sources file lists for xxhash 0.8.2-2build1 match 3 expected files
+OK: Sources Directory for xz-utils 5.6.1+really5.4.5-1ubuntu0.4 = pool/main/x/xz-utils
+OK: Sources file lists for xz-utils 5.6.1+really5.4.5-1ubuntu0.4 match 3 expected files
+OK: Sources Directory for zlib 1:1.3.dfsg-3.1ubuntu2.3 = pool/main/z/zlib
+OK: Sources file lists for zlib 1:1.3.dfsg-3.1ubuntu2.3 match 3 expected files
+OK: Sources contains exactly all expected source/version pairs
+OK: Sources references 257 source pool files (got 257)
+OK: Sources.gz decompresses byte-identical to Sources
+OK: new repo has all 140 T62 binary debs (old 140, new 140)
+OK: all 140 copied binary debs are byte-identical to T62
+OK: new pool has 397 files = 140 debs + 257 source files (got 397)
+OK: new pool has 81 source .dsc files
+OK: binary index preserved: dists/noble/main/binary-loong64/Packages
+OK: binary index preserved: dists/noble/main/binary-loong64/Packages.gz
+OK: binary Packages still has 140 entries
+OK: Release Origin = 'Ubuntu' (want 'Ubuntu')
+OK: Release Label = 'Ubuntu 24.04 LTS loong64' (want 'Ubuntu 24.04 LTS loong64')
+OK: Release Suite = 'noble' (want 'noble')
+OK: Release Codename = 'noble' (want 'noble')
+OK: Release Architectures = 'loong64' (want 'loong64')
+OK: Release Components = 'main' (want 'main')
+OK: Release Description present and does not contain 'local': 'Ubuntu 24.04 LTS loong64 APT archive'
+OK: Release MD5Sum covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA1 covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA256 covers binary Packages/Packages.gz and Sources/Sources.gz
+OK: Release SHA512 covers binary Packages/Packages.gz and Sources/Sources.gz
+SOURCES_REPO_VERIFY_OK

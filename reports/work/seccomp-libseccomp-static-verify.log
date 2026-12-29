@@ -1,0 +1,56 @@
+# libseccomp patch/series static verification
+date: 2026-12-26T14:30:43+00:00
+=== series.ubuntu ===
+     1	# Ubuntu libseccomp 2.5.5-1ubuntu3.1 现有补丁（保留）
+     2	python_Fix_distutils_DeprecationWarning.patch
+     3	python_single_version_externally_managed.patch
+     4	# --- 以下为本次建议追加的 LoongArch64 补丁（按顺序）---
+     5	syscalls_update_to_Linux_v6.0.patch
+     6	tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+     7	arch_Add_64-bit_LoongArch_support.patch
+     8	tests_Add_64-bit_LoongArch_support.patch
+     9	doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+    10	tests_Fix_wrong_syscall-error_in_test_29.patch
+    11	tests_only_use_bogus_syscall_numbers_in_test_29.patch
+    12	syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+
+=== patch files + sha256 ===
+3b8d22fb9d230d3e2dcc46cbe6ce306454079a83d305439102349de98d98227d  patches/libseccomp/arch_Add_64-bit_LoongArch_support.patch
+8e2b0bd0d998a2b356f36c18945d70d94162f4a1bc42808dbd3e66c7208653f8  patches/libseccomp/doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+68b5dd3ebd348cd2878ea4ec7d5fb552cb48d01323448099e6984f4cf8bed848  patches/libseccomp/syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+85e2aa96a658378a8f047ea588fd94d3fa9711cdade66a7921a3c6765540a600  patches/libseccomp/syscalls_update_to_Linux_v6.0.patch
+51bfaf967aa92c0ac6504b51aa612f7e25aa75ad02ef8634abf9ca889be7cae3  patches/libseccomp/tests_Add_64-bit_LoongArch_support.patch
+cbaa9a55d6d430a7147b795c6162019ff3731f68050079bc2b2a07d3ad1f4a05  patches/libseccomp/tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+e3b09c36bc3a8103a8961c99fbccabe40d8d29b36f2999ed47054a32c6938ccc  patches/libseccomp/tests_Fix_wrong_syscall-error_in_test_29.patch
+c05e029d8be94730053cceec8fd02bd02402e8ff5b571f13e586a75cecdb780b  patches/libseccomp/tests_only_use_bogus_syscall_numbers_in_test_29.patch
+
+=== upstream commit headers ===
+arch_Add_64-bit_LoongArch_support.patch                                          6966ec77b195ac289ae168c7c5646d59a307f33f
+doc_update_README_and_manpage_for_64-bit_LoongArch.patch                         7179ff3e7c0bb9dca87848259114fe57938890a6
+syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch                      f01e67509e45c672f4bdd643d94d90867cc19d90
+syscalls_update_to_Linux_v6.0.patch                                              b9633de506eec837a9f91d4e98dedf5101fd5227
+tests_Add_64-bit_LoongArch_support.patch                                         80c2c9fe4eac515b31292c522b51657800028018
+tests_add_fstatfs_syscall_in_the_06-sim-actions.patch                            315f7b9ec6d8992035a2c0f652949ee34843db32
+tests_Fix_wrong_syscall-error_in_test_29.patch                                   1852fe3d772914d848907f9d0656747776ed3f98
+tests_only_use_bogus_syscall_numbers_in_test_29.patch                            87876aa6ddb7cd70953f120f3d96495c2684ddda
+
+=== files in patches/libseccomp ===
+arch_Add_64-bit_LoongArch_support.patch
+doc_update_README_and_manpage_for_64-bit_LoongArch.patch
+README.md
+series.ubuntu
+series.ubuntu.runtime-minimal
+series.ubuntu.test-minimal
+syscalls_Update_the_syscall_table_for_Linux_v6.12-rc5.patch
+syscalls_update_to_Linux_v6.0.patch
+tests_Add_64-bit_LoongArch_support.patch
+tests_add_fstatfs_syscall_in_the_06-sim-actions.patch
+tests_Fix_wrong_syscall-error_in_test_29.patch
+tests_only_use_bogus_syscall_numbers_in_test_29.patch
+
+=== source package series (before) ===
+python_Fix_distutils_DeprecationWarning.patch
+python_single_version_externally_managed.patch
+
+=== source package control version ===
+2.5.5-1ubuntu3.1

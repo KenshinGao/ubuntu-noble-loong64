@@ -1,0 +1,17 @@
+source	full_rc	arch_rc	full_result	arch_result
+alsa-lib	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native doxygen graphviz	dpkg-checkbuilddeps: error: Unmet build dependencies: python3-dev:native
+bluez	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev python3-docutils	dpkg-checkbuilddeps: error: Unmet build dependencies: libical-dev libasound2-dev python3-docutils
+brotli	0	0		
+ell	0	0		
+gdbm	0	0		
+gpm	0	0		
+libical3	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen	dpkg-checkbuilddeps: error: Unmet build dependencies: libicu-dev libgirepository1.0-dev libxml2-dev valac gtk-doc-tools doxygen
+libnsl	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libtirpc-dev	dpkg-checkbuilddeps: error: Unmet build dependencies: libtirpc-dev
+libtirpc	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libkrb5-dev	dpkg-checkbuilddeps: error: Unmet build dependencies: libkrb5-dev
+lynx	0	0		
+python-docutils	1	0	dpkg-checkbuilddeps: error: Unmet build dependencies: python3-roman	
+python3.12	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev libnsl-dev libsqlite3-dev systemtap-sdt-dev python3-sphinx python3-docs-theme	dpkg-checkbuilddeps: error: Unmet build dependencies: libbluetooth-dev libnsl-dev libsqlite3-dev systemtap-sdt-dev
+sqlite3	0	0		
+systemtap	1	1	dpkg-checkbuilddeps: error: Unmet build dependencies: libdebuginfod-dev libsqlite3-dev texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended libnss3-dev libnspr4-dev libnss3-tools xmlto python3-lxml latex2html libavahi-client-dev g++-12	dpkg-checkbuilddeps: error: Unmet build dependencies: libdebuginfod-dev libsqlite3-dev texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended libnss3-dev libnspr4-dev libnss3-tools xmlto python3-lxml latex2html libavahi-client-dev g++-12
+tcl8.6	0	0		
+valgrind-if-available	0	0		

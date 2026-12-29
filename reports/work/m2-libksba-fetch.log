@@ -1,0 +1,8 @@
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libk/libksba/libksba_1.6.6-1build1.dsc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libk/libksba/libksba_1.6.6.orig.tar.bz2
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libksba/libksba_1.6.6.orig.tar.bz2
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libk/libksba/libksba_1.6.6.orig.tar.bz2.asc
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libksba/libksba_1.6.6.orig.tar.bz2.asc
+fetch https://mirrors.aliyun.com/ubuntu/pool/main/libk/libksba/libksba_1.6.6-1build1.debian.tar.xz
+ok     /data/dsh/ubuntu-loongarch64/data/raw/w3/libksba/libksba_1.6.6-1build1.debian.tar.xz
+source ready: libksba 1.6.6-1build1

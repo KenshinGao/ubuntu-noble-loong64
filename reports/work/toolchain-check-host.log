@@ -1,0 +1,36 @@
+== host ==
+date: 2026-12-26T13:51:31Z
+os: Ubuntu 24.04.3 LTS (noble)
+kernel: 6.8.0-124-generic
+dpkg-arch: amd64
+OK   host architecture is amd64
+
+== pinned toolchain packages ==
+OK   g++-13-loongarch64-linux-gnu 13.3.0-6ubuntu2~24.04cross1
+OK   libc6-dev-loong64-cross 2.39-0ubuntu8.2cross1
+OK   binutils-loongarch64-linux-gnu 2.42-4ubuntu2.12
+OK   qemu-user-static 1:8.2.2+ds-0ubuntu1.20
+OK   gcc-13-loongarch64-linux-gnu 13.3.0-6ubuntu2~24.04cross1
+OK   gcc-14-loongarch64-linux-gnu 14.2.0-4ubuntu2~24.04cross1
+OK   linux-libc-dev-loong64-cross 6.8.0-39.39cross1 (dependency)
+
+== commands ==
+OK   /usr/bin/loongarch64-linux-gnu-gcc-13
+OK   /usr/bin/loongarch64-linux-gnu-gcc-14
+OK   /usr/bin/loongarch64-linux-gnu-g++-13
+OK   /usr/bin/loongarch64-linux-gnu-cpp-13
+OK   /usr/bin/loongarch64-linux-gnu-ld
+OK   /usr/bin/loongarch64-linux-gnu-as
+OK   /usr/bin/qemu-loongarch64-static
+OK   unversioned wrapper present: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-cross-bin/loongarch64-linux-gnu-gcc
+OK   binfmt_misc qemu-loongarch64 enabled (static target binaries can run directly)
+
+== W2 host build tools (not part of T1 install) ==
+WARN missing W2 host tools (install needs separate approval): debhelper quilt texinfo autoconf2.69 gperf libisl-dev libmpc-dev libmpfr-dev libgmp-dev libjansson-dev chrpath dwz patchutils libgc-dev help2man locales-all sharutils systemtap-sdt-dev libaudit-dev libcap-dev rdfind symlinks po-debconf debugedit libc6-dbg g++-14 gnat-14 cargo
+
+== refs ==
+dpkg snapshot before: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-dpkg-before.tsv
+dpkg snapshot after:  /data/dsh/ubuntu-loongarch64/reports/work/toolchain-dpkg-after.tsv
+package SHA256 table: /data/dsh/ubuntu-loongarch64/reports/work/toolchain-packages.tsv
+
+RESULT: PASS

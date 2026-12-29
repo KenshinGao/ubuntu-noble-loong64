@@ -1,0 +1,5 @@
+source	source_version	check_rc	build_rc	result	artifacts	missing_build_deps	log	notes
+acl	2.3.2-1build1.1	0	0	SUCCESS	data/processed/m3-t69-clean/acl/acl_2.3.2-1build1.1_loong64.deb;data/processed/m3-t69-clean/acl/libacl1-dev_2.3.2-1build1.1_loong64.deb;data/processed/m3-t69-clean/acl/libacl1_2.3.2-1build1.1_loong64.deb		reports/work/t69-clean-acl.log	
+dash	0.5.12-6ubuntu5	0	0	SUCCESS	data/processed/m3-t69-clean/dash/ash_0.5.12-6ubuntu5_all.deb;data/processed/m3-t69-clean/dash/dash_0.5.12-6ubuntu5_loong64.deb		reports/work/t69-clean-dash.log	
+base-files	13ubuntu10	0	0	SUCCESS	data/processed/m3-t69-clean/base-files/base-files_13ubuntu10_loong64.deb;data/processed/m3-t69-clean/base-files/motd-news-config_13ubuntu10_all.deb		reports/work/t69-clean-base-files.log	earlier attempt with make default cc (host) failed at dh_strip; retry exported CC/CXX target compiler
+chrony	4.5-1ubuntu4.2	1	3	BLOCKED_BUILD_DEPS		asciidoctor dh-apparmor pps-tools	reports/work/t69-clean-chrony.log	

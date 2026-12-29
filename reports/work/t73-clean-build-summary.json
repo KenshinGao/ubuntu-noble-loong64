@@ -1,0 +1,30 @@
+{
+  "build_dep_blocked_builds": 2,
+  "clean_debs": 0,
+  "patch_count": 10,
+  "sources": {
+    "gnupg2": {
+      "build_rc": 3,
+      "check_arch_only_rc": 1,
+      "check_rc": 1,
+      "clean_debs": 0,
+      "patch_failed": 0,
+      "patches": 2,
+      "result": "BLOCKED_BUILD_DEPS",
+      "series": "patches/gnupg2/series",
+      "series_sha256": "70565c52b3a725cf9a467b99b27600c2a71317e00b5bb7eb06ca53fc89339f00"
+    },
+    "libseccomp": {
+      "build_rc": 3,
+      "check_arch_only_rc": 1,
+      "check_rc": 1,
+      "clean_debs": 0,
+      "patch_failed": 0,
+      "patches": 8,
+      "result": "BLOCKED_BUILD_DEPS",
+      "series": "patches/libseccomp/series.m3",
+      "series_sha256": "8df741cd589f441901f7337aff76269e4363e7663dcbee04d9e4925162774d9f"
+    }
+  },
+  "successful_clean_builds": 0
+}

@@ -1,0 +1,5 @@
+root=data/processed/release-t70-src-rootfs/ubuntu-24.04-live-server-loong64/rootfs
+regular_files=6055
+elf_files=902
+machine_counts=258:902
+foreign_elf_count=0

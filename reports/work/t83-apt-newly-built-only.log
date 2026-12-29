@@ -1,0 +1,5 @@
+T83 apt Build-Depends check with T83 newly built debs only (libdb-dev, libdb++-dev, triehash)
+== full ==
+rc=0
+== arch ==
+rc=0

@@ -1,0 +1,51 @@
+# Minimal schema for the Noble Loong64 build queue / package status records.
+# Consumed by scripts/build/build_queue.py and documented in docs/work/buildfarm.md.
+schema: buildfarm-status-schema/v1
+description: >-
+  M1 preparation schema.  A queue entry combines operational build state with
+  the project compatibility level (L0-L4/BLOCKED).  All packages start at L0
+  (see docs/package-compatibility.md); L1-L4 require recorded evidence.
+
+build_states:
+  - pending
+  - queued
+  - running
+  - succeeded
+  - failed
+  - blocked
+
+compatibility_levels:
+  - L0
+  - L1
+  - L2
+  - L3
+  - L4
+  - BLOCKED
+
+required_entry_fields:
+  - id
+  - source
+  - version
+  - suite
+  - component
+  - stage
+  - priority
+  - work_package
+  - build_state
+  - compatibility_level
+  - blocked_reason
+  - attempts
+  - provenance
+  - logs
+  - artifacts
+  - verification_evidence
+  - updated_at
+  - notes
+
+level_rules:
+  L0: "not evaluated / no build evidence required"
+  L1: "build_state=succeeded, non-empty provenance, at least one artifact and one recorded command"
+  L2: "L1 plus non-empty verification_evidence (install/uninstall test)"
+  L3: "L2 plus functional test evidence (tracked in verification_evidence)"
+  L4: "L3 plus stability, upgrade, security and performance evidence (tracked in verification_evidence)"
+  BLOCKED: "blocked_reason must be non-empty"

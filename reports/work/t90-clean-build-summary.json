@@ -1,0 +1,45 @@
+{
+  "byte_identical": 3,
+  "clean_debs": 8,
+  "elf_files": 0,
+  "extras": 5,
+  "foreign_elf": 0,
+  "include_style": "native",
+  "matched_t62": 3,
+  "sources": [
+    {
+      "build_rc": 0,
+      "check_indep_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t90-clean/debconf/debconf-doc_1.5.86ubuntu1_all.deb",
+        "data/processed/m3-t90-clean/debconf/debconf-i18n_1.5.86ubuntu1_all.deb",
+        "data/processed/m3-t90-clean/debconf/debconf-utils_1.5.86ubuntu1_all.deb",
+        "data/processed/m3-t90-clean/debconf/debconf_1.5.86ubuntu1_all.deb",
+        "data/processed/m3-t90-clean/debconf/python3-debconf_1.5.86ubuntu1_all.deb"
+      ],
+      "include_style": "native",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "none",
+      "source": "debconf"
+    },
+    {
+      "build_rc": 0,
+      "check_indep_only_rc": 0,
+      "check_rc": 0,
+      "debs": [
+        "data/processed/m3-t90-clean/tzdata/tzdata-icu_2026f-0ubuntu0.24.04.1_all.deb",
+        "data/processed/m3-t90-clean/tzdata/tzdata-legacy_2026f-0ubuntu0.24.04.1_all.deb",
+        "data/processed/m3-t90-clean/tzdata/tzdata_2026f-0ubuntu0.24.04.1_all.deb"
+      ],
+      "include_style": "native",
+      "patch_apply_rc": 0,
+      "result": "SUCCESS",
+      "series": "none",
+      "source": "tzdata"
+    }
+  ],
+  "sources_needing_include_fallback": [],
+  "t62_closure_total": 140
+}

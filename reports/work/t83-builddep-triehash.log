@@ -1,0 +1,79 @@
+# T83 build-dependency clean build
+date: 2026-12-28T04:54:33+08:00
+source: triehash
+dsc: /data/dsh/ubuntu-loongarch64/data/raw/w3/triehash/triehash_0.3-3.dsc
+dsc_sha256: bf5c488cbeb5ea6c87b75e502138bd9ad026f6f590ab8269b5f82f653ad70159
+outdir: data/processed/m3-t83-builddeps/triehash
+build_flag: -A
+target_sysroot: /data/dsh/ubuntu-loongarch64/data/processed/w3-build/target-sysroot
+target_status: /data/dsh/ubuntu-loongarch64/reports/work/t69-target-dpkg-status.txt (T69, read-only)
+include_style: isystem
+command: dpkg-buildpackage --admindir=<temp> -a loong64 -A -uc -us -j2 (no -d)
+
+temporary_dpkg_admindir_has_host_and_target_packages=yes
+
+== fresh source extraction ==
+dpkg-source: info: extracting triehash in data/processed/m3-t83-builddeps/triehash/src
+dpkg-source: info: unpacking triehash_0.3.orig.tar.gz
+dpkg-source: info: unpacking triehash_0.3-3.debian.tar.xz
+
+== dpkg-checkbuilddeps (full; profiles nocheck,nodoc) ==
+check_rc=0
+
+== dpkg-checkbuilddeps (-A; profiles nocheck,nodoc) ==
+mode_check_rc=0
+
+== dpkg-buildpackage -A (no -d) ==
+dpkg-buildpackage: info: source package triehash
+dpkg-buildpackage: info: source version 0.3-3
+dpkg-buildpackage: info: source distribution unstable
+dpkg-buildpackage: info: source changed by Julian Andres Klode <jak@debian.org>
+ dpkg-source --before-build .
+ debian/rules clean
+dh clean
+   debian/rules override_dh_auto_clean
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+dh_clean triehash.1
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+   dh_clean
+ debian/rules binary-indep
+dh binary-indep
+   dh_update_autotools_config -i
+   dh_autoreconf -i
+   debian/rules override_dh_auto_build
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+pod2man -r "triehash v0.3" -c triehash triehash.pl triehash.1
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+   create-stamp debian/debhelper-build-stamp
+   dh_prep -i
+   debian/rules override_dh_auto_install
+make[1]: Entering directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+install -m755 -D triehash.pl debian/triehash/usr/bin/triehash
+make[1]: Leaving directory '/data/dsh/ubuntu-loongarch64/data/processed/m3-t83-builddeps/triehash/src'
+   dh_installdocs -i
+   dh_installchangelogs -i
+   dh_installman -i
+   dh_perl -i
+   dh_link -i
+   dh_strip_nondeterminism -i
+   dh_compress -i
+   dh_fixperms -i
+   dh_missing -i
+   dh_installdeb -i
+   dh_gencontrol -i
+   dh_md5sums -i
+   dh_builddeb -i
+dpkg-deb: building package 'triehash' in '../triehash_0.3-3_all.deb'.
+ dpkg-genbuildinfo --build=all --admindir=/tmp/t83-builddep-admin.lyboh6 -O../triehash_0.3-3_all.buildinfo
+ dpkg-genchanges --build=all -O../triehash_0.3-3_all.changes
+dpkg-genchanges: info: binary-only arch-indep upload (source code and arch-specific packages not included)
+ dpkg-source --after-build .
+dpkg-buildpackage: info: binary-only upload (no source included)
+build_rc=0
+
+== outputs ==
+-rw-r--r-- 1 root root 6332 Dec 28 04:54 data/processed/m3-t83-builddeps/triehash/triehash_0.3-3_all.buildinfo
+-rw-r--r-- 1 root root 1091 Dec 28 04:54 data/processed/m3-t83-builddeps/triehash/triehash_0.3-3_all.changes
+-rw-r--r-- 1 root root 8688 Dec 28 04:54 data/processed/m3-t83-builddeps/triehash/triehash_0.3-3_all.deb
+
+T83_BUILD_DEP source=triehash dsc_version=0.3-3 build_flag=-A check_rc=0 mode_check_rc=0 build_rc=0

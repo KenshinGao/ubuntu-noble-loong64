@@ -1,0 +1,8 @@
+component	kind	version	path	sha256	provenance	note
+t92-python3-wrapper	workspace wrapper	-	data/processed/m3-t92-host-tools/bin/python3	1c741bbc5b6116a61ef9ba6169814943db097bd13e9433963300b1badaaaf913	prepends T92 staging dist-packages to PYTHONPATH and execs /usr/bin/python3	makes python3-roman importable when debian/rules sets PYTHONPATH=.
+t92-pkg-config	workspace wrapper	-	data/processed/m3-t92-host-tools/bin/t92-pkg-config	654022ca8deb7b0610d64c0074836a5aece7eb10d1154c6e4a888177c758cfdb	searches T92 staging and read-only target sysroot .pc files	used for target pkg-config metadata
+t92-dpkg-shlibdeps	workspace wrapper	-	data/processed/m3-t92-host-tools/bin/dpkg-shlibdeps	96777d74ed57f8369c98640cff466e0e8c3dec3ef66a501e87651997266af000	delegates to shared toolchain wrapper, adds T92 staged libdir and t92-shlibs.local	used for target library dependency resolution
+t92-dh_shlibdeps	workspace wrapper	-	data/processed/m3-t92-host-tools/bin/dh_shlibdeps	5275f4e57642fd9f14ddeea0fc15eb3d87e08d5eeebaa97954d2c43a84d0a4ca	delegates to shared toolchain wrapper and adds T92 staged libdir	used if target ELF packaging needs shlibdeps
+t92-shlibs.local	generated shlibs data	26 lines	reports/work/t92-shlibs.local	bccd83b9e3d2e60fc9c224f081bb25485d9618f84c754f8b81800d858368731c	generated from control shlibs of T88/T91 target debs	T92 shlib resolution fallback
+host-python3	preinstalled host runtime	3.12.3	/usr/bin/python3	665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a	host preinstalled; not installed/modified by T92	_PYTHON_SYSCONFIGDATA_NAME=_sysconfigdata__x86_64-linux-gnu used for arch-all pybuild
+host-python3-dev	not available	-	-		host python3-dev/python3.12-dev and headers absent	blocks alsa-lib python3-dev:native
