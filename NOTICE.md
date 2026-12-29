@@ -1,8 +1,10 @@
 # Notices and licensing
 
+**Author and maintainer:** KenshinGao
+
 ## Project license
 
-No project-wide license has been selected for this repository yet. Until a `LICENSE` file is added, no license is granted for project-specific code, scripts, or documentation. The repository owner should add an explicit license before redistribution or external reuse.
+No project-wide license has been selected for this repository yet. Until a `LICENSE` file is added, no license is granted for project-specific code, scripts, or documentation. KenshinGao (the project author and maintainer) should add an explicit license before redistribution or external reuse.
 
 ## Third-party components
 

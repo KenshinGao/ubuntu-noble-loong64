@@ -2,6 +2,8 @@
 
 **A community port of Ubuntu 24.04 LTS (Noble) for LoongArch64.**
 
+**Author and maintainer:** [KenshinGao](https://github.com/KenshinGao)
+
 [简体中文](README.zh-CN.md)
 
 > **Status (2026-12-29): QEMU-validated installable preview (attempt 5) — not a production release, not an official Ubuntu release, and not affiliated with Canonical.**

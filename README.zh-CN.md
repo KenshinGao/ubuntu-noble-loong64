@@ -2,6 +2,8 @@
 
 **Ubuntu 24.04 LTS（Noble）龙架构（LoongArch64）社区移植项目。**
 
+**作者与维护者：** [KenshinGao](https://github.com/KenshinGao)
+
 [English](README.md) | 简体中文
 
 > **当前状态（2026-12-29）：QEMU 验证通过的可安装预览版（第 5 次候选 / attempt 5），不是正式发布版，不是 Ubuntu 官方发行版，也不属于 Canonical。**

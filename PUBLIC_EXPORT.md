@@ -31,7 +31,7 @@ This directory is a sanitized public snapshot of a private working tree. It is i
 
 Reports under `reports/` are historical engineering evidence. They may contain internal task/milestone identifiers, absolute paths, stale statements, or intermediate failures. The current public status and limitations are documented in [README.md](README.md) and [README.zh-CN.md](README.zh-CN.md).
 
-If you find an unintended sensitive string, please report it privately to the repository owner rather than redistributing it.
+If you find an unintended sensitive string, please report it privately to KenshinGao (the project author and maintainer) rather than redistributing it.
 
 ## Release assets
 
